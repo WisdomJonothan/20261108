@@ -250,6 +250,14 @@ pooling fixes one observed Mixedbread head error and causes another. Direct
 best-window scoring fails the larger 428-question transfer screen.
 [Window provenance, ranking comparisons and replay](docs/PASSAGE_ALIGNMENT_HEAD_20261129.md)
 
+**Independent evidence-pairing evaluation (2026-11-29).** The same fixed
+Qwen scorer reads full-corpus BM25 candidates on 144 MultiHop-RAG queries and
+a shared Wikipedia paragraph pool on 144 MuSiQue-Ans dev questions. Balanced
+pairing lowers nDCG relative to pointwise grading on both external samples.
+The report gives separate RETECO training metrics, a historical competition
+cost audit and measured 4-, 10- and 16-prompt inference budgets.
+[Independent datasets, matched scores and GPU measurements](docs/BALANCED_EVIDENCE_TRANSFER_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
