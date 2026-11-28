@@ -231,6 +231,13 @@ sentence-level event and year check. The baseline is **0.31878** and even
 ideal rank-ten admission among the fixed offers reaches only **0.32385**.
 [Matched evidence checks and action ceilings](docs/EVENT_YEAR_ADMISSION_20261128.md)
 
+**Question contrasts at rank one (2026-11-29).** Subtracting the score for a
+nearby training question gives 0.31222 on 450 topics, against 0.31347 for the
+maintained rank. On 11 reviewed time contrasts, the task-fine-tuned BGE
+shifts eight relative margins in the expected direction, with only one
+strict switch in both raw rankings.
+[Matched retrieval and temporal response](docs/QUESTION_CONTRAST_HEAD_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
