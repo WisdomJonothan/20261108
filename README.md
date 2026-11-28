@@ -244,6 +244,12 @@ Mixedbread. Qwen's +0.01814 on the targeted subset changes to -0.00499 when
 the single genealogy query is omitted. Both scorers fail the transfer screen.
 [Two-model rankings and matched controls](docs/MINIMAL_TIME_HEAD_20261129.md)
 
+**Passage alignment for temporal head scores (2026-11-29).** Full-question
+relevance and temporal response often peak in different windows. Same-window
+pooling fixes one observed Mixedbread head error and causes another. Direct
+best-window scoring fails the larger 428-question transfer screen.
+[Window provenance, ranking comparisons and replay](docs/PASSAGE_ALIGNMENT_HEAD_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
