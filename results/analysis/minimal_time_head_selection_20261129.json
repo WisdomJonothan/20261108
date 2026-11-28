@@ -1,0 +1,251 @@
+{
+  "selection": "Text-only review for one editable before, after, or prior-to constraint; no retrieval scores or labels used in review.",
+  "queries": [
+    {
+      "domain": "bitcoin",
+      "qid": "122793_19",
+      "index": 0,
+      "focus_sha256": "3ffd160abcb5eb8603e857f983db8afe5839c90a049d3ef72138e99e6871f940"
+    },
+    {
+      "domain": "bitcoin",
+      "qid": "98875_83",
+      "index": 0,
+      "focus_sha256": "9a8e9b6ccd1b92687da102628dfbe189ee819931767c429910577e926f334ded"
+    },
+    {
+      "domain": "history",
+      "qid": "72543_155",
+      "index": 0,
+      "focus_sha256": "7014ca23c8cade9ee84d42a2cadaea75a67650c151f987f3532d6cd3f01609d4"
+    },
+    {
+      "domain": "history",
+      "qid": "63366_577",
+      "index": 0,
+      "focus_sha256": "003aa7718946e22c9312ef13875a2f612f2948f896543e6e9efec523f6a0c7f0"
+    },
+    {
+      "domain": "hsm",
+      "qid": "13693_711",
+      "index": 1,
+      "focus_sha256": "14d830d6af43d89e52128ac21e6d74fa21bafc23811ad9e3a1e4e9d325328e70"
+    },
+    {
+      "domain": "hsm",
+      "qid": "11097_741",
+      "index": 0,
+      "focus_sha256": "50ac3dc4783623b70b97476ac7cffcad20d701a4800941889bc249f2191f771e"
+    },
+    {
+      "domain": "hsm",
+      "qid": "19010_649",
+      "index": 1,
+      "focus_sha256": "f65a8fcabed28f0cdb129e7928e061aba02816333179eccd9dd82ac408b70542"
+    },
+    {
+      "domain": "hsm",
+      "qid": "17762_687",
+      "index": 0,
+      "focus_sha256": "d590d68af62a2275754ab07d1e7d1ccba2e74741bd86d067a4908e742bebdcad"
+    },
+    {
+      "domain": "hsm",
+      "qid": "18931_652",
+      "index": 0,
+      "focus_sha256": "5e2705e0709debe0726362ff98021bbb9966344646e4628c7e277da5a8cdda7f"
+    },
+    {
+      "domain": "hsm",
+      "qid": "18933_651",
+      "index": 0,
+      "focus_sha256": "977c8b986b179da6ccb7eb1b2835359fc2fddaff5832958ed7aa35999c253367"
+    },
+    {
+      "domain": "law",
+      "qid": "105973_826",
+      "index": 2,
+      "focus_sha256": "5070df155f8ad9326b3314550f372080e70d0e0d432d87e0a4382e2b1139892c"
+    },
+    {
+      "domain": "law",
+      "qid": "106974_820",
+      "index": 0,
+      "focus_sha256": "37d032b123035aa66acd52acb808afb01ea62b213a3f26a6cfe0c9fb43c82e45"
+    },
+    {
+      "domain": "monero",
+      "qid": "6011_889",
+      "index": 0,
+      "focus_sha256": "907c12724b364659a2acfd84ba1579b7b6723784654ab4d15dbb33b51f8de44e"
+    },
+    {
+      "domain": "monero",
+      "qid": "10883_867",
+      "index": 0,
+      "focus_sha256": "9e4884559b9b8cc15bb4c93f3d176994c96de535707a3f4bfe3cfc3b575d7a6b"
+    },
+    {
+      "domain": "politics",
+      "qid": "90421_935",
+      "index": 0,
+      "focus_sha256": "680127a5da35d4f56401b177ad57096632e6c98536e5aee102b5a13b8d5df5ba"
+    },
+    {
+      "domain": "politics",
+      "qid": "74803_1048",
+      "index": 0,
+      "focus_sha256": "8b8aad912b9339b32a0a93f41383bd09801f12dba61291a46bd2a2f103bc6c15"
+    },
+    {
+      "domain": "politics",
+      "qid": "86398_985",
+      "index": 0,
+      "focus_sha256": "59d5777fe9a7eb1e9b94532519301fd399b7fb9fb0879033b0908f71abff3d09"
+    },
+    {
+      "domain": "politics",
+      "qid": "88778_956",
+      "index": 0,
+      "focus_sha256": "5e57dd50b3034a0cc0cd9d8afd88f7d901c0c3fc23d3216908ddb296f9d2c863"
+    },
+    {
+      "domain": "politics",
+      "qid": "90370_937",
+      "index": 0,
+      "focus_sha256": "7e53cb50c705f0c215ca49ac9b364c7690d07b1ef64df1bc4ca3673e7d4ff953"
+    },
+    {
+      "domain": "travel",
+      "qid": "184986_1178",
+      "index": 0,
+      "focus_sha256": "5999565396f0d1cd2aeacefec43b373960a889d1a1c80ca0947ff246cdeb9b7a"
+    },
+    {
+      "domain": "travel",
+      "qid": "189951_1141",
+      "index": 1,
+      "focus_sha256": "2f73ea1ab89e3ddd80d1d26ca8dc856010907ac89294e2a1a975a70c4ac58457"
+    },
+    {
+      "domain": "workplace",
+      "qid": "185556_1206",
+      "index": 0,
+      "focus_sha256": "7e26909fe51c9bb2df078e4368b1c1b7951c464250b1e9937b270a4772c330d0"
+    },
+    {
+      "domain": "history",
+      "qid": "72122_179",
+      "index": 0,
+      "focus_sha256": "115c8ab1eeb262de0f03b51eabc1b0e0a322ae0ee0bf9bd85e2547ab55d58019"
+    },
+    {
+      "domain": "history",
+      "qid": "70755_258",
+      "index": 0,
+      "focus_sha256": "20dffaa9f86acc97a2e0be9a087aa64662658bfbf1f672135ee5c398ddffbeae"
+    },
+    {
+      "domain": "history",
+      "qid": "66215_490",
+      "index": 0,
+      "focus_sha256": "1880109a3e769a72375b31d209ec9ec81d9a7ac8f6754966a9a92a73c153d866"
+    },
+    {
+      "domain": "history",
+      "qid": "57183_695",
+      "index": 0,
+      "focus_sha256": "498b7afe84b8f5ebbf61e84e83232fc42548aac945ed65e36cf9a4b0764c5a77"
+    },
+    {
+      "domain": "hsm",
+      "qid": "18926_653",
+      "index": 0,
+      "focus_sha256": "7026f004421dd1d2504b49b821177894676bdd68ae5dde74f1bdd8a36fd39953"
+    },
+    {
+      "domain": "hsm",
+      "qid": "18450_665",
+      "index": 0,
+      "focus_sha256": "29a70fe41d4c5c5e80c004ab9524e00bfc5361bcc6f4f94274306bc73fb8d722"
+    },
+    {
+      "domain": "hsm",
+      "qid": "3145_771",
+      "index": 0,
+      "focus_sha256": "777a7a8a4d62f1e538c9e7546b6e75ca1746a5b60ae0c38138681acfdd11d2c5"
+    },
+    {
+      "domain": "politics",
+      "qid": "86870_982",
+      "index": 0,
+      "focus_sha256": "8cfe3161fce172bdd6dcc1a44f9a1977125fffd1fe369b6eabc37327180a4032"
+    },
+    {
+      "domain": "workplace",
+      "qid": "200292_1193",
+      "index": 1,
+      "focus_sha256": "c682721ac8cb9687a669b7cb3b5dcdf20987c425d131a32a4d610313224ba9c8"
+    },
+    {
+      "domain": "bitcoin",
+      "qid": "123252_15",
+      "index": 0,
+      "focus_sha256": "0a008b1d275697b8baa3790dc72832facbc7837bf9949759ad7060ab6c3aa693"
+    },
+    {
+      "domain": "economics",
+      "qid": "50799_200",
+      "index": 0,
+      "focus_sha256": "a05dd25932478ee4d6907960dcd0e025ca46b7d54c8a47da50c2f674e839671a"
+    },
+    {
+      "domain": "genealogy",
+      "qid": "1720_345",
+      "index": 1,
+      "focus_sha256": "79f24ad544d371980c7891236f18e6fb59dd34b2b913de52b5407db8cd5ec273"
+    },
+    {
+      "domain": "history",
+      "qid": "65653_514",
+      "index": 0,
+      "focus_sha256": "884345181032ae45b71b5a6f9d86b744825838278f1183c263a2265286f22157"
+    },
+    {
+      "domain": "hsm",
+      "qid": "5723_748",
+      "index": 0,
+      "focus_sha256": "54979e5af29d331663b0e1faa04c1fdb64a69f1978c1e71eab71c3004b21820b"
+    },
+    {
+      "domain": "hsm",
+      "qid": "2678_783",
+      "index": 0,
+      "focus_sha256": "6a6416e9c411f91b69b04ba2eb9329d7371b9bf13a8851e3b65919486e56b4ab"
+    },
+    {
+      "domain": "hsm",
+      "qid": "18176_673",
+      "index": 0,
+      "focus_sha256": "8b8cead8f383a80f8104ccbfcb1add35bacb2a6152bf5cd8768de97c4b44f98e"
+    },
+    {
+      "domain": "politics",
+      "qid": "89501_948",
+      "index": 0,
+      "focus_sha256": "47fb82f0777a9e2f1caea5a9345bfe54921421a351b28f4f50f3ced5d7d481d8"
+    },
+    {
+      "domain": "politics",
+      "qid": "77484_1033",
+      "index": 0,
+      "focus_sha256": "b7d9ec7a5cd25d039fc3db1d732f0713ca357db7a2a39fb555f8cff3316e24c9"
+    },
+    {
+      "domain": "politics",
+      "qid": "91662_921",
+      "index": 0,
+      "focus_sha256": "d79ab941ffcb2ef0bca3dffd8a5e5c5fad8fdae5cf117eca8c65c3cafe496c9f"
+    }
+  ]
+}

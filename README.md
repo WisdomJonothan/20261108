@@ -238,6 +238,12 @@ shifts eight relative margins in the expected direction, with only one
 strict switch in both raw rankings.
 [Matched retrieval and temporal response](docs/QUESTION_CONTRAST_HEAD_20261129.md)
 
+**Minimal temporal edits at rank one (2026-11-29).** On 41 reviewed
+training queries, reverse-condition scoring trails the maintained rank with
+Mixedbread. Qwen's +0.01814 on the targeted subset changes to -0.00499 when
+the single genealogy query is omitted. Both scorers fail the transfer screen.
+[Two-model rankings and matched controls](docs/MINIMAL_TIME_HEAD_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
