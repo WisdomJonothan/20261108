@@ -278,6 +278,15 @@ BM25-start advantage over paired scoring does not carry to either collection
 on this start.
 [External baselines and measured costs](docs/FROZEN_EXTERNAL_STACK_20261129.md)
 
+**Preview routing and swap headroom (2026-11-29).** A quota-matched replay
+on two RETECO training-side holdouts compares lexical evidence preview,
+score gaps, and learned routing. The raw actor captures at most about a
+quarter of the same-budget perfect-swap gain even under oracle routing. Its
+first nomination misses 65 of 95 beneficial opportunities. The top-three
+comparison and GPU measurements are reported alongside separate news and
+Wikipedia results. No routing or comparator arm advances to official dev.
+[Controlled swaps, measured cost, and reproduction](docs/EVIDENCE_PREVIEW_ROUTING_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
