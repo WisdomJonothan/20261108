@@ -8,6 +8,7 @@ additionally checked against the current `docs/PAPER_4PAGE.md`, so a stale
 paper fails the gate instead of silently disagreeing with the artefacts.
 Exits non-zero if any claim fails.
 """
+import gzip
 import json
 import os
 import sys
@@ -18,7 +19,8 @@ PAPER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def jload(p):
-    with open(R + p, encoding="utf-8") as fh:
+    source = gzip.open if p.endswith('.gz') else open
+    with source(R + p, 'rt', encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -41,6 +43,27 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Frozen paper system on MultiHop-RAG", 0.77193,
+     lambda: jload("analysis/frozen_external_stack_20261129.json.gz")["multihop_news"]["macro"]["tuned_fusion"]["ndcg10"],
+     "analysis/frozen_external_stack_20261129.json.gz", False),
+    ("Frozen paper system on MuSiQue-Ans", 0.60089,
+     lambda: jload("analysis/frozen_external_stack_20261129.json.gz")["musique"]["macro"]["tuned_fusion"]["ndcg10"],
+     "analysis/frozen_external_stack_20261129.json.gz", False),
+    ("Matched checkpoint transfer effect on MultiHop-RAG", -0.03180,
+     lambda: jload("analysis/frozen_external_stack_20261129.json.gz")["multihop_news"]["effects"]["zero_fusion"]["point"],
+     "analysis/frozen_external_stack_20261129.json.gz", False),
+    ("Matched checkpoint transfer effect on MuSiQue-Ans", -0.02372,
+     lambda: jload("analysis/frozen_external_stack_20261129.json.gz")["musique"]["effects"]["zero_fusion"]["point"],
+     "analysis/frozen_external_stack_20261129.json.gz", False),
+    ("Same-budget depth over pairing on MuSiQue-Ans BM25", 0.01946,
+     lambda: jload("analysis/reference_depth_musique_20261129.json.gz")["effects"]["wide10_minus_anchor_pair"]["ndcg10"]["point"],
+     "analysis/reference_depth_musique_20261129.json.gz", False),
+    ("Same-budget depth over pairing on frozen news rankings", -0.00866,
+     lambda: jload("analysis/frozen_depth_addon_multihop_news_20261129.json.gz")["effects"]["wide10_minus_anchor_pair"]["ndcg10"]["point"],
+     "analysis/frozen_depth_addon_multihop_news_20261129.json.gz", False),
+    ("Same-budget depth over pairing on frozen Wikipedia rankings", -0.00006,
+     lambda: jload("analysis/frozen_depth_addon_musique_20261129.json.gz")["effects"]["wide10_minus_anchor_pair"]["ndcg10"]["point"],
+     "analysis/frozen_depth_addon_musique_20261129.json.gz", False),
     ("Locked local-scale vote on official dev", 0.40606868,
      lambda: jload("analysis/locked-local-vote-official-summary-20261126.json")["dev"]["selected"]["score"],
      "analysis/locked-local-vote-official-summary-20261126.json", False),

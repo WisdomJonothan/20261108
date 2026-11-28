@@ -258,6 +258,26 @@ The report gives separate RETECO training metrics, a historical competition
 cost audit and measured 4-, 10- and 16-prompt inference budgets.
 [Independent datasets, matched scores and GPU measurements](docs/BALANCED_EVIDENCE_TRANSFER_20261129.md)
 
+**Scoring more candidates versus comparing pairs (2026-11-29).** On disjoint
+144-question samples from each external collection, allocating the same six
+additional Qwen inputs to deeper independent reading changes nDCG by +0.00968
+on MultiHop-RAG and +0.01946 on MuSiQue-Ans relative to anchored pair scoring.
+A router based on the already scored documents misses most queries with
+judged evidence in positions five through ten and fewer than two positives
+in the head. Direct reordering degrades the separate RETECO training replay.
+[Depth and comparison controls](docs/REFERENCE_OR_DEPTH_20261129.md)
+
+**Frozen paper system on external collections (2026-11-29).** The exact
+mxbai and RETECO-tuned BGE paper checkpoints score 0.77193 on MultiHop-RAG
+and 0.60089 on MuSiQue-Ans over 48 held-out topics per collection. The
+identical pipeline with original BGE scores 0.80373 and 0.62461. The report
+isolates checkpoint transfer on identical candidates and includes actual
+model inputs, tokens, latency, memory, throughput and cost on an RTX 3090.
+An equal-input depth add-on is also tested on the exact frozen top tens. Its
+BM25-start advantage over paired scoring does not carry to either collection
+on this start.
+[External baselines and measured costs](docs/FROZEN_EXTERNAL_STACK_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair

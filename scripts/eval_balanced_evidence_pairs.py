@@ -52,7 +52,7 @@ def sample(rows, count):
             sorted(groups[g], key=lambda x: digest(['pair-evidence-v1', x['qid']]))[:count]]
 
 
-def external(root, dataset):
+def external(root, dataset, count=SAMPLE_PER_STRATUM):
     if dataset == 'multihop_news':
         corpus = {news_key(r['url']): f"{r['title']}\n{r['source']}, published {r['published_at'][:10]}\n{r['body']}"
                   for r in load(root / 'news-corpus.json')}
@@ -64,7 +64,7 @@ def external(root, dataset):
                   for r in source for p in r['paragraphs']}
         rows = [{'qid': r['id'], 'group': f"{len(r['question_decomposition'])}-hop", 'query': r['question']}
                 for r in source if r['answerable']]
-    return corpus, sample(rows, SAMPLE_PER_STRATUM)
+    return corpus, sample(rows, count)
 
 
 class BM25:
