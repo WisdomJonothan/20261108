@@ -97,3 +97,7 @@ python scripts/audit_revision_applicability.py union-evaluate --prepared native-
 ```
 
 The competition reference remains **0.40674** on official dev. The present experiments use the official training side for the native oracle check and two separate author-held source sets for the external comparisons.
+
+## Archive scope clarification
+
+The original union used the same-ten archive for all 191 reserve questions. Those questions are included in the reported macro and have zero outside opportunities in that cache. The 77 improvable topics and the 42 with an additional annotated step all come from the 450 and 242 panels. The later admission replay supplements the same 191 queries with previously frozen outside offers and reports that separate pool's results. [Reserve pool provenance](TAIL_PROOF_RESERVE_AMENDMENT_20261130.md) · [Admission replay](INDEPENDENT_EVIDENCE_TAIL_20261130.md)

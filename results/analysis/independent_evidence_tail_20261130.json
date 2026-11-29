@@ -1,0 +1,2576 @@
+{
+  "split": "official_train_side",
+  "official_dev_reference": 0.40674,
+  "original_protocol_commit": "9cea6b8320971e2b0e921eb3841c05a40543f3f1",
+  "amendment_commit": "825e74dbf6580d7ae00d91fa4c92cdd05b8e6944",
+  "qwen_checkpoint_sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+  "independent_checks": {
+    "organizer_ndcg_both_banks": true,
+    "step_counts_and_official_supports": true
+  },
+  "main_replay": {
+    "rank_sha256": "9f03a8ec43cbe1a7899dc85e8e22876b704677a38df1ea96a67419d8ad09f7f9",
+    "sources_sha256": {
+      "191_offers": "1f2493f2f5009ea4eaa468dd363aee6d8efe8bbcad5b6b97160a2dff95780504",
+      "450": "194f219316574eb4285c9be0fbc111d77956ed3452d779becbf6852585030d7f",
+      "242": "57341ade315956372f2f7566638aa1d2784367d12cb7b7051ba519b0f9290446",
+      "191": "881facf19bd6b5510ff5acb4cf4ce1ae6b9fda06ca1e800764fa69a03b565e86"
+    },
+    "input_sha256": "81dd4f86d40225ed71cb4f2bacf4e16b8d8e385511efbaf454c2bc6379a59f8f",
+    "checkpoint": "qwen3-reranker-0.6b",
+    "cost": {
+      "model_inputs": 33129,
+      "gpu_batches": 1381,
+      "prompt_tokens": 12366720,
+      "generated_tokens": 0,
+      "truncated_inputs": 2396,
+      "model_load_seconds": 33.018051800027024,
+      "forward_seconds": 1497.6510286000266,
+      "scoring_seconds": 1571.5413611000404,
+      "active": 866,
+      "peak_allocated_mib": 3307.05126953125,
+      "peak_reserved_mib": 4862.0,
+      "questions": 883,
+      "by_panel": {
+        "450": {
+          "questions": 450,
+          "active": 438,
+          "inputs": 15548,
+          "tokens": 5818802,
+          "whole_inputs": 5604,
+          "truncated": 1196
+        },
+        "242": {
+          "questions": 242,
+          "active": 237,
+          "inputs": 8633,
+          "tokens": 3253336,
+          "whole_inputs": 3075,
+          "truncated": 639
+        },
+        "191": {
+          "questions": 191,
+          "active": 191,
+          "inputs": 8948,
+          "tokens": 3294582,
+          "whole_inputs": 3188,
+          "truncated": 561
+        }
+      },
+      "amortized_seconds_per_question": 1.7797750408833979,
+      "questions_per_second": 0.5618687626407247,
+      "inputs_per_second": 21.080577845441187,
+      "gpu_hours_per_1000_questions": 0.4711372305901682,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch_size": 24,
+      "input_cap": 640
+    },
+    "scoring_segments": {
+      "first_two_panels": {
+        "questions": 883,
+        "active": 675,
+        "by_panel": {
+          "450": {
+            "questions": 450,
+            "active": 438,
+            "inputs": 15548,
+            "tokens": 5818802,
+            "whole_inputs": 5604,
+            "truncated": 1196
+          },
+          "242": {
+            "questions": 242,
+            "active": 237,
+            "inputs": 8633,
+            "tokens": 3253336,
+            "whole_inputs": 3075,
+            "truncated": 639
+          },
+          "191": {
+            "questions": 191,
+            "active": 0
+          }
+        },
+        "model_inputs": 24181,
+        "gpu_batches": 1008,
+        "prompt_tokens": 9072138,
+        "generated_tokens": 0,
+        "truncated_inputs": 1835,
+        "prompt_untruncated_p95": 712.0,
+        "model_load_seconds": 16.093813900020905,
+        "forward_seconds": 1164.4639886000077,
+        "scoring_seconds": 1225.1902280000213,
+        "amortized_seconds_per_question": 1.3875314020385292,
+        "questions_per_second": 0.7207044096665653,
+        "inputs_per_second": 19.736526987709194,
+        "gpu_hours_per_1000_questions": 0.3663218788851163,
+        "peak_allocated_mib": 3307.05126953125,
+        "peak_reserved_mib": 4862.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "batch_size": 24,
+        "input_cap": 640
+      },
+      "reserve": {
+        "questions": 191,
+        "active": 191,
+        "by_panel": {
+          "191": {
+            "questions": 191,
+            "active": 191,
+            "inputs": 8948,
+            "tokens": 3294582,
+            "whole_inputs": 3188,
+            "truncated": 561
+          }
+        },
+        "model_inputs": 8948,
+        "gpu_batches": 373,
+        "prompt_tokens": 3294582,
+        "generated_tokens": 0,
+        "truncated_inputs": 561,
+        "prompt_untruncated_p95": 681.0,
+        "model_load_seconds": 16.92423790000612,
+        "forward_seconds": 333.1870400000189,
+        "scoring_seconds": 346.35113310001907,
+        "amortized_seconds_per_question": 1.813356717801147,
+        "questions_per_second": 0.5514634766471029,
+        "inputs_per_second": 25.83505334575014,
+        "gpu_hours_per_1000_questions": 0.4845652123327791,
+        "peak_allocated_mib": 3307.05126953125,
+        "peak_reserved_mib": 4232.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "batch_size": 24,
+        "input_cap": 640
+      }
+    },
+    "decision_seconds": 1.180812699982198,
+    "fit_seconds": 6.955167300009634,
+    "head_reference_sizes": {
+      "bitcoin": 235,
+      "cardano": 252,
+      "economics": 250,
+      "genealogy": 249,
+      "history": 226,
+      "hsm": 234,
+      "iota": 265,
+      "law": 257,
+      "monero": 240,
+      "politics": 243,
+      "quant": 251,
+      "travel": 243,
+      "workplace": 259
+    },
+    "panels": {
+      "450": {
+        "queries": 450,
+        "domains": {
+          "bitcoin": 31,
+          "cardano": 29,
+          "economics": 31,
+          "genealogy": 34,
+          "history": 91,
+          "hsm": 54,
+          "iota": 6,
+          "law": 19,
+          "monero": 31,
+          "politics": 54,
+          "quant": 19,
+          "travel": 31,
+          "workplace": 20
+        },
+        "scores": {
+          "current": 0.3134667395867062,
+          "raw_whole": 0.31241110291781005,
+          "whole": 0.31212509079789286,
+          "focal": 0.311542446780934,
+          "head_maximum": 0.31190021903320486,
+          "head_calibrated": 0.311841770763292,
+          "oracle": 0.3260842626852432
+        },
+        "coverage": {
+          "current": 0.5851979165995668,
+          "raw_whole": 0.5761844375226117,
+          "whole": 0.5766953947593743,
+          "focal": 0.5772744802441201,
+          "head_maximum": 0.5753691348124247,
+          "head_calibrated": 0.5772744802441201,
+          "oracle": 0.6150497912005023
+        },
+        "wider_oracles": {
+          "one_anywhere": 0.35561974164292776,
+          "reorder_ten": 0.4729509599643088,
+          "rerank_union": 0.5053985371707431
+        },
+        "counts": {
+          "current": {
+            "admitted": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "steps_gained": 0,
+            "steps_lost": 0
+          },
+          "raw_whole": {
+            "admitted": 262,
+            "beneficial": 10,
+            "harmful": 19,
+            "steps_gained": 3,
+            "steps_lost": 15
+          },
+          "whole": {
+            "admitted": 228,
+            "beneficial": 9,
+            "harmful": 14,
+            "steps_gained": 2,
+            "steps_lost": 11
+          },
+          "focal": {
+            "admitted": 219,
+            "beneficial": 9,
+            "harmful": 16,
+            "steps_gained": 5,
+            "steps_lost": 13
+          },
+          "head_maximum": {
+            "admitted": 224,
+            "beneficial": 7,
+            "harmful": 15,
+            "steps_gained": 0,
+            "steps_lost": 11
+          },
+          "head_calibrated": {
+            "admitted": 224,
+            "beneficial": 10,
+            "harmful": 16,
+            "steps_gained": 5,
+            "steps_lost": 13
+          },
+          "oracle": {
+            "admitted": 42,
+            "beneficial": 42,
+            "harmful": 0,
+            "steps_gained": 24,
+            "steps_lost": 0
+          }
+        },
+        "delta": {
+          "head_calibrated_vs_focal": {
+            "point": 0.0002993239823579185,
+            "ci95": [
+              0.0,
+              0.0008979719470737555
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0038912117706529402,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": 0.0
+          },
+          "head_calibrated_vs_current": {
+            "point": -0.001624968823414184,
+            "ci95": [
+              -0.0040806698519013146,
+              0.0006359959586273883
+            ],
+            "per_domain": {
+              "bitcoin": -0.021716577888119957,
+              "cardano": 0.008568866026944245,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": -0.002796446128368956,
+              "hsm": -0.005371933854314499,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": -0.003640165849965655,
+              "politics": 0.003831662989440427,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.002474455060944053
+          },
+          "head_maximum_vs_focal": {
+            "point": 0.00035777225227079146,
+            "ci95": [
+              -0.0012010674364023785,
+              0.002021621384883372
+            ],
+            "per_domain": {
+              "bitcoin": 0.004375870110724122,
+              "cardano": -0.0007864424856383645,
+              "economics": 0.0031625576074631296,
+              "genealogy": 0.0,
+              "history": -0.0034383654968845657,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.005939217965733432,
+              "monero": 0.0,
+              "politics": -0.004601798421877463,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0001073482238510952
+          },
+          "focal_vs_whole": {
+            "point": -0.0005826440169588163,
+            "ci95": [
+              -0.0021223138238461343,
+              0.000835908755060674
+            ],
+            "per_domain": {
+              "bitcoin": -0.004375870110724122,
+              "cardano": 0.004677654256291305,
+              "economics": -0.0031625576074631296,
+              "genealogy": -0.00257269747357083,
+              "history": -0.0008034817411418679,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": -0.005939217965733432,
+              "monero": 0.0,
+              "politics": 0.004601798421877463,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0010210022063963263
+          },
+          "whole_vs_current": {
+            "point": -0.0013416487888132864,
+            "ci95": [
+              -0.0037584430326752924,
+              0.0008401154983952499
+            ],
+            "per_domain": {
+              "bitcoin": -0.017340707777395836,
+              "cardano": 0.0,
+              "economics": 0.0031625576074631296,
+              "genealogy": 0.00257269747357083,
+              "history": -0.001992964387227088,
+              "hsm": -0.005371933854314499,
+              "iota": 0.0,
+              "law": 0.005939217965733432,
+              "monero": -0.003640165849965655,
+              "politics": -0.0007701354324370363,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0019483876850255129
+          },
+          "raw_whole_vs_current": {
+            "point": -0.0010556366688960833,
+            "ci95": [
+              -0.0036232460475499103,
+              0.0015681522678110892
+            ],
+            "per_domain": {
+              "bitcoin": -0.008016035960689774,
+              "cardano": 0.008568866026944243,
+              "economics": 0.00034088941064350947,
+              "genealogy": 0.000982001821063759,
+              "history": -0.004042155772203132,
+              "hsm": -0.010724986193534645,
+              "iota": 0.0,
+              "law": 0.004603774426389905,
+              "monero": 0.006453100608630974,
+              "politics": -0.006986766771326074,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": -0.004901964291567852
+            },
+            "min_omit_one_domain": -0.0018576785602161109
+          },
+          "oracle_vs_current": {
+            "point": 0.01261752309853707,
+            "ci95": [
+              0.008537629716924903,
+              0.0176467084190318
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.027279483052109452,
+              "economics": 0.014597350303208145,
+              "genealogy": 0.02484940756327712,
+              "history": 0.013548534201042321,
+              "hsm": 0.0025120735820823663,
+              "iota": 0.0,
+              "law": 0.010542992392123337,
+              "monero": 0.01009326645859663,
+              "politics": 0.014575530698069425,
+              "quant": 0.021153156192990696,
+              "travel": 0.0036401658499656533,
+              "workplace": 0.021235839987516783
+            },
+            "min_omit_one_domain": 0.01139569310240604
+          }
+        },
+        "candidate_opportunities": {
+          "active_queries": 438,
+          "neutral_opportunities": 1104,
+          "neutral_positive_focal": 472,
+          "neutral_maximum_suppressed": 435,
+          "neutral_restored_by_calibration": 433,
+          "harmful_opportunities": 77,
+          "harmful_positive_focal": 33,
+          "harmful_maximum_suppressed": 30,
+          "harmful_restored_by_calibration": 27,
+          "beneficial_opportunities": 43,
+          "beneficial_positive_focal": 20,
+          "beneficial_maximum_suppressed": 17,
+          "beneficial_restored_by_calibration": 17
+        },
+        "gate": false
+      },
+      "242": {
+        "queries": 242,
+        "domains": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "scores": {
+          "current": 0.2793458388041406,
+          "raw_whole": 0.27880466664940706,
+          "whole": 0.2783989326716645,
+          "focal": 0.2792448575258796,
+          "head_maximum": 0.278409101528476,
+          "head_calibrated": 0.279573901080655,
+          "oracle": 0.2920827479563186
+        },
+        "coverage": {
+          "current": 0.5389462247154555,
+          "raw_whole": 0.5503918303918304,
+          "whole": 0.5392807619730697,
+          "focal": 0.5421001647924726,
+          "head_maximum": 0.5400133627056705,
+          "head_calibrated": 0.5422527899450977,
+          "oracle": 0.5851826805672959
+        },
+        "wider_oracles": {
+          "one_anywhere": 0.31998385148411546,
+          "reorder_ten": 0.41395527867337234,
+          "rerank_union": 0.4518604773059207
+        },
+        "counts": {
+          "current": {
+            "admitted": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "steps_gained": 0,
+            "steps_lost": 0
+          },
+          "raw_whole": {
+            "admitted": 153,
+            "beneficial": 7,
+            "harmful": 7,
+            "steps_gained": 9,
+            "steps_lost": 2
+          },
+          "whole": {
+            "admitted": 137,
+            "beneficial": 6,
+            "harmful": 7,
+            "steps_gained": 1,
+            "steps_lost": 3
+          },
+          "focal": {
+            "admitted": 126,
+            "beneficial": 7,
+            "harmful": 7,
+            "steps_gained": 2,
+            "steps_lost": 3
+          },
+          "head_maximum": {
+            "admitted": 136,
+            "beneficial": 7,
+            "harmful": 8,
+            "steps_gained": 3,
+            "steps_lost": 4
+          },
+          "head_calibrated": {
+            "admitted": 123,
+            "beneficial": 9,
+            "harmful": 8,
+            "steps_gained": 4,
+            "steps_lost": 4
+          },
+          "oracle": {
+            "admitted": 35,
+            "beneficial": 35,
+            "harmful": 0,
+            "steps_gained": 25,
+            "steps_lost": 0
+          }
+        },
+        "delta": {
+          "head_calibrated_vs_focal": {
+            "point": 0.0003290435547754449,
+            "ci95": [
+              -0.00100418050773514,
+              0.002040852034325008
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0012111783342182833,
+              "hsm": 0.008439966037335607,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": -0.005373578159473107,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0003468666521045686
+          },
+          "head_calibrated_vs_current": {
+            "point": 0.00022806227651443612,
+            "ci95": [
+              -0.0025165025835711978,
+              0.003133751294636936
+            ],
+            "per_domain": {
+              "bitcoin": -0.007002806130811217,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.008478248339527983,
+              "history": 0.002195808210869363,
+              "hsm": -0.003393229904635014,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": -0.005373578159473107,
+              "quant": 0.0,
+              "travel": 0.008060367239209661,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0004594532287366928
+          },
+          "head_maximum_vs_focal": {
+            "point": -0.0008357559974035225,
+            "ci95": [
+              -0.0026523873930683296,
+              0.00015500706229249338
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": -0.011304331119370644,
+              "genealogy": 0.0,
+              "history": 0.00043950315312485253,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.000942027593280887
+          },
+          "focal_vs_whole": {
+            "point": 0.0008459248542150458,
+            "ci95": [
+              -0.00023251059343874032,
+              0.002706251846170342
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.011304331119370644,
+              "genealogy": 0.0,
+              "history": -0.00030730801457504793,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -2.5609001214587328e-05
+          },
+          "whole_vs_current": {
+            "point": -0.0009469061324760547,
+            "ci95": [
+              -0.003955848394960079,
+              0.001885162683967976
+            ],
+            "per_domain": {
+              "bitcoin": -0.007002806130811217,
+              "cardano": 0.0,
+              "economics": -0.011304331119370644,
+              "genealogy": 0.008478248339527983,
+              "history": 0.0012919378912261273,
+              "hsm": -0.01183319594197062,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.008060367239209661,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0017323356718097246
+          },
+          "raw_whole_vs_current": {
+            "point": -0.0005411721547334884,
+            "ci95": [
+              -0.0038795813753266573,
+              0.0028492552656064923
+            ],
+            "per_domain": {
+              "bitcoin": -0.007002806130811217,
+              "cardano": 0.0,
+              "economics": -0.001900569340292705,
+              "genealogy": 0.0,
+              "history": 0.0029258671047685154,
+              "hsm": -0.01183319594197062,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0010860396230244062,
+              "quant": 0.0,
+              "travel": 0.00968942667374627,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0013937220571068017
+          },
+          "oracle_vs_current": {
+            "point": 0.012736909152178042,
+            "ci95": [
+              0.006752135546281448,
+              0.01960844730493707
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.00940376177907794,
+              "genealogy": 0.025022685894868973,
+              "history": 0.021283253139556722,
+              "hsm": 0.023339549857168726,
+              "iota": 0.0,
+              "law": 0.027130394686489555,
+              "monero": 0.0,
+              "politics": 0.006459617782497514,
+              "quant": 0.027130394686489555,
+              "travel": 0.02581016115216559,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": 0.011537452024318752
+          }
+        },
+        "candidate_opportunities": {
+          "active_queries": 237,
+          "neutral_opportunities": 634,
+          "neutral_positive_focal": 254,
+          "neutral_maximum_suppressed": 231,
+          "neutral_restored_by_calibration": 228,
+          "harmful_opportunities": 34,
+          "beneficial_opportunities": 37,
+          "beneficial_positive_focal": 16,
+          "beneficial_maximum_suppressed": 16,
+          "beneficial_restored_by_calibration": 16,
+          "harmful_positive_focal": 14,
+          "harmful_maximum_suppressed": 14,
+          "harmful_restored_by_calibration": 14
+        },
+        "gate": false
+      },
+      "191": {
+        "queries": 191,
+        "domains": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "scores": {
+          "current": 0.2821189818374273,
+          "raw_whole": 0.2810845680417287,
+          "whole": 0.2797651650353868,
+          "focal": 0.2797651650353868,
+          "head_maximum": 0.2789348618619226,
+          "head_calibrated": 0.2791999484794183,
+          "oracle": 0.28985331238986245
+        },
+        "coverage": {
+          "current": 0.5021620142309797,
+          "raw_whole": 0.49702312534209087,
+          "whole": 0.4960674090038314,
+          "focal": 0.4960674090038314,
+          "head_maximum": 0.4917570641762452,
+          "head_calibrated": 0.4960674090038314,
+          "oracle": 0.5187299021620142
+        },
+        "wider_oracles": {
+          "one_anywhere": 0.30791104428671634,
+          "reorder_ten": 0.42046696237605075,
+          "rerank_union": 0.44271476009238053
+        },
+        "counts": {
+          "current": {
+            "admitted": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "steps_gained": 0,
+            "steps_lost": 0
+          },
+          "raw_whole": {
+            "admitted": 86,
+            "beneficial": 0,
+            "harmful": 2,
+            "steps_gained": 0,
+            "steps_lost": 3
+          },
+          "whole": {
+            "admitted": 191,
+            "beneficial": 4,
+            "harmful": 8,
+            "steps_gained": 4,
+            "steps_lost": 6
+          },
+          "focal": {
+            "admitted": 191,
+            "beneficial": 4,
+            "harmful": 8,
+            "steps_gained": 4,
+            "steps_lost": 6
+          },
+          "head_maximum": {
+            "admitted": 188,
+            "beneficial": 2,
+            "harmful": 8,
+            "steps_gained": 1,
+            "steps_lost": 6
+          },
+          "head_calibrated": {
+            "admitted": 190,
+            "beneficial": 3,
+            "harmful": 8,
+            "steps_gained": 4,
+            "steps_lost": 6
+          },
+          "oracle": {
+            "admitted": 12,
+            "beneficial": 12,
+            "harmful": 0,
+            "steps_gained": 8,
+            "steps_lost": 0
+          }
+        },
+        "delta": {
+          "head_calibrated_vs_focal": {
+            "point": -0.0005652165559685324,
+            "ci95": [
+              -0.0016956496679055972,
+              0.0
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": -0.004521732447748259,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": -0.0006459617782497513
+          },
+          "head_calibrated_vs_current": {
+            "point": -0.0029190333580089937,
+            "ci95": [
+              -0.006369784920618253,
+              0.0002092276536281083
+            ],
+            "per_domain": {
+              "bitcoin": -0.00451380565395741,
+              "economics": -0.005297138628851158,
+              "genealogy": -0.0037615047116311734,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": -0.0037615047116311734,
+              "travel": -0.006018313158001038
+            },
+            "min_omit_one_domain": -0.00333603812343885
+          },
+          "head_maximum_vs_focal": {
+            "point": -0.0008303031734641645,
+            "ci95": [
+              -0.0022258229028968616,
+              0.0
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": -0.006642425387713316,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": -0.0009489179125304737
+          },
+          "focal_vs_whole": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": 0.0
+          },
+          "whole_vs_current": {
+            "point": -0.0023538168020404617,
+            "ci95": [
+              -0.006005363466584004,
+              0.001072537704116555
+            ],
+            "per_domain": {
+              "bitcoin": -0.00451380565395741,
+              "economics": -0.005297138628851158,
+              "genealogy": -0.0037615047116311734,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0007602277361170862,
+              "travel": -0.006018313158001038
+            },
+            "min_omit_one_domain": -0.00279868030749154
+          },
+          "raw_whole_vs_current": {
+            "point": -0.0010344137956985729,
+            "ci95": [
+              -0.002633053298141822,
+              0.0
+            ],
+            "per_domain": {
+              "bitcoin": -0.00451380565395741,
+              "economics": 0.0,
+              "genealogy": -0.0037615047116311734,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": -0.0011821871950840833
+          },
+          "oracle_vs_current": {
+            "point": 0.007734330552435176,
+            "ci95": [
+              0.0028872478215845403,
+              0.014024854386250797
+            ],
+            "per_domain": {
+              "bitcoin": 0.0069977371281126554,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.015549630806036323,
+              "hsm": 0.003761504711631176,
+              "monero": 0.022608662238741296,
+              "politics": 0.004521732447748259,
+              "travel": 0.008435377087211695
+            },
+            "min_omit_one_domain": 0.005609426025820015
+          }
+        },
+        "candidate_opportunities": {
+          "active_queries": 191,
+          "neutral_opportunities": 1219,
+          "neutral_positive_focal": 265,
+          "neutral_maximum_suppressed": 242,
+          "neutral_restored_by_calibration": 238,
+          "beneficial_opportunities": 12,
+          "harmful_opportunities": 47,
+          "harmful_positive_focal": 3,
+          "harmful_maximum_suppressed": 3,
+          "harmful_restored_by_calibration": 3,
+          "beneficial_positive_focal": 1,
+          "beneficial_maximum_suppressed": 1,
+          "beneficial_restored_by_calibration": 1
+        },
+        "gate": false
+      }
+    },
+    "pass_gate": false
+  },
+  "prompt_budget_sensitivity": {
+    "rank_sha256": "7dfcdea78000983b51214b4b2892f44eab2d1de43237ab567943e0ae80330052",
+    "sources_sha256": {
+      "191_offers": "1f2493f2f5009ea4eaa468dd363aee6d8efe8bbcad5b6b97160a2dff95780504",
+      "450": "194f219316574eb4285c9be0fbc111d77956ed3452d779becbf6852585030d7f",
+      "242": "57341ade315956372f2f7566638aa1d2784367d12cb7b7051ba519b0f9290446",
+      "191": "881facf19bd6b5510ff5acb4cf4ce1ae6b9fda06ca1e800764fa69a03b565e86"
+    },
+    "input_sha256": "81dd4f86d40225ed71cb4f2bacf4e16b8d8e385511efbaf454c2bc6379a59f8f",
+    "checkpoint": "qwen3-reranker-0.6b",
+    "cost": {
+      "model_inputs": 33129,
+      "gpu_batches": 1381,
+      "prompt_tokens": 12366720,
+      "generated_tokens": 0,
+      "truncated_inputs": 2396,
+      "model_load_seconds": 33.018051800027024,
+      "forward_seconds": 1497.6510286000266,
+      "scoring_seconds": 1571.5413611000404,
+      "active": 866,
+      "peak_allocated_mib": 3307.05126953125,
+      "peak_reserved_mib": 4862.0,
+      "questions": 883,
+      "by_panel": {
+        "450": {
+          "questions": 450,
+          "active": 438,
+          "inputs": 15548,
+          "tokens": 5818802,
+          "whole_inputs": 5604,
+          "truncated": 1196
+        },
+        "242": {
+          "questions": 242,
+          "active": 237,
+          "inputs": 8633,
+          "tokens": 3253336,
+          "whole_inputs": 3075,
+          "truncated": 639
+        },
+        "191": {
+          "questions": 191,
+          "active": 191,
+          "inputs": 8948,
+          "tokens": 3294582,
+          "whole_inputs": 3188,
+          "truncated": 561
+        }
+      },
+      "amortized_seconds_per_question": 1.7797750408833979,
+      "questions_per_second": 0.5618687626407247,
+      "inputs_per_second": 21.080577845441187,
+      "gpu_hours_per_1000_questions": 0.4711372305901682,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch_size": 24,
+      "input_cap": 640
+    },
+    "scoring_segments": {
+      "first_two_panels": {
+        "questions": 883,
+        "active": 675,
+        "by_panel": {
+          "450": {
+            "questions": 450,
+            "active": 438,
+            "inputs": 15548,
+            "tokens": 5818802,
+            "whole_inputs": 5604,
+            "truncated": 1196
+          },
+          "242": {
+            "questions": 242,
+            "active": 237,
+            "inputs": 8633,
+            "tokens": 3253336,
+            "whole_inputs": 3075,
+            "truncated": 639
+          },
+          "191": {
+            "questions": 191,
+            "active": 0
+          }
+        },
+        "model_inputs": 24181,
+        "gpu_batches": 1008,
+        "prompt_tokens": 9072138,
+        "generated_tokens": 0,
+        "truncated_inputs": 1835,
+        "prompt_untruncated_p95": 712.0,
+        "model_load_seconds": 16.093813900020905,
+        "forward_seconds": 1164.4639886000077,
+        "scoring_seconds": 1225.1902280000213,
+        "amortized_seconds_per_question": 1.3875314020385292,
+        "questions_per_second": 0.7207044096665653,
+        "inputs_per_second": 19.736526987709194,
+        "gpu_hours_per_1000_questions": 0.3663218788851163,
+        "peak_allocated_mib": 3307.05126953125,
+        "peak_reserved_mib": 4862.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "batch_size": 24,
+        "input_cap": 640
+      },
+      "reserve": {
+        "questions": 191,
+        "active": 191,
+        "by_panel": {
+          "191": {
+            "questions": 191,
+            "active": 191,
+            "inputs": 8948,
+            "tokens": 3294582,
+            "whole_inputs": 3188,
+            "truncated": 561
+          }
+        },
+        "model_inputs": 8948,
+        "gpu_batches": 373,
+        "prompt_tokens": 3294582,
+        "generated_tokens": 0,
+        "truncated_inputs": 561,
+        "prompt_untruncated_p95": 681.0,
+        "model_load_seconds": 16.92423790000612,
+        "forward_seconds": 333.1870400000189,
+        "scoring_seconds": 346.35113310001907,
+        "amortized_seconds_per_question": 1.813356717801147,
+        "questions_per_second": 0.5514634766471029,
+        "inputs_per_second": 25.83505334575014,
+        "gpu_hours_per_1000_questions": 0.4845652123327791,
+        "peak_allocated_mib": 3307.05126953125,
+        "peak_reserved_mib": 4232.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "batch_size": 24,
+        "input_cap": 640
+      }
+    },
+    "prompt_budget_sensitivity": {
+      "affected_questions": 94,
+      "question_token_cap_before_marker": 384,
+      "same_bank_prompt_tokens": 12343284,
+      "before": {
+        "model_inputs": 1299,
+        "prompt_tokens": 826180,
+        "truncated_inputs": 1181,
+        "no_excerpt_visible": 508,
+        "document_tokens": 309201,
+        "document_tokens_kept": 73193
+      },
+      "after": {
+        "model_inputs": 1299,
+        "prompt_tokens": 802744,
+        "truncated_inputs": 876,
+        "no_excerpt_visible": 0,
+        "document_tokens": 309201,
+        "document_tokens_kept": 205215
+      },
+      "whole_input_visibility": {
+        "model_inputs": 11867,
+        "prompt_tokens": 5282931,
+        "truncated_inputs": 2040,
+        "no_excerpt_visible": 508,
+        "document_tokens": 2453887,
+        "document_tokens_kept": 2149592
+      },
+      "focused_input_visibility": {
+        "model_inputs": 21262,
+        "prompt_tokens": 7083789,
+        "truncated_inputs": 356,
+        "no_excerpt_visible": 51,
+        "document_tokens": 4397337,
+        "document_tokens_kept": 4356493
+      },
+      "changed_inputs_sha256": "2299e567b194833640790db159279e89660ee073a82ea06728d4692871ddc996",
+      "rescore_cost": {
+        "questions": 94,
+        "active": 94,
+        "by_panel": {
+          "450": {
+            "questions": 47,
+            "active": 47,
+            "truncated": 419,
+            "inputs": 609,
+            "tokens": 377210,
+            "whole_inputs": 609
+          },
+          "242": {
+            "questions": 28,
+            "active": 28,
+            "truncated": 231,
+            "inputs": 364,
+            "tokens": 223672,
+            "whole_inputs": 364
+          },
+          "191": {
+            "questions": 19,
+            "active": 19,
+            "truncated": 226,
+            "inputs": 326,
+            "tokens": 201862,
+            "whole_inputs": 326
+          }
+        },
+        "model_inputs": 1299,
+        "gpu_batches": 55,
+        "prompt_tokens": 802744,
+        "generated_tokens": 0,
+        "truncated_inputs": 876,
+        "prompt_untruncated_p95": 858.0,
+        "model_load_seconds": 13.290231299994048,
+        "forward_seconds": 116.98256460000994,
+        "scoring_seconds": 120.61412069998914,
+        "amortized_seconds_per_question": 1.2831289436169058,
+        "questions_per_second": 0.7793449013636797,
+        "inputs_per_second": 10.769883264589573,
+        "gpu_hours_per_1000_questions": 0.34569315780144777,
+        "peak_allocated_mib": 3307.05126953125,
+        "peak_reserved_mib": 4454.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "batch_size": 24,
+        "input_cap": 640
+      }
+    },
+    "decision_seconds": 1.6197348000132479,
+    "fit_seconds": 8.013303400017321,
+    "head_reference_sizes": {
+      "bitcoin": 235,
+      "cardano": 252,
+      "economics": 250,
+      "genealogy": 249,
+      "history": 226,
+      "hsm": 234,
+      "iota": 265,
+      "law": 257,
+      "monero": 240,
+      "politics": 243,
+      "quant": 251,
+      "travel": 243,
+      "workplace": 259
+    },
+    "panels": {
+      "450": {
+        "queries": 450,
+        "domains": {
+          "bitcoin": 31,
+          "cardano": 29,
+          "economics": 31,
+          "genealogy": 34,
+          "history": 91,
+          "hsm": 54,
+          "iota": 6,
+          "law": 19,
+          "monero": 31,
+          "politics": 54,
+          "quant": 19,
+          "travel": 31,
+          "workplace": 20
+        },
+        "scores": {
+          "current": 0.3134667395867062,
+          "raw_whole": 0.3122964351465231,
+          "whole": 0.3117987948565063,
+          "focal": 0.3111653726046596,
+          "head_maximum": 0.3124207866559808,
+          "head_calibrated": 0.3116378357423449,
+          "oracle": 0.3260842626852432
+        },
+        "coverage": {
+          "current": 0.5851979165995668,
+          "raw_whole": 0.57596339419812,
+          "whole": 0.5753691348124247,
+          "focal": 0.5772744802441201,
+          "head_maximum": 0.5771173865606763,
+          "head_calibrated": 0.5772744802441201,
+          "oracle": 0.6150497912005023
+        },
+        "wider_oracles": {
+          "one_anywhere": 0.35561974164292776,
+          "reorder_ten": 0.4729509599643088,
+          "rerank_union": 0.5053985371707431
+        },
+        "counts": {
+          "current": {
+            "admitted": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "steps_gained": 0,
+            "steps_lost": 0
+          },
+          "raw_whole": {
+            "admitted": 281,
+            "beneficial": 10,
+            "harmful": 20,
+            "steps_gained": 3,
+            "steps_lost": 16
+          },
+          "whole": {
+            "admitted": 226,
+            "beneficial": 7,
+            "harmful": 15,
+            "steps_gained": 0,
+            "steps_lost": 11
+          },
+          "focal": {
+            "admitted": 219,
+            "beneficial": 9,
+            "harmful": 17,
+            "steps_gained": 5,
+            "steps_lost": 13
+          },
+          "head_maximum": {
+            "admitted": 230,
+            "beneficial": 9,
+            "harmful": 15,
+            "steps_gained": 1,
+            "steps_lost": 11
+          },
+          "head_calibrated": {
+            "admitted": 220,
+            "beneficial": 9,
+            "harmful": 15,
+            "steps_gained": 5,
+            "steps_lost": 13
+          },
+          "oracle": {
+            "admitted": 42,
+            "beneficial": 42,
+            "harmful": 0,
+            "steps_gained": 24,
+            "steps_lost": 0
+          }
+        },
+        "delta": {
+          "head_calibrated_vs_focal": {
+            "point": 0.0004724631376852154,
+            "ci95": [
+              0.0,
+              0.0013220004516448813
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0012400564983399472,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.004901964291567853
+            },
+            "min_omit_one_domain": 0.00010333804152832893
+          },
+          "head_calibrated_vs_current": {
+            "point": -0.0018289038443613374,
+            "ci95": [
+              -0.004234300441866332,
+              0.0003526712399059824
+            ],
+            "per_domain": {
+              "bitcoin": -0.021716577888119957,
+              "cardano": 0.004677654256291305,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": -0.0015563896300290088,
+              "hsm": -0.005371933854314499,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": -0.003640165849965655,
+              "politics": 0.003831662989440427,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.002371117019415724
+          },
+          "head_maximum_vs_focal": {
+            "point": 0.0012554140513211188,
+            "ci95": [
+              -0.0001793267660139965,
+              0.002991116610156781
+            ],
+            "per_domain": {
+              "bitcoin": 0.004375870110724122,
+              "cardano": 0.0038912117706529402,
+              "economics": 0.0031625576074631296,
+              "genealogy": 0.0,
+              "history": -0.0034383654968845657,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.005939217965733432,
+              "monero": 0.0,
+              "politics": -0.002512073582082367,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.004901964291567853
+            },
+            "min_omit_one_domain": 0.0008650970584534261
+          },
+          "focal_vs_whole": {
+            "point": -0.000633422251846618,
+            "ci95": [
+              -0.002439932558048715,
+              0.000981129291428945
+            ],
+            "per_domain": {
+              "bitcoin": -0.004375870110724122,
+              "cardano": 0.004677654256291305,
+              "economics": -0.0031625576074631296,
+              "genealogy": -0.00257269747357083,
+              "history": 0.0034383654968845657,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": -0.005939217965733432,
+              "monero": 0.0,
+              "politics": 0.004601798421877463,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": -0.004901964291567853
+            },
+            "min_omit_one_domain": -0.0010760119608581114
+          },
+          "whole_vs_current": {
+            "point": -0.0016679447301999352,
+            "ci95": [
+              -0.004082339475461115,
+              0.000514281335997707
+            ],
+            "per_domain": {
+              "bitcoin": -0.017340707777395836,
+              "cardano": 0.0,
+              "economics": 0.0031625576074631296,
+              "genealogy": 0.00257269747357083,
+              "history": -0.006234811625253522,
+              "hsm": -0.005371933854314499,
+              "iota": 0.0,
+              "law": 0.005939217965733432,
+              "monero": -0.003640165849965655,
+              "politics": -0.0007701354324370363,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.002301874954861049
+          },
+          "raw_whole_vs_current": {
+            "point": -0.0011703044401830216,
+            "ci95": [
+              -0.003723817217393411,
+              0.0014614869279147586
+            ],
+            "per_domain": {
+              "bitcoin": -0.008016035960689774,
+              "cardano": 0.008568866026944243,
+              "economics": 0.00034088941064350947,
+              "genealogy": 0.000982001821063759,
+              "history": -0.005532836798933328,
+              "hsm": -0.010724986193534645,
+              "iota": 0.0,
+              "law": 0.004603774426389905,
+              "monero": 0.006453100608630974,
+              "politics": -0.006986766771326074,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": -0.004901964291567852
+            },
+            "min_omit_one_domain": -0.0019819019791102936
+          },
+          "oracle_vs_current": {
+            "point": 0.01261752309853707,
+            "ci95": [
+              0.008537629716924903,
+              0.0176467084190318
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.027279483052109452,
+              "economics": 0.014597350303208145,
+              "genealogy": 0.02484940756327712,
+              "history": 0.013548534201042321,
+              "hsm": 0.0025120735820823663,
+              "iota": 0.0,
+              "law": 0.010542992392123337,
+              "monero": 0.01009326645859663,
+              "politics": 0.014575530698069425,
+              "quant": 0.021153156192990696,
+              "travel": 0.0036401658499656533,
+              "workplace": 0.021235839987516783
+            },
+            "min_omit_one_domain": 0.01139569310240604
+          }
+        },
+        "candidate_opportunities": {
+          "active_queries": 438,
+          "neutral_opportunities": 1104,
+          "neutral_positive_focal": 472,
+          "neutral_maximum_suppressed": 435,
+          "neutral_restored_by_calibration": 433,
+          "harmful_opportunities": 77,
+          "harmful_positive_focal": 33,
+          "harmful_maximum_suppressed": 30,
+          "harmful_restored_by_calibration": 27,
+          "beneficial_opportunities": 43,
+          "beneficial_positive_focal": 20,
+          "beneficial_maximum_suppressed": 17,
+          "beneficial_restored_by_calibration": 17
+        },
+        "gate": false
+      },
+      "242": {
+        "queries": 242,
+        "domains": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "scores": {
+          "current": 0.2793458388041406,
+          "raw_whole": 0.27872716311826085,
+          "whole": 0.27848660505962225,
+          "focal": 0.2792448575258796,
+          "head_maximum": 0.278409101528476,
+          "head_calibrated": 0.27948073351648434,
+          "oracle": 0.2920827479563186
+        },
+        "coverage": {
+          "current": 0.5389462247154555,
+          "raw_whole": 0.55009879009879,
+          "whole": 0.540501763194071,
+          "focal": 0.5421001647924726,
+          "head_maximum": 0.5400133627056705,
+          "head_calibrated": 0.5420085897008975,
+          "oracle": 0.5851826805672959
+        },
+        "wider_oracles": {
+          "one_anywhere": 0.31998385148411546,
+          "reorder_ten": 0.41395527867337234,
+          "rerank_union": 0.4518604773059207
+        },
+        "counts": {
+          "current": {
+            "admitted": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "steps_gained": 0,
+            "steps_lost": 0
+          },
+          "raw_whole": {
+            "admitted": 163,
+            "beneficial": 7,
+            "harmful": 8,
+            "steps_gained": 9,
+            "steps_lost": 4
+          },
+          "whole": {
+            "admitted": 135,
+            "beneficial": 8,
+            "harmful": 8,
+            "steps_gained": 5,
+            "steps_lost": 4
+          },
+          "focal": {
+            "admitted": 126,
+            "beneficial": 7,
+            "harmful": 7,
+            "steps_gained": 2,
+            "steps_lost": 3
+          },
+          "head_maximum": {
+            "admitted": 136,
+            "beneficial": 7,
+            "harmful": 8,
+            "steps_gained": 3,
+            "steps_lost": 4
+          },
+          "head_calibrated": {
+            "admitted": 121,
+            "beneficial": 8,
+            "harmful": 8,
+            "steps_gained": 3,
+            "steps_lost": 4
+          },
+          "oracle": {
+            "admitted": 35,
+            "beneficial": 35,
+            "harmful": 0,
+            "steps_gained": 25,
+            "steps_lost": 0
+          }
+        },
+        "delta": {
+          "head_calibrated_vs_focal": {
+            "point": 0.00023587599060480768,
+            "ci95": [
+              -0.0012400564983399479,
+              0.0019476844701543706
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.008439966037335607,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": -0.005373578159473107,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.00044779817995609225
+          },
+          "head_calibrated_vs_current": {
+            "point": 0.00013489471234379892,
+            "ci95": [
+              -0.002597496896613423,
+              0.003048034742613677
+            ],
+            "per_domain": {
+              "bitcoin": -0.007002806130811217,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.008478248339527983,
+              "history": 0.0009846298766510793,
+              "hsm": -0.003393229904635014,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": -0.005373578159473107,
+              "quant": 0.0,
+              "travel": 0.008060367239209661,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.0005603847565882164
+          },
+          "head_maximum_vs_focal": {
+            "point": -0.0008357559974035225,
+            "ci95": [
+              -0.0026523873930683296,
+              0.00015500706229249338
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": -0.011304331119370644,
+              "genealogy": 0.0,
+              "history": 0.00043950315312485253,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.000942027593280887
+          },
+          "focal_vs_whole": {
+            "point": 0.0007582524662572757,
+            "ci95": [
+              -0.00031001412458498686,
+              0.002618579458212572
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.011304331119370644,
+              "genealogy": 0.0,
+              "history": -0.0014470490580260603,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.00012058742150217168
+          },
+          "whole_vs_current": {
+            "point": -0.0008592337445182845,
+            "ci95": [
+              -0.0038791679387131734,
+              0.0019882138838927025
+            ],
+            "per_domain": {
+              "bitcoin": -0.007002806130811217,
+              "cardano": 0.0,
+              "economics": -0.011304331119370644,
+              "genealogy": 0.008478248339527983,
+              "history": 0.00243167893467714,
+              "hsm": -0.01183319594197062,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.008060367239209661,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.00163735725152214
+          },
+          "raw_whole_vs_current": {
+            "point": -0.0006186756858797352,
+            "ci95": [
+              -0.003953759224929792,
+              0.002769764357913479
+            ],
+            "per_domain": {
+              "bitcoin": -0.007002806130811217,
+              "cardano": 0.0,
+              "economics": -0.001900569340292705,
+              "genealogy": 0.0,
+              "history": 0.001918321199867308,
+              "hsm": -0.01183319594197062,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0010860396230244062,
+              "quant": 0.0,
+              "travel": 0.00968942667374627,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": -0.001477684215848569
+          },
+          "oracle_vs_current": {
+            "point": 0.012736909152178042,
+            "ci95": [
+              0.006752135546281448,
+              0.01960844730493707
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.00940376177907794,
+              "genealogy": 0.025022685894868973,
+              "history": 0.021283253139556722,
+              "hsm": 0.023339549857168726,
+              "iota": 0.0,
+              "law": 0.027130394686489555,
+              "monero": 0.0,
+              "politics": 0.006459617782497514,
+              "quant": 0.027130394686489555,
+              "travel": 0.02581016115216559,
+              "workplace": 0.0
+            },
+            "min_omit_one_domain": 0.011537452024318752
+          }
+        },
+        "candidate_opportunities": {
+          "active_queries": 237,
+          "neutral_opportunities": 634,
+          "neutral_positive_focal": 254,
+          "neutral_maximum_suppressed": 231,
+          "neutral_restored_by_calibration": 228,
+          "harmful_opportunities": 34,
+          "beneficial_opportunities": 37,
+          "beneficial_positive_focal": 16,
+          "beneficial_maximum_suppressed": 16,
+          "beneficial_restored_by_calibration": 16,
+          "harmful_positive_focal": 14,
+          "harmful_maximum_suppressed": 14,
+          "harmful_restored_by_calibration": 14
+        },
+        "gate": false
+      },
+      "191": {
+        "queries": 191,
+        "domains": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "scores": {
+          "current": 0.2821189818374273,
+          "raw_whole": 0.2810845680417287,
+          "whole": 0.2789348618619226,
+          "focal": 0.27891782942727594,
+          "head_maximum": 0.2783696453059541,
+          "head_calibrated": 0.27891782942727594,
+          "oracle": 0.28985331238986245
+        },
+        "coverage": {
+          "current": 0.5021620142309797,
+          "raw_whole": 0.49702312534209087,
+          "whole": 0.4917570641762452,
+          "focal": 0.49463062739463604,
+          "head_maximum": 0.4917570641762452,
+          "head_calibrated": 0.49463062739463604,
+          "oracle": 0.5187299021620142
+        },
+        "wider_oracles": {
+          "one_anywhere": 0.30791104428671634,
+          "reorder_ten": 0.42046696237605075,
+          "rerank_union": 0.44271476009238053
+        },
+        "counts": {
+          "current": {
+            "admitted": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "steps_gained": 0,
+            "steps_lost": 0
+          },
+          "raw_whole": {
+            "admitted": 86,
+            "beneficial": 0,
+            "harmful": 2,
+            "steps_gained": 0,
+            "steps_lost": 3
+          },
+          "whole": {
+            "admitted": 191,
+            "beneficial": 2,
+            "harmful": 8,
+            "steps_gained": 1,
+            "steps_lost": 6
+          },
+          "focal": {
+            "admitted": 191,
+            "beneficial": 3,
+            "harmful": 8,
+            "steps_gained": 3,
+            "steps_lost": 6
+          },
+          "head_maximum": {
+            "admitted": 188,
+            "beneficial": 1,
+            "harmful": 8,
+            "steps_gained": 1,
+            "steps_lost": 6
+          },
+          "head_calibrated": {
+            "admitted": 190,
+            "beneficial": 3,
+            "harmful": 8,
+            "steps_gained": 3,
+            "steps_lost": 6
+          },
+          "oracle": {
+            "admitted": 12,
+            "beneficial": 12,
+            "harmful": 0,
+            "steps_gained": 8,
+            "steps_lost": 0
+          }
+        },
+        "delta": {
+          "head_calibrated_vs_focal": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": 0.0
+          },
+          "head_calibrated_vs_current": {
+            "point": -0.0032011524101513145,
+            "ci95": [
+              -0.006610569108026439,
+              -0.0001670518748880777
+            ],
+            "per_domain": {
+              "bitcoin": -0.00451380565395741,
+              "economics": -0.005297138628851158,
+              "genealogy": -0.0037615047116311734,
+              "history": -0.002256952417138567,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": -0.0037615047116311734,
+              "travel": -0.006018313158001038
+            },
+            "min_omit_one_domain": -0.003658459897315788
+          },
+          "head_maximum_vs_focal": {
+            "point": -0.0005481841213218436,
+            "ci95": [
+              -0.0013794657464698988,
+              0.0
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": -0.004385472970574749,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": -0.0006264961386535355
+          },
+          "focal_vs_whole": {
+            "point": -1.7032434646688807e-05,
+            "ci95": [
+              -0.001430563050409965,
+              0.0011143791289742666
+            ],
+            "per_domain": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.004385472970574749,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": -0.004521732447748259,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": -0.0006459617782497513
+          },
+          "whole_vs_current": {
+            "point": -0.003184119975504626,
+            "ci95": [
+              -0.006648049908721693,
+              -7.303842836403477e-05
+            ],
+            "per_domain": {
+              "bitcoin": -0.00451380565395741,
+              "economics": -0.005297138628851158,
+              "genealogy": -0.0037615047116311734,
+              "history": -0.006642425387713316,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0007602277361170862,
+              "travel": -0.006018313158001038
+            },
+            "min_omit_one_domain": -0.003747598220022013
+          },
+          "raw_whole_vs_current": {
+            "point": -0.0010344137956985729,
+            "ci95": [
+              -0.002633053298141822,
+              0.0
+            ],
+            "per_domain": {
+              "bitcoin": -0.00451380565395741,
+              "economics": 0.0,
+              "genealogy": -0.0037615047116311734,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "min_omit_one_domain": -0.0011821871950840833
+          },
+          "oracle_vs_current": {
+            "point": 0.007734330552435176,
+            "ci95": [
+              0.0028872478215845403,
+              0.014024854386250797
+            ],
+            "per_domain": {
+              "bitcoin": 0.0069977371281126554,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.015549630806036323,
+              "hsm": 0.003761504711631176,
+              "monero": 0.022608662238741296,
+              "politics": 0.004521732447748259,
+              "travel": 0.008435377087211695
+            },
+            "min_omit_one_domain": 0.005609426025820015
+          }
+        },
+        "candidate_opportunities": {
+          "active_queries": 191,
+          "neutral_opportunities": 1219,
+          "neutral_positive_focal": 265,
+          "neutral_maximum_suppressed": 242,
+          "neutral_restored_by_calibration": 238,
+          "beneficial_opportunities": 12,
+          "harmful_opportunities": 47,
+          "harmful_positive_focal": 3,
+          "harmful_maximum_suppressed": 3,
+          "harmful_restored_by_calibration": 3,
+          "beneficial_positive_focal": 1,
+          "beneficial_maximum_suppressed": 1,
+          "beneficial_restored_by_calibration": 1
+        },
+        "gate": false
+      }
+    },
+    "pass_gate": false,
+    "vs_original_budget": {
+      "450": {
+        "current": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": 0.0
+        },
+        "raw_whole": {
+          "point": -0.0001146677712869381,
+          "ci95": [
+            -0.0003440033138608143,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": -0.0014906810267301953,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": -0.00012422341889418295
+        },
+        "whole": {
+          "point": -0.00032629594138664875,
+          "ci95": [
+            -0.0007499951515743052,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": -0.004241847238026434,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": -0.0003534872698355361
+        },
+        "focal": {
+          "point": -0.00037707417627445025,
+          "ci95": [
+            -0.0011312225288233509,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": -0.004901964291567853
+          },
+          "min_omit_one_domain": -0.0004084970242973211
+        },
+        "head_maximum": {
+          "point": 0.0005205676227758771,
+          "ci95": [
+            0.0,
+            0.0014009548037280082
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.004677654256291305,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.002089724839795096,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": 0.00017414373664959135
+        },
+        "head_calibrated": {
+          "point": -0.0002039350209471533,
+          "ci95": [
+            -0.0008979719470737555,
+            0.00028616688423229554
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": -0.0038912117706529402,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0012400564983399472,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": -0.00032426764755441167
+        }
+      },
+      "242": {
+        "current": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": 0.0
+        },
+        "raw_whole": {
+          "point": -7.750353114624673e-05,
+          "ci95": [
+            -0.00023251059343874016,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": -0.0010075459049012074,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": -8.396215874176728e-05
+        },
+        "whole": {
+          "point": 8.767238795777017e-05,
+          "ci95": [
+            -0.00023251059343874032,
+            0.0003976865125427573
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0011397410434510122,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": 0.0
+        },
+        "focal": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": 0.0
+        },
+        "head_maximum": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": 0.0
+        },
+        "head_calibrated": {
+          "point": -9.316756417063718e-05,
+          "ci95": [
+            -0.0002795026925119115,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "cardano": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": -0.0012111783342182833,
+            "hsm": 0.0,
+            "iota": 0.0,
+            "law": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "quant": 0.0,
+            "travel": 0.0,
+            "workplace": 0.0
+          },
+          "min_omit_one_domain": -0.00010093152785152361
+        }
+      },
+      "191": {
+        "current": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "travel": 0.0
+          },
+          "min_omit_one_domain": 0.0
+        },
+        "raw_whole": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "travel": 0.0
+          },
+          "min_omit_one_domain": 0.0
+        },
+        "whole": {
+          "point": -0.0008303031734641645,
+          "ci95": [
+            -0.0022258229028968616,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": -0.006642425387713316,
+            "hsm": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "travel": 0.0
+          },
+          "min_omit_one_domain": -0.0009489179125304737
+        },
+        "focal": {
+          "point": -0.0008473356081108533,
+          "ci95": [
+            -0.002825128789450869,
+            0.000566195007652423
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": -0.002256952417138567,
+            "hsm": 0.0,
+            "monero": 0.0,
+            "politics": -0.004521732447748259,
+            "travel": 0.0
+          },
+          "min_omit_one_domain": -0.0009683835521266895
+        },
+        "head_maximum": {
+          "point": -0.0005652165559685324,
+          "ci95": [
+            -0.0016956496679055972,
+            0.0
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": 0.0,
+            "hsm": 0.0,
+            "monero": 0.0,
+            "politics": -0.004521732447748259,
+            "travel": 0.0
+          },
+          "min_omit_one_domain": -0.0006459617782497513
+        },
+        "head_calibrated": {
+          "point": -0.0002821190521423209,
+          "ci95": [
+            -0.0016956496679055972,
+            0.0008492925114786346
+          ],
+          "per_domain": {
+            "bitcoin": 0.0,
+            "economics": 0.0,
+            "genealogy": 0.0,
+            "history": -0.002256952417138567,
+            "hsm": 0.0,
+            "monero": 0.0,
+            "politics": 0.0,
+            "travel": 0.0
+          },
+          "min_omit_one_domain": -0.00032242177387693815
+        }
+      }
+    }
+  },
+  "step_window_diagnostic": {
+    "steps": 57,
+    "queries": 49,
+    "rank_sha256": "9f03a8ec43cbe1a7899dc85e8e22876b704677a38df1ea96a67419d8ad09f7f9",
+    "sources_sha256": {
+      "191_offers": "1f2493f2f5009ea4eaa468dd363aee6d8efe8bbcad5b6b97160a2dff95780504",
+      "450": "194f219316574eb4285c9be0fbc111d77956ed3452d779becbf6852585030d7f",
+      "242": "57341ade315956372f2f7566638aa1d2784367d12cb7b7051ba519b0f9290446",
+      "191": "881facf19bd6b5510ff5acb4cf4ce1ae6b9fda06ca1e800764fa69a03b565e86"
+    },
+    "diagnostic_inputs_sha256": "78b7926cfaad0ea8f955a86f9a936e659ad4f959db72da73fe73ff22620d6829",
+    "selection_seconds": 30.27623059999314,
+    "cost_per_layout_record": {
+      "questions": 171,
+      "active": 171,
+      "by_panel": {
+        "450": {
+          "questions": 72,
+          "active": 72,
+          "inputs": 963,
+          "tokens": 255411,
+          "whole_inputs": 0
+        },
+        "242": {
+          "questions": 75,
+          "active": 75,
+          "inputs": 972,
+          "tokens": 252344,
+          "whole_inputs": 0
+        },
+        "191": {
+          "questions": 24,
+          "active": 24,
+          "inputs": 417,
+          "tokens": 108426,
+          "whole_inputs": 0,
+          "truncated": 1
+        }
+      },
+      "model_inputs": 2352,
+      "gpu_batches": 98,
+      "prompt_tokens": 616181,
+      "generated_tokens": 0,
+      "truncated_inputs": 1,
+      "prompt_untruncated_p95": 420.0,
+      "model_load_seconds": 18.840766200009966,
+      "forward_seconds": 52.77304160001222,
+      "scoring_seconds": 54.91664339997806,
+      "amortized_seconds_per_question": 0.3211499614033804,
+      "questions_per_second": 3.113810120450084,
+      "inputs_per_second": 42.82854621812046,
+      "gpu_hours_per_1000_questions": 0.08572618843406793,
+      "peak_allocated_mib": 1716.2841796875,
+      "peak_reserved_mib": 3276.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch_size": 24,
+      "input_cap": 640
+    },
+    "results": {
+      "all": {
+        "cached_whole": {
+          "cases": 57,
+          "top_offer_is_supporter": 17,
+          "correct_offer_beats_rank10": 12,
+          "correct_offer_beats_head": 1,
+          "correct_offer_beats_all": 1,
+          "correct_offer_blocked_by_head": 11
+        },
+        "cached_literal": {
+          "cases": 57,
+          "top_offer_is_supporter": 24,
+          "correct_offer_beats_rank10": 17,
+          "correct_offer_beats_head": 2,
+          "correct_offer_beats_all": 2,
+          "correct_offer_blocked_by_head": 15
+        },
+        "archived_excerpt": {
+          "cases": 57,
+          "top_offer_is_supporter": 23,
+          "correct_offer_beats_rank10": 20,
+          "correct_offer_beats_head": 9,
+          "correct_offer_beats_all": 9,
+          "correct_offer_blocked_by_head": 11
+        },
+        "whole_question_window": {
+          "cases": 57,
+          "top_offer_is_supporter": 25,
+          "correct_offer_beats_rank10": 20,
+          "correct_offer_beats_head": 8,
+          "correct_offer_beats_all": 7,
+          "correct_offer_blocked_by_head": 13
+        },
+        "step_window": {
+          "cases": 57,
+          "top_offer_is_supporter": 24,
+          "correct_offer_beats_rank10": 20,
+          "correct_offer_beats_head": 8,
+          "correct_offer_beats_all": 7,
+          "correct_offer_blocked_by_head": 13
+        }
+      },
+      "450": {
+        "cached_whole": {
+          "cases": 24,
+          "top_offer_is_supporter": 6,
+          "correct_offer_beats_rank10": 3,
+          "correct_offer_beats_head": 1,
+          "correct_offer_beats_all": 1,
+          "correct_offer_blocked_by_head": 2
+        },
+        "cached_literal": {
+          "cases": 24,
+          "top_offer_is_supporter": 10,
+          "correct_offer_beats_rank10": 7,
+          "correct_offer_beats_head": 2,
+          "correct_offer_beats_all": 2,
+          "correct_offer_blocked_by_head": 5
+        },
+        "archived_excerpt": {
+          "cases": 24,
+          "top_offer_is_supporter": 10,
+          "correct_offer_beats_rank10": 9,
+          "correct_offer_beats_head": 3,
+          "correct_offer_beats_all": 3,
+          "correct_offer_blocked_by_head": 6
+        },
+        "whole_question_window": {
+          "cases": 24,
+          "top_offer_is_supporter": 11,
+          "correct_offer_beats_rank10": 9,
+          "correct_offer_beats_head": 4,
+          "correct_offer_beats_all": 4,
+          "correct_offer_blocked_by_head": 5
+        },
+        "step_window": {
+          "cases": 24,
+          "top_offer_is_supporter": 10,
+          "correct_offer_beats_rank10": 9,
+          "correct_offer_beats_head": 3,
+          "correct_offer_beats_all": 3,
+          "correct_offer_blocked_by_head": 6
+        }
+      },
+      "242": {
+        "cached_whole": {
+          "cases": 25,
+          "top_offer_is_supporter": 10,
+          "correct_offer_beats_rank10": 9,
+          "correct_offer_beats_head": 0,
+          "correct_offer_beats_all": 0,
+          "correct_offer_blocked_by_head": 9
+        },
+        "cached_literal": {
+          "cases": 25,
+          "top_offer_is_supporter": 11,
+          "correct_offer_beats_rank10": 9,
+          "correct_offer_beats_head": 0,
+          "correct_offer_beats_all": 0,
+          "correct_offer_blocked_by_head": 9
+        },
+        "archived_excerpt": {
+          "cases": 25,
+          "top_offer_is_supporter": 9,
+          "correct_offer_beats_rank10": 7,
+          "correct_offer_beats_head": 2,
+          "correct_offer_beats_all": 2,
+          "correct_offer_blocked_by_head": 5
+        },
+        "whole_question_window": {
+          "cases": 25,
+          "top_offer_is_supporter": 10,
+          "correct_offer_beats_rank10": 8,
+          "correct_offer_beats_head": 1,
+          "correct_offer_beats_all": 1,
+          "correct_offer_blocked_by_head": 7
+        },
+        "step_window": {
+          "cases": 25,
+          "top_offer_is_supporter": 10,
+          "correct_offer_beats_rank10": 8,
+          "correct_offer_beats_head": 3,
+          "correct_offer_beats_all": 3,
+          "correct_offer_blocked_by_head": 5
+        }
+      },
+      "191": {
+        "cached_whole": {
+          "cases": 8,
+          "top_offer_is_supporter": 1,
+          "correct_offer_beats_rank10": 0,
+          "correct_offer_beats_head": 0,
+          "correct_offer_beats_all": 0,
+          "correct_offer_blocked_by_head": 0
+        },
+        "cached_literal": {
+          "cases": 8,
+          "top_offer_is_supporter": 3,
+          "correct_offer_beats_rank10": 1,
+          "correct_offer_beats_head": 0,
+          "correct_offer_beats_all": 0,
+          "correct_offer_blocked_by_head": 1
+        },
+        "archived_excerpt": {
+          "cases": 8,
+          "top_offer_is_supporter": 4,
+          "correct_offer_beats_rank10": 4,
+          "correct_offer_beats_head": 4,
+          "correct_offer_beats_all": 4,
+          "correct_offer_blocked_by_head": 0
+        },
+        "whole_question_window": {
+          "cases": 8,
+          "top_offer_is_supporter": 4,
+          "correct_offer_beats_rank10": 3,
+          "correct_offer_beats_head": 3,
+          "correct_offer_beats_all": 2,
+          "correct_offer_blocked_by_head": 1
+        },
+        "step_window": {
+          "cases": 8,
+          "top_offer_is_supporter": 4,
+          "correct_offer_beats_rank10": 3,
+          "correct_offer_beats_head": 2,
+          "correct_offer_beats_all": 1,
+          "correct_offer_blocked_by_head": 2
+        }
+      }
+    }
+  }
+}
