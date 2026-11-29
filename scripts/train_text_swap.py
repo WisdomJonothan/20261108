@@ -15,7 +15,7 @@ from replay_independent_evidence_tail import digest, file_digest, qrels, read, w
 
 SEED = 431
 DISCOUNT = 1 / np.log2(np.arange(2, 12))
-DOMAINS = ('bitcoin', 'cardano', 'economics', 'genealogy', 'health', 'history',
+DOMAINS = ('bitcoin', 'cardano', 'economics', 'genealogy', 'history', 'hsm',
            'iota', 'law', 'monero', 'politics', 'quant', 'travel', 'workplace')
 HELD_GROUPS = (DOMAINS[::2], DOMAINS[1::2])
 
@@ -34,8 +34,10 @@ def tokenized_row(row, tokenizer):
         for reverse in (False, True):
             a, b = (j, 0) if reverse else (0, j)
             body = marker_a + passages[a] + [tokenizer.sep_token_id] + marker_b + passages[b]
-            item = tokenizer.prepare_for_model(query, body, add_special_tokens=True,
-                                               return_attention_mask=True, verbose=False)
+            ids = [tokenizer.cls_token_id, *query, tokenizer.sep_token_id,
+                   *body, tokenizer.sep_token_id]
+            item = {'input_ids': ids, 'attention_mask': [1] * len(ids),
+                    'token_type_ids': [0] * (len(query)+2) + [1] * (len(body)+1)}
             if len(item['input_ids']) > 512:
                 raise ValueError('The registered text budget was exceeded')
             result.append(item)
@@ -55,6 +57,8 @@ def native_rows(root):
                         {'excerpts': row['excerpts'][:10], 'size': size})
     if len({(r['domain'], r['qid']) for r in rows}) != len(rows):
         raise ValueError('Native panels overlap')
+    if sorted({r['domain'] for r in rows}) != list(DOMAINS):
+        raise ValueError('The domain partition must cover every actual corpus key')
     return rows
 
 
