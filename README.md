@@ -297,6 +297,14 @@ question text in actual candidate lists. Results include a labeled ceiling
 for the activated queries and measured GPU costs.
 [Natural evidence, role review and matched controls](docs/TEMPORAL_BINDING_REPLAY_20261129.md)
 
+**Locked History confirmation (2026-11-29).** The protocol and 163-topic
+manifest were published ahead of relevance scoring. Matched evidence removal
+changes nDCG by −0.00170 [−0.00591, +0.00249] relative to direct verification,
+below the predeclared +0.005 practical target. The 65 potentially beneficial
+head swaps and reverse-sign control are included. Official dev and hidden
+judgments were outside the experiment.
+[Fixed protocol](docs/RETECO_EVIDENCE_CONFIRMATION_PROTOCOL_20261129.md) · [Results and measured costs](docs/RETECO_EVIDENCE_CONFIRMATION_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
