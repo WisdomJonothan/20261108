@@ -171,6 +171,7 @@ def fitting(args):
 
 
 def scoring(args):
+    driver_started = perf_counter()
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -187,14 +188,19 @@ def scoring(args):
         fit = json.loads((path/'training-summary.json').read_text(encoding='utf-8'))
         if any(r['domain'] in fit['domains'] for r in rows) and fold != 'transfer':
             raise ValueError('An evaluated domain was used in fitting')
+        load_started = perf_counter()
         tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
         model = AutoModelForSequenceClassification.from_pretrained(
             path, local_files_only=True, attn_implementation='sdpa').to('cuda').eval()
+        torch.cuda.synchronize()
+        load_seconds = perf_counter()-load_started
+        prepare_started = perf_counter()
         encoded, targets = [], []
         for row in rows:
             inputs, _ = tokenized_row(row, tokenizer)
             encoded.extend(inputs)
             targets.append(row)
+        tokenization_seconds = perf_counter()-prepare_started
         values = []
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
@@ -220,6 +226,7 @@ def scoring(args):
         profiles.append({'fold': fold, 'queries': len(rows), 'model_inputs': len(encoded),
                          'forward_batches': forwards, 'prompt_tokens': tokens, 'padded_tokens': padded,
                          'generated_tokens': 0, 'scoring_seconds': seconds,
+                         'load_seconds': load_seconds, 'tokenization_seconds': tokenization_seconds,
                          'peak_allocated_mib': torch.cuda.max_memory_allocated()/2**20,
                          'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20,
                          'model_sha256': fit['model_sha256'], 'fit_topic_sha256': fit['fit_topic_sha256'],
@@ -228,7 +235,8 @@ def scoring(args):
         torch.cuda.empty_cache()
         print(args.objective, fold, len(rows), 'seconds', round(seconds, 1), flush=True)
     packed = {'objective': args.objective, 'rows': results, 'row_sha256': digest(results),
-              'profiles': profiles, 'folds': HELD_GROUPS}
+              'profiles': profiles, 'folds': HELD_GROUPS,
+              'driver_seconds': perf_counter()-driver_started}
     write(args.output, packed)
 
 

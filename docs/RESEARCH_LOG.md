@@ -1827,3 +1827,12 @@ The old five-domain numbers from the broken protocol (bitcoin 0.1168/0.2144,
 cardano 0.1628/0.2270, economics 0.1794/0.2366, genealogy 0.3062/0.4074,
 iota 0.6842/0.8411) are void: the "fused" column was in fact the dense ordering,
 because the script had written the run unsorted.
+
+
+## 2026-11-30 — Matched passage readers for first-place exchanges
+
+The new comparison fits six MiniLM readers, with the same input text, initial head, token counts and optimization settings. Two objectives learn marginal judged relevance or the helpful, harmful and neutral outcomes of a swap. Native assessment holds out whole domain groups, and the independent check uses the next 96 hash-selected MuSiQue questions after 672 prior questions. All final choices are frozen before assessment.
+
+At the same action counts, gain training reaches 0.29154 on the native 242, 0.27992 on the native 191, and 0.54485 on the new external 96. The respective starting scores are 0.27935, 0.28212 and 0.58061. The primary improvement against support training on the 242 is +0.01880 [0.00509, 0.03463]. The external gain reader makes one helpful and twelve harmful swaps. The registered gate selects the maintained competition reference.
+
+The output decomposition measures an even passage-order component larger than the odd document preference in both trained models. Gain training increases the median absolute odd component from 0.0000487 to 0.0007303 on the native pairs. The preserved candidate IDs, matched budgets, input truncation audit, full cost and checkpoints are documented in [the result report](TEXT_SWAP_RESULTS_20261130.md). The implementation check corrected the corpus key hsm and restarted the fits before assessment. Earlier attempt records are retained locally.

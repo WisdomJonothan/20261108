@@ -22,6 +22,15 @@ direct rating at **0.38815**.
 [Candidate scope, evidence and transfer audits](docs/TEMPORAL_CONFLICT_RERANKING_20261126.md) ·
 [Query views and retrieval ceilings](docs/TEMPORAL_QUERY_VIEWS_20261125.md)
 
+**Matched text correction (2026-11-30).** With identical paired text inputs,
+training the helpful, harmful and neutral outcomes raises the 242-query
+training-side score from 0.27935 to 0.29154, and adds +0.01880 over the
+matched support objective. On the 191-query panel it reaches 0.27992 versus
+0.28212 for the starting order. On 96 new MuSiQue-Ans questions it reaches
+0.54485 versus the frozen 0.58061. The report includes the full comparison,
+domain exclusion, passage-order diagnostics and inference costs.
+[Text training and independent confirmation](docs/TEXT_SWAP_RESULTS_20261130.md)
+
 **Frozen reference (2026-11-20).** The reference submission system
 scores **0.3581** on official dev (re-verified: 519 queries, 13 domains, hashes
 in `results/FROZEN_BASELINE_20261120.json`). The research question is why a
