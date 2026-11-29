@@ -1,0 +1,51 @@
+{
+  "study": "RETECO training-side rank-ten admission bound on the archived candidate union",
+  "topics": 883,
+  "input_sha256": "562194e762abe97dcc982da22fc5f6d621d1ed3bc374a2e66764e652f76655c8",
+  "source_counts": {
+    "any_outside": {
+      "queries": 675,
+      "candidates": 1929,
+      "improvable": 77,
+      "improvable_with_step_labels": 74,
+      "winner_adds_step": 42,
+      "any_winner_adds_step": 42
+    },
+    "aligned_to_head": {
+      "queries": 1,
+      "candidates": 1,
+      "improvable": 0
+    },
+    "aligned_to_tail": {
+      "queries": 14,
+      "candidates": 15,
+      "improvable": 0
+    },
+    "aligned_to_either": {
+      "queries": 15,
+      "candidates": 16,
+      "improvable": 0
+    },
+    "dated_aligned": {
+      "queries": 7,
+      "candidates": 7,
+      "improvable": 0
+    },
+    "scoped_date_edit": {
+      "queries": 0,
+      "candidates": 0,
+      "improvable": 0
+    }
+  },
+  "domain_macro_ndcg10": {
+    "base": 0.3082686083630772,
+    "any_outside": 0.3193855312852318,
+    "aligned_to_head": 0.3082686083630772,
+    "aligned_to_tail": 0.3082686083630772,
+    "aligned_to_either": 0.3082686083630772,
+    "dated_aligned": 0.3082686083630772,
+    "scoped_date_edit": 0.3082686083630772
+  },
+  "preparation_cpu_seconds": 1.9711638000000011,
+  "evaluation_cpu_seconds": 0.13345770000000012
+}

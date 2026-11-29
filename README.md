@@ -311,6 +311,8 @@ judgments were outside the experiment.
 
 **Requirement identity and ranking (2026-11-29).** In an audit of 4,415 RETECO training-side actions, exact step identities preserve source requirements beyond a count guard, with identical binary nDCG for the additional audited vetoes. A gold step guard blocks 17 of 21 harmful learned head exchanges and no beneficial ones in two panels. The matched learned guard does not recover that gain. On 94 source-disjoint MuSiQue topics, joint support improves strict root assignment by 30.62 points over independent judgments. BM25 remains stronger on that diagnosis, and the joint ranking misses its fixed comparison gate. [Decision protocol, audited results and costs](docs/REQUIREMENT_IDENTITY_AND_RANKING_20261129.md)
 
+**Natural revision and source-presentation tests (2026-11-30).** Marking real edits in 120 VitaminC cases does not beat direct paired reading. On 80 disjoint fresh pages, isolated evidence grades keep strict pair accuracy at 60% while using 18.9% fewer tokens than direct paired choice. A matched focal prompt with the alternate version present drops to 21.25%. In RETECO, close-edit candidate screens have zero judged upside in the archived head and rank-ten action spaces. The unrestricted archived candidate union has a +0.01112 rank-ten admission oracle gain. [Reports, exact grade replays and costs](docs/REVISION_EVIDENCE_AND_PRESENTATION_20261130.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
