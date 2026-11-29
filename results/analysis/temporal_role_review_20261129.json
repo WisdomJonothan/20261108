@@ -1,0 +1,566 @@
+{
+  "fingerprint": "248442f17c0a110f797b33731ca97278333ccbdc689734249a550f0fbf4f25ad",
+  "review": "Single review of query and excerpt intent before score inspection. Clear edit requires the requested event and year in the selected sentence.",
+  "roles": [
+    {
+      "domain": "economics",
+      "qid": "45432_225",
+      "role": "background",
+      "reason": "Study sample period in a question about the validity of a clustering method."
+    },
+    {
+      "domain": "genealogy",
+      "qid": "16178_250",
+      "role": "scope",
+      "reason": "The death or burial search starts after the 1851 census."
+    },
+    {
+      "domain": "genealogy",
+      "qid": "18759_237",
+      "role": "scope",
+      "reason": "The trial being traced is anchored to 1847."
+    },
+    {
+      "domain": "genealogy",
+      "qid": "17675_247",
+      "role": "premise",
+      "reason": "The question asks whether a 1928 directory should be recorded as 1927."
+    },
+    {
+      "domain": "genealogy",
+      "qid": "11934_298",
+      "role": "scope",
+      "reason": "The passenger list request specifies the year 1908."
+    },
+    {
+      "domain": "genealogy",
+      "qid": "10098_312",
+      "role": "scope",
+      "reason": "The question asks about census data collection before 1850."
+    },
+    {
+      "domain": "history",
+      "qid": "66546_456",
+      "role": "scope",
+      "reason": "Military capability is being explained for the 1948 conflict."
+    },
+    {
+      "domain": "history",
+      "qid": "70945_246",
+      "role": "scope",
+      "reason": "The why-question selects the 1943 Red Army uniform change."
+    },
+    {
+      "domain": "history",
+      "qid": "68837_381",
+      "role": "scope",
+      "reason": "The distribution of Soviet industrial capacity is asked about for 1941."
+    },
+    {
+      "domain": "history",
+      "qid": "69906_315",
+      "role": "background",
+      "reason": "The guessed accession year is distinct from when the title was dropped."
+    },
+    {
+      "domain": "history",
+      "qid": "72297_168",
+      "role": "scope",
+      "reason": "Payment methods are requested over a specified interval."
+    },
+    {
+      "domain": "history",
+      "qid": "76352_107",
+      "role": "scope",
+      "reason": "The legality question concerns the post-1917 campaign."
+    },
+    {
+      "domain": "hsm",
+      "qid": "13068_732",
+      "role": "scope",
+      "reason": "1930 identifies one endpoint of the history being compared."
+    },
+    {
+      "domain": "hsm",
+      "qid": "18933_651",
+      "role": "scope",
+      "reason": "The requested use is the word before 1948."
+    },
+    {
+      "domain": "law",
+      "qid": "108089_816",
+      "role": "premise",
+      "reason": "The 2028 boundary is part of a hypothetical condition about Congress."
+    },
+    {
+      "domain": "monero",
+      "qid": "12180_854",
+      "role": "ambiguous",
+      "reason": "The phrase presents before and after as alternatives."
+    },
+    {
+      "domain": "monero",
+      "qid": "10128_869",
+      "role": "scope",
+      "reason": "The question checks the alleged transfer within a named month."
+    },
+    {
+      "domain": "politics",
+      "qid": "74177_1055",
+      "role": "premise",
+      "reason": "2015 is a tentative date for an event that defines the relative boundary."
+    },
+    {
+      "domain": "politics",
+      "qid": "88778_956",
+      "role": "scope",
+      "reason": "2016 is one of two required polling periods."
+    },
+    {
+      "domain": "politics",
+      "qid": "90370_937",
+      "role": "scope",
+      "reason": "The question restricts the pardons to before 2025."
+    },
+    {
+      "domain": "history",
+      "qid": "77286_47",
+      "role": "scope",
+      "reason": "A snapshot of existence is requested for 1927."
+    },
+    {
+      "domain": "history",
+      "qid": "77200_52",
+      "role": "scope",
+      "reason": "The military ranks are asked about for 1848."
+    },
+    {
+      "domain": "history",
+      "qid": "77158_55",
+      "role": "background",
+      "reason": "1962 appears inside a list of examples within a quotation."
+    },
+    {
+      "domain": "history",
+      "qid": "71712_198",
+      "role": "scope",
+      "reason": "The question asks for a cost in 1410."
+    },
+    {
+      "domain": "history",
+      "qid": "71641_202",
+      "role": "background",
+      "reason": "The failed 2007 example sets context for finding successful cases."
+    },
+    {
+      "domain": "history",
+      "qid": "71087_239",
+      "role": "scope",
+      "reason": "The historical annexation being explained is anchored to 1940."
+    },
+    {
+      "domain": "history",
+      "qid": "70755_258",
+      "role": "scope",
+      "reason": "The immigration episode is identified by its reported year."
+    },
+    {
+      "domain": "history",
+      "qid": "70164_300",
+      "role": "premise",
+      "reason": "The question challenges whether the printed 1935 date is the print date."
+    },
+    {
+      "domain": "history",
+      "qid": "70043_306",
+      "role": "scope",
+      "reason": "The rescue and the ship are identified within the 1922 catastrophe."
+    },
+    {
+      "domain": "history",
+      "qid": "69379_356",
+      "role": "scope",
+      "reason": "The request concerns an Ireland assault in 1845."
+    },
+    {
+      "domain": "history",
+      "qid": "66536_457",
+      "role": "scope",
+      "reason": "1956 identifies the period of the comparison, with later context potentially useful."
+    },
+    {
+      "domain": "history",
+      "qid": "66200_491",
+      "role": "scope",
+      "reason": "The chronology is anchored to the stated 1434 change in capability."
+    },
+    {
+      "domain": "history",
+      "qid": "65749_511",
+      "role": "scope",
+      "reason": "The requested day falls within the year of the tree felling."
+    },
+    {
+      "domain": "history",
+      "qid": "64119_535",
+      "role": "scope",
+      "reason": "The question asks about the Soviet atomic bomb project in 1949."
+    },
+    {
+      "domain": "history",
+      "qid": "63864_551",
+      "role": "scope",
+      "reason": "The subject is the particular 1664 transfer involving Charles II and James."
+    },
+    {
+      "domain": "history",
+      "qid": "62488_609",
+      "role": "premise",
+      "reason": "1945 is part of a counterfactual premise about what Stalin would do."
+    },
+    {
+      "domain": "history",
+      "qid": "58449_678",
+      "role": "scope",
+      "reason": "The request concerns the Wehrmacht decision in 1945."
+    },
+    {
+      "domain": "hsm",
+      "qid": "5731_747",
+      "role": "scope",
+      "reason": "1950 is one of two required comparison years."
+    },
+    {
+      "domain": "travel",
+      "qid": "184577_1181",
+      "role": "premise",
+      "reason": "2018 is counterevidence for a contested first opening date."
+    },
+    {
+      "domain": "bitcoin",
+      "qid": "122291_22",
+      "role": "scope",
+      "reason": "The transaction change is asked about for 2023."
+    },
+    {
+      "domain": "economics",
+      "qid": "48023_208",
+      "role": "premise",
+      "reason": "2028 is the projected date in a claim whose validity is under inquiry."
+    },
+    {
+      "domain": "genealogy",
+      "qid": "18249_244",
+      "role": "ambiguous",
+      "reason": "The matched substring is an exact year, while the original phrase means a century."
+    },
+    {
+      "domain": "genealogy",
+      "qid": "12525_288",
+      "role": "background",
+      "reason": "The date is part of a compilation title. The question asks for the meaning of an abbreviation."
+    },
+    {
+      "domain": "history",
+      "qid": "65653_514",
+      "role": "premise",
+      "reason": "1934 is the year assigned to a hypothetical federal law."
+    },
+    {
+      "domain": "history",
+      "qid": "76784_80",
+      "role": "scope",
+      "reason": "The question requests evidence for the name before 1859."
+    },
+    {
+      "domain": "history",
+      "qid": "65783_506",
+      "role": "scope",
+      "reason": "The war turning in 1942 anchors the time of the plans."
+    },
+    {
+      "domain": "hsm",
+      "qid": "18263_670",
+      "role": "premise",
+      "reason": "The question presupposes an 1886 discovery date that source evidence may correct."
+    },
+    {
+      "domain": "politics",
+      "qid": "89501_948",
+      "role": "scope",
+      "reason": "The question seeks political outcomes of protests after 1945."
+    },
+    {
+      "domain": "travel",
+      "qid": "192188_1120",
+      "role": "scope",
+      "reason": "The stamping question is scoped to the 2025 political situation."
+    }
+  ],
+  "records": [
+    {
+      "domain": "economics",
+      "qid": "45432_225",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "economics",
+      "qid": "45432_225",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "genealogy",
+      "qid": "10098_312",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "70945_246",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "68837_381",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "69906_315",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "69906_315",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "69906_315",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "76352_107",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "76352_107",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "monero",
+      "qid": "12180_854",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "monero",
+      "qid": "12180_854",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "monero",
+      "qid": "10128_869",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "monero",
+      "qid": "10128_869",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "politics",
+      "qid": "90370_937",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "77158_55",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "77158_55",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "70043_306",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "70043_306",
+      "position": 2,
+      "clear": true
+    },
+    {
+      "domain": "history",
+      "qid": "69379_356",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "66536_457",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "66536_457",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "65749_511",
+      "position": 0,
+      "clear": true
+    },
+    {
+      "domain": "history",
+      "qid": "65749_511",
+      "position": 1,
+      "clear": true
+    },
+    {
+      "domain": "history",
+      "qid": "65749_511",
+      "position": 2,
+      "clear": true
+    },
+    {
+      "domain": "history",
+      "qid": "65749_511",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "64119_535",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "64119_535",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "64119_535",
+      "position": 3,
+      "clear": true
+    },
+    {
+      "domain": "history",
+      "qid": "63864_551",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "63864_551",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "history",
+      "qid": "62488_609",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "travel",
+      "qid": "184577_1181",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "economics",
+      "qid": "48023_208",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "economics",
+      "qid": "48023_208",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "economics",
+      "qid": "48023_208",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "economics",
+      "qid": "48023_208",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "genealogy",
+      "qid": "18249_244",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "genealogy",
+      "qid": "18249_244",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "genealogy",
+      "qid": "12525_288",
+      "position": 2,
+      "clear": false
+    },
+    {
+      "domain": "genealogy",
+      "qid": "12525_288",
+      "position": 3,
+      "clear": false
+    },
+    {
+      "domain": "hsm",
+      "qid": "18263_670",
+      "position": 0,
+      "clear": false
+    },
+    {
+      "domain": "hsm",
+      "qid": "18263_670",
+      "position": 1,
+      "clear": false
+    },
+    {
+      "domain": "politics",
+      "qid": "89501_948",
+      "position": 0,
+      "clear": false
+    }
+  ]
+}

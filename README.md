@@ -287,6 +287,16 @@ comparison and GPU measurements are reported alongside separate news and
 Wikipedia results. No routing or comparator arm advances to official dev.
 [Controlled swaps, measured cost, and reproduction](docs/EVIDENCE_PREVIEW_ROUTING_20261129.md)
 
+**Temporal scope and evidence attribution (2026-11-29).** Swap two years in
+RETECO candidate text and subtract the corresponding change for the same
+question without the marked restriction. The conditional correction adds
+0.000075 to the direct Mixedbread scorer and ties direct Qwen scoring. The
+review identifies 16 of 49 extracted dates as premises, background, or
+ambiguous matches. A separate equal-length masking control examines copied
+question text in actual candidate lists. Results include a labeled ceiling
+for the activated queries and measured GPU costs.
+[Natural evidence, role review and matched controls](docs/TEMPORAL_BINDING_REPLAY_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
