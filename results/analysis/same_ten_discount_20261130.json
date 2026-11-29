@@ -1,0 +1,2071 @@
+{
+  "registered_protocol_commit": "22753c8b07913e791cba3aa7c8c4e9e675468c91",
+  "official_dev_reference": 0.40674,
+  "audit": {
+    "fixed_membership_and_independent_grade": true,
+    "same_external_corpus": true,
+    "native_topics_previously_exposed": 1211,
+    "previous_history_subset_sizes": [
+      163,
+      165
+    ],
+    "new_external_topic_overlap_with_eight_related_archives": 0,
+    "head_relevance": {
+      "450": {
+        "questions": 450,
+        "original_first_has_evidence": 99,
+        "any_known_evidence_in_ten": 306,
+        "first_can_improve": 207
+      },
+      "242": {
+        "questions": 242,
+        "original_first_has_evidence": 65,
+        "any_known_evidence_in_ten": 164,
+        "first_can_improve": 99
+      },
+      "191": {
+        "questions": 191,
+        "original_first_has_evidence": 46,
+        "any_known_evidence_in_ten": 120,
+        "first_can_improve": 74
+      },
+      "musique": {
+        "questions": 96,
+        "original_first_has_evidence": 77,
+        "any_known_evidence_in_ten": 94,
+        "first_can_improve": 17
+      }
+    }
+  },
+  "native_training_replay": {
+    "input_sha256": "9819a0588c1432488acba806f9b83a35785453b84e1b5fe432fa4b5e35ef01c6",
+    "archive_score_provenance": {
+      "450": {
+        "sha256": "00e881aed68fff404bab4aa73cd55d13decc0b925c275a7937f364df30a2ea32",
+        "truncation": "first192"
+      },
+      "242": {
+        "sha256": "5f0ac7aa24d41d08332697585313c932d0847e320a014dd7a473c348f3c2dd51",
+        "truncation": "first192"
+      },
+      "191": {
+        "sha256": "e28f8e7bce84656a1b14a7511ecb7f485f5c6aed310863b092233c98c62f7c1e",
+        "truncation": "first192"
+      }
+    },
+    "rank_sha256": "36d73f2a23ab6876e1cd666b8e1bf58c317df9c7bae94f4aa77d2be6bbedbb21",
+    "timings": {
+      "fit_seconds": 2.009939400013536,
+      "cached_apply_seconds": 0.18319460001657717,
+      "cached_model_inputs": 0,
+      "cached_prompt_tokens": 0,
+      "cached_gpu_hours": 0
+    },
+    "domain_fit_counts": {
+      "bitcoin": {
+        "questions": 419,
+        "domains": 12,
+        "unordered_pairs": 18855,
+        "unequal_pairs": 4018
+      },
+      "cardano": {
+        "questions": 421,
+        "domains": 12,
+        "unordered_pairs": 18945,
+        "unequal_pairs": 3976
+      },
+      "economics": {
+        "questions": 419,
+        "domains": 12,
+        "unordered_pairs": 18855,
+        "unequal_pairs": 3919
+      },
+      "genealogy": {
+        "questions": 416,
+        "domains": 12,
+        "unordered_pairs": 18720,
+        "unequal_pairs": 3889
+      },
+      "history": {
+        "questions": 359,
+        "domains": 12,
+        "unordered_pairs": 16155,
+        "unequal_pairs": 3130
+      },
+      "hsm": {
+        "questions": 396,
+        "domains": 12,
+        "unordered_pairs": 17820,
+        "unequal_pairs": 3752
+      },
+      "iota": {
+        "questions": 444,
+        "domains": 12,
+        "unordered_pairs": 19980,
+        "unequal_pairs": 4153
+      },
+      "law": {
+        "questions": 431,
+        "domains": 12,
+        "unordered_pairs": 19395,
+        "unequal_pairs": 4010
+      },
+      "monero": {
+        "questions": 419,
+        "domains": 12,
+        "unordered_pairs": 18855,
+        "unequal_pairs": 4009
+      },
+      "politics": {
+        "questions": 396,
+        "domains": 12,
+        "unordered_pairs": 17820,
+        "unequal_pairs": 3598
+      },
+      "quant": {
+        "questions": 431,
+        "domains": 12,
+        "unordered_pairs": 19395,
+        "unequal_pairs": 4086
+      },
+      "travel": {
+        "questions": 419,
+        "domains": 12,
+        "unordered_pairs": 18855,
+        "unequal_pairs": 4000
+      },
+      "workplace": {
+        "questions": 430,
+        "domains": 12,
+        "unordered_pairs": 19350,
+        "unequal_pairs": 4004
+      }
+    },
+    "transfer_model_sha256": "e580515bfefe30e297d356575061faab9b844a677e7163c9f313e177709e2d68",
+    "panels": {
+      "450": {
+        "queries": 450,
+        "groups": {
+          "bitcoin": 31,
+          "cardano": 29,
+          "economics": 31,
+          "genealogy": 34,
+          "history": 91,
+          "hsm": 54,
+          "iota": 6,
+          "law": 19,
+          "monero": 31,
+          "politics": 54,
+          "quant": 19,
+          "travel": 31,
+          "workplace": 20
+        },
+        "scores": {
+          "current": 0.3134667395867062,
+          "raw_ce": 0.2961530365093716,
+          "fixed_blend": 0.31614163674142354,
+          "pointwise": 0.30895782098768493,
+          "uniform": 0.31221700594463286,
+          "discount": 0.3117011514924676,
+          "uniform_with_ties": 0.31040429132109204,
+          "discount_with_ties": 0.31155338611009675,
+          "uniform_head_fixed": 0.31210577297854,
+          "discount_head_fixed": 0.31230199970785466,
+          "discount_with_ties_head_fixed": 0.3121542343254839,
+          "oracle": 0.4729509599643088
+        },
+        "support_recall2": {
+          "current": 0.2810712942698763,
+          "raw_ce": 0.2386088839336812,
+          "fixed_blend": 0.28491813119016424,
+          "pointwise": 0.28639684790069697,
+          "uniform": 0.2785409540656229,
+          "discount": 0.2751402875349828,
+          "uniform_with_ties": 0.27693838996305875,
+          "discount_with_ties": 0.2751402875349828,
+          "uniform_head_fixed": 0.27765678076765643,
+          "discount_head_fixed": 0.27425611423701646,
+          "discount_with_ties_head_fixed": 0.27425611423701646,
+          "oracle": 0.5713135045165535
+        },
+        "counts": {
+          "current": {
+            "reordered": 0,
+            "new_rank1": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 0,
+            "introduced_other_pairs": 0
+          },
+          "raw_ce": {
+            "reordered": 450,
+            "new_rank1": 336,
+            "beneficial": 125,
+            "harmful": 150,
+            "rank1_became_relevant": 54,
+            "rank1_lost_relevance": 52,
+            "corrected_head_pairs": 142,
+            "introduced_head_pairs": 243,
+            "corrected_other_pairs": 600,
+            "introduced_other_pairs": 658
+          },
+          "fixed_blend": {
+            "reordered": 448,
+            "new_rank1": 0,
+            "beneficial": 98,
+            "harmful": 72,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 244,
+            "introduced_other_pairs": 185
+          },
+          "pointwise": {
+            "reordered": 450,
+            "new_rank1": 63,
+            "beneficial": 117,
+            "harmful": 125,
+            "rank1_became_relevant": 9,
+            "rank1_lost_relevance": 13,
+            "corrected_head_pairs": 11,
+            "introduced_head_pairs": 16,
+            "corrected_other_pairs": 444,
+            "introduced_other_pairs": 441
+          },
+          "uniform": {
+            "reordered": 450,
+            "new_rank1": 57,
+            "beneficial": 116,
+            "harmful": 123,
+            "rank1_became_relevant": 10,
+            "rank1_lost_relevance": 8,
+            "corrected_head_pairs": 13,
+            "introduced_head_pairs": 11,
+            "corrected_other_pairs": 427,
+            "introduced_other_pairs": 445
+          },
+          "discount": {
+            "reordered": 450,
+            "new_rank1": 51,
+            "beneficial": 116,
+            "harmful": 121,
+            "rank1_became_relevant": 8,
+            "rank1_lost_relevance": 8,
+            "corrected_head_pairs": 11,
+            "introduced_head_pairs": 11,
+            "corrected_other_pairs": 426,
+            "introduced_other_pairs": 435
+          },
+          "uniform_with_ties": {
+            "reordered": 450,
+            "new_rank1": 59,
+            "beneficial": 116,
+            "harmful": 124,
+            "rank1_became_relevant": 9,
+            "rank1_lost_relevance": 9,
+            "corrected_head_pairs": 12,
+            "introduced_head_pairs": 12,
+            "corrected_other_pairs": 439,
+            "introduced_other_pairs": 461
+          },
+          "discount_with_ties": {
+            "reordered": 450,
+            "new_rank1": 49,
+            "beneficial": 117,
+            "harmful": 123,
+            "rank1_became_relevant": 8,
+            "rank1_lost_relevance": 8,
+            "corrected_head_pairs": 11,
+            "introduced_head_pairs": 11,
+            "corrected_other_pairs": 438,
+            "introduced_other_pairs": 450
+          },
+          "uniform_head_fixed": {
+            "reordered": 450,
+            "new_rank1": 0,
+            "beneficial": 110,
+            "harmful": 118,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 427,
+            "introduced_other_pairs": 445
+          },
+          "discount_head_fixed": {
+            "reordered": 450,
+            "new_rank1": 0,
+            "beneficial": 111,
+            "harmful": 116,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 426,
+            "introduced_other_pairs": 435
+          },
+          "discount_with_ties_head_fixed": {
+            "reordered": 450,
+            "new_rank1": 0,
+            "beneficial": 112,
+            "harmful": 118,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 438,
+            "introduced_other_pairs": 450
+          },
+          "oracle": {
+            "reordered": 263,
+            "new_rank1": 207,
+            "beneficial": 263,
+            "harmful": 0,
+            "rank1_became_relevant": 207,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 351,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 1100,
+            "introduced_other_pairs": 0
+          }
+        },
+        "effects": {
+          "discount_vs_uniform": {
+            "point": -0.0005158544521653309,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": -0.0059723039674790075,
+              "economics": 0.0005692170436041266,
+              "genealogy": -0.0013875125374550273,
+              "history": -7.602344803024371e-05,
+              "hsm": 0.0001290411666456191,
+              "iota": 0.0,
+              "law": -0.002224260694824927,
+              "monero": 0.0003859173779686975,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0013711443164560744,
+              "workplace": 0.0004986728649653855
+            },
+            "ci95": [
+              -0.002153830631033983,
+              0.0008623709241788617
+            ],
+            "min_omit_one_group": -0.0006731043495504479
+          },
+          "discount_with_ties_vs_discount": {
+            "point": -0.00014776538237083422,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": -0.0003777928955591473,
+              "economics": 3.5215902851785895e-05,
+              "genealogy": -0.0012795265209436084,
+              "history": -8.695011509587744e-05,
+              "hsm": 7.384761059910917e-05,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": -0.0003859173779686975,
+              "politics": -0.00015528308378986793,
+              "quant": 0.0,
+              "travel": -0.0013711443164560744,
+              "workplace": 0.0016266008255415327
+            },
+            "ci95": [
+              -0.0005368096349278095,
+              0.00023681628168922838
+            ],
+            "min_omit_one_group": -0.0002956292330301981
+          },
+          "discount_with_ties_vs_uniform_with_ties": {
+            "point": 0.0011490947890046472,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0004712622231273008,
+              "cardano": 0.011604766548886614,
+              "economics": 0.0,
+              "genealogy": -0.002488795841027806,
+              "history": -0.00037321970043905386,
+              "hsm": 0.0009336461511523447,
+              "iota": 0.004103943875791581,
+              "law": -0.002224260694824927,
+              "monero": 0.0,
+              "politics": 0.0007856160038874411,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.002125273690506918
+            },
+            "ci95": [
+              -0.0007721250678135857,
+              0.0037025595958029792
+            ],
+            "min_omit_one_group": 0.00027778880901448334
+          },
+          "discount_with_ties_vs_current": {
+            "point": -0.0019133534766094665,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007830463006804293,
+              "cardano": -0.00025427303879351274,
+              "economics": 0.01479310897712895,
+              "genealogy": -0.0007995594133882569,
+              "history": -0.0064558308374907825,
+              "hsm": -0.0051767525138570435,
+              "iota": -0.025822363474300142,
+              "law": 0.003768968746095783,
+              "monero": 0.01571849302292331,
+              "politics": -0.018560727073065178,
+              "quant": -0.0023791229170934624,
+              "travel": 0.0003267143018726634,
+              "workplace": -0.00786271398275969
+            },
+            "ci95": [
+              -0.009557657985522654,
+              0.00578766132543796
+            ],
+            "min_omit_one_group": -0.0033826740182371974
+          },
+          "discount_with_ties_vs_pointwise": {
+            "point": 0.0025955651224118083,
+            "per_domain_or_hop": {
+              "bitcoin": 0.00017442058312270195,
+              "cardano": 0.016050366871996166,
+              "economics": -0.0012673050902470007,
+              "genealogy": -0.004826891588346399,
+              "history": 0.0014636355491432587,
+              "hsm": 0.0017198270642265483,
+              "iota": 0.028866135842815204,
+              "law": -0.004278256875980873,
+              "monero": 0.0,
+              "politics": -0.0008516649867882282,
+              "quant": 0.0,
+              "travel": -0.006461472167254532,
+              "workplace": 0.0031535513886666645
+            },
+            "ci95": [
+              -0.0014420511855824957,
+              0.007978198499945436
+            ],
+            "min_omit_one_group": 0.00040635089571152555
+          },
+          "discount_with_ties_vs_fixed_blend": {
+            "point": -0.004588250631326837,
+            "per_domain_or_hop": {
+              "bitcoin": 0.005955852578072771,
+              "cardano": -0.0026306458913348896,
+              "economics": 0.013539862099021121,
+              "genealogy": -0.000937891534536213,
+              "history": -0.006331023569358277,
+              "hsm": -0.0035777325481922894,
+              "iota": -0.031033972430254107,
+              "law": 0.0031929055408195443,
+              "monero": 0.009375976170277186,
+              "politics": -0.017732213873033427,
+              "quant": -0.009699043819825434,
+              "travel": -0.0015599622773206914,
+              "workplace": -0.018209368651584165
+            },
+            "ci95": [
+              -0.011520358463233151,
+              0.0023394291576645325
+            ],
+            "min_omit_one_group": -0.0060989266921891655
+          },
+          "discount_with_ties_head_fixed_vs_current": {
+            "point": -0.0013125052612223088,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007830463006804293,
+              "cardano": -0.00025427303879351274,
+              "economics": 0.002887617156853386,
+              "genealogy": -0.012549300607147311,
+              "history": -0.005407867848925296,
+              "hsm": -0.001969404086877576,
+              "iota": -0.025822363474300142,
+              "law": 0.003768968746095777,
+              "monero": 0.011070826530943578,
+              "politics": -0.013872490122431629,
+              "quant": 0.005203911885610315,
+              "travel": 0.0003267143018726634,
+              "workplace": 0.011724629154405437
+            },
+            "ci95": [
+              -0.006617757079379882,
+              0.0038831529467094252
+            ],
+            "min_omit_one_group": -0.0023989331291912877
+          },
+          "discount_with_ties_vs_discount_with_ties_head_fixed": {
+            "point": -0.0006008482153871571,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.011905491820275563,
+              "genealogy": 0.011749741193759058,
+              "history": -0.001047962988565486,
+              "hsm": -0.003207348426979467,
+              "iota": 0.0,
+              "law": 5.843279076974508e-18,
+              "monero": 0.004647666491979732,
+              "politics": -0.004688236950633545,
+              "quant": -0.007583034802703778,
+              "travel": 0.0,
+              "workplace": -0.019587343137165127
+            },
+            "ci95": [
+              -0.006169251009451328,
+              0.004642958844607233
+            ],
+            "min_omit_one_group": -0.0016430432183590505
+          },
+          "uniform_vs_current": {
+            "point": -0.0012497336420733015,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007830463006804293,
+              "cardano": 0.006095823824244642,
+              "economics": 0.014188676030673036,
+              "genealogy": 0.0018674796450103787,
+              "history": -0.006292857274364661,
+              "hsm": -0.005379641291101771,
+              "iota": -0.025822363474300142,
+              "law": 0.00599322944092071,
+              "monero": 0.01571849302292331,
+              "politics": -0.018405443989275308,
+              "quant": -0.0023791229170934624,
+              "travel": 0.0003267143018726634,
+              "workplace": -0.009987987673266608
+            },
+            "ci95": [
+              -0.009035695424130004,
+              0.006588234248426137
+            ],
+            "min_omit_one_group": -0.002663752530823019
+          },
+          "pointwise_vs_current": {
+            "point": -0.004508918599021276,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007656042423681591,
+              "cardano": -0.016304639910789676,
+              "economics": 0.01606041406737595,
+              "genealogy": 0.004027332174958142,
+              "history": -0.00791946638663404,
+              "hsm": -0.0068965795780835904,
+              "iota": -0.054688499317115356,
+              "law": 0.008047225622076656,
+              "monero": 0.01571849302292331,
+              "politics": -0.01770906208627695,
+              "quant": -0.0023791229170934624,
+              "travel": 0.006788186469127194,
+              "workplace": -0.011016265371426354
+            },
+            "ci95": [
+              -0.014760032534583826,
+              0.004779339690678756
+            ],
+            "min_omit_one_group": -0.006223029654554378
+          },
+          "uniform_head_fixed_vs_current": {
+            "point": -0.001360966608166155,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007830463006804293,
+              "cardano": 0.0001235198567656346,
+              "economics": 0.0022831842103974735,
+              "genealogy": -0.013167012940509822,
+              "history": -0.005244894285799173,
+              "hsm": -0.0021722928641223042,
+              "iota": -0.025822363474300142,
+              "law": 0.00599322944092071,
+              "monero": 0.011070826530943578,
+              "politics": -0.013717207038641764,
+              "quant": 0.005203911885610315,
+              "travel": 0.0003267143018726634,
+              "workplace": 0.009599355463898519
+            },
+            "ci95": [
+              -0.0066511147642255635,
+              0.003826310100921447
+            ],
+            "min_omit_one_group": -0.0023969493697586328
+          },
+          "uniform_vs_uniform_head_fixed": {
+            "point": 0.0001112329660928538,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0059723039674790075,
+              "economics": 0.011905491820275563,
+              "genealogy": 0.015034492585520198,
+              "history": -0.001047962988565486,
+              "hsm": -0.003207348426979467,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.004647666491979732,
+              "politics": -0.004688236950633545,
+              "quant": -0.007583034802703778,
+              "travel": 0.0,
+              "workplace": -0.019587343137165127
+            },
+            "ci95": [
+              -0.005534833363486852,
+              0.0054984536762414365
+            ],
+            "min_omit_one_group": -0.0011323720021927583
+          }
+        },
+        "macro_relevant_movement": {
+          "current_promotion": 0.0,
+          "current_demotion": 0.0,
+          "raw_ce_promotion": 0.054235661798477865,
+          "raw_ce_demotion": 0.07154936487581247,
+          "fixed_blend_promotion": 0.0075535576164226835,
+          "fixed_blend_demotion": 0.004878660461705315,
+          "pointwise_promotion": 0.02264943491453207,
+          "pointwise_demotion": 0.02715835351355335,
+          "uniform_promotion": 0.021635783544697366,
+          "uniform_demotion": 0.022885517186770676,
+          "discount_promotion": 0.021056081325124223,
+          "discount_demotion": 0.02282166941936286,
+          "uniform_with_ties_promotion": 0.021332342988106524,
+          "uniform_with_ties_demotion": 0.024394791253720648,
+          "discount_with_ties_promotion": 0.021161461231585965,
+          "discount_with_ties_demotion": 0.02307481470819544,
+          "uniform_head_fixed_promotion": 0.015432395484839403,
+          "uniform_head_fixed_demotion": 0.016793362093005557,
+          "discount_head_fixed_promotion": 0.015564774446746265,
+          "discount_head_fixed_demotion": 0.01672951432559774,
+          "discount_with_ties_head_fixed_promotion": 0.015670154353208007,
+          "discount_with_ties_head_fixed_demotion": 0.01698265961443032,
+          "oracle_promotion": 0.1594842203776026,
+          "oracle_demotion": 0.0
+        }
+      },
+      "242": {
+        "queries": 242,
+        "groups": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "scores": {
+          "current": 0.2793458388041406,
+          "raw_ce": 0.27573366786766196,
+          "fixed_blend": 0.27929145798250976,
+          "pointwise": 0.292853122964907,
+          "uniform": 0.29327570442466633,
+          "discount": 0.2929544428918338,
+          "uniform_with_ties": 0.2925723171121683,
+          "discount_with_ties": 0.2919501151263789,
+          "uniform_head_fixed": 0.2775998345764716,
+          "discount_head_fixed": 0.27750980527749697,
+          "discount_with_ties_head_fixed": 0.27713989808001604,
+          "oracle": 0.41395527867337234
+        },
+        "support_recall2": {
+          "current": 0.2695464791618638,
+          "raw_ce": 0.27238835950374407,
+          "fixed_blend": 0.26716552678091143,
+          "pointwise": 0.30587478760555686,
+          "uniform": 0.3211373028680721,
+          "discount": 0.3055084872392565,
+          "uniform_with_ties": 0.3211373028680721,
+          "discount_with_ties": 0.30575268748345674,
+          "uniform_head_fixed": 0.3211373028680721,
+          "discount_head_fixed": 0.3055084872392565,
+          "discount_with_ties_head_fixed": 0.30575268748345674,
+          "oracle": 0.527209990863837
+        },
+        "counts": {
+          "current": {
+            "reordered": 0,
+            "new_rank1": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 0,
+            "introduced_other_pairs": 0
+          },
+          "raw_ce": {
+            "reordered": 242,
+            "new_rank1": 176,
+            "beneficial": 54,
+            "harmful": 90,
+            "rank1_became_relevant": 25,
+            "rank1_lost_relevance": 28,
+            "corrected_head_pairs": 81,
+            "introduced_head_pairs": 111,
+            "corrected_other_pairs": 237,
+            "introduced_other_pairs": 378
+          },
+          "fixed_blend": {
+            "reordered": 240,
+            "new_rank1": 0,
+            "beneficial": 41,
+            "harmful": 44,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 98,
+            "introduced_other_pairs": 103
+          },
+          "pointwise": {
+            "reordered": 242,
+            "new_rank1": 37,
+            "beneficial": 50,
+            "harmful": 69,
+            "rank1_became_relevant": 9,
+            "rank1_lost_relevance": 5,
+            "corrected_head_pairs": 9,
+            "introduced_head_pairs": 5,
+            "corrected_other_pairs": 177,
+            "introduced_other_pairs": 234
+          },
+          "uniform": {
+            "reordered": 242,
+            "new_rank1": 33,
+            "beneficial": 51,
+            "harmful": 67,
+            "rank1_became_relevant": 8,
+            "rank1_lost_relevance": 4,
+            "corrected_head_pairs": 8,
+            "introduced_head_pairs": 4,
+            "corrected_other_pairs": 175,
+            "introduced_other_pairs": 225
+          },
+          "discount": {
+            "reordered": 242,
+            "new_rank1": 29,
+            "beneficial": 47,
+            "harmful": 69,
+            "rank1_became_relevant": 6,
+            "rank1_lost_relevance": 3,
+            "corrected_head_pairs": 6,
+            "introduced_head_pairs": 3,
+            "corrected_other_pairs": 172,
+            "introduced_other_pairs": 220
+          },
+          "uniform_with_ties": {
+            "reordered": 242,
+            "new_rank1": 34,
+            "beneficial": 50,
+            "harmful": 67,
+            "rank1_became_relevant": 7,
+            "rank1_lost_relevance": 5,
+            "corrected_head_pairs": 7,
+            "introduced_head_pairs": 5,
+            "corrected_other_pairs": 181,
+            "introduced_other_pairs": 237
+          },
+          "discount_with_ties": {
+            "reordered": 242,
+            "new_rank1": 32,
+            "beneficial": 49,
+            "harmful": 69,
+            "rank1_became_relevant": 6,
+            "rank1_lost_relevance": 4,
+            "corrected_head_pairs": 6,
+            "introduced_head_pairs": 4,
+            "corrected_other_pairs": 179,
+            "introduced_other_pairs": 229
+          },
+          "uniform_head_fixed": {
+            "reordered": 242,
+            "new_rank1": 0,
+            "beneficial": 45,
+            "harmful": 67,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 175,
+            "introduced_other_pairs": 225
+          },
+          "discount_head_fixed": {
+            "reordered": 242,
+            "new_rank1": 0,
+            "beneficial": 43,
+            "harmful": 68,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 172,
+            "introduced_other_pairs": 220
+          },
+          "discount_with_ties_head_fixed": {
+            "reordered": 242,
+            "new_rank1": 0,
+            "beneficial": 45,
+            "harmful": 67,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 179,
+            "introduced_other_pairs": 229
+          },
+          "oracle": {
+            "reordered": 138,
+            "new_rank1": 99,
+            "beneficial": 138,
+            "harmful": 0,
+            "rank1_became_relevant": 99,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 165,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 493,
+            "introduced_other_pairs": 0
+          }
+        },
+        "effects": {
+          "discount_vs_uniform": {
+            "point": -0.00032126153283251247,
+            "per_domain_or_hop": {
+              "bitcoin": -0.003778517758784703,
+              "cardano": 0.0,
+              "economics": 0.001425659836942687,
+              "genealogy": -0.0017285137945311502,
+              "history": -0.0028802242830370276,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": -0.007329652231219469,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.005412497744986667,
+              "travel": 0.0,
+              "workplace": 0.004702350558820334
+            },
+            "ci95": [
+              -0.002176601062589251,
+              0.001337610316555398
+            ],
+            "min_omit_one_group": -0.0007990748059841108
+          },
+          "discount_with_ties_vs_discount": {
+            "point": -0.0010043277654548863,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": -0.002552636649657793,
+              "economics": -0.001425659836942687,
+              "genealogy": 0.0,
+              "history": -0.00026825926125715216,
+              "hsm": -0.003397207458069223,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": -0.005412497744986667,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.0027640421225328614,
+              0.00039010190698760125
+            ],
+            "min_omit_one_group": -0.00108802174590946
+          },
+          "discount_with_ties_vs_uniform_with_ties": {
+            "point": -0.0006222019857894037,
+            "per_domain_or_hop": {
+              "bitcoin": -0.003778517758784703,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0007477149198143532,
+              "history": 0.0015842226007327482,
+              "hsm": 0.0030982872867457737,
+              "iota": 0.0,
+              "law": -0.007329652231219469,
+              "monero": 0.0,
+              "politics": 0.0033251349751971366,
+              "quant": 0.0,
+              "travel": -0.010438166166568421,
+              "workplace": 0.004702350558820334
+            },
+            "ci95": [
+              -0.0032896987090997054,
+              0.0014885198865722407
+            ],
+            "min_omit_one_group": -0.0010659146978402151
+          },
+          "discount_with_ties_vs_current": {
+            "point": 0.012604276322238357,
+            "per_domain_or_hop": {
+              "bitcoin": -0.01487047417925499,
+              "cardano": -0.01645881161252347,
+              "economics": 0.001941601806770848,
+              "genealogy": 0.019856692488869246,
+              "history": -0.0006673441988583111,
+              "hsm": -0.030140500245343458,
+              "iota": 0.15130120674940675,
+              "law": -0.009130354396406082,
+              "monero": 0.003293684448814794,
+              "politics": -0.007336585888610679,
+              "quant": -0.024469051847571623,
+              "travel": -0.0087820354139724,
+              "workplace": 0.09931756447777804
+            },
+            "ci95": [
+              0.00032366063116755683,
+              0.02625968291889238
+            ],
+            "min_omit_one_group": 0.0010461987866409912
+          },
+          "discount_with_ties_vs_pointwise": {
+            "point": -0.0009030078385280377,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": -0.002552636649657793,
+              "economics": 0.0,
+              "genealogy": 0.0007477149198143532,
+              "history": -0.0033697094609346835,
+              "hsm": -0.0012885459473489197,
+              "iota": 0.0,
+              "law": 0.0015515801883244306,
+              "monero": 0.0,
+              "politics": 0.003610661215506543,
+              "quant": 0.0,
+              "travel": -0.010438166166568421,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.0032228810715723517,
+              0.0007886691676708712
+            ],
+            "min_omit_one_group": -0.0012791469263642528
+          },
+          "discount_with_ties_vs_fixed_blend": {
+            "point": 0.012658657143869191,
+            "per_domain_or_hop": {
+              "bitcoin": -0.015633991498849458,
+              "cardano": -0.01645881161252347,
+              "economics": -0.0006034530103087044,
+              "genealogy": 0.017658609811036806,
+              "history": -0.0015843696670400326,
+              "hsm": -0.024816542761128567,
+              "iota": 0.15130120674940675,
+              "law": -0.009323919142166053,
+              "monero": 0.0028392040533204987,
+              "politics": -0.0047463654906014716,
+              "quant": -0.019056554102584954,
+              "travel": -0.006504211617338773,
+              "workplace": 0.09149174115907688
+            },
+            "ci95": [
+              0.0012711792610362665,
+              0.02581334089425407
+            ],
+            "min_omit_one_group": 0.0011051113434077248
+          },
+          "discount_with_ties_head_fixed_vs_current": {
+            "point": -0.0022059407241245585,
+            "per_domain_or_hop": {
+              "bitcoin": -0.01487047417925499,
+              "cardano": -0.01645881161252347,
+              "economics": 0.001941601806770848,
+              "genealogy": -0.0032101979129146585,
+              "history": -0.001132613561528008,
+              "hsm": -0.013645565478020488,
+              "iota": 0.03961965942952794,
+              "law": -0.009130354396406082,
+              "monero": 0.003293684448814794,
+              "politics": -0.007336585888610679,
+              "quant": -0.024469051847571623,
+              "travel": -0.0087820354139724,
+              "workplace": 0.025503515192069552
+            },
+            "ci95": [
+              -0.010732525683519333,
+              0.00565840691130607
+            ],
+            "min_omit_one_group": -0.005691407403595601
+          },
+          "discount_with_ties_vs_discount_with_ties_head_fixed": {
+            "point": 0.014810217046362917,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.023066890401783904,
+              "history": 0.00046526936266969715,
+              "hsm": -0.016494934767322972,
+              "iota": 0.11168154731987881,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.07381404928570849
+            },
+            "ci95": [
+              0.0065641816829493955,
+              0.026863837857710696
+            ],
+            "min_omit_one_group": 0.006737606190236593
+          },
+          "uniform_vs_current": {
+            "point": 0.013929865620525757,
+            "per_domain_or_hop": {
+              "bitcoin": -0.011091956420470285,
+              "cardano": -0.013906174962865678,
+              "economics": 0.001941601806770848,
+              "genealogy": 0.021585206283400396,
+              "history": 0.0024811393454358685,
+              "hsm": -0.026743292787274237,
+              "iota": 0.15130120674940675,
+              "law": -0.0018007021651866128,
+              "monero": 0.003293684448814794,
+              "politics": -0.007336585888610679,
+              "quant": -0.024469051847571623,
+              "travel": -0.0087820354139724,
+              "workplace": 0.0946152139189577
+            },
+            "ci95": [
+              0.001458049304140367,
+              0.027724829552259134
+            ],
+            "min_omit_one_group": 0.0024822538597856748
+          },
+          "pointwise_vs_current": {
+            "point": 0.013507284160766396,
+            "per_domain_or_hop": {
+              "bitcoin": -0.01487047417925499,
+              "cardano": -0.013906174962865678,
+              "economics": 0.001941601806770848,
+              "genealogy": 0.019108977569054893,
+              "history": 0.002702365262076372,
+              "hsm": -0.028851954297994545,
+              "iota": 0.15130120674940675,
+              "law": -0.010681934584730513,
+              "monero": 0.003293684448814794,
+              "politics": -0.01094724710411722,
+              "quant": -0.024469051847571623,
+              "travel": 0.001656130752596021,
+              "workplace": 0.09931756447777804
+            },
+            "ci95": [
+              0.0009474233733062086,
+              0.027214143218537403
+            ],
+            "min_omit_one_group": 0.0020244572783796994
+          },
+          "uniform_head_fixed_vs_current": {
+            "point": -0.0017460042276689837,
+            "per_domain_or_hop": {
+              "bitcoin": -0.011091956420470285,
+              "cardano": -0.013906174962865678,
+              "economics": 0.001941601806770848,
+              "genealogy": -0.0014816841183835083,
+              "history": -0.0009901490573860558,
+              "hsm": -0.018495825403612748,
+              "iota": 0.03961965942952794,
+              "law": -0.0018007021651866128,
+              "monero": 0.003293684448814794,
+              "politics": -0.007336585888610679,
+              "quant": -0.024469051847571623,
+              "travel": -0.0087820354139724,
+              "workplace": 0.02080116463324922
+            },
+            "ci95": [
+              -0.010439213700498728,
+              0.006225696640772745
+            ],
+            "min_omit_one_group": -0.005193142865768727
+          },
+          "uniform_vs_uniform_head_fixed": {
+            "point": 0.015675869848194742,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.023066890401783904,
+              "history": 0.0034712884028219246,
+              "hsm": -0.008247467383661486,
+              "iota": 0.11168154731987881,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.07381404928570849
+            },
+            "ci95": [
+              0.007611052581314832,
+              0.02764448093304433
+            ],
+            "min_omit_one_group": 0.007675396725554402
+          }
+        },
+        "macro_relevant_movement": {
+          "current_promotion": 0.0,
+          "current_demotion": 0.0,
+          "raw_ce_promotion": 0.05214198921634295,
+          "raw_ce_demotion": 0.05575416015282153,
+          "fixed_blend_promotion": 0.003597766198901841,
+          "fixed_blend_demotion": 0.0036521470205326716,
+          "pointwise_promotion": 0.03346360058816108,
+          "pointwise_demotion": 0.019956316427394698,
+          "uniform_promotion": 0.03267284370581958,
+          "uniform_demotion": 0.018742978085293835,
+          "discount_promotion": 0.03161682443351781,
+          "discount_demotion": 0.01800822034582457,
+          "uniform_with_ties_promotion": 0.03311755390441547,
+          "uniform_with_ties_demotion": 0.019891075596387704,
+          "discount_with_ties_promotion": 0.031938502844277634,
+          "discount_with_ties_demotion": 0.019334226522039286,
+          "uniform_head_fixed_promotion": 0.014943291663763578,
+          "uniform_head_fixed_demotion": 0.016689295891432563,
+          "discount_head_fixed_promotion": 0.014336412919487427,
+          "discount_head_fixed_demotion": 0.016172446446131063,
+          "discount_with_ties_head_fixed_promotion": 0.01453913747375214,
+          "discount_with_ties_head_fixed_demotion": 0.016745078197876705,
+          "oracle_promotion": 0.1346094398692318,
+          "oracle_demotion": 0.0
+        }
+      },
+      "191": {
+        "queries": 191,
+        "groups": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "scores": {
+          "current": 0.2821189818374273,
+          "raw_ce": 0.2820545315260178,
+          "fixed_blend": 0.2816228993925165,
+          "pointwise": 0.2839536623485921,
+          "uniform": 0.28533586179180953,
+          "discount": 0.2840827477481364,
+          "uniform_with_ties": 0.28282978559837324,
+          "discount_with_ties": 0.28418229373281517,
+          "uniform_head_fixed": 0.2822488280483121,
+          "discount_head_fixed": 0.281677660985655,
+          "discount_with_ties_head_fixed": 0.28177720697033376,
+          "oracle": 0.42046696237605075
+        },
+        "support_recall2": {
+          "current": 0.23935866516146687,
+          "raw_ce": 0.24746476464148878,
+          "fixed_blend": 0.24813329570333878,
+          "pointwise": 0.2712015941434045,
+          "uniform": 0.27138760604816636,
+          "discount": 0.2632030822386426,
+          "uniform_with_ties": 0.27138760604816636,
+          "discount_with_ties": 0.2632030822386426,
+          "uniform_head_fixed": 0.2684114155719759,
+          "discount_head_fixed": 0.2632030822386426,
+          "discount_with_ties_head_fixed": 0.2632030822386426,
+          "oracle": 0.4853598795840175
+        },
+        "counts": {
+          "current": {
+            "reordered": 0,
+            "new_rank1": 0,
+            "beneficial": 0,
+            "harmful": 0,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 0,
+            "introduced_other_pairs": 0
+          },
+          "raw_ce": {
+            "reordered": 191,
+            "new_rank1": 145,
+            "beneficial": 52,
+            "harmful": 50,
+            "rank1_became_relevant": 25,
+            "rank1_lost_relevance": 21,
+            "corrected_head_pairs": 62,
+            "introduced_head_pairs": 77,
+            "corrected_other_pairs": 183,
+            "introduced_other_pairs": 219
+          },
+          "fixed_blend": {
+            "reordered": 190,
+            "new_rank1": 0,
+            "beneficial": 30,
+            "harmful": 32,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 78,
+            "introduced_other_pairs": 69
+          },
+          "pointwise": {
+            "reordered": 190,
+            "new_rank1": 23,
+            "beneficial": 41,
+            "harmful": 42,
+            "rank1_became_relevant": 3,
+            "rank1_lost_relevance": 1,
+            "corrected_head_pairs": 4,
+            "introduced_head_pairs": 1,
+            "corrected_other_pairs": 143,
+            "introduced_other_pairs": 149
+          },
+          "uniform": {
+            "reordered": 190,
+            "new_rank1": 17,
+            "beneficial": 41,
+            "harmful": 41,
+            "rank1_became_relevant": 3,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 5,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 139,
+            "introduced_other_pairs": 145
+          },
+          "discount": {
+            "reordered": 190,
+            "new_rank1": 15,
+            "beneficial": 40,
+            "harmful": 41,
+            "rank1_became_relevant": 3,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 3,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 139,
+            "introduced_other_pairs": 143
+          },
+          "uniform_with_ties": {
+            "reordered": 190,
+            "new_rank1": 20,
+            "beneficial": 41,
+            "harmful": 42,
+            "rank1_became_relevant": 3,
+            "rank1_lost_relevance": 2,
+            "corrected_head_pairs": 5,
+            "introduced_head_pairs": 2,
+            "corrected_other_pairs": 142,
+            "introduced_other_pairs": 150
+          },
+          "discount_with_ties": {
+            "reordered": 190,
+            "new_rank1": 15,
+            "beneficial": 40,
+            "harmful": 40,
+            "rank1_became_relevant": 3,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 3,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 143,
+            "introduced_other_pairs": 147
+          },
+          "uniform_head_fixed": {
+            "reordered": 190,
+            "new_rank1": 0,
+            "beneficial": 39,
+            "harmful": 41,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 139,
+            "introduced_other_pairs": 145
+          },
+          "discount_head_fixed": {
+            "reordered": 190,
+            "new_rank1": 0,
+            "beneficial": 39,
+            "harmful": 41,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 139,
+            "introduced_other_pairs": 143
+          },
+          "discount_with_ties_head_fixed": {
+            "reordered": 190,
+            "new_rank1": 0,
+            "beneficial": 39,
+            "harmful": 40,
+            "rank1_became_relevant": 0,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 0,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 143,
+            "introduced_other_pairs": 147
+          },
+          "oracle": {
+            "reordered": 95,
+            "new_rank1": 74,
+            "beneficial": 95,
+            "harmful": 0,
+            "rank1_became_relevant": 74,
+            "rank1_lost_relevance": 0,
+            "corrected_head_pairs": 116,
+            "introduced_head_pairs": 0,
+            "corrected_other_pairs": 357,
+            "introduced_other_pairs": 0
+          }
+        },
+        "effects": {
+          "discount_vs_uniform": {
+            "point": -0.0012531140436731095,
+            "per_domain_or_hop": {
+              "bitcoin": 0.00024241077562432877,
+              "economics": -0.003407490916311947,
+              "genealogy": -0.0018155686331383831,
+              "history": 0.0006723044863377737,
+              "hsm": -0.00047937791903834663,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": -0.005237190142858301
+            },
+            "ci95": [
+              -0.003051364583249196,
+              7.927459457343426e-05
+            ],
+            "min_omit_one_group": -0.0015281738336746643
+          },
+          "discount_with_ties_vs_discount": {
+            "point": 9.954598467879187e-05,
+            "per_domain_or_hop": {
+              "bitcoin": 0.00011161749788377585,
+              "economics": 0.0,
+              "genealogy": -0.00023251629867785024,
+              "history": 6.110776174339203e-05,
+              "hsm": 0.0010433255640603905,
+              "monero": 0.0,
+              "politics": -0.00018716664757937319,
+              "travel": 0.0
+            },
+            "ci95": [
+              -0.00010904414420221462,
+              0.000349897629606879
+            ],
+            "min_omit_one_group": -3.527966951857936e-05
+          },
+          "discount_with_ties_vs_uniform_with_ties": {
+            "point": 0.001352508134441951,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": -0.002137132682859777,
+              "genealogy": -0.0020480849318162335,
+              "history": 0.013157384667362644,
+              "hsm": 0.007085088165707276,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": -0.005237190142858301
+            },
+            "ci95": [
+              -0.0018173727676670845,
+              0.005441757191568282
+            ],
+            "min_omit_one_group": -0.0003339027988324336
+          },
+          "discount_with_ties_vs_current": {
+            "point": 0.0020633118953879218,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007665175755334126,
+              "economics": 0.0221754264996943,
+              "genealogy": -0.00025182784274788427,
+              "history": 0.0077701621775605485,
+              "hsm": 0.0025778454227671924,
+              "monero": -0.023125294537810984,
+              "politics": -0.008061163278036838,
+              "travel": 0.007756170966342916
+            },
+            "ci95": [
+              -0.004979710887062212,
+              0.009448413988785435
+            ],
+            "min_omit_one_group": -0.0008098473337987036
+          },
+          "discount_with_ties_vs_pointwise": {
+            "point": 0.00022863138422311424,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0003540282735081046,
+              "economics": -0.002137132682859777,
+              "genealogy": 0.0,
+              "history": -0.0006702228998213873,
+              "hsm": 0.008807007962244014,
+              "monero": 0.0,
+              "politics": 0.0024888070474810417,
+              "travel": -0.007013436626767082
+            },
+            "ci95": [
+              -0.0020462959527336472,
+              0.0025959480270612246
+            ],
+            "min_omit_one_group": -0.0009968509840655858
+          },
+          "discount_with_ties_vs_fixed_blend": {
+            "point": 0.0025593943402986872,
+            "per_domain_or_hop": {
+              "bitcoin": 0.009552972935753785,
+              "economics": 0.016350505552848265,
+              "genealogy": 0.0021153492660942906,
+              "history": 0.001776301733949752,
+              "hsm": -0.003323043570516439,
+              "monero": -0.006619296729485215,
+              "politics": -0.0077007786151761055,
+              "travel": 0.008323144148921165
+            },
+            "ci95": [
+              -0.0023615281155925523,
+              0.0080304983073489
+            ],
+            "min_omit_one_group": 0.0005892355956487476
+          },
+          "discount_with_ties_head_fixed_vs_current": {
+            "point": -0.0003417748670934877,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0007373031530584778,
+              "economics": 0.012570249082936191,
+              "genealogy": -0.00025182784274788427,
+              "history": 0.005062518096743028,
+              "hsm": 0.0025778454227671924,
+              "monero": -0.023125294537810984,
+              "politics": -0.008061163278036838,
+              "travel": 0.007756170966342916
+            },
+            "ci95": [
+              -0.006699771881709293,
+              0.005978131997726327
+            ],
+            "min_omit_one_group": -0.0021863497170977277
+          },
+          "discount_with_ties_vs_discount_with_ties_head_fixed": {
+            "point": 0.0024050867624814103,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0069278726022756485,
+              "economics": 0.009605177416758112,
+              "genealogy": 0.0,
+              "history": 0.002707644080817522,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.005672365191955394
+            ],
+            "min_omit_one_group": 0.0013765023832990244
+          },
+          "uniform_vs_current": {
+            "point": 0.00321687995438224,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007311147481826021,
+              "economics": 0.025582917416006254,
+              "genealogy": 0.0017962570890683492,
+              "history": 0.007036749929479383,
+              "hsm": 0.0020138977777451484,
+              "monero": -0.023125294537810984,
+              "politics": -0.007873996630457465,
+              "travel": 0.012993361109201216
+            },
+            "ci95": [
+              -0.004392466819974542,
+              0.011377017693134279
+            ],
+            "min_omit_one_group": 2.173174557881003e-05
+          },
+          "pointwise_vs_current": {
+            "point": 0.001834680511164808,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007311147481826021,
+              "economics": 0.024312559182554084,
+              "genealogy": -0.00025182784274788427,
+              "history": 0.008440385077381936,
+              "hsm": -0.0062291625394768225,
+              "monero": -0.023125294537810984,
+              "politics": -0.01054997032551788,
+              "travel": 0.014769607593109997
+            },
+            "ci95": [
+              -0.006059215563846778,
+              0.010068118127332184
+            ],
+            "min_omit_one_group": -0.001376445013319374
+          },
+          "uniform_head_fixed_vs_current": {
+            "point": 0.00012984621088480731,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0003832748795503732,
+              "economics": 0.012570249082936191,
+              "genealogy": -0.00025182784274788427,
+              "history": 0.004329105848661863,
+              "hsm": 0.0020138977777451484,
+              "monero": -0.023125294537810984,
+              "politics": -0.007873996630457465,
+              "travel": 0.012993361109201216
+            },
+            "ci95": [
+              -0.006540561546545524,
+              0.006899840694148697
+            ],
+            "min_omit_one_group": -0.0017077987745889654
+          },
+          "uniform_vs_uniform_head_fixed": {
+            "point": 0.0030870337434974323,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0069278726022756485,
+              "economics": 0.013012668333070057,
+              "genealogy": 0.0020480849318162335,
+              "history": 0.00270764408081752,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0002560106164770292,
+              0.007123740008424242
+            ],
+            "min_omit_one_group": 0.0016690859449870574
+          }
+        },
+        "macro_relevant_movement": {
+          "current_promotion": 0.0,
+          "current_demotion": 0.0,
+          "raw_ce_promotion": 0.04947378621547577,
+          "raw_ce_demotion": 0.04953823652688526,
+          "fixed_blend_promotion": 0.0053609812863432485,
+          "fixed_blend_demotion": 0.005857063731254013,
+          "pointwise_promotion": 0.017199680077787334,
+          "pointwise_demotion": 0.015364999566622524,
+          "uniform_promotion": 0.01711861795363607,
+          "uniform_demotion": 0.01390173799925383,
+          "discount_promotion": 0.015145976954212898,
+          "discount_demotion": 0.01318221104350377,
+          "uniform_with_ties_promotion": 0.01720197637628337,
+          "uniform_with_ties_demotion": 0.016491172615337404,
+          "discount_with_ties_promotion": 0.015676187920402387,
+          "discount_with_ties_demotion": 0.013612876025014469,
+          "uniform_head_fixed_promotion": 0.013693128700036444,
+          "uniform_head_fixed_demotion": 0.01356328248915164,
+          "discount_head_fixed_promotion": 0.012740890191731488,
+          "discount_head_fixed_demotion": 0.01318221104350377,
+          "discount_with_ties_head_fixed_promotion": 0.013271101157920979,
+          "discount_with_ties_head_fixed_demotion": 0.013612876025014469,
+          "oracle_promotion": 0.13834798053862346,
+          "oracle_demotion": 0.0
+        }
+      }
+    },
+    "passed_screen": false
+  },
+  "external_musique_transfer": {
+    "population": {
+      "dataset": "musique",
+      "queries": 96,
+      "documents": 21100,
+      "group_sizes": {
+        "2-hop": 32,
+        "3-hop": 32,
+        "4-hop": 32
+      },
+      "prior_queries_excluded": 336,
+      "source_sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+      "corpus_sha256": "5ce6e983f12bf0de5842b1066e4e112eb681a02782356363cb5fc0001e435a7a",
+      "input_sha256": "9fff043a2df3c272b0d19e6ae6da92c321f5e189f0b5696a0049c86f6e5d26f9",
+      "population_sha256": "4659444620fa76f81285b033df809ee199370679e6a952b9891a7c5e334c072e"
+    },
+    "frozen_base_run_sha256": "2b319198164401b6722ac16fb8858e88c6554972c1e2cfc6f871994ef77ec3fa",
+    "scorer_model": "mxbai-rerank-large-v1-98f6558",
+    "scorer_input_sha256": "5e2ebfaddf5dd197384df1743d09aa2c60d549493012b4fb994eba78745ab901",
+    "prepare_seconds": 1.1577217000012752,
+    "extra_reader_cost": {
+      "model_inputs": 960,
+      "forward_batches": 60,
+      "prompt_tokens": 137911,
+      "generated_tokens": 0,
+      "scoring_seconds": 20.864961600018432,
+      "total_seconds": 37.181613599997945,
+      "seconds_per_question": 0.217343350000192,
+      "questions_per_second": 4.601014937881083,
+      "tokens_per_second": 6609.69344893873,
+      "gpu_hours_per_1000": 0.06037315277783111,
+      "peak_allocated_mib": 1476.3359375,
+      "peak_reserved_mib": 1960.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch_size": 16
+    },
+    "base_profiles": {
+      "dense-profile": {
+        "stage": "dense",
+        "total_seconds": 234.8787517999881,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "by_stage": {
+          "docs": {
+            "model_inputs": 21100,
+            "forward_batches": 660,
+            "input_tokens": 2296005,
+            "padded_tokens": 6059700,
+            "peak_allocated_mib": 1023.89794921875,
+            "seconds": 216.13160390002304
+          },
+          "queries": {
+            "model_inputs": 96,
+            "forward_batches": 6,
+            "input_tokens": 3269,
+            "padded_tokens": 4368,
+            "peak_allocated_mib": 672.60400390625,
+            "seconds": 0.3559569999924861
+          }
+        }
+      },
+      "dense-meta": {
+        "tag": "mxbai",
+        "pooling": "mean",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "doc_prefix": "",
+        "max_length": 512,
+        "dtype": "fp16",
+        "split": "transfer",
+        "num_docs": 21100,
+        "num_queries": 96,
+        "device": "cuda",
+        "search_latency_ms": {
+          "mean": 2.4992968753091795
+        },
+        "embedding_dim": 1024,
+        "torch_version": "2.7.0+cu126",
+        "transformers_version": "5.22.2",
+        "python": "3.12.7",
+        "peak_gpu_mem_mb": 730.66552734375,
+        "model": "mxbai-embed-large-v1"
+      },
+      "tuned-profile": {
+        "stage": "ce",
+        "total_seconds": 135.73297989999992,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "by_stage": {
+          "rerank": {
+            "model_inputs": 10220,
+            "forward_batches": 384,
+            "input_tokens": 1626785,
+            "padded_tokens": 2776925,
+            "peak_allocated_mib": 1314.908203125
+          }
+        }
+      },
+      "tuned-meta": {
+        "domain": "musique",
+        "split": "transfer",
+        "candidate_run": "dense.trec",
+        "candidate_k": 100,
+        "model": "best",
+        "dtype": "float16",
+        "q_mode": "title",
+        "q_cap_words": 256,
+        "q_tokens": 256,
+        "window": 250,
+        "stride": 192,
+        "pool": "max",
+        "batch": 32,
+        "queries": 96,
+        "pairs_scored": 10220,
+        "windows": 10220,
+        "mean_windows_per_doc": 1.06,
+        "missing_docs": 0,
+        "seconds": 135.4,
+        "mean_ms_per_query": 1057.2
+      },
+      "tuned-fusion-meta": {
+        "wa": 1.0,
+        "wb": 1.0,
+        "norm": "z",
+        "queries": 96,
+        "common": 9600,
+        "a_only": 0,
+        "b_only": 0,
+        "all_tied": 0,
+        "note": "scores are fused values, not comparable across queries"
+      }
+    },
+    "rank_sha256": "e00b06e150b58c960bdca519f5bf924ce0cbe51ab77b5991110847c146d32795",
+    "native_model_sha256": "e580515bfefe30e297d356575061faab9b844a677e7163c9f313e177709e2d68",
+    "cached_apply_seconds": 0.05772310000611469,
+    "musique": {
+      "queries": 96,
+      "groups": {
+        "2-hop": 32,
+        "3-hop": 32,
+        "4-hop": 32
+      },
+      "scores": {
+        "current": 0.6142131350097906,
+        "raw_ce": 0.5633347218648348,
+        "fixed_blend": 0.6131282609143418,
+        "pointwise": 0.6068917687908666,
+        "uniform": 0.6107502195807554,
+        "discount": 0.6108591607514198,
+        "uniform_with_ties": 0.6062425456503814,
+        "discount_with_ties": 0.6101005878043634,
+        "uniform_head_fixed": 0.6140551620422997,
+        "discount_head_fixed": 0.6126632942415957,
+        "discount_with_ties_head_fixed": 0.6119047212945394,
+        "oracle": 0.6956341574924557
+      },
+      "support_recall2": {
+        "current": 0.42534722222222215,
+        "raw_ce": 0.3532986111111111,
+        "fixed_blend": 0.4157986111111111,
+        "pointwise": 0.42621527777777773,
+        "uniform": 0.43402777777777773,
+        "discount": 0.4270833333333333,
+        "uniform_with_ties": 0.4236111111111111,
+        "discount_with_ties": 0.4236111111111111,
+        "uniform_head_fixed": 0.43402777777777773,
+        "discount_head_fixed": 0.4270833333333333,
+        "discount_with_ties_head_fixed": 0.4236111111111111,
+        "oracle": 0.5737847222222222
+      },
+      "counts": {
+        "current": {
+          "reordered": 0,
+          "new_rank1": 0,
+          "beneficial": 0,
+          "harmful": 0,
+          "rank1_became_relevant": 0,
+          "rank1_lost_relevance": 0,
+          "corrected_head_pairs": 0,
+          "introduced_head_pairs": 0,
+          "corrected_other_pairs": 0,
+          "introduced_other_pairs": 0
+        },
+        "raw_ce": {
+          "reordered": 96,
+          "new_rank1": 49,
+          "beneficial": 19,
+          "harmful": 43,
+          "rank1_became_relevant": 10,
+          "rank1_lost_relevance": 22,
+          "corrected_head_pairs": 14,
+          "introduced_head_pairs": 95,
+          "corrected_other_pairs": 89,
+          "introduced_other_pairs": 140
+        },
+        "fixed_blend": {
+          "reordered": 92,
+          "new_rank1": 0,
+          "beneficial": 15,
+          "harmful": 19,
+          "rank1_became_relevant": 0,
+          "rank1_lost_relevance": 0,
+          "corrected_head_pairs": 0,
+          "introduced_head_pairs": 0,
+          "corrected_other_pairs": 39,
+          "introduced_other_pairs": 37
+        },
+        "pointwise": {
+          "reordered": 96,
+          "new_rank1": 14,
+          "beneficial": 20,
+          "harmful": 27,
+          "rank1_became_relevant": 2,
+          "rank1_lost_relevance": 5,
+          "corrected_head_pairs": 2,
+          "introduced_head_pairs": 5,
+          "corrected_other_pairs": 70,
+          "introduced_other_pairs": 87
+        },
+        "uniform": {
+          "reordered": 96,
+          "new_rank1": 11,
+          "beneficial": 21,
+          "harmful": 23,
+          "rank1_became_relevant": 2,
+          "rank1_lost_relevance": 4,
+          "corrected_head_pairs": 2,
+          "introduced_head_pairs": 4,
+          "corrected_other_pairs": 68,
+          "introduced_other_pairs": 84
+        },
+        "discount": {
+          "reordered": 96,
+          "new_rank1": 8,
+          "beneficial": 22,
+          "harmful": 24,
+          "rank1_became_relevant": 2,
+          "rank1_lost_relevance": 3,
+          "corrected_head_pairs": 2,
+          "introduced_head_pairs": 3,
+          "corrected_other_pairs": 67,
+          "introduced_other_pairs": 86
+        },
+        "uniform_with_ties": {
+          "reordered": 96,
+          "new_rank1": 13,
+          "beneficial": 21,
+          "harmful": 27,
+          "rank1_became_relevant": 2,
+          "rank1_lost_relevance": 5,
+          "corrected_head_pairs": 2,
+          "introduced_head_pairs": 5,
+          "corrected_other_pairs": 70,
+          "introduced_other_pairs": 92
+        },
+        "discount_with_ties": {
+          "reordered": 96,
+          "new_rank1": 10,
+          "beneficial": 23,
+          "harmful": 25,
+          "rank1_became_relevant": 2,
+          "rank1_lost_relevance": 3,
+          "corrected_head_pairs": 2,
+          "introduced_head_pairs": 3,
+          "corrected_other_pairs": 70,
+          "introduced_other_pairs": 92
+        },
+        "uniform_head_fixed": {
+          "reordered": 96,
+          "new_rank1": 0,
+          "beneficial": 22,
+          "harmful": 19,
+          "rank1_became_relevant": 0,
+          "rank1_lost_relevance": 0,
+          "corrected_head_pairs": 0,
+          "introduced_head_pairs": 0,
+          "corrected_other_pairs": 68,
+          "introduced_other_pairs": 84
+        },
+        "discount_head_fixed": {
+          "reordered": 96,
+          "new_rank1": 0,
+          "beneficial": 22,
+          "harmful": 21,
+          "rank1_became_relevant": 0,
+          "rank1_lost_relevance": 0,
+          "corrected_head_pairs": 0,
+          "introduced_head_pairs": 0,
+          "corrected_other_pairs": 67,
+          "introduced_other_pairs": 86
+        },
+        "discount_with_ties_head_fixed": {
+          "reordered": 96,
+          "new_rank1": 0,
+          "beneficial": 22,
+          "harmful": 22,
+          "rank1_became_relevant": 0,
+          "rank1_lost_relevance": 0,
+          "corrected_head_pairs": 0,
+          "introduced_head_pairs": 0,
+          "corrected_other_pairs": 70,
+          "introduced_other_pairs": 92
+        },
+        "oracle": {
+          "reordered": 50,
+          "new_rank1": 17,
+          "beneficial": 50,
+          "harmful": 0,
+          "rank1_became_relevant": 17,
+          "rank1_lost_relevance": 0,
+          "corrected_head_pairs": 25,
+          "introduced_head_pairs": 0,
+          "corrected_other_pairs": 146,
+          "introduced_other_pairs": 0
+        }
+      },
+      "effects": {
+        "discount_vs_uniform": {
+          "point": 0.00010894117066438437,
+          "per_domain_or_hop": {
+            "2-hop": 0.0,
+            "3-hop": -0.0041756034021122115,
+            "4-hop": 0.004502426914105365
+          },
+          "ci95": [
+            -0.002783735601408141,
+            0.0038624003729127916
+          ],
+          "min_omit_one_group": -0.0020878017010561058
+        },
+        "discount_with_ties_vs_discount": {
+          "point": -0.0007585729470563079,
+          "per_domain_or_hop": {
+            "2-hop": 0.0,
+            "3-hop": -0.0022338313615939947,
+            "4-hop": -4.188747957492925e-05
+          },
+          "ci95": [
+            -0.002504964244261019,
+            0.0006492255222021243
+          ],
+          "min_omit_one_group": -0.001137859420584462
+        },
+        "discount_with_ties_vs_uniform_with_ties": {
+          "point": 0.003858042153982171,
+          "per_domain_or_hop": {
+            "2-hop": 0.007071699547841148,
+            "3-hop": 0.0,
+            "4-hop": 0.004502426914105365
+          },
+          "ci95": [
+            0.0,
+            0.010073317490578057
+          ],
+          "min_omit_one_group": 0.0022512134570526823
+        },
+        "discount_with_ties_vs_current": {
+          "point": -0.004112547205427085,
+          "per_domain_or_hop": {
+            "2-hop": 0.0030495353531842795,
+            "3-hop": -0.02001599941407715,
+            "4-hop": 0.004628822444611617
+          },
+          "ci95": [
+            -0.016173012443763353,
+            0.008010680214050641
+          ],
+          "min_omit_one_group": -0.008483232030446436
+        },
+        "discount_with_ties_vs_pointwise": {
+          "point": 0.0032088190134968372,
+          "per_domain_or_hop": {
+            "2-hop": 0.008961465486681603,
+            "3-hop": -0.00539280924774275,
+            "4-hop": 0.006057800801551659
+          },
+          "ci95": [
+            -0.0021263685136357884,
+            0.01025579328351286
+          ],
+          "min_omit_one_group": 0.0003324957769044543
+        },
+        "discount_with_ties_vs_fixed_blend": {
+          "point": -0.003027673109978327,
+          "per_domain_or_hop": {
+            "2-hop": 0.0034320556973843255,
+            "3-hop": -0.017962315622840723,
+            "4-hop": 0.005447240595521416
+          },
+          "ci95": [
+            -0.012931553653513015,
+            0.0069539173203261645
+          ],
+          "min_omit_one_group": -0.007265129962728199
+        },
+        "discount_with_ties_head_fixed_vs_current": {
+          "point": -0.002308413715251134,
+          "per_domain_or_hop": {
+            "2-hop": 0.0030495353531842795,
+            "3-hop": -0.0146035989435493,
+            "4-hop": 0.004628822444611619
+          },
+          "ci95": [
+            -0.012182951777593966,
+            0.007465907423036934
+          ],
+          "min_omit_one_group": -0.00577703179518251
+        },
+        "discount_with_ties_vs_discount_with_ties_head_fixed": {
+          "point": -0.0018041334901759507,
+          "per_domain_or_hop": {
+            "2-hop": 0.0,
+            "3-hop": -0.0054124004705278506,
+            "4-hop": -1.734723475976807e-18
+          },
+          "ci95": [
+            -0.009323991969687246,
+            0.0054124004705278506
+          ],
+          "min_omit_one_group": -0.002706200235263926
+        },
+        "uniform_vs_current": {
+          "point": -0.0034629154290351607,
+          "per_domain_or_hop": {
+            "2-hop": 0.0030495353531842795,
+            "3-hop": -0.013606564650370943,
+            "4-hop": 0.00016828301008118152
+          },
+          "ci95": [
+            -0.015893194058949334,
+            0.008809303111923052
+          ],
+          "min_omit_one_group": -0.006719140820144881
+        },
+        "pointwise_vs_current": {
+          "point": -0.0073213662189239226,
+          "per_domain_or_hop": {
+            "2-hop": -0.005911930133497324,
+            "3-hop": -0.0146231901663344,
+            "4-hop": -0.0014289783569400418
+          },
+          "ci95": [
+            -0.019807235737831875,
+            0.00525936403617941
+          ],
+          "min_omit_one_group": -0.010267560149915863
+        },
+        "uniform_head_fixed_vs_current": {
+          "point": -0.0001579729674907549,
+          "per_domain_or_hop": {
+            "2-hop": 0.0030495353531842795,
+            "3-hop": -0.008194164179843092,
+            "4-hop": 0.004670709924186548
+          },
+          "ci95": [
+            -0.009844617960990789,
+            0.009092858550931235
+          ],
+          "min_omit_one_group": -0.0025723144133294063
+        },
+        "uniform_vs_uniform_head_fixed": {
+          "point": -0.0033049424615444055,
+          "per_domain_or_hop": {
+            "2-hop": 0.0,
+            "3-hop": -0.0054124004705278506,
+            "4-hop": -0.004502426914105366
+          },
+          "ci95": [
+            -0.011423219468971853,
+            0.00480575143291286
+          ],
+          "min_omit_one_group": -0.0049574136923166085
+        }
+      },
+      "macro_relevant_movement": {
+        "current_promotion": 0.0,
+        "current_demotion": 0.0,
+        "raw_ce_promotion": 0.06138062209887992,
+        "raw_ce_demotion": 0.1122590352438357,
+        "fixed_blend_promotion": 0.008162225230299698,
+        "fixed_blend_demotion": 0.009247099325748452,
+        "pointwise_promotion": 0.03128535737041141,
+        "pointwise_demotion": 0.03860672358933533,
+        "uniform_promotion": 0.02851936673307411,
+        "uniform_demotion": 0.03198228216210927,
+        "discount_promotion": 0.026906743043386725,
+        "discount_demotion": 0.03026071730175751,
+        "uniform_with_ties_promotion": 0.028578065583219295,
+        "uniform_with_ties_demotion": 0.03654865494262855,
+        "discount_with_ties_promotion": 0.028578065583219295,
+        "discount_with_ties_demotion": 0.032690612788646385,
+        "uniform_head_fixed_promotion": 0.0183012148296334,
+        "uniform_head_fixed_demotion": 0.018459187797124153,
+        "discount_head_fixed_promotion": 0.018189400111314476,
+        "discount_head_fixed_demotion": 0.0197392408795093,
+        "discount_with_ties_head_fixed_promotion": 0.018359913679778586,
+        "discount_with_ties_head_fixed_demotion": 0.02066832739502972,
+        "oracle_promotion": 0.08142102248266524,
+        "oracle_demotion": 0.0
+      }
+    }
+  }
+}
