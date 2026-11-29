@@ -307,6 +307,8 @@ judgments were outside the experiment.
 
 **Exchange outcomes and temporal evidence selection (2026-11-29).** Predicting whether a head swap helps, harms or leaves nDCG unchanged gains +0.01709 and +0.02075 on the two RETECO training-side panels. The effect weakens without the single IOTA query in the first panel. The learned swap model loses on the separately reported frozen-stack external transfer. A new 47-page TimeQA diagnostic improves three-way evidence accuracy from 80.14% to 99.29% by locating the interval attached to the requested event before checking the year. [Fixed comparisons, costs, and reproducible results](docs/PAIR_OUTCOMES_AND_INTERVAL_EVIDENCE_20261129.md)
 
+**Natural evidence and full-dev exchange check (2026-11-29).** The fixed exchange gains +0.01456 on 165 History training topics but reaches 0.39927 versus the maintained 0.40674 in a registered 519-topic official dev audit. The present competition system is the maintained one. On 139 new TimeQA pages with original excerpts, locating the relation interval gains 8.63 accuracy points over the same-menu direct verdict, with the calendar-only baseline ahead on the full panel. The interval branch is eligible on 16 of 883 RETECO training topics, with a +0.00030 head-swap oracle gain. [Controlled results, cost and reproduction](docs/NATURAL_EVIDENCE_AND_EXCHANGE_20261129.md)
+
 **Full official-dev Qwen3-8B evaluation (2026-11-25).** With the frozen
 70:30 blend and 100 dense candidates for each of the 519 official dev queries,
 Qwen3-8B scores **0.37959**, compared with **0.37350** for the six-pair
