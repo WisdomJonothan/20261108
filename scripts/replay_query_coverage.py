@@ -63,6 +63,35 @@ def merge(args):
     print('Merged',len(fits),'trajectories and',len(replays),'legacy replay audits',flush=True)
 
 
+def merge_confirmation(args):
+    args.output.mkdir(parents=True,exist_ok=False)
+    original=read(args.experiment/'merged-vectors/summary.json');first=None;frozen=None;profiles={};hashes={}
+    for seed in SEEDS:
+        folder=args.confirmation/f'encoded-seed{seed}';meta=read(folder/'summary.json')
+        q0=np.load(folder/'vectors-frozen.npy')
+        if first is None:
+            first=meta;frozen=q0;os.link(folder/'vectors-frozen.npy',args.output/'vectors-frozen.npy')
+            profiles['frozen']=meta['query_profiles']['frozen']
+        elif meta['queries']!=first['queries'] or meta['query_sha256']!=first['query_sha256'] or not np.array_equal(q0,frozen):
+            raise ValueError('Confirmation queries or frozen vectors differ between seeds')
+        training=read(args.experiment/f'seed{seed}/summary.json')
+        for case in CASES:
+            data,epoch=case.split('_e');fit=next(f for f in training['fits'] if f['data_case']==data and f['fold']=='transfer')
+            expected=fit['snapshots'][epoch]['adapter_sha256']
+            if meta['checkpoint_sha256'][case]!=expected:raise ValueError('Confirmation used an unregistered checkpoint')
+            name=f'{case}_s{seed}';os.link(folder/f'vectors-{case}.npy',args.output/f'vectors-{name}.npy')
+            profiles[name]=[meta['query_profiles'][case]|{'fold':'transfer','virtual_epochs':int(epoch),'adapter_sha256':expected}]
+            hashes[name]=expected
+    output={'queries':first['queries'],'query_sha256':first['query_sha256'],'fit_sha256':original['fit_sha256'],
+            'reference_fit_sha256':original['reference_fit_sha256'],'arms':['frozen',*[f'{c}_s{s}' for c in CASES for s in SEEDS]],
+            'query_profiles':profiles,'fits':[],'new_training_trajectories':0,'checkpoint_sha256':hashes,
+            'gpu':first['gpu'],'query_dtype':first['query_dtype'],'document_space':'original fixed mxbai embeddings',
+            'seeds':SEEDS,'cases':CASES,'role':'reserved fresh confirmation; checkpoints frozen before query selection',
+            'extra_contrasts':[(f'{a}_s{s}',f'{b}_s{s}') for a,b in PAIRS for s in SEEDS]}
+    (args.output/'summary.json').write_text(json.dumps(output,indent=2)+'\n',encoding='utf-8')
+    print('Merged fresh confirmation vectors',len(first['queries']),flush=True)
+
+
 def panel(rows,gold,steps):
     scores={m:defaultdict(lambda:defaultdict(list)) for m in METRICS}
     effects={m:defaultdict(lambda:defaultdict(lambda:defaultdict(list))) for m in METRICS}
@@ -100,25 +129,28 @@ def panel(rows,gold,steps):
 def grade(args):
     bank=read(args.ranks)
     if digest(bank['rows'])!=bank['rank_sha256']:raise ValueError('Coverage prediction matrix changed')
-    native=[r for r in bank['rows'] if r['dataset']=='reteco'];gold=label_bank(native,args.data,None,'reteco')
-    step_bank={d:read_steps(args.data/d/'qrels_steps_train.txt') for d in {r['domain'] for r in native}}
-    steps={(r['domain'],r['qid']):step_bank[r['domain']].get(r['qid'],{}) for r in native}
-    panels={str(n):panel([r for r in native if r['size']==n],gold,steps) for n in (450,242,191)}
+    native=[r for r in bank['rows'] if r['dataset']=='reteco'];panels={}
+    if native:
+        gold=label_bank(native,args.data,None,'reteco')
+        step_bank={d:read_steps(args.data/d/'qrels_steps_train.txt') for d in {r['domain'] for r in native}}
+        steps={(r['domain'],r['qid']):step_bank[r['domain']].get(r['qid'],{}) for r in native}
+        panels={str(n):panel([r for r in native if r['size']==n],gold,steps) for n in (450,242,191)}
     for dataset in ('musique','multihop_news'):
         rows=[r for r in bank['rows'] if r['dataset']==dataset]
         panels[dataset]=panel(rows,label_bank(rows,None,args.external,dataset),None)
     def change(name,metric):return panels[name]['effects'][metric]['large_e8_vs_small_e8']['point']
-    checks={'242_ndcg_at_least_0.002':change('242','ndcg10')>=.002,
+    checks=({'242_ndcg_at_least_0.002':change('242','ndcg10')>=.002,
             '242_recall100_nonnegative':change('242','recall100')>=0,
             '191_ndcg_no_worse_than_minus_0.002':change('191','ndcg10')>=-.002,
             '191_recall100_no_worse_than_minus_0.005':change('191','recall100')>=-.005,
             'musique_ndcg_no_worse_than_minus_0.005':change('musique','ndcg10')>=-.005,
             'musique_recall100_no_worse_than_minus_0.010':change('musique','recall100')>=-.01,
-            'news_ndcg_no_worse_than_minus_0.010':change('multihop_news','ndcg10')>=-.01}
+            'news_ndcg_no_worse_than_minus_0.010':change('multihop_news','ndcg10')>=-.01} if args.role=='development' else {})
     output={k:v for k,v in bank.items() if k!='rows'}|{'panels':panels,
-            'assessment_role':'previously assessed native and external development panels',
-            'confirmation_gate':{'passed':all(checks.values()),'checks':checks,
-                                 'primary':'large_e8 versus small_e8; no best budget or seed selection'},
+            'assessment_role':('previously assessed native and external development panels' if args.role=='development' else
+                               'reserved fresh external confirmation; all cases fixed before grading'),
+            'confirmation_gate':({'passed':all(checks.values()),'checks':checks,
+                                 'primary':'large_e8 versus small_e8; no best budget or seed selection'} if args.role=='development' else None),
             'uncertainty':'Pointwise joint global-seed/source-cluster bootstrap within fixed domains/hops; 10000 draws.'}
     write(args.output,output)
     print(json.dumps({'scores':{p:{m:{c:round(v['mean'],6) for c,v in d['scores'][m].items()}
@@ -195,13 +227,14 @@ def fusion_grade(args):
 def main():
     cli=argparse.ArgumentParser(description=__doc__);subs=cli.add_subparsers(dest='command',required=True)
     m=subs.add_parser('merge');m.add_argument('--experiment',type=Path,required=True)
-    g=subs.add_parser('grade');g.add_argument('--ranks',type=Path,required=True);g.add_argument('--data',type=Path,required=True);g.add_argument('--external',type=Path,required=True)
+    k=subs.add_parser('merge-confirmation');k.add_argument('--experiment',type=Path,required=True);k.add_argument('--confirmation',type=Path,required=True)
+    g=subs.add_parser('grade');g.add_argument('--ranks',type=Path,required=True);g.add_argument('--data',type=Path,required=True);g.add_argument('--external',type=Path,required=True);g.add_argument('--role',choices=('development','confirmation'),default='development')
     f=subs.add_parser('fusion-rank');f.add_argument('--inputs',type=Path,required=True);f.add_argument('--ce-cache',type=Path,required=True)
     h=subs.add_parser('fusion-grade');h.add_argument('--ranks',type=Path,required=True);h.add_argument('--external',type=Path,required=True)
-    for p in (m,g,f,h):p.add_argument('--output',type=Path,required=True)
+    for p in (m,k,g,f,h):p.add_argument('--output',type=Path,required=True)
     args=cli.parse_args()
     if args.output.exists():cli.error('Use a fresh output')
-    {'merge':merge,'grade':grade,'fusion-rank':fusion_rank,'fusion-grade':fusion_grade}[args.command](args)
+    {'merge':merge,'merge-confirmation':merge_confirmation,'grade':grade,'fusion-rank':fusion_rank,'fusion-grade':fusion_grade}[args.command](args)
 
 
 if __name__=='__main__':main()

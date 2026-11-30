@@ -4,7 +4,8 @@
 Supports the pooling / prefix conventions of the models we compare:
   * bge-*        : CLS pooling, query instruction (model card)
   * gte-*        : CLS pooling, no instruction
-  * mxbai-*      : mean pooling, query instruction (model card)
+  * mxbai-*      : frozen project mean-pooling recipe and query instruction;
+                   canonical CLS pooling has a separate archived ablation.
   * e5-*         : masked mean pooling, "query: " / "passage: " prefixes
 
 No RETECO labels are read here. Embeddings are cached per (tag, corpus size).

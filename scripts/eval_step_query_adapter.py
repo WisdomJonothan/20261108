@@ -109,7 +109,7 @@ def rank(args):
                         'search_profiles': profiles, 'query_sha256': metadata['query_sha256'],
                         'extra_contrasts': metadata.get('extra_contrasts', []),
                         'arms': arms, 'vector_file_sha256': {a: file_digest(args.vectors/f'vectors-{a}.npy') for a in arms},
-                        'archived_frozen_mean_top10_overlap': float(np.mean(old_agreement))}
+                        'archived_frozen_mean_top10_overlap': float(np.mean(old_agreement)) if old_agreement else None}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(args.output, 'wt', encoding='utf-8', compresslevel=args.compression_level) as stream:
         json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
