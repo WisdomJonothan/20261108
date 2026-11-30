@@ -18,7 +18,8 @@ PREFIX = 'Represent this sentence for searching relevant passages: '
 DOMAINS = ('bitcoin', 'cardano', 'economics', 'genealogy', 'history', 'hsm',
            'iota', 'law', 'monero', 'politics', 'quant', 'travel', 'workplace')
 HELD = (DOMAINS[::2], DOMAINS[1::2])
-OBJECTIVES = ('mean', 'pooled', 'steps')
+BASE_OBJECTIVES = ('mean', 'pooled', 'steps')
+OBJECTIVES = (*BASE_OBJECTIVES, 'kl_guard', 'positive_guard', 'step_guard')
 
 
 def digest_file(path):
@@ -94,10 +95,11 @@ def query_vectors(model, tokenizer, encoded, rows):
         'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20}
 
 
-def per_query_loss(logits, positive, steps, objective):
+def per_query_loss(logits, positive, steps, objective, frozen_logits=None):
     import torch
 
     logp = logits.float().log_softmax(dim=-1)
+    reference = frozen_logits.float().log_softmax(dim=-1) if frozen_logits is not None else None
     output = []
     for i in range(len(logp)):
         mean = -logp[i, positive[i]].mean()
@@ -105,6 +107,19 @@ def per_query_loss(logits, positive, steps, objective):
             output.append(mean)
             continue
         usable = steps[i][steps[i].any(dim=-1)]
+        if objective.endswith('_guard'):
+            if reference is None:
+                raise ValueError('The frozen query distribution is required for protection')
+            pooled = -torch.logsumexp(logp[i, positive[i]], dim=0)
+            if objective == 'kl_guard':
+                penalty = (reference[i].exp()*(reference[i]-logp[i])).sum()
+            else:
+                groups = usable if objective == 'step_guard' and len(usable) else positive[i][None]
+                penalty = torch.stack([
+                    torch.relu(torch.logsumexp(reference[i, mask], dim=0)
+                               -torch.logsumexp(logp[i, mask], dim=0)) for mask in groups]).mean()
+            output.append((mean+pooled)/2+penalty)
+            continue
         if objective == 'pooled' or not len(usable):
             group = -torch.logsumexp(logp[i, positive[i]], dim=0)
         else:
@@ -164,7 +179,9 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
                 positive = torch.from_numpy(np.asarray(arrays['positives'][batch])).to('cuda')
                 step = torch.from_numpy(np.asarray(arrays['steps'][batch])).to('cuda')
                 sample = torch.tensor([weights[i] for i in batch], device='cuda')
-                loss = (per_query_loss(logits, positive, step, objective)*sample).sum()/len(group)
+                reference = (torch.from_numpy(arrays['baseline_logits'][batch]).to('cuda')
+                             if objective.endswith('_guard') else None)
+                loss = (per_query_loss(logits, positive, step, objective, reference)*sample).sum()/len(group)
                 loss.backward()
                 losses.append(float(loss.detach()))
                 batches += 1
@@ -204,7 +221,7 @@ def main():
         parser.add_argument('--'+name, required=True, type=Path)
     parser.add_argument('--gpu-fraction', type=float, default=.2)
     parser.add_argument('--epochs', type=int, default=2)
-    parser.add_argument('--objectives', choices=OBJECTIVES, nargs='+', default=OBJECTIVES)
+    parser.add_argument('--objectives', choices=OBJECTIVES, nargs='+', default=BASE_OBJECTIVES)
     parser.add_argument('--snapshots', type=int, nargs='*', default=())
     args = parser.parse_args()
     if args.epochs < 1 or any(e < 1 or e > args.epochs for e in args.snapshots):
@@ -230,6 +247,9 @@ def main():
     evaluation = [tokenizer(PREFIX+r['query'], truncation=True, max_length=512) for r in metadata['queries']]
     baseline, profile = query_vectors(model, tokenizer, evaluation, list(range(len(evaluation))))
     np.save(args.output/'vectors-frozen.npy', baseline)
+    native = {(r['domain'], r['qid']): i for i, r in enumerate(metadata['queries']) if r['dataset'] == 'reteco'}
+    fit_baseline = np.stack([baseline[native[r['domain'], r['qid']]] for r in metadata['fit_rows']])
+    arrays['baseline_logits'] = 20*np.einsum('qnd,qd->qn', arrays['vectors'], fit_baseline)
     results = {'frozen': profile}
     fits = []
     epochs = sorted({*args.snapshots, args.epochs})

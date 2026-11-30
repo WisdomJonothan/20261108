@@ -115,6 +115,13 @@ def grade_panel(rows, labels, steps, arms=ARMS):
         contrasts += [(a, a.replace('steps_', 'pooled_')) for a in arms if a.startswith('steps_')]
         contrasts += [(a, a.replace('_e16', '_e8')) for a in arms if a.endswith('_e16')]
         contrasts += [(a, a.replace('_e8', '_e2')) for a in arms if a.endswith('_e8')]
+    for arm in arms:
+        if arm.startswith('step_guard'):
+            contrasts += [(arm, arm.replace('step_guard', reference))
+                          for reference in ('kl_guard', 'positive_guard', 'pooled')]
+        elif arm.startswith(('kl_guard', 'positive_guard')):
+            contrasts += [(arm, arm.replace(arm.rsplit('_e', 1)[0], 'pooled'))]
+    contrasts = [(a, b) for a, b in contrasts if a in arms and b in arms]
     for row in rows:
         domain, qid = key(row)
         gold = labels[domain, qid]
