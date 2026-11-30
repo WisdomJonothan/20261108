@@ -1,0 +1,13 @@
+{
+  "fit_sha256": "1f7fc5fd2933a7b30dc687b4da44ee94806941c8406ab9b4f60dbcd2b3113d2f",
+  "reference_fit_sha256": "b690db70f7c131007dbbd4d5f63480f1b087b220cb8c4a80d4046c133eac371c",
+  "reference_fit_count": 450,
+  "query_sha256": "b3109112cbf9bb2e3e95d96ec51b4f0e2c47caeb0a5ee80012bd1599addf52e4",
+  "vectors_sha256": "fcc14bebd6d11da7730b128cc9174b15ecde087a121fc72dd0aa65004282d97d",
+  "fit_queries": 1210,
+  "native_queries": 883,
+  "external_queries": 128,
+  "coverage_inventory_sha256": "ee4a4940038e5eccdadf14031c9841cc9579fd39408156640f0c2a3a059677a4",
+  "original_prefix_bitwise_equal": true,
+  "fitting_only_queries": 327
+}
