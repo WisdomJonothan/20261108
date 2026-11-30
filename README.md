@@ -6,6 +6,9 @@ given a natural-language query and a domain corpus, return a ranked list of
 documents that are relevant **and** consistent with the temporal conditions
 implied by the query.
 
+[2026-11-30 中文研究汇报：36 组训练、证据保护与方向机制](docs/RESEARCH_STATUS_20261130.md)
+[稿件快照与新研究结果的版本说明](docs/PAPER_VERSION_NOTE_20261130.md)
+
 **Latest verified results (2026-11-26).** On all 519 official dev queries
 across 13 domains, the training-selected policy reaches **0.40674**, up
 **+0.01085** from the **0.39589** reference (paired 95% interval
@@ -48,6 +51,15 @@ the simpler positive-set guard has higher native Recall@100 on both panels.
 Every arm keeps one deployed query-model input and fixed document vectors.
 [Complete five-way results and cost](docs/EVIDENCE_PRESERVING_QUERY_RESULTS_20261130.md) ·
 [Direction versus update-size audit](docs/QUERY_DIRECTION_AUDIT_PROTOCOL_20261130.md)
+
+**Direction/radius intervention (2026-11-30).** At exactly the same per-query
+update radius, aggregate-positive protection improves nDCG over the ordinary
+pooled direction by +0.00772 on MuSiQue and +0.00469 on temporal news; both
+paired intervals are above zero. Native recall differences are smaller and
+their intervals span zero. This exploratory mechanism audit uses already
+assessed cohorts and preserves all four protection targets. The original six
+arms reproduce every prior score exactly.
+[Full direction/radius comparisons and diagnostic cost](docs/QUERY_DIRECTION_AUDIT_RESULTS_20261130.md)
 
 **Matched text correction (2026-11-30).** With identical paired text inputs,
 training the helpful, harmful and neutral outcomes raises the 242-query

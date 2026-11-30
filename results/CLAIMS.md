@@ -18,6 +18,11 @@ The subsequent five-way protection study registers positive-floor Recall@100
 `analysis/query_evidence_preservation_20261130.json` retains the full controls,
 intervals, other metrics and the new block's separate frozen baseline.
 
+The subsequent exploratory direction/radius audit registers +0.007720 and
++0.004689 nDCG contrasts for the positive-floor direction on MuSiQue and
+temporal news. Source: `analysis/query_direction_radius_20261130.json`, with
+all four targets, the original six arms and the explicit post-assessment role.
+
 | claim | paper | artefact | source |
 |---|---|---|---|
 | frozen dev nDCG@10 | 0.3581 | 0.3581 | `aggregate_sub_sft_e2bc_dev.json` |

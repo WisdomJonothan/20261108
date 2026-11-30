@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Positive-floor direction effect on MuSiQue at matched radius", 0.007720,
+     lambda: jload("analysis/query_direction_radius_20261130.json")["panels"]["musique"]["effects"]["ndcg10"]["positive_guard_e8_vs_positive_guard_radius_e8"]["point"],
+     "analysis/query_direction_radius_20261130.json", False),
+    ("Positive-floor direction effect on temporal news at matched radius", 0.004689,
+     lambda: jload("analysis/query_direction_radius_20261130.json")["panels"]["multihop_news"]["effects"]["ndcg10"]["positive_guard_e8_vs_positive_guard_radius_e8"]["point"],
+     "analysis/query_direction_radius_20261130.json", False),
     ("Positive-floor query adaptation Recall100 on 242", 0.629443,
      lambda: jload("analysis/query_evidence_preservation_20261130.json")["panels"]["242"]["scores"]["recall100"]["positive_guard_e8"],
      "analysis/query_evidence_preservation_20261130.json", False),
