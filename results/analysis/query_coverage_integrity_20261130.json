@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "query_manifest_unchanged": true,
+  "original450_vectors_labels_steps_equal": true,
+  "all1210_pools_match_fixed_document_vectors_and_official_labels": true,
+  "domains": {
+    "bitcoin": {
+      "queries": 70,
+      "document_vector_entries_checked": 8960,
+      "passed": true
+    },
+    "cardano": {
+      "queries": 36,
+      "document_vector_entries_checked": 4608,
+      "passed": true
+    },
+    "economics": {
+      "queries": 58,
+      "document_vector_entries_checked": 7424,
+      "passed": true
+    },
+    "genealogy": {
+      "queries": 80,
+      "document_vector_entries_checked": 10240,
+      "passed": true
+    },
+    "history": {
+      "queries": 560,
+      "document_vector_entries_checked": 71680,
+      "passed": true
+    },
+    "hsm": {
+      "queries": 105,
+      "document_vector_entries_checked": 13440,
+      "passed": true
+    },
+    "iota": {
+      "queries": 7,
+      "document_vector_entries_checked": 896,
+      "passed": true
+    },
+    "law": {
+      "queries": 24,
+      "document_vector_entries_checked": 3072,
+      "passed": true
+    },
+    "monero": {
+      "queries": 46,
+      "document_vector_entries_checked": 5888,
+      "passed": true
+    },
+    "politics": {
+      "queries": 105,
+      "document_vector_entries_checked": 13440,
+      "passed": true
+    },
+    "quant": {
+      "queries": 24,
+      "document_vector_entries_checked": 3072,
+      "passed": true
+    },
+    "travel": {
+      "queries": 70,
+      "document_vector_entries_checked": 8960,
+      "passed": true
+    },
+    "workplace": {
+      "queries": 25,
+      "document_vector_entries_checked": 3200,
+      "passed": true
+    }
+  },
+  "document_vector_entries_checked": 154880,
+  "additional_neural_inputs": 0,
+  "query_sha256": "b3109112cbf9bb2e3e95d96ec51b4f0e2c47caeb0a5ee80012bd1599addf52e4",
+  "fit_sha256": "1f7fc5fd2933a7b30dc687b4da44ee94806941c8406ab9b4f60dbcd2b3113d2f"
+}
