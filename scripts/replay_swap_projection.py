@@ -10,7 +10,8 @@ from threadpoolctl import threadpool_limits
 
 from check_head_release import label_bank
 from coverage_cf_bound import read_steps
-from probe_reranker_state import fit as fit_probe, predict as predict_probe, state_bank
+from probe_reranker_state import (fit as fit_probe, predict as predict_probe, state_bank,
+                                  fit_centered, predict_centered)
 from replay_first_nomination import fit_nomination, nomination_features, predict as predict_scalar
 from replay_head_release import choose_order
 from replay_independent_evidence_tail import digest, qrels, read, write
@@ -21,6 +22,7 @@ from train_text_swap import HELD_GROUPS
 
 STRONG = ('uniform', 'score_marginal', 'score_pair', 'full_pair', 'null_pair', 'shuffled_pair', 'null_point')
 WEAK = ('paired_probability', 'paired_logit', 'projected_probability', 'projected_logit')
+CENTERED = ('global_centered_pair', 'within_pair', 'within_shuffled_pair', 'within_point')
 
 
 def key(row):
@@ -67,6 +69,8 @@ def freeze(args):
     encoded = {key(r): nomination_features(r) for r in rows}
     weak, weak_cost = weak_scores(args, rows)
     arms = STRONG+WEAK if weak else STRONG
+    if args.centered:
+        arms += CENTERED
     fitted, old_rows = {}, {}
     if args.native_fitted:
         native = read(args.native_fitted)
@@ -81,11 +85,20 @@ def freeze(args):
             raise ValueError('Native fitting requires the original 883 lists and training qrels')
         fit_rows = [r for r in rows if r['size'] == 450]
         labels = qrels(args.data, fit_rows)
+        cached = read(args.native_cache) if args.native_cache else None
+        if cached and (digest(cached['fitted']) != cached['fit_sha256'] or
+                       cached['state_projection']['classifier_weight_sha256'] != audit['classifier_weight_sha256']):
+            raise ValueError('The cached native models or scalar classifier changed')
         for name, group in [(str(i), g) for i, g in enumerate(HELD_GROUPS)]+[('transfer', ())]:
             fit = [r for r in fit_rows if r['domain'] not in group]
+            if cached and cached['fitted'][name]['probe']['fit_topic_sha256'] != digest([key(r) for r in fit]):
+                raise ValueError('The cached fit uses a different whole-domain exclusion')
             with threadpool_limits(limits=3):
-                fitted[name] = {'probe': fit_probe(fit, labels, banks),
-                                'scalar': fit_nomination(fit, labels, encoded)}
+                fitted[name] = cached['fitted'][name] if cached else {
+                    'probe': fit_probe(fit, labels, banks), 'scalar': fit_nomination(fit, labels, encoded)}
+                if args.centered:
+                    fitted[name]['centered'] = fit_centered(fit, labels, banks,
+                                                          fitted[name]['probe']['pcas']['null'])
             print('State probes fitted', name, len(fit), flush=True)
         original = read(args.reference)
         old_rows = {key(r): r for group in original['rows'].values() for r in group}
@@ -105,6 +118,8 @@ def freeze(args):
         baseline = predict_scalar(row, model['scalar'], encoded[key(row)], old_order)
         inverse = float(np.clip(evaluate_logit(encoded[key(row)][0], model['scalar']['idcg_inverse']), 0, 1))
         values = predict_probe(row, banks, model['probe'])
+        if args.centered:
+            values.update(predict_centered(row, banks, model['centered']))
         values.update({a: bank[key(row)] for a, bank in weak.items()})
         output = {k: baseline[k] for k in ('domain', 'qid', 'current', 'proposed_by_original')}
         output['nominations'] = {'uniform': baseline['nominations']['uniform'],
@@ -154,6 +169,9 @@ def grade(args):
     if 'projected_logit' in arms:
         contrasts += [('projected_logit', a) for a in ('paired_probability', 'paired_logit',
                                                       'projected_probability', 'score_marginal')]
+    if 'within_pair' in arms:
+        contrasts += [('within_pair', a) for a in ('global_centered_pair', 'null_pair',
+                                                  'within_shuffled_pair', 'within_point', 'score_marginal')]
     panels = {k: panel_grade(v, labels, steps, arms=arms, contrasts=contrasts,
                              agreement=('null_pair', 'score_pair')) for k, v in bank['rows'].items()}
     summaries = {name: {'fit_questions': m['probe']['fit_questions'], 'domains': m['probe']['domains'],
@@ -162,6 +180,8 @@ def grade(args):
                        'pca_singular_values': {a: p['singular'] for a, p in m['probe']['pcas'].items()}}
                  for name, m in bank['fitted'].items()}
     out = {k: v for k, v in bank.items() if k not in ('rows', 'fitted', 'frozen_nominator')}
+    if 'within_pair' in arms:
+        out['centering_audit'] = {k: v['centered']['retained_within_variance'] for k, v in bank['fitted'].items()}
     write(args.output, out | {'panels': panels, 'fitted_summary': summaries, 'independent_ndcg_check': True})
     for name, value in panels.items():
         print(name, round(value['original_ndcg'], 6),
@@ -210,6 +230,8 @@ def main():
     rank.add_argument('--states', required=True, type=Path)
     rank.add_argument('--reference', type=Path)
     rank.add_argument('--native-fitted', type=Path)
+    rank.add_argument('--native-cache', type=Path)
+    rank.add_argument('--centered', action='store_true')
     rank.add_argument('--data', type=Path)
     rank.add_argument('--paired', type=Path)
     rank.add_argument('--projected', type=Path)

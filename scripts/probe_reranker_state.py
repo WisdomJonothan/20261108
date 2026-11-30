@@ -14,6 +14,7 @@ from replay_same_ten_discount import DISCOUNTS
 
 
 PAIR_VIEWS = ('score_pair', 'full_pair', 'null_pair', 'shuffled_pair')
+CENTERED_VIEWS = ('global_centered_pair', 'within_pair', 'within_shuffled_pair')
 
 
 def key(row):
@@ -141,3 +142,60 @@ def predict(row, banks, fitted):
     p = probabilities(views['null_pair'], fitted['models']['null_point'])[:, 1]
     values['null_point'] = p[1:]-p[0]
     return values
+
+
+def centered_views(row, banks, pcas):
+    scalar = held_features(row)[0]
+    residual = banks['null'][key(row)]
+    residual = residual-residual.mean(axis=0)
+    global_view = residual @ np.asarray(pcas['global']['components']).T
+    within = project(residual, pcas['within'])
+    return {'global_centered_pair': np.column_stack((scalar, global_view)),
+            'within_pair': np.column_stack((scalar, within)),
+            'within_shuffled_pair': np.column_stack((scalar, shuffle_state(row, within)))}
+
+
+def fit_centered(rows, labels, banks, global_pca):
+    domains = Counter(r['domain'] for r in rows)
+    weights = np.concatenate([np.full(10, 1/domains[r['domain']]/10) for r in rows])
+    centered = [banks['null'][key(r)]-banks['null'][key(r)].mean(axis=0) for r in rows]
+    x = np.vstack(centered)
+    pcas = {'global': global_pca, 'within': weighted_pca(x, weights)}
+    examples = {a: [] for a in CENTERED_VIEWS}
+    truth, sample, documents, doc_truth, doc_sample = [], [], [], [], []
+    for row in rows:
+        gold = labels[key(row)]
+        relevance = np.array([int(d in gold) for d in row['current']])
+        ideal = DISCOUNTS[:min(10, len(gold))].sum()
+        balance = 1/domains[row['domain']]/ideal if ideal else 0.
+        views = centered_views(row, banks, pcas)
+        for arm, values in views.items():
+            examples[arm].extend((pair_features(values), pair_features(values, reverse=True)))
+        target = relevance[1:]-relevance[0]+1
+        truth.extend((target, 2-target))
+        weight = balance*(DISCOUNTS[0]-DISCOUNTS[1:])
+        sample.extend((weight, weight))
+        documents.append(views['within_pair'])
+        doc_truth.extend(relevance)
+        doc_sample.extend([balance/10]*10)
+    truth, sample = np.concatenate(truth), np.concatenate(sample)
+    models = {a: classifier(np.vstack(v), truth, sample) for a, v in examples.items()}
+    models['within_point'] = classifier(np.vstack(documents), doc_truth, doc_sample)
+    total = np.average((x*x).sum(axis=1), weights=weights)
+    retained = {name: float(np.average(((x @ np.asarray(p['components']).T)**2).sum(axis=1),
+                                      weights=weights)/total) for name, p in pcas.items()}
+    return {'pcas': pcas, 'models': models, 'retained_within_variance': retained,
+            'fit_questions': len(rows), 'fit_topic_sha256': digest([key(r) for r in rows])}
+
+
+def predict_centered(row, banks, fitted):
+    views = centered_views(row, banks, fitted['pcas'])
+    result = {}
+    for arm, x in views.items():
+        model = fitted['models'][arm]
+        f = probabilities(pair_features(x), model)
+        r = probabilities(pair_features(x, reverse=True), model)
+        result[arm] = (f[:, 2]-f[:, 0]+r[:, 0]-r[:, 2])/2
+    p = probabilities(views['within_pair'], fitted['models']['within_point'])[:, 1]
+    result['within_point'] = p[1:]-p[0]
+    return result

@@ -19,6 +19,8 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--archive', type=Path)
     source.add_argument('--transfer', type=Path)
+    source.add_argument('--inputs', type=Path)
+    parser.add_argument('--dataset')
     parser.add_argument('--model', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
@@ -34,10 +36,18 @@ def main():
         for size in (450, 242, 191):
             saved = read(args.archive/f'fifth-ranker-{size}-scores-20261127.json.gz')
             original.update({(r['domain'], r['qid']): r['new_scores'][:10] for r in saved['per_query']})
-    else:
+    elif args.transfer:
         plan, rows, _, _ = prepare(args.transfer)
         base = {name: json.loads((args.transfer/f'{name}.json').read_text(encoding='utf-8')) for name in
                 ('dense-profile', 'dense-meta', 'tuned-profile', 'tuned-meta', 'tuned-fusion-meta')}
+    else:
+        incoming = read(args.inputs)
+        rows = incoming['per_query']
+        if (not args.dataset or incoming['dataset'] != args.dataset or
+                digest(rows) != incoming['input_sha256'] or
+                any(r['docs'] != r['current'] or len(set(r['current'])) != 10 for r in rows)):
+            raise ValueError('Expected the locked dense-only ten-document inputs')
+        plan, base = incoming['population'], incoming['base_profiles']
     private = args.output.with_name(args.output.stem+'.inputs.private.json.gz')
     write(private, {'queries': len(rows), 'per_query': rows})
     import torch
