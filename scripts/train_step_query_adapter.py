@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import random
+import shutil
 from time import perf_counter
 
 import numpy as np
@@ -52,11 +53,11 @@ def install_adapters(model):
     return paths
 
 
-def reset_adapters(paths):
+def reset_adapters(paths, seed=SEED):
     import torch
     from torch import nn
 
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     for module in paths.values():
         nn.init.kaiming_uniform_(module.down.weight, a=math.sqrt(5))
         nn.init.zeros_(module.up.weight)
@@ -150,7 +151,7 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
     indices = [i for i, r in enumerate(metadata['fit_rows']) if r['domain'] not in held]
     domains = Counter(metadata['fit_rows'][i]['domain'] for i in indices)
     weights = {i: len(indices)/len(domains)/domains[metadata['fit_rows'][i]['domain']] for i in indices}
-    initial = reset_adapters(paths)
+    initial = reset_adapters(paths, args.seed)
     trainable = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable, lr=1e-4, weight_decay=.01)
     model.train()
@@ -159,7 +160,7 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
     begun = perf_counter()
     batches, updates, token_count, padded, losses = 0, 0, 0, 0, []
     epoch_seconds = {}
-    generator = random.Random(SEED)
+    generator = random.Random(args.seed)
     for epoch in range(args.epochs):
         order = indices.copy()
         generator.shuffle(order)
@@ -208,7 +209,7 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
     state = adapter_state(paths)
     path = args.output/f'{name}.pt'
     torch.save(state, path)
-    profile = {'objective': objective, 'fold': fold, 'seed': SEED, 'fit_questions': len(indices),
+    profile = {'objective': objective, 'fold': fold, 'seed': args.seed, 'fit_questions': len(indices),
                'domains': dict(domains), 'held_domains': list(held), 'updates': updates, 'epochs': args.epochs,
                'model_inputs': args.epochs*len(indices), 'forward_batches': batches, 'input_tokens': token_count,
                'padded_tokens': padded, 'initial_adapter_sha256': initial, 'adapter_sha256': digest_file(path),
@@ -221,20 +222,53 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
     return profile
 
 
+def reuse_one(args, paths, metadata, objective, fold):
+    import torch
+
+    name = f'{objective}-{fold}'
+    source = args.reuse_fits/f'{name}.pt'
+    profile = json.loads((args.reuse_fits/f'{name}.json').read_text(encoding='utf-8'))
+    held = HELD[int(fold)] if fold != 'transfer' else ()
+    counts = dict(Counter(r['domain'] for r in metadata['fit_rows'] if r['domain'] not in held))
+    if (profile['seed'] != args.seed or profile['epochs'] != args.epochs or
+            profile['objective'] != objective or profile['fold'] != fold or
+            profile['domains'] != counts or profile['held_domains'] != list(held) or
+            profile['adapter_sha256'] != digest_file(source)):
+        raise ValueError('The reused checkpoint differs from its registered fit')
+    load_adapter(paths, torch.load(source, map_location='cpu', weights_only=True))
+    shutil.copyfile(source, args.output/f'{name}.pt')
+    profile = profile | {'reused_checkpoint': True, 'training_seconds_this_invocation': 0.,
+                          'reused_file_sha256': digest_file(source)}
+    (args.output/f'{name}.json').write_text(json.dumps(profile, indent=2)+'\n', encoding='utf-8')
+    print('Reused frozen adapter', objective, fold, profile['adapter_sha256'], flush=True)
+    return profile
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('prepared', 'model', 'output'):
         parser.add_argument('--'+name, required=True, type=Path)
     parser.add_argument('--gpu-fraction', type=float, default=.2)
     parser.add_argument('--epochs', type=int, default=2)
+    parser.add_argument('--seed', type=int, default=SEED)
+    parser.add_argument('--reuse-fits', type=Path)
+    parser.add_argument('--reuse-prepared', type=Path)
     parser.add_argument('--objectives', choices=OBJECTIVES, nargs='+', default=BASE_OBJECTIVES)
     parser.add_argument('--snapshots', type=int, nargs='*', default=())
     args = parser.parse_args()
     if args.epochs < 1 or any(e < 1 or e > args.epochs for e in args.snapshots):
         parser.error('Check epoch and snapshot bounds')
+    if args.reuse_fits and (not args.reuse_prepared or args.snapshots):
+        parser.error('Checkpoint reuse requires its prepared manifest and no intermediate snapshots')
     args.output.mkdir(parents=True, exist_ok=False)
     with gzip.open(args.prepared/'prepared.json.gz', 'rt', encoding='utf-8') as stream:
         metadata = json.load(stream)
+    if args.reuse_fits:
+        with gzip.open(args.reuse_prepared/'prepared.json.gz', 'rt', encoding='utf-8') as stream:
+            previous = json.load(stream)
+        for field in ('fit_sha256', 'vectors_sha256'):
+            if metadata[field] != previous[field]:
+                raise ValueError('The reused adapter has different fitting data')
     if digest_file(args.prepared/'fitting-vectors.npz') != metadata['vectors_sha256']:
         raise ValueError('The fitting vectors changed')
     with np.load(args.prepared/'fitting-vectors.npz', allow_pickle=False) as archive:
@@ -248,7 +282,7 @@ def main():
                                       torch_dtype=torch.bfloat16, attn_implementation='sdpa').to('cuda')
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     paths = install_adapters(model)
-    reset_adapters(paths)
+    reset_adapters(paths, args.seed)
     fit_tokens = [tokenizer(PREFIX+r['query'], truncation=True, max_length=512) for r in metadata['fit_rows']]
     evaluation = [tokenizer(PREFIX+r['query'], truncation=True, max_length=512) for r in metadata['queries']]
     baseline, profile = query_vectors(model, tokenizer, evaluation, list(range(len(evaluation))))
@@ -265,7 +299,8 @@ def main():
         assigned = np.zeros(len(baseline), dtype=bool)
         profiles = {e: [] for e in epochs}
         for fold in ('0', '1', 'transfer'):
-            record = fit_one(args, model, tokenizer, paths, metadata, arrays, fit_tokens, objective, fold)
+            record = (reuse_one(args, paths, metadata, objective, fold) if args.reuse_fits else
+                      fit_one(args, model, tokenizer, paths, metadata, arrays, fit_tokens, objective, fold))
             fits.append(record)
             chosen = [i for i, row in enumerate(metadata['queries']) if
                       ((fold == 'transfer' and row['dataset'] != 'reteco') or
@@ -295,6 +330,7 @@ def main():
             np.save(args.output/f'vectors-{arm}.npy', vector_bank)
             results[arm] = profiles[epoch]
     summary = {'query_sha256': metadata['query_sha256'], 'fit_sha256': metadata['fit_sha256'],
+               'seed': args.seed, 'reused_fits': bool(args.reuse_fits),
                'queries': [{k: v for k, v in r.items() if k != 'query'} for r in metadata['queries']],
                'fits': fits, 'query_profiles': results, 'arms': list(results), 'gpu': torch.cuda.get_device_name(),
                'query_dtype': 'bfloat16', 'document_space': 'original fixed mxbai embeddings'}
