@@ -8,7 +8,8 @@ implied by the query.
 
 [2026-11-30 中文研究汇报：含追加三种子与融合验证](docs/RESEARCH_STATUS_20261130.md)
 [稿件快照与新研究结果的版本说明](docs/PAPER_VERSION_NOTE_20261130.md)
-[最新融合训练比较、幅度复核与官方训练题清单](docs/FUSION_QUERY_CORRECTION_RESULTS_20261130.md)
+[最新：训练题覆盖与更新预算的完整对照](docs/QUERY_DATA_COVERAGE_RESULTS_20261130.md)
+[此前融合训练比较、幅度复核与官方训练题清单](docs/FUSION_QUERY_CORRECTION_RESULTS_20261130.md)
 
 **Latest verified official-dev results (2026-11-26).** On all 519 official dev queries
 across 13 domains, the training-selected policy reaches **0.40674**, up
@@ -26,6 +27,25 @@ direct rating at **0.38815**.
 [Candidate scope, evidence and transfer audits](docs/TEMPORAL_CONFLICT_RERANKING_20261126.md) ·
 [Query views and retrieval ceilings](docs/TEMPORAL_QUERY_VIEWS_20261125.md)
 
+**Official training coverage under matched budgets (2026-11-30).** Eighteen
+new trajectories compare 450 versus 1,210 official training questions at
+1x/3x update budgets, with identical domain exposures, query counts and
+three seeds. The 13-domain 242 panel gains **+0.01361 Recall@100** at 1x
+(joint 95% interval [+0.00278,+0.02662]) and **+0.03730** at 3x; ten domains
+improve at 3x and the gain stays positive after removing any one domain.
+On the reserved fresh 48+32 block, the secondary 3x data effects improve
+MuSiQue support recall by **+0.02025** and news nDCG by **+0.02709**, both
+with positive pointwise intervals. Primary final-fusion means are
+**0.58599** / **0.80798**, versus paired smaller-pool **0.58298** / **0.80349**;
+these isolated fusion increments have intervals spanning zero. All four
+cases, seeds, candidate/scoring controls and actual uncached inference costs
+are archived. The recent programme totals **90 new fits**; this study adds
+no official-dev/test evaluation and keeps the **0.40674** competition
+reference separate. Expanded coverage is a stronger baseline, with a
+measured interaction between update budget and evidence retention.
+[Complete results, intervals and costs](docs/QUERY_DATA_COVERAGE_RESULTS_20261130.md) ·
+[Registered coverage protocol](docs/QUERY_DATA_COVERAGE_PROTOCOL_20261130.md)
+
 **Fixed-candidate fusion query training (2026-11-30).** Eighteen further fits
 compare dense-only and dense-plus-CE nDCG objectives under the same KL,
 eight-epoch and three-seed budgets. On the already assessed external block,
@@ -36,8 +56,8 @@ official-dev evaluation is added. A matched-radius audit finds
 collection-dependent correction directions. A separate train-only inventory
 identifies **1,210** official questions that fit the existing complete
 top-100/128-pool protocol, compared with the query branch's **450** currently
-used; one larger pool is recorded separately. The recent programme now
-totals **72 new fits**. The original CE's 1,071 training groups and the
+used; one larger pool is recorded separately. At that stage the programme
+totalled **72 new fits**. The original CE's 1,071 training groups and the
 official **0.40674** reference retain their separate identities.
 [Complete objectives, controls, costs and inventory](docs/FUSION_QUERY_CORRECTION_RESULTS_20261130.md) ·
 [Training protocol](docs/FUSION_QUERY_CORRECTION_PROTOCOL_20261130.md) ·

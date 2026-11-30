@@ -44,6 +44,9 @@ def main():
         replay.extend([{'seed':seed,'fold':f['fold'],**f['snapshots']['8']['legacy_replay']}
                        for f in fits if f['data_case']=='small'])
     selected=read(fresh/'merged-vectors/summary.json');retrieval=read(fresh/'retrieval-ranks.json.gz')
+    completion=read(fresh/'completion-times.json')
+    encoder_runs={str(s):{k:v for k,v in read(fresh/f'encoded-seed{s}/summary.json').items() if k!='queries'}
+                  for s in (431,432,433)}
     inputs=read(fresh/'fusion-inputs.private.json.gz');ranks=read(fresh/'fusion-ranks.json.gz');cache=read(fresh/'fusion-ce.json.gz')
     raw={(r['dataset'],r['qid']):r for r in inputs['rows']};locked={(r['dataset'],r['qid']):r for r in ranks['rows']}
     shared={(r['dataset'],r['qid']):dict(zip(r['docs'],r['documents'])) for r in cache['rows']}
@@ -65,6 +68,7 @@ def main():
                          'query_peak_allocated_mib':profile['peak_allocated_mib'],
                          'ce_peak_allocated_mib':ce['peak_allocated_mib'],'ce_peak_reserved_mib':ce['peak_reserved_mib'],
                          'ce_job_seconds_per_query_including_loading_preparation':ce['total_seconds']/n,
+                         'ce_timed_job_gpu_hours_per_1000':ce['total_seconds']/n*1000/3600,
                          'generated_tokens':0,'api_calls':0,'api_charge':0})
         errors=[];agreement=defaultdict(lambda:{'queries':0,'identical_top10_order':0,'identical_top10_set':0})
         for row in bank['rows']:
@@ -84,6 +88,10 @@ def main():
         costs[name]={'combined':combined,'by_dataset':per_dataset,'encoder_profile':profile,'ce_profile':ce,
                       'packing_audit':{'max_absolute_logit_error':max(errors),'mean_absolute_logit_error':float(np.mean(errors)),
                                        'top10_agreement':dict(agreement),'primary_predictions_replaced':False}}
+        jobname='frozen-timing' if name=='frozen' else 'primary-timing'
+        actual=next(j for j in completion['jobs'] if j['name']==jobname)
+        combined['ce_approx_process_wall_seconds_per_query']=actual['approx_process_wall_seconds']/n
+        combined['ce_approx_process_wall_gpu_hours_per_1000']=actual['approx_process_wall_seconds']/n*1000/3600
     logical={}
     for dataset in ('all','musique','multihop_news'):
         rows=[r for r in ranks['rows'] if dataset=='all' or r['dataset']==dataset];group=defaultdict(lambda:defaultdict(list))
@@ -99,6 +107,7 @@ def main():
             'fresh_shared_ce_execution':cache['new_cost'],'fresh_shared_ce_shard_profiles':cache.get('shard_profiles'),
             'development_additional_shared_ce_execution':read(root/'fusion-ce.json.gz')['new_cost'],
             'fresh_encoder_profiles':selected['query_profiles'],'fresh_search_profiles':search,
+            'fresh_encoder_runs':encoder_runs,'completion_time_audit':completion,
             'token_and_job_audit':read(fresh/'token-and-job-audit.json'),
             'legacy_vector_audit':read(root/'legacy-vector-audit.json'),
             'scope':{'training':'Count complete 24-budget trajectories once. Eight-budget snapshots are prefixes, not extra training.',

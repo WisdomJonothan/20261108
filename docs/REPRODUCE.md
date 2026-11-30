@@ -368,3 +368,143 @@ existing fitting questions, and the one History question whose top-100 plus
 future data-coverage comparison; expanded-data training was not started in
 this round. Full development results, every calibration control, native step
 coverage, paired intervals and measured-stage cost projections are archived.
+
+
+## 2026-11-30 official training coverage and matched update budgets
+
+The coverage study is now complete. Earlier sections describe their own
+historical gates; this study has a separate passing gate and fresh 48+32
+confirmation block. Its full protocol and results are in
+`QUERY_DATA_COVERAGE_PROTOCOL_20261130.md` and
+`QUERY_DATA_COVERAGE_RESULTS_20261130.md`. The local archive is
+`D:/RETECO/experiments/query-data-coverage-20261130`; its remote counterpart
+is `/homeC/wujiaheng/RETECO_query_coverage_20261130_069c56c`.
+Use new output paths; the tools intentionally reject overwriting run artifacts.
+
+Reuse the original fitting pools/query manifest from the protection study,
+all corpus vectors and the original mxbai mean-pooling recipe. `--reference`
+is the prior server root containing `results-s431`, `results-s432` and
+`results-s433`, not a checkpoint selected from this study. The current
+preparation's query SHA remains
+`b3109112cbf9bb2e3e95d96ec51b4f0e2c47caeb0a5ee80012bd1599addf52e4`.
+
+```text
+python scripts/prepare_query_coverage.py --original query-stability/prepared-v2 --inventory results/analysis/query_training_coverage_20261130.json --data data/track1_tempo --emb emb --runs runs --output query-coverage/prepared
+python scripts/train_query_coverage.py --prepared query-coverage/prepared --model models/mxbai-embed-large-v1 --reference query-stability --output query-coverage/seed431 --seed 431
+python scripts/train_query_coverage.py --prepared query-coverage/prepared --model models/mxbai-embed-large-v1 --reference query-stability --output query-coverage/seed432 --seed 432
+python scripts/train_query_coverage.py --prepared query-coverage/prepared --model models/mxbai-embed-large-v1 --reference query-stability --output query-coverage/seed433 --seed 433
+python scripts/replay_query_coverage.py merge --experiment query-coverage --output query-coverage/merged-vectors
+python scripts/eval_step_query_adapter.py rank --vectors query-coverage/merged-vectors --prepared query-coverage/prepared --data data/track1_tempo --emb emb --runs runs --transfer query-stability/musique query-stability/multihop_news --output query-coverage/retrieval-ranks.json.gz --fusion-output query-coverage/fusion-inputs.private.json.gz
+python scripts/replay_query_coverage.py grade --ranks query-coverage/retrieval-ranks.json.gz --data data/track1_tempo --external data/external_evidence_20261129 --role development --output query-coverage/coverage-summary.json
+```
+
+The scripts check matching update/input/domain exposure counts and exactly
+threefold budget expansion. Pool and vector integrity, original-prefix
+agreement and all seed/fold sampler audits are archived in the public
+`query_coverage_integrity_*`, `query_coverage_preparation_*`,
+`query_coverage_sampling_checks_*` and `query_coverage_replay_checks_*` files.
+The full fitting manifest SHA is
+`1f7fc5fd2933a7b30dc687b4da44ee94806941c8406ab9b4f60dbcd2b3113d2f`.
+
+Score the development union with the canonical fixed BGE checkpoint and
+`score_query_fusion_ce.py`. Its optional cache argument can reuse the exact
+previously scored question/document/window triples, as in the retained
+local `fusion-ce.json.gz`; new work is counted separately. Freeze final
+fusion ranks before their assessment:
+
+```text
+python scripts/replay_query_coverage.py fusion-rank --inputs query-coverage/fusion-inputs.private.json.gz --ce-cache query-coverage/fusion-ce.json.gz --output query-coverage/fusion-ranks.json.gz
+python scripts/replay_query_coverage.py fusion-grade --ranks query-coverage/fusion-ranks.json.gz --external data/external_evidence_20261129 --role development --output query-coverage/fusion-summary.json
+```
+
+Only after the registered primary gate passes, reserve the fresh block with
+`prepare_projection_transfer.py --purpose query_coverage`. Supply all five
+previous MuSiQue plan paths to `--previous-plan` for the normalized-text/ID
+exclusion audit. The public confirmation manifest records every chosen ID,
+source checksum, forward-scan position and corpus checksum. The dataset
+options use the same official downloaded external files as preceding studies.
+
+For each new transfer directory, `load_examples` reads its selected question
+text, and the plan supplies its hop/domain group. Build the label-free encoder
+packet in this order (MuSiQue then news); the following executable example
+reproduces the original manifest hash without reading relevance labels:
+
+```python
+from pathlib import Path
+import json
+import sys
+sys.path.insert(0, 'scripts')
+from lib_reteco import load_examples
+from replay_independent_evidence_tail import digest, write
+
+base = Path('query-coverage/confirmation')
+(base/'prepared').mkdir(parents=True, exist_ok=True)
+rows = []
+for dataset in ('musique', 'multihop_news'):
+    plan = json.loads((base/dataset/'transfer-plan.json').read_text())
+    group = {r['qid']: r['group'] for r in plan['topic_manifest']}
+    ids, texts = load_examples(base/dataset/'data/track1_tempo'/dataset, 'transfer')
+    rows.extend({'dataset': dataset, 'domain': group[q], 'qid': q,
+                 'query': text, 'size': 'external'} for q, text in zip(ids, texts))
+assert digest(rows) == 'b04324d785bf2b1990455ce425ed84a4bec75dd842fed6d4785964a50292192e'
+write(base/'query-inputs.private.json.gz', {'rows': rows, 'query_sha256': digest(rows)})
+write(base/'prepared/prepared.json.gz', {'queries': rows, 'query_sha256': digest(rows),
+      'fit_sha256': '1f7fc5fd2933a7b30dc687b4da44ee94806941c8406ab9b4f60dbcd2b3113d2f',
+      'document_cache_provenance': {}})
+```
+
+Run `encode_fixed_query_adapters.py` for each seed, giving the four original
+`small-transfer-e8.pt`, `small-transfer-e24.pt`, `large-transfer-e8.pt`,
+`large-transfer-e24.pt` checkpoints as `--adapter NAME=PATH`. Their names
+must be `small_e8`, `small_e24`, `large_e8`, `large_e24`. There is no new
+training on fresh queries. `merge-confirmation` validates every checkpoint
+SHA against the pre-existing training outputs. Use the original fixed
+corpus vector caches when searching the selected questions.
+
+```text
+python scripts/replay_query_coverage.py merge-confirmation --experiment query-coverage --confirmation query-coverage/confirmation --output query-coverage/confirmation/merged-vectors
+python scripts/eval_step_query_adapter.py rank --vectors query-coverage/confirmation/merged-vectors --prepared query-coverage/confirmation/prepared --data data/track1_tempo --emb emb --runs runs --transfer query-coverage/confirmation/musique query-coverage/confirmation/multihop_news --output query-coverage/confirmation/retrieval-ranks.json.gz --fusion-output query-coverage/confirmation/fusion-inputs.private.json.gz
+python scripts/prepare_query_coverage_ce.py split --inputs query-coverage/confirmation/fusion-inputs.private.json.gz --output query-coverage/confirmation/ce-inputs
+python scripts/score_query_fusion_ce.py --inputs query-coverage/confirmation/ce-inputs/ce-shard-0.private.json.gz --data-root query-stability/data/track1_tempo --model results/ce_ft/v2m3_pool8_e2/best --output query-coverage/confirmation/ce-shard-0.json.gz
+python scripts/score_query_fusion_ce.py --inputs query-coverage/confirmation/ce-inputs/ce-shard-1.private.json.gz --data-root query-stability/data/track1_tempo --model results/ce_ft/v2m3_pool8_e2/best --output query-coverage/confirmation/ce-shard-1.json.gz
+python scripts/prepare_query_coverage_ce.py merge --inputs query-coverage/confirmation/fusion-inputs.private.json.gz --scores query-coverage/confirmation/ce-shard-0.json.gz query-coverage/confirmation/ce-shard-1.json.gz --output query-coverage/confirmation/fusion-ce.json.gz
+python scripts/replay_query_coverage.py fusion-rank --inputs query-coverage/confirmation/fusion-inputs.private.json.gz --ce-cache query-coverage/confirmation/fusion-ce.json.gz --output query-coverage/confirmation/fusion-ranks.json.gz
+```
+
+The canonical CE scorer reads `--data-root/DATASET/documents.jsonl`.
+Reuse the unchanged corpora from the stability study, arranged in that
+layout; all fresh transfer-plan/corpus checksums must match those bytes.
+The split helper also creates the predetermined
+`primary-timing.private.json.gz` and `frozen-timing.private.json.gz` packets,
+each containing exactly 100 documents per question. Score each without an
+inherited cache into `primary-timing-ce.json.gz` / `frozen-timing-ce.json.gz`.
+Keep those timing predictions separate from the locked shared-score ranks.
+
+Publish/check the prediction locks before either fresh grading command:
+
+```text
+python scripts/replay_query_coverage.py grade --ranks query-coverage/confirmation/retrieval-ranks.json.gz --data data/track1_tempo --external data/external_evidence_20261129 --role confirmation --output query-coverage/confirmation/coverage-summary.json
+python scripts/replay_query_coverage.py fusion-grade --ranks query-coverage/confirmation/fusion-ranks.json.gz --external data/external_evidence_20261129 --role confirmation --output query-coverage/confirmation/fusion-summary.json
+python scripts/audit_query_coverage_cost.py --experiment query-coverage --output query-coverage/cost-audit-v2.json
+python scripts/build_query_coverage_report.py --experiment query-coverage
+python scripts/check_claims.py
+```
+
+The cost auditor also consumes `legacy-vector-audit.json`, the recorded
+`completion-times.json` process audit, and `token-and-job-audit.json` with
+actual query tokenization, versions and full training-job walltime. These
+records remain in the local experiment, and their contents are embedded in
+the published cost artifact. The auditor introduces no new model calls.
+For a public checkout without weights/private packets, reproduce all tables,
+leave-one-domain sensitivities and figures directly from the committed JSONs:
+
+```text
+python scripts/build_query_coverage_report.py
+python scripts/check_claims.py
+```
+
+The original 450/1x replay has tiny non-bitwise training differences and is
+retained as a numerical audit. All primary data contrasts use the newly
+paired 450 baseline, with exact matched counters. Neither official dev nor
+test is evaluated by these commands. Existing checkpoints and historical
+result records stay retained.

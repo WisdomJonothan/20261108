@@ -1882,3 +1882,55 @@ The native 450-query fixed-CE diagnosis gives fused-target nDCG 0.299862 against
 A separate post-assessment radius protocol, `83f8eeb63e18afbf80303fa7896a44c3f534249f`, matches KL/dense-only/fused directions and angular radii without additional neural inference. All 1,536 original top-ten orders reproduce, with maximum cosine-radius error 4.44e-16. At KL radius, the fused direction adds +0.007810 versus KL on MuSiQue and loses -0.024321 on news (joint interval [-0.048833,-0.003996]). The intervention supports a collection-dependent direction effect, with the original gate unchanged and three-query counterfactual costs explicitly separate.
 
 The train-only inventory identifies 1,210 complete-pool-eligible official questions versus 450 currently used by this query branch. The remaining History question needs 131 slots and is recorded separately; all existing fit questions are eligible. The original CE's 1,071 groups retain their own scope. The eligible-ID/source manifest prepares a future data-size comparison with matched-update and separately increased-budget arms; expanded-data training has not started. The recent programme totals 72 new fits, with all earlier records preserved.
+
+
+## 2026-11-30 — Matched official-query coverage: complete
+
+Executed the registered 450-versus-1,210 official-query comparison with
+three seeds, two excluded-domain folds and one full-transfer fold. Eighteen
+new trajectories produce 36 fixed budget snapshots. The recent sequence
+now totals 90 fits. Per-step domain exposures, weights, query counts,
+group sizes and optimizer updates match exactly; 3x budgets are exposure
+cycles of the original sampler, not passes over the expanded pool.
+
+The primary gate passes. On the assessed 242/13-domain panel, matched 1x
+expansion improves Recall@100 by +0.013607804, joint CI
+[+0.002784614,+0.026617477]. At 3x the gain is +0.037304647,
+CI [+0.0191688,+0.0576473]. Ten domains improve, two tie and one loses;
+every leave-one-domain gain stays positive. The data-by-budget recall
+interaction is +0.023696843, CI [+0.0073688,+0.0409478].
+
+Reserved confirmation uses 48 MuSiQue + 32 temporal-news queries, with all
+12 transfer checkpoints fixed before selection and component/fusion ranks
+publicly locked before assessment. Secondary 3x data effects improve
+fresh MuSiQue support Recall100 by +0.020254630 and fresh news nDCG by
++0.027089453, both positive pointwise joint intervals. Primary joint-fusion
+means are 0.585994080 / 0.807983362 against paired 450-model
+0.582980113 / 0.803492828; isolated primary extra-data intervals span zero.
+Overall fresh MuSiQue adaptation versus frozen is +0.023295146,
+CI [+0.005052234,+0.042202456], including adaptation already present in
+its 450 control. All cases and negative outcomes are retained.
+
+Complete uncached timing records one query input, 100 CE documents,
+606 windows/question and 182,285.325 CE input tokens/question for the
+predetermined seed-431 primary. CE scoring is 0.524263 seconds on MuSiQue
+and 7.855953 seconds on long news. The 48:32 mixture's measured stage sum
+is 3.458791 s/question; per thousand questions 0.960726289 RTX3090
+stage-hours plus 0.000048911 RTX4060 search-hours, with separate load,
+preparation, full-process, reservation and tensor-peak audits. No API or
+generation charge is incurred. Total training is 2,654.487 GPU-seconds,
+counting early snapshots once. Shared development/new confirmation CE
+work is 8,282 / 69,292 windows, plus two distinct uncached timing passes.
+
+Frozen vectors replay bitwise; old and newly retrained 450 KL adapters
+have tiny numerical differences despite matching all exposure/input/token
+counters. Mean normalized-query cosine distances are about 8e-7. Primary
+comparisons use the simultaneous paired baseline. Both separate timing
+passes exactly preserve all 80 locked top-ten orders and sets. All raw
+checkpoints, predictions, failures, audits and source hashes remain stored.
+
+No official-dev/test call is added; the maintained competition reference
+stays 0.40674178096988606. Expanded training is a stronger baseline and a
+budget/coverage interaction finding, separate from any method novelty claim.
+The complete report is `QUERY_DATA_COVERAGE_RESULTS_20261130.md`, with
+public results under `results/analysis/query_coverage_*_20261130.json`.

@@ -9,6 +9,18 @@ The current contribution development connects fusion-objective alignment, eviden
 The subsequent [fixed-candidate fusion query comparison](FUSION_QUERY_CORRECTION_RESULTS_20261130.md)
 adds eighteen new fits and a separate radius/official-training-data audit. Its
 confirmation gate fails and its development/diagnostic results are retained
-with that status. The recent programme totals 72 new fits. The manuscript
+with that status. At that stage the programme totalled 72 new fits. The manuscript
 snapshot, official-dev reference, newly assessed transfer tables and next
 eligible training manifest retain separate scopes.
+
+The following [official query-coverage comparison](QUERY_DATA_COVERAGE_RESULTS_20261130.md)
+completes eighteen further trajectories and thirty-six budget checkpoints,
+bringing the recent programme to 90 new fits. Its registered gate passes,
+so a separately reserved 48 MuSiQue + 32 news block confirms the frozen
+settings. Broader coverage improves evidence retention at matched budgets;
+all final-fusion cases, secondary comparisons and actual uncached costs are
+retained. These results are research artifacts for the next manuscript
+revision. They add no official-dev/test score and leave both the original
+paper snapshot and the maintained 0.40674178096988606 competition reference
+with their original identities. The earlier study's failed gate is preserved;
+the newly completed coverage study has its own protocol, model set and gate.

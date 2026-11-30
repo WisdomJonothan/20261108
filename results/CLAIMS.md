@@ -131,3 +131,34 @@ The cost uses measured unchanged CE/query/search stages plus the newly
 measured adapted query stage; it is not a new single-process service timing.
 Matched-radius counterfactuals require three query inputs, versus two for
 the original trained correction and one for the frozen reference.
+
+
+## Matched official-query coverage and reserved confirmation (2026-11-30)
+
+All entries below are `in_paper=False`. Native panels and previous 96+32
+questions are development. Fresh external results use a separately reserved
+48+32 block. Primary is 1x update budget; 3x effects remain secondary.
+The complete four-case/three-seed tables and pointwise intervals are retained.
+
+| Claim | Value | Source |
+| --- | ---: | --- |
+| Primary 242 Recall100 expansion gain | +0.013607804 | `analysis/query_coverage_development_20261130.json` |
+| Longer-budget 242 Recall100 expansion gain | +0.037304647 | same |
+| 242 Recall100 data-by-budget interaction | +0.023696843 | same |
+| Longer-budget 191 step-coverage expansion gain | +0.020101088 | same |
+| Fresh MuSiQue longer-budget support Recall100 gain | +0.020254630 | `analysis/query_coverage_confirmation_20261130.json` |
+| Fresh news longer-budget nDCG gain | +0.027089453 | same |
+| Fresh MuSiQue expanded primary joint fusion | 0.585994080 | `analysis/query_coverage_fusion_confirmation_20261130.json` |
+| Fresh news expanded primary joint fusion | 0.807983362 | same |
+| Fresh MuSiQue isolated primary expansion fusion gain | +0.003013967 | same |
+| Fresh news isolated primary expansion fusion gain | +0.004490534 | same |
+| Measured primary RTX3090 stage-hours per thousand queries | 0.960726289 | `analysis/query_coverage_cost_20261130.json` |
+| Primary 242 recall minimum leave-one-domain gain | +0.009186232 | `analysis/query_coverage_robustness_20261130.json` |
+
+The isolated primary fusion gain intervals span zero. The overall MuSiQue
+fusion gain against frozen also includes existing KL adaptation. No seed or
+budget is selected from confirmation. Cost is the measured 48:32 mixture
+with separately recorded loading/preparation/process overheads, shared
+GPU load, and local RTX4060 search. Three-seed averages are individual
+model scores, not an inference ensemble. The official reference remains
+0.40674178096988606; this study adds no official-dev/test evaluation.
