@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+import gzip
 import json
 from pathlib import Path
 from time import perf_counter
@@ -45,7 +46,8 @@ def rank(args):
     for i, row in enumerate(rows):
         corpus = row['domain'] if row['dataset'] == 'reteco' else row['dataset']
         groups[row['dataset'], corpus].append(i)
-    profiles, old_agreement = [], []
+    profiles, old_agreement, fusion_rows = [], [], []
+    query_texts = {(r['dataset'], r['domain'], r['qid']): r['query'] for r in prepared['queries']}
     for (dataset, corpus), selected in groups.items():
         start = perf_counter()
         directory = args.data/corpus if dataset == 'reteco' else transferred[dataset]/'data/track1_tempo'/dataset
@@ -85,15 +87,38 @@ def rank(args):
                          'peak_allocated_mib': torch.cuda.max_memory_allocated()/2**20,
                          'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20,
                          'gpu': torch.cuda.get_device_name()})
+        if args.fusion_output and dataset != 'reteco':
+            lookup = {doc: i for i, doc in enumerate(ids)}
+            with torch.inference_mode():
+                for i in selected:
+                    candidates = {arm: output[i]['rankings'][arm][:100] for arm in arms}
+                    union = list(dict.fromkeys(doc for order in candidates.values() for doc in order))
+                    indices = [lookup[d] for d in union]
+                    query_matrix = torch.from_numpy(np.stack([vectors[a][i] for a in arms])).to('cuda')
+                    scores = (query_matrix @ docs[indices].T).cpu().tolist()
+                    row = rows[i]
+                    fusion_rows.append({k: row[k] for k in ('dataset', 'domain', 'qid')} |
+                                       {'query': query_texts[row['dataset'], row['domain'], row['qid']],
+                                        'docs': union, 'candidate_sets': candidates,
+                                        'dense_scores': dict(zip(arms, scores))})
         del docs
         torch.cuda.empty_cache()
         print('Searched', dataset, corpus, len(selected), 'queries', flush=True)
-    write(args.output, {'rows': output, 'rank_sha256': digest(output),
+    payload = {'rows': output, 'rank_sha256': digest(output),
                         'adapter_summary': {k: v for k, v in metadata.items() if k != 'queries'},
                         'search_profiles': profiles, 'query_sha256': metadata['query_sha256'],
                         'extra_contrasts': metadata.get('extra_contrasts', []),
                         'arms': arms, 'vector_file_sha256': {a: file_digest(args.vectors/f'vectors-{a}.npy') for a in arms},
-                        'archived_frozen_mean_top10_overlap': float(np.mean(old_agreement))})
+                        'archived_frozen_mean_top10_overlap': float(np.mean(old_agreement))}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(args.output, 'wt', encoding='utf-8', compresslevel=args.compression_level) as stream:
+        json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
+    if args.fusion_output:
+        args.fusion_output.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(args.fusion_output, 'wt', encoding='utf-8', compresslevel=1) as stream:
+            json.dump({'rows': fusion_rows, 'input_sha256': digest(fusion_rows),
+                       'query_sha256': metadata['query_sha256'], 'rank_sha256': payload['rank_sha256'],
+                       'arms': arms}, stream, separators=(',', ':'), allow_nan=False)
     print('All retrieval rankings frozen', digest(output), flush=True)
 
 
@@ -175,6 +200,8 @@ def main():
     for name in ('vectors', 'prepared', 'data', 'emb', 'runs'):
         search.add_argument('--'+name, required=True, type=Path)
     search.add_argument('--transfer', required=True, type=Path, nargs=2)
+    search.add_argument('--fusion-output', type=Path)
+    search.add_argument('--compression-level', type=int, choices=range(1, 10), default=9)
     score = commands.add_parser('grade')
     score.add_argument('--ranks', required=True, type=Path)
     score.add_argument('--data', required=True, type=Path)
@@ -182,7 +209,7 @@ def main():
     for p in (search, score):
         p.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
-    if args.output.exists():
+    if args.output.exists() or (getattr(args, 'fusion_output', None) and args.fusion_output.exists()):
         parser.error('Use a fresh output')
     (rank if args.command == 'rank' else grade)(args)
 
