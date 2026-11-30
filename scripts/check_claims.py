@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Positive-floor query adaptation Recall100 on 242", 0.629443,
+     lambda: jload("analysis/query_evidence_preservation_20261130.json")["panels"]["242"]["scores"]["recall100"]["positive_guard_e8"],
+     "analysis/query_evidence_preservation_20261130.json", False),
+    ("Positive-floor query adaptation Recall100 on 191", 0.663782,
+     lambda: jload("analysis/query_evidence_preservation_20261130.json")["panels"]["191"]["scores"]["recall100"]["positive_guard_e8"],
+     "analysis/query_evidence_preservation_20261130.json", False),
+    ("Step-floor nDCG gain over pooled on fresh MuSiQue", 0.012169,
+     lambda: jload("analysis/query_evidence_preservation_20261130.json")["panels"]["musique"]["effects"]["ndcg10"]["step_guard_e8_vs_pooled_e8"]["point"],
+     "analysis/query_evidence_preservation_20261130.json", False),
     ("Query-only eight-epoch pooled nDCG on 242 (13 domains)", 0.237070,
      lambda: jload("analysis/query_adapter_budget_20261130.json")["panels"]["242"]["scores"]["ndcg10"]["pooled_e8"],
      "analysis/query_adapter_budget_20261130.json", False),

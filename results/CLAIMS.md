@@ -12,6 +12,12 @@ These are first-stage retrieval diagnostics. The official system reference
 remains 0.40674178 on 519 dev queries across thirteen domains. Full budget and
 independent-transfer tables are in `docs/QUERY_ADAPTER_RESULTS_20261130.md`.
 
+The subsequent five-way protection study registers positive-floor Recall@100
+0.629443/0.663782 on the 242/191 native panels and step-floor nDCG gain
++0.012169 over ordinary adaptation on the third fresh MuSiQue block.
+`analysis/query_evidence_preservation_20261130.json` retains the full controls,
+intervals, other metrics and the new block's separate frozen baseline.
+
 | claim | paper | artefact | source |
 |---|---|---|---|
 | frozen dev nDCG@10 | 0.3581 | 0.3581 | `aggregate_sub_sft_e2bc_dev.json` |

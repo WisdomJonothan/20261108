@@ -206,3 +206,15 @@ the global fits. Transfer uses `--native-fitted`. Full instructions and all
 control definitions are in the linked protocols. Freeze every ranking before
 opening a new block's grading result. The cost audit accepts experiment roots
 containing `server-results/summary.json` and `retrieval-ranks.json.gz`.
+
+The literature amendment adds `embedding_guard` to the eight-epoch objective
+list. All five controls can be trained in one invocation with the current
+trainer. The actual amendment ran its three extra folds separately, verified
+identical query/fit manifests and bitwise-identical frozen vectors, then
+merged only the vector banks for assessment. Use
+`audit_query_evidence_preservation.py` for the conditional evidence-mass and
+five-way cost audit. It uses domain-excluded vectors on the original fixed
+fitting pools; complete-corpus recall comes from the retrieval evaluator.
+The direction/radius follow-up uses `prepare_query_direction_audit.py` on
+those cached outputs and reports its three-input diagnostic budget separately
+from the guarded encoder's single deployed query input.

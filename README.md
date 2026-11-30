@@ -36,6 +36,19 @@ scores, separate from the official 0.40674 system reference.
 [Query-relative state controls](docs/QUERY_RELATIVE_STATE_RESULTS_20261130.md) ·
 [Evidence-preservation protocol](docs/EVIDENCE_PRESERVING_QUERY_PROTOCOL_20261130.md)
 
+**Evidence-preserving query training (2026-11-30).** Fifteen matched fits
+compare pooled adaptation with KL, aggregate-positive, step and embedding
+preservation. The aggregate-positive guard raises Recall@100 from 0.60945
+to 0.62944 on the 242 panel and from 0.66047 to 0.66378 on the 191 panel,
+relative to ordinary eight-epoch adaptation; its nDCG values are 0.23585 and
+0.23016. On 96 additional MuSiQue questions, the step guard improves over
+ordinary adaptation by +0.01217 nDCG and +0.01997 Recall@100, with both
+paired intervals above zero. The step-specific promotion gate fails because
+the simpler positive-set guard has higher native Recall@100 on both panels.
+Every arm keeps one deployed query-model input and fixed document vectors.
+[Complete five-way results and cost](docs/EVIDENCE_PRESERVING_QUERY_RESULTS_20261130.md) ·
+[Direction versus update-size audit](docs/QUERY_DIRECTION_AUDIT_PROTOCOL_20261130.md)
+
 **Matched text correction (2026-11-30).** With identical paired text inputs,
 training the helpful, harmful and neutral outcomes raises the 242-query
 training-side score from 0.27935 to 0.29154, and adds +0.01880 over the

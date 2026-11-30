@@ -1,0 +1,14 @@
+{
+  "registered_conditions": {
+    "242_ndcg10_vs_frozen_nonnegative": true,
+    "242_recall100_vs_frozen_nonnegative": true,
+    "242_recall100_vs_positive_strictly_positive": false,
+    "191_ndcg10_vs_frozen_nonnegative": true,
+    "191_recall100_vs_frozen_nonnegative": true,
+    "191_recall100_vs_positive_strictly_positive": false,
+    "musique_recall100_vs_positive_nonnegative": true,
+    "multihop_news_recall100_vs_positive_nonnegative": true
+  },
+  "pass": false,
+  "official_reference_unchanged": 0.40674178096988606
+}

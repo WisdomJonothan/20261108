@@ -91,6 +91,7 @@ def rank(args):
     write(args.output, {'rows': output, 'rank_sha256': digest(output),
                         'adapter_summary': {k: v for k, v in metadata.items() if k != 'queries'},
                         'search_profiles': profiles, 'query_sha256': metadata['query_sha256'],
+                        'extra_contrasts': metadata.get('extra_contrasts', []),
                         'arms': arms, 'vector_file_sha256': {a: file_digest(args.vectors/f'vectors-{a}.npy') for a in arms},
                         'archived_frozen_mean_top10_overlap': float(np.mean(old_agreement))})
     print('All retrieval rankings frozen', digest(output), flush=True)
@@ -105,7 +106,7 @@ def row_scores(order, gold, steps):
             'step100': sum(bool(hundred & s) for s in steps)/len(steps) if steps else None}
 
 
-def grade_panel(rows, labels, steps, arms=ARMS):
+def grade_panel(rows, labels, steps, arms=ARMS, extra_contrasts=()):
     values = {m: {a: defaultdict(list) for a in arms} for m in METRICS}
     effects = {m: defaultdict(lambda: defaultdict(lambda: defaultdict(list))) for m in METRICS}
     contrasts = [(a, 'frozen') for a in arms if a != 'frozen']
@@ -121,7 +122,8 @@ def grade_panel(rows, labels, steps, arms=ARMS):
                           for reference in ('kl_guard', 'positive_guard', 'embedding_guard', 'pooled')]
         elif arm.startswith(('kl_guard', 'positive_guard')):
             contrasts += [(arm, arm.replace(arm.rsplit('_e', 1)[0], 'pooled'))]
-    contrasts = [(a, b) for a, b in contrasts if a in arms and b in arms]
+    contrasts += list(extra_contrasts)
+    contrasts = list(dict.fromkeys((a, b) for a, b in contrasts if a in arms and b in arms))
     for row in rows:
         domain, qid = key(row)
         gold = labels[domain, qid]
@@ -154,12 +156,13 @@ def grade(args):
     labels = label_bank(native, args.data, None, 'reteco')
     raw_steps = {d: read_steps(args.data/d/'qrels_steps_train.txt') for d in {r['domain'] for r in native}}
     steps = {key(r): raw_steps[r['domain']].get(r['qid'], {}) for r in native}
-    panels = {str(size): grade_panel([r for r in native if r['size'] == size], labels, steps, arms)
+    extras = content.get('extra_contrasts', ())
+    panels = {str(size): grade_panel([r for r in native if r['size'] == size], labels, steps, arms, extras)
               for size in (450, 242, 191)}
     for dataset in ('musique', 'multihop_news'):
         external = [r for r in rows if r['dataset'] == dataset]
         positive = label_bank(external, None, args.external, dataset)
-        panels[dataset] = grade_panel(external, positive, None, arms)
+        panels[dataset] = grade_panel(external, positive, None, arms, extras)
     write(args.output, {k: v for k, v in content.items() if k != 'rows'} | {'panels': panels})
     for name, panel in panels.items():
         print(name, {m: {a: round(x, 6) for a, x in v.items()} for m, v in panel['scores'].items()}, flush=True)

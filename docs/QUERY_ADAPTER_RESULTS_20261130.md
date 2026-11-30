@@ -47,6 +47,10 @@ Eight epochs improve head ranking on both historical native panels, while Recall
 
 ## Training and inference cost
 
+![Complete registered budget curve with paired intervals](../results/analysis/query_adapter_budget_curve_20261130.svg)
+
+The figure plots changes relative to each panel's frozen encoder. Every registered budget and both objectives are shown; intervals resample source clusters within fixed domains or hop strata. Generate the SVG/PNG with `scripts/plot_query_adapter_budget.py` from the public budget JSON.
+
 | Study | Fits | Training seconds | Training query inputs | Peak allocated MiB |
 | --- | --- | --- | --- | --- |
 | two_epoch | 9 | 115.13 | 5400 | 818.2 |
