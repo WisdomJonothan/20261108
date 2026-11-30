@@ -304,3 +304,67 @@ with zero new updates. The joint uncertainty calculation resamples seeds
 globally and source clusters within fixed domains/hops. Keep component,
 external pipeline and official-dev scores in separate tables. Prediction
 matrices are hash-locked, and private source text/weights stay outside Git.
+
+## 2026-11-30 fixed-candidate final-ranking objectives
+
+The [training protocol](FUSION_QUERY_CORRECTION_PROTOCOL_20261130.md) precedes
+the eighteen new fits; the [result report](FUSION_QUERY_CORRECTION_RESULTS_20261130.md)
+records its failed confirmation gate. Reuse the preceding study's exact query
+manifest and fixed external CE cache. This round uses the previously assessed
+128-question block as development; its reserved fresh block remains unopened.
+The local root is `D:/RETECO/experiments/fusion-query-correction-20261130`, and
+the server root is `/homeC/wujiaheng/RETECO_fusion_query_20261130_d64a182`.
+
+First freeze all 450 complete training top-100 lists and canonical CE logits.
+The existing 128-document training pools contain all of those top-100 IDs.
+Here each CE input's dataset key is its RETECO domain, so `--data-root` is the
+original `data/track1_tempo` directory. The checkpoint/window recipe is the
+same as in the preceding section. Use fresh output paths throughout.
+
+```text
+python scripts/prepare_query_fusion_targets.py build --prepared query-stability/prepared-v2 --runs runs --output fusion-query/targets
+python scripts/score_query_fusion_ce.py --inputs fusion-query/targets/ce-inputs-0.private.json.gz --data-root data/track1_tempo --model results/ce_ft/v2m3_pool8_e2/best --output fusion-query/targets/ce-cache-0.json.gz
+python scripts/score_query_fusion_ce.py --inputs fusion-query/targets/ce-inputs-1.private.json.gz --data-root data/track1_tempo --model results/ce_ft/v2m3_pool8_e2/best --output fusion-query/targets/ce-cache-1.json.gz
+python scripts/prepare_query_fusion_targets.py attach --prepared query-stability/prepared-v2 --ce-cache fusion-query/targets/ce-cache-0.json.gz fusion-query/targets/ce-cache-1.json.gz --output fusion-query/targets
+python scripts/train_step_query_adapter.py --prepared query-stability/prepared-v2 --model models/mxbai-embed-large-v1 --fusion-targets fusion-query/targets --output fusion-query/seed431 --epochs 8 --seed 431 --objectives dense_ndcg_guard fusion_ndcg_guard
+```
+
+Repeat the last command with seed/output 432 and 433. Each command fits six
+models, retaining the same whole-domain query exclusions. Target file SHA256
+is `df9f14aebae1e5447c71c14ba54fac5fcfa1693939e59d0bd5edcaa3351e306c`.
+The target-array metadata retains both CE score-row hashes and the exact
+input population. Pairwise nDCG includes swaps with only one member in ten,
+uses population-standardized dense/CE scores over the complete 100, and adds
+the unchanged full-128 reference KL. No sampled-group normalization is used.
+
+```text
+python scripts/replay_query_fusion_objectives.py rank --experiment fusion-query --prior query-stability --output fusion-query/correction-ranks.json.gz
+python scripts/replay_query_fusion_objectives.py grade --ranks fusion-query/correction-ranks.json.gz --external data/external_evidence_20261129 --output fusion-query/correction-summary.json
+python scripts/audit_query_fusion_transfer.py --experiment fusion-query --prior query-stability --prepared query-stability/prepared-v2 --output fusion-query/native-transfer-audit.json
+```
+
+The primary/frozen/archived controls share fixed candidates and CE values.
+Correction arms need two query encodings; Recall@100 stays constant. The
+native diagnostic excludes domains from query adaptation, while the fixed CE
+has prior RETECO training exposure. Keep that distinction in interpretation.
+
+After the gate failed, the separate [radius audit](FUSION_QUERY_RADIUS_AUDIT_20261130.md)
+fixed its interventions before calculation. It adds no fitting or fresh
+questions. The three-input matched-radius budget is a diagnostic, and the
+original two-input corrections retain their separate cost table.
+
+```text
+python scripts/audit_fusion_query_radius.py rank --experiment fusion-query --prior query-stability --output fusion-query/radius-ranks.json.gz
+python scripts/audit_fusion_query_radius.py grade --ranks fusion-query/radius-ranks.json.gz --external data/external_evidence_20261129 --output fusion-query/radius-summary.json
+python scripts/audit_query_training_coverage.py --prepared query-stability/prepared-v2 --data data/track1_tempo --runs runs --output fusion-query/training-coverage-audit-v2.json
+python scripts/summarize_fusion_query_correction.py --experiment fusion-query --prior-cost results/analysis/query_protection_cost_audit_20261130.json --cost-output fusion-query/cost-summary.json --report-output docs/FUSION_QUERY_CORRECTION_RESULTS_20261130.md
+python scripts/plot_query_fusion_objectives.py --summary fusion-query/correction-summary.json --native fusion-query/native-transfer-audit.json --output-dir plots
+python scripts/check_claims.py
+```
+
+The train-only inventory records 1,210 eligible official queries, all 450
+existing fitting questions, and the one History question whose top-100 plus
+39 positives needs 131 slots. Its ID/source manifest is preparation for a
+future data-coverage comparison; expanded-data training was not started in
+this round. Full development results, every calibration control, native step
+coverage, paired intervals and measured-stage cost projections are archived.

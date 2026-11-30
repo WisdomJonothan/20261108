@@ -107,3 +107,27 @@ reference remains 0.40674178096988606. The three-seed averages describe
 individual models rather than an inference ensemble. The separate boundary
 audit retains all 944 usable steps and all objectives, including the one
 probability-up/support-loss case per protected seed.
+
+## Final-ranking query objectives and official train inventory (2026-11-30)
+
+All new claims are `in_paper=False`. External values here are the previously
+assessed 96+32 block used as development, with fixed top-100 candidates.
+The failed promotion gate opens no new external questions and adds no
+official-dev/test score. Full controls, seeds and pointwise intervals remain
+in the source JSONs.
+
+| Claim | Value | Source |
+| --- | ---: | --- |
+| Fused-target correction, assessed MuSiQue | 0.536027075 | `analysis/query_fusion_correction_20261130.json` |
+| Fused target vs archived KL on assessed MuSiQue | +0.006159554 | same |
+| Fused-target correction, assessed news | 0.810063222 | same |
+| Fused target vs frozen, native query-domain diagnosis | −0.000742331 | `analysis/query_fusion_native_20261130.json` |
+| Fused direction vs KL at KL radius, assessed news | −0.024321391 | `analysis/query_fusion_radius_20261130.json` |
+| Official queries eligible under current complete-128 pool | 1210 | `analysis/query_training_coverage_20261130.json` |
+| Additional eligible official queries beyond current 450 | 760 | same |
+| Representative stage RTX3090 GPU-hours per 1,000 corrected queries | 0.488573084 | `analysis/query_fusion_cost_20261130.json` |
+
+The cost uses measured unchanged CE/query/search stages plus the newly
+measured adapted query stage; it is not a new single-process service timing.
+Matched-radius counterfactuals require three query inputs, versus two for
+the original trained correction and one for the frozen reference.

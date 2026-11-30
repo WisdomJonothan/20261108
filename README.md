@@ -8,6 +8,7 @@ implied by the query.
 
 [2026-11-30 中文研究汇报：含追加三种子与融合验证](docs/RESEARCH_STATUS_20261130.md)
 [稿件快照与新研究结果的版本说明](docs/PAPER_VERSION_NOTE_20261130.md)
+[最新融合训练比较、幅度复核与官方训练题清单](docs/FUSION_QUERY_CORRECTION_RESULTS_20261130.md)
 
 **Latest verified official-dev results (2026-11-26).** On all 519 official dev queries
 across 13 domains, the training-selected policy reaches **0.40674**, up
@@ -25,6 +26,23 @@ direct rating at **0.38815**.
 [Candidate scope, evidence and transfer audits](docs/TEMPORAL_CONFLICT_RERANKING_20261126.md) ·
 [Query views and retrieval ceilings](docs/TEMPORAL_QUERY_VIEWS_20261125.md)
 
+**Fixed-candidate fusion query training (2026-11-30).** Eighteen further fits
+compare dense-only and dense-plus-CE nDCG objectives under the same KL,
+eight-epoch and three-seed budgets. On the already assessed external block,
+the fused objective reaches **0.53603** on MuSiQue against frozen **0.53672**,
+and **0.81006** on temporal news against **0.81658**. The registered
+confirmation gate fails; its unused fresh questions remain reserved and no
+official-dev evaluation is added. A matched-radius audit finds
+collection-dependent correction directions. A separate train-only inventory
+identifies **1,210** official questions that fit the existing complete
+top-100/128-pool protocol, compared with the query branch's **450** currently
+used; one larger pool is recorded separately. The recent programme now
+totals **72 new fits**. The original CE's 1,071 training groups and the
+official **0.40674** reference retain their separate identities.
+[Complete objectives, controls, costs and inventory](docs/FUSION_QUERY_CORRECTION_RESULTS_20261130.md) ·
+[Training protocol](docs/FUSION_QUERY_CORRECTION_PROTOCOL_20261130.md) ·
+[Radius audit protocol](docs/FUSION_QUERY_RADIUS_AUDIT_20261130.md)
+
 **Three-seed protection and final-fusion confirmation (2026-11-30).** Eighteen
 new fits, plus nine validated checkpoint reuses, assess fixed eight-epoch
 pooled, positive-set and KL objectives with seeds 431/432/433. Positive-set
@@ -36,7 +54,7 @@ first-stage means. In the fixed-CE paper pipeline, protection recovers
 **+0.01080** over ordinary adaptation on MuSiQue, leaving **−0.00565**
 against frozen fusion. Temporal-news fusion averages **+0.00307** against
 its own frozen reference, with an interval spanning zero. The research
-programme now totals 54 recent fits and four separate 96+32 confirmation
+programme at that stage totalled 54 recent fits and four separate 96+32 confirmation
 blocks. These component/transfer results keep the official **0.40674**
 reference unchanged. Full seed tables, every factorial cell, uncached timing,
 tokens, GPU memory and per-thousand-query cost are generated from archived
