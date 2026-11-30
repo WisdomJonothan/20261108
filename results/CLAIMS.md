@@ -84,3 +84,26 @@ baseline, not our computation; everything else recomputes from a local file.
 | Paired official dev change | −0.00067310 | `analysis/locked-local-vote-official-summary-20261126.json` |
 | Queries with an outside judged positive in the 8B vote | 22 | `analysis/rrf-admission-official-20261126.json` |
 | Queries with an outside judged positive in the final ten | 0 | `analysis/rrf-admission-official-20261126.json` |
+
+## Three-seed protection and fixed-CE integration (2026-11-30)
+
+These research claims are registered with `in_paper=False`; the main paper
+retains its documented earlier snapshot. Intervals are pointwise joint
+seed/source 95% intervals, with fixed observed domain/hop weights. All three
+seeds, KL comparisons, other signs and costs remain in the full JSONs.
+
+| Claim | Value | Source |
+| --- | ---: | --- |
+| Positive protection vs pooled, 242-panel Recall@100 | +0.015707805 | `analysis/query_protection_stability_20261130.json` |
+| Positive protection vs pooled, fresh MuSiQue nDCG | +0.010774481 | same |
+| Positive protection vs pooled, fresh MuSiQue Recall@100 | +0.013310185 | same |
+| Positive protection vs pooled, fresh MuSiQue joint fusion | +0.010799888 | `analysis/query_protection_fusion_20261130.json` |
+| Positive protection vs frozen, fresh MuSiQue joint fusion | −0.005647080 | same |
+| Positive protection vs frozen, fresh news joint fusion | +0.003069857 | same |
+| Measured positive seed-431 RTX3090 GPU-hours / 1,000 queries, 96:32 mixture | 0.475716448 | `analysis/query_protection_cost_audit_20261130.json` |
+
+This round performs no official-dev/test evaluation. The complete competition
+reference remains 0.40674178096988606. The three-seed averages describe
+individual models rather than an inference ensemble. The separate boundary
+audit retains all 944 usable steps and all objectives, including the one
+probability-up/support-loss case per protected seed.

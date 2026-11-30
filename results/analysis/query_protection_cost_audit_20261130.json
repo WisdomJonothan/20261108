@@ -1,0 +1,2727 @@
+{
+  "rank_sha256": "a7cfc0c2d9f695b75635e9371c90074f0e14d66d663bde05e21f2169bd486acc",
+  "query_sha256": "b3109112cbf9bb2e3e95d96ec51b4f0e2c47caeb0a5ee80012bd1599addf52e4",
+  "measured_deployed_arms": {
+    "frozen": {
+      "combined": {
+        "questions": 128,
+        "ce_documents_per_query": 100.0,
+        "ce_window_model_inputs_per_query": 424.4296875,
+        "ce_forward_batches_per_query": 13.859375,
+        "ce_input_tokens_per_query": 122539.7265625,
+        "ce_padded_tokens_per_query": 134047.0546875,
+        "ce_scoring_seconds_per_query": 1.7533861934680317,
+        "ce_seconds_p50": 0.3970543898176402,
+        "ce_seconds_p95": 6.526629908266477,
+        "ce_queries_per_second": 0.5703250109561401,
+        "query_model_inputs_per_query": 1,
+        "query_forward_batches_per_query_amortized": 0.0625,
+        "query_input_tokens_per_query": 44.421875,
+        "query_padded_tokens_per_query": 58.625,
+        "generated_tokens_per_query": 0,
+        "api_charge": 0,
+        "encoding_seconds_per_query_amortized": 0.004394543157104636,
+        "search_seconds_per_query_amortized": 0.0006676460937455886,
+        "compute_seconds_per_query_amortized": 1.758448382718882,
+        "sequential_pipeline_queries_per_second": 0.5686831696781555,
+        "gpu_3090_compute_hours_per_1000": 0.48827242684031563,
+        "gpu_4060_search_hours_per_1000": 0.0001854572482626635,
+        "query_peak_allocated_mib": 701.22705078125,
+        "ce_peak_allocated_mib": 1346.81884765625,
+        "ce_job_seconds_per_query_including_load_and_preparation": 1.8460566517496773
+      },
+      "by_dataset": {
+        "musique": {
+          "questions": 96,
+          "ce_documents_per_query": 100.0,
+          "ce_window_model_inputs_per_query": 107.97916666666667,
+          "ce_forward_batches_per_query": 4.0,
+          "ce_input_tokens_per_query": 18025.125,
+          "ce_padded_tokens_per_query": 29776.052083333332,
+          "ce_scoring_seconds_per_query": 0.3941088213468902,
+          "ce_seconds_p50": 0.3836834898684174,
+          "ce_seconds_p95": 0.4403579265344888,
+          "ce_queries_per_second": 2.537370253683845
+        },
+        "multihop_news": {
+          "questions": 32,
+          "ce_documents_per_query": 100.0,
+          "ce_window_model_inputs_per_query": 1373.78125,
+          "ce_forward_batches_per_query": 43.4375,
+          "ce_input_tokens_per_query": 436083.53125,
+          "ce_padded_tokens_per_query": 446860.0625,
+          "ce_scoring_seconds_per_query": 5.831218309831456,
+          "ce_seconds_p50": 5.707736141048372,
+          "ce_seconds_p95": 7.00258139737416,
+          "ce_queries_per_second": 0.17149074976561865
+        }
+      },
+      "raw_query_profile": {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.5625015241093934,
+        "peak_allocated_mib": 701.22705078125,
+        "peak_reserved_mib": 734.0
+      },
+      "raw_ce_profile": {
+        "model_inputs": 54327,
+        "forward_batches": 1774,
+        "input_tokens": 15685085,
+        "padded_tokens": 17158023,
+        "generated_tokens": 0,
+        "scoring_seconds": 224.43343276390806,
+        "loading_seconds": 3.08043728210032,
+        "preparation_seconds": 8.72744924435392,
+        "total_seconds": 236.2952514239587,
+        "peak_allocated_mib": 1346.81884765625,
+        "peak_reserved_mib": 2682.0,
+        "gpu": "NVIDIA GeForce RTX 3090"
+      }
+    },
+    "positive_guard_s431": {
+      "combined": {
+        "questions": 128,
+        "ce_documents_per_query": 100.0,
+        "ce_window_model_inputs_per_query": 414.1171875,
+        "ce_forward_batches_per_query": 13.5625,
+        "ce_input_tokens_per_query": 118824.078125,
+        "ce_padded_tokens_per_query": 130528.0390625,
+        "ce_scoring_seconds_per_query": 1.7115113085783378,
+        "ce_seconds_p50": 0.39790349965915084,
+        "ce_seconds_p95": 6.339352094358764,
+        "ce_queries_per_second": 0.5842789323026135,
+        "query_model_inputs_per_query": 1,
+        "query_forward_batches_per_query_amortized": 0.0625,
+        "query_input_tokens_per_query": 44.421875,
+        "query_padded_tokens_per_query": 58.625,
+        "generated_tokens_per_query": 0,
+        "api_charge": 0,
+        "encoding_seconds_per_query_amortized": 0.0010679027654987294,
+        "search_seconds_per_query_amortized": 0.0002103335937135853,
+        "compute_seconds_per_query_amortized": 1.71278954493755,
+        "sequential_pipeline_queries_per_second": 0.5838428912388421,
+        "gpu_3090_compute_hours_per_1000": 0.47571644759551013,
+        "gpu_4060_search_hours_per_1000": 5.8425998253773694e-05,
+        "query_peak_allocated_mib": 700.85205078125,
+        "ce_peak_allocated_mib": 1346.81884765625,
+        "ce_job_seconds_per_query_including_load_and_preparation": 1.8014575536108168
+      },
+      "by_dataset": {
+        "musique": {
+          "questions": 96,
+          "ce_documents_per_query": 100.0,
+          "ce_window_model_inputs_per_query": 106.97916666666667,
+          "ce_forward_batches_per_query": 4.0,
+          "ce_input_tokens_per_query": 17407.260416666668,
+          "ce_padded_tokens_per_query": 29360.427083333332,
+          "ce_scoring_seconds_per_query": 0.3875150871851171,
+          "ce_seconds_p50": 0.3814920161385089,
+          "ce_seconds_p95": 0.43261190818157047,
+          "ce_queries_per_second": 2.580544688631173
+        },
+        "multihop_news": {
+          "questions": 32,
+          "ce_documents_per_query": 100.0,
+          "ce_window_model_inputs_per_query": 1335.53125,
+          "ce_forward_batches_per_query": 42.25,
+          "ce_input_tokens_per_query": 423074.53125,
+          "ce_padded_tokens_per_query": 434030.875,
+          "ce_scoring_seconds_per_query": 5.683499972758,
+          "ce_seconds_p50": 5.589285218389705,
+          "ce_seconds_p95": 6.851087103667669,
+          "ce_queries_per_second": 0.17594792025920178
+        }
+      },
+      "raw_query_profile": {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.13669155398383737,
+        "peak_allocated_mib": 700.85205078125,
+        "peak_reserved_mib": 1050.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "02796d8b366aba30a6ede046a3593c3f22752eaa02add2c9bb095b12978f26dd"
+      },
+      "raw_ce_profile": {
+        "model_inputs": 53007,
+        "forward_batches": 1736,
+        "input_tokens": 15209482,
+        "padded_tokens": 16707589,
+        "generated_tokens": 0,
+        "scoring_seconds": 219.07344749802724,
+        "loading_seconds": 2.7373410500586033,
+        "preparation_seconds": 8.70938967494294,
+        "total_seconds": 230.58656686218455,
+        "peak_allocated_mib": 1346.81884765625,
+        "peak_reserved_mib": 2686.0,
+        "gpu": "NVIDIA GeForce RTX 3090"
+      }
+    }
+  },
+  "training": {
+    "431": {
+      "checkpoints": 9,
+      "new_fits": 0,
+      "new_training_seconds": 0.0,
+      "peak_allocated_mib": 818.23291015625
+    },
+    "432": {
+      "checkpoints": 9,
+      "new_fits": 9,
+      "new_training_seconds": 351.4212883664295,
+      "peak_allocated_mib": 818.0849609375
+    },
+    "433": {
+      "checkpoints": 9,
+      "new_fits": 9,
+      "new_training_seconds": 389.38323781080544,
+      "peak_allocated_mib": 817.5146484375
+    }
+  },
+  "search_profiles": [
+    {
+      "dataset": "reteco",
+      "corpus": "bitcoin",
+      "documents": 76706,
+      "queries": 70,
+      "setup_seconds": 3.3837433000007877,
+      "search_seconds": {
+        "frozen": 0.33106539999425877,
+        "pooled_s431": 0.02281510000466369,
+        "positive_guard_s431": 0.02378310000494821,
+        "kl_guard_s431": 0.02806330000021262,
+        "pooled_s432": 0.022737400002370123,
+        "positive_guard_s432": 0.022729899996193126,
+        "kl_guard_s432": 0.02288169999519596,
+        "pooled_s433": 0.02114900000015041,
+        "positive_guard_s433": 0.019356500000867527,
+        "kl_guard_s433": 0.020716799997899216
+      },
+      "peak_allocated_mib": 326.9775390625,
+      "peak_reserved_mib": 342.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "cardano",
+      "documents": 47509,
+      "queries": 36,
+      "setup_seconds": 2.6676510000033886,
+      "search_seconds": {
+        "frozen": 0.024556199998187367,
+        "pooled_s431": 0.01482889999897452,
+        "positive_guard_s431": 0.009096599998883903,
+        "kl_guard_s431": 0.009819400002015755,
+        "pooled_s432": 0.011910400004126132,
+        "positive_guard_s432": 0.008773500005190726,
+        "kl_guard_s432": 0.009126999997533858,
+        "pooled_s433": 0.008774599999014754,
+        "positive_guard_s433": 0.008624800000688992,
+        "kl_guard_s433": 0.008917600003769621
+      },
+      "peak_allocated_mib": 202.56103515625,
+      "peak_reserved_mib": 208.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "economics",
+      "documents": 74692,
+      "queries": 58,
+      "setup_seconds": 3.123838200001046,
+      "search_seconds": {
+        "frozen": 0.019147399994835723,
+        "pooled_s431": 0.01776419999805512,
+        "positive_guard_s431": 0.014276800000516232,
+        "kl_guard_s431": 0.015050000001792796,
+        "pooled_s432": 0.018054899999697227,
+        "positive_guard_s432": 0.01942179999605287,
+        "kl_guard_s432": 0.02073750000272412,
+        "pooled_s433": 0.01681379999354249,
+        "positive_guard_s433": 0.01618400000006659,
+        "kl_guard_s433": 0.017430599997169338
+      },
+      "peak_allocated_mib": 317.02197265625,
+      "peak_reserved_mib": 334.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "genealogy",
+      "documents": 136101,
+      "queries": 80,
+      "setup_seconds": 5.924734300002456,
+      "search_seconds": {
+        "frozen": 0.03943270000308985,
+        "pooled_s431": 0.03479720000177622,
+        "positive_guard_s431": 0.03625130000000354,
+        "kl_guard_s431": 0.032102600001962855,
+        "pooled_s432": 0.03343359999416862,
+        "positive_guard_s432": 0.03210820000094827,
+        "kl_guard_s432": 0.031543999997666106,
+        "pooled_s433": 0.0307052999996813,
+        "positive_guard_s433": 0.030597299999499228,
+        "kl_guard_s433": 0.045419699999911245
+      },
+      "peak_allocated_mib": 573.478515625,
+      "peak_reserved_mib": 592.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "history",
+      "documents": 200252,
+      "queries": 233,
+      "setup_seconds": 11.060307699997793,
+      "search_seconds": {
+        "frozen": 0.11133200000040233,
+        "pooled_s431": 0.09573989999626065,
+        "positive_guard_s431": 0.10999899999296758,
+        "kl_guard_s431": 0.12583420000009937,
+        "pooled_s432": 0.1106798000037088,
+        "positive_guard_s432": 0.10121630000503501,
+        "kl_guard_s432": 0.10887009999714792,
+        "pooled_s433": 0.0932736999966437,
+        "positive_guard_s433": 0.1004532000006293,
+        "kl_guard_s433": 0.1175848999992013
+      },
+      "peak_allocated_mib": 839.3740234375,
+      "peak_reserved_mib": 858.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "hsm",
+      "documents": 169552,
+      "queries": 105,
+      "setup_seconds": 7.176885599998059,
+      "search_seconds": {
+        "frozen": 0.0471356000052765,
+        "pooled_s431": 0.037152400000195485,
+        "positive_guard_s431": 0.03717029999825172,
+        "kl_guard_s431": 0.03955329999735113,
+        "pooled_s432": 0.03866769999876851,
+        "positive_guard_s432": 0.0396002999987104,
+        "kl_guard_s432": 0.040261100002680905,
+        "pooled_s433": 0.048245999998471234,
+        "positive_guard_s433": 0.038062100000388455,
+        "kl_guard_s433": 0.041135399995255284
+      },
+      "peak_allocated_mib": 711.95703125,
+      "peak_reserved_mib": 730.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "iota",
+      "documents": 9680,
+      "queries": 7,
+      "setup_seconds": 0.7365066999991541,
+      "search_seconds": {
+        "frozen": 0.0030322999955387786,
+        "pooled_s431": 0.0018035999964922667,
+        "positive_guard_s431": 0.0016799000004539266,
+        "kl_guard_s431": 0.0016696999955456704,
+        "pooled_s432": 0.002072700001008343,
+        "positive_guard_s432": 0.0019190000020898879,
+        "kl_guard_s432": 0.0017612000010558404,
+        "pooled_s433": 0.001625099997909274,
+        "positive_guard_s433": 0.0015994000059436075,
+        "kl_guard_s433": 0.0014632000020355918
+      },
+      "peak_allocated_mib": 52.232421875,
+      "peak_reserved_mib": 60.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "law",
+      "documents": 36110,
+      "queries": 24,
+      "setup_seconds": 1.4015772999991896,
+      "search_seconds": {
+        "frozen": 0.0067453000010573305,
+        "pooled_s431": 0.005653299995174166,
+        "positive_guard_s431": 0.005179400002816692,
+        "kl_guard_s431": 0.0047877999968477525,
+        "pooled_s432": 0.004728100000647828,
+        "positive_guard_s432": 0.005173500001546927,
+        "kl_guard_s432": 0.005589100001088809,
+        "pooled_s433": 0.00564489999669604,
+        "positive_guard_s433": 0.005778800004918594,
+        "kl_guard_s433": 0.005296700001053978
+      },
+      "peak_allocated_mib": 156.8310546875,
+      "peak_reserved_mib": 164.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "monero",
+      "documents": 53955,
+      "queries": 46,
+      "setup_seconds": 2.1202181999979075,
+      "search_seconds": {
+        "frozen": 0.014447800000198185,
+        "pooled_s431": 0.009863499995844904,
+        "positive_guard_s431": 0.009626900005969219,
+        "kl_guard_s431": 0.009788499999558553,
+        "pooled_s432": 0.010040200002549682,
+        "positive_guard_s432": 0.009662699994805735,
+        "kl_guard_s432": 0.013676799993845634,
+        "pooled_s433": 0.011575299999094568,
+        "positive_guard_s433": 0.012300199996388983,
+        "kl_guard_s433": 0.012058100001013372
+      },
+      "peak_allocated_mib": 228.904296875,
+      "peak_reserved_mib": 254.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "politics",
+      "documents": 135207,
+      "queries": 105,
+      "setup_seconds": 5.4333508999989135,
+      "search_seconds": {
+        "frozen": 0.048299000001861714,
+        "pooled_s431": 0.04592470000352478,
+        "positive_guard_s431": 0.04620209999848157,
+        "kl_guard_s431": 0.03885449999506818,
+        "pooled_s432": 0.03307170000334736,
+        "positive_guard_s432": 0.03339660000347067,
+        "kl_guard_s432": 0.0456999999951222,
+        "pooled_s433": 0.03188590000354452,
+        "positive_guard_s433": 0.03407109999534441,
+        "kl_guard_s433": 0.03555989999586018
+      },
+      "peak_allocated_mib": 569.412109375,
+      "peak_reserved_mib": 588.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "quant",
+      "documents": 25040,
+      "queries": 24,
+      "setup_seconds": 1.0331602999940515,
+      "search_seconds": {
+        "frozen": 0.007240299994009547,
+        "pooled_s431": 0.005084399999759626,
+        "positive_guard_s431": 0.005328999999619555,
+        "kl_guard_s431": 0.00699729999905685,
+        "pooled_s432": 0.004450799999176525,
+        "positive_guard_s432": 0.004470399995625485,
+        "kl_guard_s432": 0.00524079999740934,
+        "pooled_s433": 0.004551400001219008,
+        "positive_guard_s433": 0.00513640000281157,
+        "kl_guard_s433": 0.004318699997384101
+      },
+      "peak_allocated_mib": 113.3720703125,
+      "peak_reserved_mib": 120.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "travel",
+      "documents": 158771,
+      "queries": 70,
+      "setup_seconds": 5.005183399996895,
+      "search_seconds": {
+        "frozen": 0.03239509999548318,
+        "pooled_s431": 0.02644739999959711,
+        "positive_guard_s431": 0.02531050000106916,
+        "kl_guard_s431": 0.0255615000060061,
+        "pooled_s432": 0.02455290000216337,
+        "positive_guard_s432": 0.02388490000157617,
+        "kl_guard_s432": 0.023647299996810034,
+        "pooled_s433": 0.02337689999694703,
+        "positive_guard_s433": 0.026037499999802094,
+        "kl_guard_s433": 0.02798649999749614
+      },
+      "peak_allocated_mib": 668.44921875,
+      "peak_reserved_mib": 684.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "workplace",
+      "documents": 43584,
+      "queries": 25,
+      "setup_seconds": 1.6686172999980045,
+      "search_seconds": {
+        "frozen": 0.007130899997719098,
+        "pooled_s431": 0.007620300006237812,
+        "positive_guard_s431": 0.005237100005615503,
+        "kl_guard_s431": 0.005112799997732509,
+        "pooled_s432": 0.005383499999879859,
+        "positive_guard_s432": 0.005216500001552049,
+        "kl_guard_s432": 0.004908000002615154,
+        "pooled_s433": 0.005345500001567416,
+        "positive_guard_s433": 0.0057707000014488585,
+        "kl_guard_s433": 0.005399499998020474
+      },
+      "peak_allocated_mib": 186.7861328125,
+      "peak_reserved_mib": 214.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "musique",
+      "corpus": "musique",
+      "documents": 21100,
+      "queries": 96,
+      "setup_seconds": 0.5031081999986782,
+      "search_seconds": {
+        "frozen": 0.02292460000171559,
+        "pooled_s431": 0.021265000003040768,
+        "positive_guard_s431": 0.021563700000115205,
+        "kl_guard_s431": 0.021207300000241958,
+        "pooled_s432": 0.019752000000153203,
+        "positive_guard_s432": 0.024449600001389626,
+        "kl_guard_s432": 0.02248430000327062,
+        "pooled_s433": 0.035899199996492825,
+        "positive_guard_s433": 0.021176000002014916,
+        "kl_guard_s433": 0.02065020000009099
+      },
+      "peak_allocated_mib": 97.404296875,
+      "peak_reserved_mib": 106.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "multihop_news",
+      "corpus": "multihop_news",
+      "documents": 609,
+      "queries": 32,
+      "setup_seconds": 0.13537089999590535,
+      "search_seconds": {
+        "frozen": 0.06253409999771975,
+        "pooled_s431": 0.006708000000799075,
+        "positive_guard_s431": 0.005358999995223712,
+        "kl_guard_s431": 0.004895900005067233,
+        "pooled_s432": 0.0044459999990067445,
+        "positive_guard_s432": 0.004190600004221778,
+        "kl_guard_s432": 0.004726600003778003,
+        "pooled_s433": 0.0048123000015039,
+        "positive_guard_s433": 0.006955000004381873,
+        "kl_guard_s433": 0.004208600003039464
+      },
+      "peak_allocated_mib": 13.5009765625,
+      "peak_reserved_mib": 22.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
+  ],
+  "all_query_profiles": {
+    "frozen": {
+      "model_inputs": 1011,
+      "forward_batches": 64,
+      "input_tokens": 246906,
+      "padded_tokens": 459785,
+      "generated_tokens": 0,
+      "seconds": 7.392791125923395,
+      "peak_allocated_mib": 937.947265625,
+      "peak_reserved_mib": 1050.0
+    },
+    "pooled_s431": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.2670625960454345,
+        "peak_allocated_mib": 937.947265625,
+        "peak_reserved_mib": 1050.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "b24dbafc779a9ec2dace0db256886dc4988181a4492bf46fce08409557501e2c"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.0063604819588363,
+        "peak_allocated_mib": 937.947265625,
+        "peak_reserved_mib": 1050.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "ea224ac5b36935f5c6f95ea5f1d359bc463d6c47e5e09398d1ff5c2b19af5dc4"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.13627741113305092,
+        "peak_allocated_mib": 700.85205078125,
+        "peak_reserved_mib": 1050.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "378191c6b151710df9cfb6b3995e180de7eb36c15f6fc55da9b0b75a6337168d"
+      }
+    ],
+    "positive_guard_s431": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.2831586319953203,
+        "peak_allocated_mib": 937.947265625,
+        "peak_reserved_mib": 1050.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "a522889764e9667ea5c99988e0eaaebb53799a06bb1dd9bcdf2e4caff2ee37d1"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.016537474002689,
+        "peak_allocated_mib": 937.947265625,
+        "peak_reserved_mib": 1050.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "6556c4a242c6ad5a45bd062dfa0b778255f939eecb81409e9ba43501dfaa7899"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.13669155398383737,
+        "peak_allocated_mib": 700.85205078125,
+        "peak_reserved_mib": 1050.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "02796d8b366aba30a6ede046a3593c3f22752eaa02add2c9bb095b12978f26dd"
+      }
+    ],
+    "kl_guard_s431": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.3006171281449497,
+        "peak_allocated_mib": 937.947265625,
+        "peak_reserved_mib": 1050.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "573536093f687bc9aeaae501d182f48f253ab51bf0553d1215592820bce034a8"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.0288781160488725,
+        "peak_allocated_mib": 937.947265625,
+        "peak_reserved_mib": 1050.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "08d252fc2ac4665cf9568c6650a9d89a8da91be99c9b5879937a16fd20587ea8"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.13692478090524673,
+        "peak_allocated_mib": 700.85205078125,
+        "peak_reserved_mib": 1050.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "04f7426fbc26722ed995ea3d1bfd0a2dc7d95239d2a10c9fbdb17c9cd717f1de"
+      }
+    ],
+    "pooled_s432": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.307092020753771,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1144.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "205cfef1c9f06751966c2bb74b4f379523d1c868fa0f634cadcbe71bf26a9549"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.04956725705415,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "fec142f6e0d91a1aa6e6251c12d748c91e727b17a98867d1a0cdf1e50714dd58"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.1374063277617097,
+        "peak_allocated_mib": 710.20361328125,
+        "peak_reserved_mib": 1146.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "0b25e426ae177292419fb5131f926e910b364e09690c45ec062994a557eb7d3e"
+      }
+    ],
+    "positive_guard_s432": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.323976011015475,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "311bc1336f595a2d1f4f45f3eefb55f886ece8bd73fa1c7fe13bf5ca23b35363"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.049772229976952,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "9beb784f4df9d8eb69eecf4294095b8b5247382e32144dd04f0bf46eb6200f56"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.1379438741132617,
+        "peak_allocated_mib": 710.20361328125,
+        "peak_reserved_mib": 1146.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "abbc5143005eb1dcb9e5fcc8400e83ee4f6826f79ee502a8d9d3f49dca662971"
+      }
+    ],
+    "kl_guard_s432": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.327462736982852,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "51649c7e17f298ff0c5e273b93f2938aa4e93822a15b71597279fdf3b5b6a907"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.047930932138115,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "ae2ba2e45109d968fb3a455e781da4d7fbcfd7a7428d38d5902b9c9a9fbfcbd0"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.13765013962984085,
+        "peak_allocated_mib": 710.20361328125,
+        "peak_reserved_mib": 1146.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "151b8d716a13c17755ac624b48c54b8c795c1289e82a8e1f2b780e50b4f6a02a"
+      }
+    ],
+    "pooled_s433": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.3167525199241936,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "d49bc4065d15eaae0cacb27bd03854eb4be06f42a4693236bb0e2600087eb05e"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.04599119303748,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "51b293b2931e0bb25a44afb630d5619d01227caa7a0ae47ed72caaf01c3d0a2f"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.1865508551709354,
+        "peak_allocated_mib": 710.57080078125,
+        "peak_reserved_mib": 1146.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "c5996adbbec842aca5ab15c837fa54962e59df823461b949f618337fab78f6e5"
+      }
+    ],
+    "positive_guard_s433": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.3334423573687673,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "b3794dd2434cdabc2e26f0dca0a19b5afc6f411c1a4428ac4afd18ce13795582"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.0587760689668357,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "6e0b82efe15fd9d7c535846232fcca48a8bf56f3b9e5032895f7ff9dd5c890f7"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.1392035698518157,
+        "peak_allocated_mib": 710.57080078125,
+        "peak_reserved_mib": 1146.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "9d1ef164128085045e05e6168e49f42edcf02347dc0cac39c5e0ee14afbeaf39"
+      }
+    ],
+    "kl_guard_s433": [
+      {
+        "model_inputs": 463,
+        "forward_batches": 29,
+        "input_tokens": 126783,
+        "padded_tokens": 235472,
+        "generated_tokens": 0,
+        "seconds": 3.329491695854813,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "0",
+        "epoch": 8,
+        "adapter_sha256": "e6d96a9ac717a0ec448b612405205fb8ee4d6ab84d4c86a090af6d8b02166f66"
+      },
+      {
+        "model_inputs": 420,
+        "forward_batches": 27,
+        "input_tokens": 114437,
+        "padded_tokens": 214904,
+        "generated_tokens": 0,
+        "seconds": 3.062824214808643,
+        "peak_allocated_mib": 946.572265625,
+        "peak_reserved_mib": 1146.0,
+        "fold": "1",
+        "epoch": 8,
+        "adapter_sha256": "cc84c8e9eb2c27b460e34e6b106a6270b3fff1e601a8241c08d018596c27cfa3"
+      },
+      {
+        "model_inputs": 128,
+        "forward_batches": 8,
+        "input_tokens": 5686,
+        "padded_tokens": 7504,
+        "generated_tokens": 0,
+        "seconds": 0.13792402110993862,
+        "peak_allocated_mib": 710.57080078125,
+        "peak_reserved_mib": 1146.0,
+        "fold": "transfer",
+        "epoch": 8,
+        "adapter_sha256": "e41d81ab0a7a3dde87777af23bb60e3f9057144e52834a8fdffc91e6f1087a53"
+      }
+    ]
+  },
+  "matched_within_seed_budgets_verified": true,
+  "seed_execution_profiles": {
+    "431": {
+      "seed": 431,
+      "reused_fits": true,
+      "query_profiles": {
+        "frozen": {
+          "model_inputs": 1011,
+          "forward_batches": 64,
+          "input_tokens": 246906,
+          "padded_tokens": 459785,
+          "generated_tokens": 0,
+          "seconds": 7.392791125923395,
+          "peak_allocated_mib": 937.947265625,
+          "peak_reserved_mib": 1050.0
+        },
+        "pooled_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.2670625960454345,
+            "peak_allocated_mib": 937.947265625,
+            "peak_reserved_mib": 1050.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "b24dbafc779a9ec2dace0db256886dc4988181a4492bf46fce08409557501e2c"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.0063604819588363,
+            "peak_allocated_mib": 937.947265625,
+            "peak_reserved_mib": 1050.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "ea224ac5b36935f5c6f95ea5f1d359bc463d6c47e5e09398d1ff5c2b19af5dc4"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.13627741113305092,
+            "peak_allocated_mib": 700.85205078125,
+            "peak_reserved_mib": 1050.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "378191c6b151710df9cfb6b3995e180de7eb36c15f6fc55da9b0b75a6337168d"
+          }
+        ],
+        "positive_guard_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.2831586319953203,
+            "peak_allocated_mib": 937.947265625,
+            "peak_reserved_mib": 1050.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "a522889764e9667ea5c99988e0eaaebb53799a06bb1dd9bcdf2e4caff2ee37d1"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.016537474002689,
+            "peak_allocated_mib": 937.947265625,
+            "peak_reserved_mib": 1050.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "6556c4a242c6ad5a45bd062dfa0b778255f939eecb81409e9ba43501dfaa7899"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.13669155398383737,
+            "peak_allocated_mib": 700.85205078125,
+            "peak_reserved_mib": 1050.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "02796d8b366aba30a6ede046a3593c3f22752eaa02add2c9bb095b12978f26dd"
+          }
+        ],
+        "kl_guard_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.3006171281449497,
+            "peak_allocated_mib": 937.947265625,
+            "peak_reserved_mib": 1050.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "573536093f687bc9aeaae501d182f48f253ab51bf0553d1215592820bce034a8"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.0288781160488725,
+            "peak_allocated_mib": 937.947265625,
+            "peak_reserved_mib": 1050.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "08d252fc2ac4665cf9568c6650a9d89a8da91be99c9b5879937a16fd20587ea8"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.13692478090524673,
+            "peak_allocated_mib": 700.85205078125,
+            "peak_reserved_mib": 1050.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "04f7426fbc26722ed995ea3d1bfd0a2dc7d95239d2a10c9fbdb17c9cd717f1de"
+          }
+        ]
+      },
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "query_dtype": "bfloat16"
+    },
+    "432": {
+      "seed": 432,
+      "reused_fits": false,
+      "query_profiles": {
+        "frozen": {
+          "model_inputs": 1011,
+          "forward_batches": 64,
+          "input_tokens": 246906,
+          "padded_tokens": 459785,
+          "generated_tokens": 0,
+          "seconds": 7.416599621064961,
+          "peak_allocated_mib": 937.947265625,
+          "peak_reserved_mib": 1050.0
+        },
+        "pooled_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.307092020753771,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1144.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "205cfef1c9f06751966c2bb74b4f379523d1c868fa0f634cadcbe71bf26a9549"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.04956725705415,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "fec142f6e0d91a1aa6e6251c12d748c91e727b17a98867d1a0cdf1e50714dd58"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.1374063277617097,
+            "peak_allocated_mib": 710.20361328125,
+            "peak_reserved_mib": 1146.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "0b25e426ae177292419fb5131f926e910b364e09690c45ec062994a557eb7d3e"
+          }
+        ],
+        "positive_guard_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.323976011015475,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "311bc1336f595a2d1f4f45f3eefb55f886ece8bd73fa1c7fe13bf5ca23b35363"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.049772229976952,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "9beb784f4df9d8eb69eecf4294095b8b5247382e32144dd04f0bf46eb6200f56"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.1379438741132617,
+            "peak_allocated_mib": 710.20361328125,
+            "peak_reserved_mib": 1146.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "abbc5143005eb1dcb9e5fcc8400e83ee4f6826f79ee502a8d9d3f49dca662971"
+          }
+        ],
+        "kl_guard_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.327462736982852,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "51649c7e17f298ff0c5e273b93f2938aa4e93822a15b71597279fdf3b5b6a907"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.047930932138115,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "ae2ba2e45109d968fb3a455e781da4d7fbcfd7a7428d38d5902b9c9a9fbfcbd0"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.13765013962984085,
+            "peak_allocated_mib": 710.20361328125,
+            "peak_reserved_mib": 1146.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "151b8d716a13c17755ac624b48c54b8c795c1289e82a8e1f2b780e50b4f6a02a"
+          }
+        ]
+      },
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "query_dtype": "bfloat16"
+    },
+    "433": {
+      "seed": 433,
+      "reused_fits": false,
+      "query_profiles": {
+        "frozen": {
+          "model_inputs": 1011,
+          "forward_batches": 64,
+          "input_tokens": 246906,
+          "padded_tokens": 459785,
+          "generated_tokens": 0,
+          "seconds": 7.455286266747862,
+          "peak_allocated_mib": 937.947265625,
+          "peak_reserved_mib": 1050.0
+        },
+        "pooled_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.3167525199241936,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "d49bc4065d15eaae0cacb27bd03854eb4be06f42a4693236bb0e2600087eb05e"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.04599119303748,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "51b293b2931e0bb25a44afb630d5619d01227caa7a0ae47ed72caaf01c3d0a2f"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.1865508551709354,
+            "peak_allocated_mib": 710.57080078125,
+            "peak_reserved_mib": 1146.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "c5996adbbec842aca5ab15c837fa54962e59df823461b949f618337fab78f6e5"
+          }
+        ],
+        "positive_guard_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.3334423573687673,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "b3794dd2434cdabc2e26f0dca0a19b5afc6f411c1a4428ac4afd18ce13795582"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.0587760689668357,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "6e0b82efe15fd9d7c535846232fcca48a8bf56f3b9e5032895f7ff9dd5c890f7"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.1392035698518157,
+            "peak_allocated_mib": 710.57080078125,
+            "peak_reserved_mib": 1146.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "9d1ef164128085045e05e6168e49f42edcf02347dc0cac39c5e0ee14afbeaf39"
+          }
+        ],
+        "kl_guard_e8": [
+          {
+            "model_inputs": 463,
+            "forward_batches": 29,
+            "input_tokens": 126783,
+            "padded_tokens": 235472,
+            "generated_tokens": 0,
+            "seconds": 3.329491695854813,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "0",
+            "epoch": 8,
+            "adapter_sha256": "e6d96a9ac717a0ec448b612405205fb8ee4d6ab84d4c86a090af6d8b02166f66"
+          },
+          {
+            "model_inputs": 420,
+            "forward_batches": 27,
+            "input_tokens": 114437,
+            "padded_tokens": 214904,
+            "generated_tokens": 0,
+            "seconds": 3.062824214808643,
+            "peak_allocated_mib": 946.572265625,
+            "peak_reserved_mib": 1146.0,
+            "fold": "1",
+            "epoch": 8,
+            "adapter_sha256": "cc84c8e9eb2c27b460e34e6b106a6270b3fff1e601a8241c08d018596c27cfa3"
+          },
+          {
+            "model_inputs": 128,
+            "forward_batches": 8,
+            "input_tokens": 5686,
+            "padded_tokens": 7504,
+            "generated_tokens": 0,
+            "seconds": 0.13792402110993862,
+            "peak_allocated_mib": 710.57080078125,
+            "peak_reserved_mib": 1146.0,
+            "fold": "transfer",
+            "epoch": 8,
+            "adapter_sha256": "e41d81ab0a7a3dde87777af23bb60e3f9057144e52834a8fdffc91e6f1087a53"
+          }
+        ]
+      },
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "query_dtype": "bfloat16"
+    }
+  },
+  "verification_profiles": {
+    "external_reference": {
+      "query_sha256": "c94cd78315803e19a8d6a210e8237a5c6edae436ff59b5779632f2d65bd9cd93",
+      "source_query_sha256": "b3109112cbf9bb2e3e95d96ec51b4f0e2c47caeb0a5ee80012bd1599addf52e4",
+      "arms": [
+        "frozen"
+      ],
+      "query_profiles": {
+        "frozen": {
+          "model_inputs": 128,
+          "forward_batches": 8,
+          "input_tokens": 5686,
+          "padded_tokens": 7504,
+          "generated_tokens": 0,
+          "seconds": 0.5625015241093934,
+          "peak_allocated_mib": 701.22705078125,
+          "peak_reserved_mib": 734.0
+        }
+      },
+      "checkpoint_sha256": {},
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "query_dtype": "bfloat16",
+      "setup_seconds": 2.5741770970635116
+    },
+    "same_batch_reference": {
+      "query_sha256": "b3109112cbf9bb2e3e95d96ec51b4f0e2c47caeb0a5ee80012bd1599addf52e4",
+      "source_query_sha256": "b3109112cbf9bb2e3e95d96ec51b4f0e2c47caeb0a5ee80012bd1599addf52e4",
+      "arms": [
+        "frozen"
+      ],
+      "query_profiles": {
+        "frozen": {
+          "model_inputs": 1011,
+          "forward_batches": 64,
+          "input_tokens": 246906,
+          "padded_tokens": 459785,
+          "generated_tokens": 0,
+          "seconds": 6.788310036063194,
+          "peak_allocated_mib": 937.947265625,
+          "peak_reserved_mib": 1050.0
+        }
+      },
+      "checkpoint_sha256": {},
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "query_dtype": "bfloat16",
+      "setup_seconds": 3.0600440450944006
+    },
+    "canonical_rerank": {
+      "musique": {
+        "domain": "musique",
+        "split": "transfer",
+        "candidate_run": "canonical-musique.trec",
+        "candidate_k": 100,
+        "model": "best",
+        "dtype": "float16",
+        "q_mode": "title",
+        "q_cap_words": 256,
+        "q_tokens": 256,
+        "window": 250,
+        "stride": 192,
+        "pool": "max",
+        "batch": 32,
+        "queries": 1,
+        "pairs_scored": 106,
+        "windows": 106,
+        "mean_windows_per_doc": 1.06,
+        "missing_docs": 0,
+        "seconds": 3.7,
+        "mean_ms_per_query": 673.6
+      },
+      "multihop_news": {
+        "domain": "multihop_news",
+        "split": "transfer",
+        "candidate_run": "canonical-multihop_news.trec",
+        "candidate_k": 100,
+        "model": "best",
+        "dtype": "float16",
+        "q_mode": "title",
+        "q_cap_words": 256,
+        "q_tokens": 256,
+        "window": 250,
+        "stride": 192,
+        "pool": "max",
+        "batch": 32,
+        "queries": 1,
+        "pairs_scored": 1429,
+        "windows": 1429,
+        "mean_windows_per_doc": 14.29,
+        "missing_docs": 0,
+        "seconds": 10.2,
+        "mean_ms_per_query": 6464.0
+      }
+    }
+  },
+  "shared_experimental_ce_cost": {
+    "baseline": {
+      "model_inputs": 54327,
+      "forward_batches": 1774,
+      "input_tokens": 15685085,
+      "padded_tokens": 17158023,
+      "generated_tokens": 0,
+      "scoring_seconds": 224.43343276390806,
+      "loading_seconds": 3.08043728210032,
+      "preparation_seconds": 8.72744924435392,
+      "total_seconds": 236.2952514239587,
+      "peak_allocated_mib": 1346.81884765625,
+      "peak_reserved_mib": 2682.0,
+      "gpu": "NVIDIA GeForce RTX 3090"
+    },
+    "additional_union": {
+      "model_inputs": 16297,
+      "forward_batches": 577,
+      "input_tokens": 4577023,
+      "padded_tokens": 5099277,
+      "generated_tokens": 0,
+      "scoring_seconds": 66.9351555230096,
+      "loading_seconds": 2.8171492661349475,
+      "preparation_seconds": 34.49206765368581,
+      "total_seconds": 104.34434457402676,
+      "peak_allocated_mib": 1346.81884765625,
+      "peak_reserved_mib": 2496.0,
+      "gpu": "NVIDIA GeForce RTX 3090"
+    },
+    "representative_uncached_timing": {
+      "model_inputs": 53007,
+      "forward_batches": 1736,
+      "input_tokens": 15209482,
+      "padded_tokens": 16707589,
+      "generated_tokens": 0,
+      "scoring_seconds": 219.07344749802724,
+      "loading_seconds": 2.7373410500586033,
+      "preparation_seconds": 8.70938967494294,
+      "total_seconds": 230.58656686218455,
+      "peak_allocated_mib": 1346.81884765625,
+      "peak_reserved_mib": 2686.0,
+      "gpu": "NVIDIA GeForce RTX 3090"
+    }
+  },
+  "validation": {
+    "corpus-content-audit": {
+      "document_content_match": true,
+      "counts": {
+        "musique": 21100,
+        "multihop_news": 609
+      },
+      "sorted_id_text_sha256": {
+        "musique": "b575669ac8187e3aafbee882546e356edd8713761bb33d8aac90ca5dca774314",
+        "multihop_news": "5481c89552120f6316f63bfeb359e0b13e35daab33eca556fa451a12258872ee"
+      },
+      "note": "Local and server JSONL byte encodings differ; loaded document IDs and contents match exactly under the same corpus loader."
+    },
+    "reference-batching-audit": {
+      "same_batching_bitwise_equal": true,
+      "separate_external_batch_max_absolute_error": 0.00045434338971972466,
+      "separate_external_batch_mean_cosine_distance": 4.940716806841466e-07,
+      "separate_external_batch_max_cosine_distance": 8.761793797606998e-06,
+      "scope": "BF16 padding/batch numerical check only. All rankings retain the original locked vectors. The separate external pass supplies timing, not replacement predictions."
+    },
+    "canonical-validation": {
+      "musique": {
+        "documents": 100,
+        "max_absolute_logit_error": 5.00000000069889e-07,
+        "mean_absolute_logit_error": 2.4921874997918535e-07
+      },
+      "multihop_news": {
+        "documents": 100,
+        "max_absolute_logit_error": 5.00000000069889e-07,
+        "mean_absolute_logit_error": 2.5994140625540394e-07
+      }
+    }
+  },
+  "timing_repeat_score_audit": {
+    "documents": 12800,
+    "max_absolute_logit_error": 0.01171875,
+    "mean_absolute_logit_error": 0.0002859896421432495,
+    "top10_agreement": {
+      "musique": {
+        "queries": 96,
+        "identical_top10_order": 96,
+        "identical_top10_set": 96,
+        "top10_set_overlap_sum": 96.0
+      },
+      "multihop_news": {
+        "queries": 32,
+        "identical_top10_order": 32,
+        "identical_top10_set": 32,
+        "top10_set_overlap_sum": 32.0
+      }
+    },
+    "scope": "FP16 packing numerical check. Locked union-cache predictions remain the evaluation inputs."
+  },
+  "external_manifest": [
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__756620_127399"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__269076_449113"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__63002_461854"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__10620_79092"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__68981_39234"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__55552_158105"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__32541_85460"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__711639_110949"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__66167_90991"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__55966_162341"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__832795_350510"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__463353_80420"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__161151_50883"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__66167_72467"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__596188_297986"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__132854_417697"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__85325_88165"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__136067_160249"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__92385_2072"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__16844_42173"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__5190_64006"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__50936_90973"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__829358_754719"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__59612_50883"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__200391_44187"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__66167_615257"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__734057_88628"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__84439_482364"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__235471_565925"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__142130_67668"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__351275_75487"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__96414_47902"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__139862_2053_5289"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106042_64399_52278"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__208108_547811_41132"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__617062_127905_54974"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__726561_132457_47686"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__49236_89752_54221"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__89048_860687_66294"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__105767_443779_52195"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__507961_160713_77246"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__31398_2130_2232"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__818422_160545_34751"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__831499_228453_10972"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__742780_567566_84283"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__655849_467331_162182"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__726561_132457_51423"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__108833_720914_41132"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__273571_834494_34088"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__603558_87694_124169"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__273571_834494_33939"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__159737_160713_77246"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__857_846_7877"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__157177_625046_613900"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__163024_443779_52195"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__527372_339990_54675"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__305282_282081_73772"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__152880_131926_87157"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__104762_24918_24991"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__324448_831637_91775"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106042_64399_53006"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__79039_131926_89261"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__23444_160713_77246"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_132967_40768"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__310029_153080_159767_81096"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__105773_457883_650651_7262"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__525129_315334_131926_90707"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__312119_132409_146285_35031"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__601548_836463_161616_77103"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__129682_29339_508306_70744"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__661103_698586_57596_54362"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop2__160585_14670_8987_8529"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__836115_49925_13759_736921"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop2__160585_14670_8987_8974"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__161765_53706_795904_580996"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__73810_32392_823060_610794"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__152562_5274_458768_33677"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__373866_5186_10659_23296"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__439878_88460_30152_20999"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__228808_49925_13759_736921"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__726675_508773_85832_745702"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop2__161602_426860_88460_21034"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__373866_5189_31809_86687"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__58323_375563_161848_28750"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__443274_17130_70784_61381"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__257340_88460_30152_20999"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__814349_624859_355213_203322"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__720201_153080_159767_81096"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__726391_153080_33952_34053"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__577443_88460_30152_20999"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__405277_88460_30152_20999"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__88342_49853_128008_54974"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__88342_75218_128008_89859"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__152562_5274_458768_33637"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop1__33012_53706_795904_580996"
+    },
+    {
+      "dataset": "musique",
+      "domain": "4-hop",
+      "qid": "4hop3__310746_88460_30152_20999"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2212"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1318"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2329"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "230"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "852"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1103"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1213"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2289"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1302"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1043"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1102"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "620"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1606"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2136"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1081"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "214"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1003"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1767"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1516"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "789"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2183"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1217"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "767"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1810"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "709"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2500"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "722"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1160"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1605"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2152"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1784"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2342"
+    }
+  ],
+  "transfer_plans": {
+    "musique": {
+      "dataset": "musique",
+      "queries": 96,
+      "documents": 21100,
+      "group_sizes": {
+        "2-hop": 32,
+        "3-hop": 32,
+        "4-hop": 32
+      },
+      "skip_per_group": 352,
+      "take_per_group": 32,
+      "prior_questions_excluded": 1056,
+      "source_sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+      "topic_sha256": "45d5e083a81479feb384ae39230453da2d013053ee0938f46eb13e213bd51a11",
+      "query_sha256": "5a7529a11f79b12bfcc9ea3045c82554fca4ae2ccc42e3c9160857e9206275b1",
+      "corpus_sha256": "5ce6e983f12bf0de5842b1066e4e112eb681a02782356363cb5fc0001e435a7a",
+      "topic_manifest": [
+        {
+          "qid": "2hop__756620_127399",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__269076_449113",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__63002_461854",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__10620_79092",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__68981_39234",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__55552_158105",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__32541_85460",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__711639_110949",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__66167_90991",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__55966_162341",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__832795_350510",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__463353_80420",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__161151_50883",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__66167_72467",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__596188_297986",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__132854_417697",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__85325_88165",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__136067_160249",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__92385_2072",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__16844_42173",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__5190_64006",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__50936_90973",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__829358_754719",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__59612_50883",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__200391_44187",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__66167_615257",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__734057_88628",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__84439_482364",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__235471_565925",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__142130_67668",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__351275_75487",
+          "group": "2-hop"
+        },
+        {
+          "qid": "2hop__96414_47902",
+          "group": "2-hop"
+        },
+        {
+          "qid": "3hop1__139862_2053_5289",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__106042_64399_52278",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__208108_547811_41132",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__617062_127905_54974",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__726561_132457_47686",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__49236_89752_54221",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop2__89048_860687_66294",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__105767_443779_52195",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__507961_160713_77246",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop2__31398_2130_2232",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__818422_160545_34751",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__831499_228453_10972",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__742780_567566_84283",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop2__655849_467331_162182",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__726561_132457_51423",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__108833_720914_41132",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__273571_834494_34088",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__603558_87694_124169",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__273571_834494_33939",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__159737_160713_77246",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__857_846_7877",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__157177_625046_613900",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__163024_443779_52195",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__527372_339990_54675",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__305282_282081_73772",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__152880_131926_87157",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__104762_24918_24991",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__324448_831637_91775",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__106042_64399_53006",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__79039_131926_89261",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop1__23444_160713_77246",
+          "group": "3-hop"
+        },
+        {
+          "qid": "3hop2__132957_132967_40768",
+          "group": "3-hop"
+        },
+        {
+          "qid": "4hop1__310029_153080_159767_81096",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__105773_457883_650651_7262",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__525129_315334_131926_90707",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__312119_132409_146285_35031",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__601548_836463_161616_77103",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__129682_29339_508306_70744",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__661103_698586_57596_54362",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop2__160585_14670_8987_8529",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__836115_49925_13759_736921",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop2__160585_14670_8987_8974",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__161765_53706_795904_580996",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__73810_32392_823060_610794",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__152562_5274_458768_33677",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__373866_5186_10659_23296",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__439878_88460_30152_20999",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__228808_49925_13759_736921",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__726675_508773_85832_745702",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop2__161602_426860_88460_21034",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__373866_5189_31809_86687",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__58323_375563_161848_28750",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__443274_17130_70784_61381",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__257340_88460_30152_20999",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__814349_624859_355213_203322",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__720201_153080_159767_81096",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__726391_153080_33952_34053",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__577443_88460_30152_20999",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__405277_88460_30152_20999",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__88342_49853_128008_54974",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__88342_75218_128008_89859",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__152562_5274_458768_33637",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop1__33012_53706_795904_580996",
+          "group": "4-hop"
+        },
+        {
+          "qid": "4hop3__310746_88460_30152_20999",
+          "group": "4-hop"
+        }
+      ],
+      "selection": "hash-order forward scan excluding prior and within-block normalized duplicates",
+      "skipped_duplicate_ids": [
+        "2hop__64175_90973"
+      ],
+      "last_examined_position_per_group": {
+        "2-hop": 385,
+        "3-hop": 384,
+        "4-hop": 384
+      }
+    },
+    "multihop_news": {
+      "dataset": "multihop_news",
+      "queries": 32,
+      "documents": 609,
+      "group_sizes": {
+        "temporal_query": 32
+      },
+      "skip_per_group": 232,
+      "take_per_group": 32,
+      "prior_questions_excluded": 696,
+      "source_sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff",
+      "topic_sha256": "fc4b36193cba7b30d2b34f598f3df6f9d367f7fc47fd49f2efe0b505ccd72b2f",
+      "query_sha256": "3e6083320a506f4a1e2b00c2abb8e0b5c86521acbaefc402fa4ac13474da49e5",
+      "corpus_sha256": "5161fbca0691353ad5355dbcb870448350c0e1007c6a10b950f0b25249c4a6be",
+      "topic_manifest": [
+        {
+          "qid": "2212",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1318",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "2329",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "230",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "852",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1103",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1213",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "2289",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1302",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1043",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1102",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "620",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1606",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "2136",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1081",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "214",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1003",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1767",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1516",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "789",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "2183",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1217",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "767",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1810",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "709",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "2500",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "722",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1160",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1605",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "2152",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "1784",
+          "group": "temporal_query"
+        },
+        {
+          "qid": "2342",
+          "group": "temporal_query"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "model_inputs": "One encoder query or one CE query/window pair; no generated tokens.",
+    "forward_batches": "Actual batched model executions; distinct from document and window counts.",
+    "time": "Observed scoring/batched encoding amortization; not a simultaneous single-request service benchmark.",
+    "warmup": "Frozen external-only encoding starts a fresh process; adapted transfer follows native encoding. No speedup attribution is made.",
+    "cost": "1000-question cost = 3090 GPU-hours * actual 3090 hourly rate + 4060 GPU-hours * actual 4060 rate. API charge is zero.",
+    "memory": "Peak CUDA allocator tensors/reservation, excluding CUDA context; query and CE stages load separately.",
+    "scope": "Measured uncached latency for baseline and seed431 joint only; logical counts for all other cells are in fusion-summary.json."
+  }
+}

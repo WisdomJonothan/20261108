@@ -1,0 +1,321 @@
+{
+  "models": {
+    "pooled": {
+      "431": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 16,
+          "gained": 29,
+          "mass_up_and_lost": 2,
+          "mass_up_005_and_lost": 2
+        },
+        "macro_step_fraction": {
+          "lost": 0.016256085788501875,
+          "gained": 0.03268435542489535,
+          "mass_up_and_lost": 0.001803020058598152,
+          "mass_up_005_and_lost": 0.001803020058598152
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.10544276155152588,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 158
+          },
+          {
+            "domain": "quant",
+            "qid": "36059_1091",
+            "step_index": 1,
+            "log_probability_mass_change": 0.07728094448888356,
+            "support_documents": [
+              "quant/e5e1c9d4_4519.txt"
+            ],
+            "best_original_rank": 82,
+            "best_adapted_rank": 112
+          }
+        ]
+      },
+      "432": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 16,
+          "gained": 30,
+          "mass_up_and_lost": 2,
+          "mass_up_005_and_lost": 2
+        },
+        "macro_step_fraction": {
+          "lost": 0.016256085788501875,
+          "gained": 0.03208339388643382,
+          "mass_up_and_lost": 0.001803020058598152,
+          "mass_up_005_and_lost": 0.001803020058598152
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.10732338454671186,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 149
+          },
+          {
+            "domain": "quant",
+            "qid": "36059_1091",
+            "step_index": 1,
+            "log_probability_mass_change": 0.06849099108266188,
+            "support_documents": [
+              "quant/e5e1c9d4_4519.txt"
+            ],
+            "best_original_rank": 82,
+            "best_adapted_rank": 113
+          }
+        ]
+      },
+      "433": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 16,
+          "gained": 25,
+          "mass_up_and_lost": 3,
+          "mass_up_005_and_lost": 2
+        },
+        "macro_step_fraction": {
+          "lost": 0.016256085788501875,
+          "gained": 0.030904496155811947,
+          "mass_up_and_lost": 0.0034055841611622542,
+          "mass_up_005_and_lost": 0.001803020058598152
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.11147369246757499,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 155
+          },
+          {
+            "domain": "quant",
+            "qid": "36059_1091",
+            "step_index": 1,
+            "log_probability_mass_change": 0.07619977857140725,
+            "support_documents": [
+              "quant/e5e1c9d4_4519.txt"
+            ],
+            "best_original_rank": 82,
+            "best_adapted_rank": 111
+          }
+        ]
+      }
+    },
+    "positive_guard": {
+      "431": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 15,
+          "gained": 20,
+          "mass_up_and_lost": 1,
+          "mass_up_005_and_lost": 1
+        },
+        "macro_step_fraction": {
+          "lost": 0.01431682519027997,
+          "gained": 0.022432360325185554,
+          "mass_up_and_lost": 0.0002947244326554671,
+          "mass_up_005_and_lost": 0.0002947244326554671
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.07980696656293951,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 129
+          }
+        ]
+      },
+      "432": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 15,
+          "gained": 21,
+          "mass_up_and_lost": 1,
+          "mass_up_005_and_lost": 1
+        },
+        "macro_step_fraction": {
+          "lost": 0.01431682519027997,
+          "gained": 0.022653403649677155,
+          "mass_up_and_lost": 0.0002947244326554671,
+          "mass_up_005_and_lost": 0.0002947244326554671
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.09277468835778713,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 123
+          }
+        ]
+      },
+      "433": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 14,
+          "gained": 20,
+          "mass_up_and_lost": 1,
+          "mass_up_005_and_lost": 1
+        },
+        "macro_step_fraction": {
+          "lost": 0.013591135785345283,
+          "gained": 0.022432360325185554,
+          "mass_up_and_lost": 0.0002947244326554671,
+          "mass_up_005_and_lost": 0.0002947244326554671
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.11283410456560805,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 122
+          }
+        ]
+      }
+    },
+    "kl_guard": {
+      "431": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 15,
+          "gained": 24,
+          "mass_up_and_lost": 1,
+          "mass_up_005_and_lost": 1
+        },
+        "macro_step_fraction": {
+          "lost": 0.013439950492650557,
+          "gained": 0.026075299043555305,
+          "mass_up_and_lost": 0.0002947244326554671,
+          "mass_up_005_and_lost": 0.0002947244326554671
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.07692390532337434,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 141
+          }
+        ]
+      },
+      "432": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 15,
+          "gained": 25,
+          "mass_up_and_lost": 1,
+          "mass_up_005_and_lost": 1
+        },
+        "macro_step_fraction": {
+          "lost": 0.013439950492650557,
+          "gained": 0.02692571631496314,
+          "mass_up_and_lost": 0.0002947244326554671,
+          "mass_up_005_and_lost": 0.0002947244326554671
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.08157451691888706,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 133
+          }
+        ]
+      },
+      "433": {
+        "counts": {
+          "annotated_queries": 405,
+          "annotated_steps": 944,
+          "lost": 15,
+          "gained": 21,
+          "mass_up_and_lost": 1,
+          "mass_up_005_and_lost": 1
+        },
+        "macro_step_fraction": {
+          "lost": 0.013439950492650557,
+          "gained": 0.022653403649677155,
+          "mass_up_and_lost": 0.0002947244326554671,
+          "mass_up_005_and_lost": 0.0002947244326554671
+        },
+        "first_qualifying_examples": [
+          {
+            "domain": "history",
+            "qid": "54014_798",
+            "step_index": 0,
+            "log_probability_mass_change": 0.08763755398348838,
+            "support_documents": [
+              "history/8c46820d_112063.txt",
+              "history/a180f81f_112064.txt"
+            ],
+            "best_original_rank": 87,
+            "best_adapted_rank": 136
+          }
+        ]
+      }
+    }
+  },
+  "rank_sha256": "a7cfc0c2d9f695b75635e9371c90074f0e14d66d663bde05e21f2169bd486acc",
+  "role": "Exploratory diagnostic using 450 original pools and whole-domain-excluded vectors.",
+  "definition": "Per-step probability is conditional on the fixed 128-document pool; coverage uses full-corpus top 100.",
+  "thresholds": {
+    "positive_log_mass_change_tolerance": 1e-06,
+    "substantial_log_mass_increase": 0.05
+  },
+  "weighting": "Queries weighted equally inside domains; steps averaged inside each annotated query."
+}

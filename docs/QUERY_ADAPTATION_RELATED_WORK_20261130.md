@@ -14,3 +14,25 @@ The result motivating the new experiment is a measured separation between improv
 The present method hypothesis is narrow and falsifiable: protecting each already-attained evidence-group probability separately may improve the ranking/availability tradeoff relative to protecting the aggregate positive set, a full candidate-score distribution, or the original query vector. The four controls make those alternatives concrete. A probability floor during fitting is a soft penalty; its effect on actual held-query support coverage is the measured outcome. [Protocol and pre-assessment amendment](EVIDENCE_PRESERVING_QUERY_PROTOCOL_20261130.md)
 
 The comparison addresses the above primary sources; it is a targeted literature review rather than an exhaustive firstness claim. The experiment's value rests on the matched controls, inference cost and independent transfer. The frozen official submission system and external component results retain separate tables and roles.
+
+## Update after the three-seed and fixed-CE confirmation
+
+The [completed follow-up](QUERY_STABILITY_AND_FUSION_RESULTS_20261130.md)
+retains ordinary, aggregate-positive and KL protection across three seeds.
+KL has the highest first-stage external means. The next question concerns
+how adapted retrieval contributes to final fusion while retaining evidence;
+the step-specific gate remains failed. The following primary-source
+abstracts were checked on 2026-11-30:
+
+| Primary source | Established contribution | Implication for our comparison |
+| --- | --- | --- |
+| [Zhang et al., HLATR, 2022](https://arxiv.org/abs/2205.10569) | Adds a lightweight list-aware transformer combining retrieval and reranking features. | Coupling stages has clear precedent; our empirical question concerns query adaptation under a fixed index/CE and must include simpler calibration controls. |
+| [Maekawa et al., Align Then Adapt / ERA, revised August 2026](https://arxiv.org/abs/2604.03403) | Aligns a strong query embedder with a lightweight document embedder, then adapts query representations with limited labels without rebuilding the index. | Query-only index reuse is an established design. Our current evidence concerns retained support and its effect on the fixed downstream fusion. |
+| [Wang et al., DEPT, August 2026](https://arxiv.org/abs/2608.17632) | Preserves document embeddings during unified query-expansion and retrieval training, with stable cached targets and index reuse. | Embedding preservation itself has close contemporary work. Compare the actual protected object, deployment budget and final ranking, rather than claiming preservation as a new general concept. |
+
+These are targeted abstract-level comparisons; model-specific reproduction
+of ERA/DEPT has not been performed. The immediate experimental requirement
+is a final-ranking improvement over ordinary query training, KL protection
+and calibration-only fixes, using shared candidate statistics and genuinely
+held confirmation predictions. The completed round establishes the tradeoff
+and its stability; it leaves this new method comparison as the next phase.

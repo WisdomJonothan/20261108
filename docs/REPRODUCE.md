@@ -218,3 +218,89 @@ fitting pools; complete-corpus recall comes from the retrieval evaluator.
 The direction/radius follow-up uses `prepare_query_direction_audit.py` on
 those cached outputs and reports its three-input diagnostic budget separately
 from the guarded encoder's single deployed query input.
+
+## 2026-11-30 three-seed protection and fixed-CE integration
+
+The [registered design](QUERY_PROTECTION_STABILITY_PROTOCOL_20261130.md) and
+[complete result report](QUERY_STABILITY_AND_FUSION_RESULTS_20261130.md) retain
+all objectives and seeds. The local root is
+`D:/RETECO/experiments/query-stability-20261130`; the server root is
+`/homeC/wujiaheng/RETECO_query_stability_20261130_3fddd3b`.
+Use a fresh experiment directory for replay. Paths below are relative to a
+project root with the previous study's caches available. `original-prepared`
+and `original-guard-checkpoints` denote the archived seed-431 protection study,
+not newly fit substitutes. The fitting-manifest hash is
+`b690db70f7c131007dbbd4d5f63480f1b087b220cb8c4a80d4046c133eac371c`.
+
+Prepare both transfer collections with `prepare_projection_transfer.py
+--purpose query_stability`, the original external source directory, and all
+prior transfer plans in `--previous-plan`. MuSiQue now scans after position
+352 per hop, deterministically skipping duplicate normalized texts; news uses
+temporal positions 232–263. Corpus files and document vectors are linked from
+the earlier collections after content/ordered-ID validation. The 128 new
+IDs and every selection fingerprint are in the public cost audit. Keep the
+complete previous block history for the exclusion checks.
+
+```text
+python scripts/prepare_step_query_adapter.py --archive tmp --data data/track1_tempo --emb emb --runs runs --transfer query-stability/musique query-stability/multihop_news --reuse original-prepared --output query-stability/prepared-v2
+python scripts/train_step_query_adapter.py --prepared query-stability/prepared-v2 --model models/mxbai-embed-large-v1 --output query-stability/seed431 --epochs 8 --seed 431 --objectives pooled positive_guard kl_guard --reuse-fits original-guard-checkpoints --reuse-prepared original-prepared
+python scripts/train_step_query_adapter.py --prepared query-stability/prepared-v2 --model models/mxbai-embed-large-v1 --output query-stability/seed432 --epochs 8 --seed 432 --objectives pooled positive_guard kl_guard
+python scripts/train_step_query_adapter.py --prepared query-stability/prepared-v2 --model models/mxbai-embed-large-v1 --output query-stability/seed433 --epochs 8 --seed 433 --objectives pooled positive_guard kl_guard
+python scripts/merge_query_seed_vectors.py --seed-vectors query-stability/seed431 query-stability/seed432 query-stability/seed433 --output query-stability/merged-vectors
+python scripts/eval_step_query_adapter.py rank --vectors query-stability/merged-vectors --prepared query-stability/prepared-v2 --data data/track1_tempo --emb emb --runs runs --transfer query-stability/musique query-stability/multihop_news --compression-level 1 --fusion-output query-stability/fusion-union-inputs.private.json.gz --output query-stability/retrieval-ranks.json.gz
+```
+
+Before grading, rerank the frozen baseline and the union using the **same**
+checkpoint (`results/ce_ft/v2m3_pool8_e2/best`, weights SHA256
+`0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682`).
+For the CE worker, `transfer-data` contains the prepared corpus files at
+`{musique,multihop_news}/documents.jsonl`. It is a common read-only parent,
+not an additional corpus or extra training input. The union run reuses all
+already scored baseline documents. Freeze the complete factorial matrix
+before opening any fresh-block metric.
+
+```text
+python scripts/prepare_query_fusion_baseline.py --prepared query-stability/prepared-v2 --vectors query-stability/merged-vectors --transfer query-stability/musique query-stability/multihop_news --output query-stability/fusion-baseline-inputs.private.json.gz
+python scripts/score_query_fusion_ce.py --inputs query-stability/fusion-baseline-inputs.private.json.gz --data-root transfer-data --model results/ce_ft/v2m3_pool8_e2/best --output query-stability/fusion-baseline-ce.json.gz
+python scripts/score_query_fusion_ce.py --inputs query-stability/fusion-union-inputs.private.json.gz --data-root transfer-data --model results/ce_ft/v2m3_pool8_e2/best --cache query-stability/fusion-baseline-ce.json.gz --output query-stability/fusion-union-ce.json.gz
+python scripts/replay_query_adapter_fusion.py rank --inputs query-stability/fusion-union-inputs.private.json.gz --ce-cache query-stability/fusion-union-ce.json.gz --output query-stability/fusion-ranks.json.gz
+python scripts/eval_query_seed_stability.py --ranks query-stability/retrieval-ranks.json.gz --data data/track1_tempo --external data/external_evidence_20261129 --output query-stability/stability-summary.json
+python scripts/replay_query_adapter_fusion.py grade --ranks query-stability/fusion-ranks.json.gz --external data/external_evidence_20261129 --output query-stability/fusion-summary.json
+```
+
+For actual deployment timing, extract the predetermined seed-431 positive
+joint arm and score it without a shared cache. The new helper reproduces the
+original private timing-input SHA256
+`f82ae6130409549f86d94815296d1a3479545e1d2b5f5d6eac8537e0265cd147`.
+The frozen query encoder can be profiled on the baseline CE input packet.
+The all-query numerical reference uses the original prepared query order
+(a packet with `rows = prepared['queries']`) and the same encoder utility.
+Keep validation outputs named as in the experiment root: canonical rerank
+metadata for each collection, corpus-content audit, and batching audit.
+Those are required inputs to the cost aggregator, alongside the measured
+encoder passes. They verify corpus equivalence, canonical scoring and the
+separation between timing passes and locked predictions.
+
+```text
+python scripts/prepare_query_ce_profile.py --inputs query-stability/fusion-union-inputs.private.json.gz --arm positive_guard_s431 --output query-stability/positive431-timing-inputs.private.json.gz
+python scripts/score_query_fusion_ce.py --inputs query-stability/positive431-timing-inputs.private.json.gz --data-root transfer-data --model results/ce_ft/v2m3_pool8_e2/best --output query-stability/positive431-timing-ce.json.gz
+python scripts/encode_fixed_query_adapters.py --inputs query-stability/fusion-baseline-inputs.private.json.gz --model models/mxbai-embed-large-v1 --output query-stability/external-query-reference
+python scripts/audit_query_seed_cost.py --experiment query-stability --output query-stability/cost-audit.json
+python scripts/audit_probability_retrieval_boundary.py --experiment query-stability --output query-stability/probability-boundary-audit.json
+```
+
+Archive the four summary JSONs under their published
+`results/analysis/query_protection_*` / `query_probability_boundary_*` names.
+The plots and narrative tables are reproducible from those committed files:
+
+```text
+python scripts/plot_query_seed_stability.py --stability results/analysis/query_protection_stability_20261130.json --fusion results/analysis/query_protection_fusion_20261130.json --output-dir plots
+python scripts/build_query_seed_report.py --output docs/QUERY_STABILITY_AND_FUSION_RESULTS_20261130.md
+python scripts/check_claims.py
+```
+
+New training totals 740.805 measured GPU-seconds; seed-431 training is reused
+with zero new updates. The joint uncertainty calculation resamples seeds
+globally and source clusters within fixed domains/hops. Keep component,
+external pipeline and official-dev scores in separate tables. Prediction
+matrices are hash-locked, and private source text/weights stay outside Git.

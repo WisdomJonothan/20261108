@@ -6,10 +6,10 @@ given a natural-language query and a domain corpus, return a ranked list of
 documents that are relevant **and** consistent with the temporal conditions
 implied by the query.
 
-[2026-11-30 中文研究汇报：36 组训练、证据保护与方向机制](docs/RESEARCH_STATUS_20261130.md)
+[2026-11-30 中文研究汇报：含追加三种子与融合验证](docs/RESEARCH_STATUS_20261130.md)
 [稿件快照与新研究结果的版本说明](docs/PAPER_VERSION_NOTE_20261130.md)
 
-**Latest verified results (2026-11-26).** On all 519 official dev queries
+**Latest verified official-dev results (2026-11-26).** On all 519 official dev queries
 across 13 domains, the training-selected policy reaches **0.40674**, up
 **+0.01085** from the **0.39589** reference (paired 95% interval
 [+0.00266, +0.01920]). Removing any single domain leaves a gain of at least
@@ -24,6 +24,25 @@ direct rating at **0.38815**.
 [Fusion-aware training](docs/FUSION_AWARE_RANKING_20261125.md) ·
 [Candidate scope, evidence and transfer audits](docs/TEMPORAL_CONFLICT_RERANKING_20261126.md) ·
 [Query views and retrieval ceilings](docs/TEMPORAL_QUERY_VIEWS_20261125.md)
+
+**Three-seed protection and final-fusion confirmation (2026-11-30).** Eighteen
+new fits, plus nine validated checkpoint reuses, assess fixed eight-epoch
+pooled, positive-set and KL objectives with seeds 431/432/433. Positive-set
+protection adds **+0.01571 Recall@100** over ordinary adaptation on the
+13-domain 242 panel. On another 96 fresh MuSiQue questions it adds
+**+0.01077 nDCG** and **+0.01331 Recall@100**; all three joint seed/source
+95% intervals are above zero. KL is a strong control with higher external
+first-stage means. In the fixed-CE paper pipeline, protection recovers
+**+0.01080** over ordinary adaptation on MuSiQue, leaving **−0.00565**
+against frozen fusion. Temporal-news fusion averages **+0.00307** against
+its own frozen reference, with an interval spanning zero. The research
+programme now totals 54 recent fits and four separate 96+32 confirmation
+blocks. These component/transfer results keep the official **0.40674**
+reference unchanged. Full seed tables, every factorial cell, uncached timing,
+tokens, GPU memory and per-thousand-query cost are generated from archived
+JSONs. No new official-dev/test evaluation was used in this round.
+[Complete multi-seed/fusion report](docs/QUERY_STABILITY_AND_FUSION_RESULTS_20261130.md) ·
+[Registered protocol](docs/QUERY_PROTECTION_STABILITY_PROTOCOL_20261130.md)
 
 **Query adaptation and matched mechanism tests (2026-11-30).** Keeping every
 document vector fixed, eight-epoch query adaptation raises first-stage
