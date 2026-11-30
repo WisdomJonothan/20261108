@@ -3,13 +3,14 @@
 import argparse
 from collections import defaultdict
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 from coverage_cf_bound import read_steps
 from lib_reteco import load_examples, read_trec_run
-from replay_independent_evidence_tail import digest, file_digest, qrels, write
+from replay_independent_evidence_tail import digest, file_digest, qrels, read, write
 from train_text_swap import DOMAINS, native_rows
 
 
@@ -18,8 +19,25 @@ def main():
     for name in ('archive', 'data', 'emb', 'runs', 'output'):
         cli.add_argument('--'+name, required=True, type=Path)
     cli.add_argument('--transfer', required=True, type=Path, nargs=2)
+    cli.add_argument('--reuse', type=Path)
     args = cli.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
+    if args.reuse:
+        previous = read(args.reuse/'prepared.json.gz')
+        queries = [r for r in previous['queries'] if r['dataset'] == 'reteco']
+        for transfer in args.transfer:
+            plan = json.loads((transfer/'transfer-plan.json').read_text(encoding='utf-8'))
+            dataset = plan['dataset']
+            qids, texts = load_examples(transfer/'data/track1_tempo'/dataset, 'transfer')
+            groups = {r['qid']: r['group'] for r in plan['topic_manifest']}
+            queries.extend({'dataset': dataset, 'domain': groups[q], 'qid': q,
+                            'size': 'external', 'query': text} for q, text in zip(qids, texts))
+        os.link(args.reuse/'fitting-vectors.npz', args.output/'fitting-vectors.npz')
+        previous.update(queries=queries, query_sha256=digest(queries),
+                        reused_prepared_sha256=file_digest(args.reuse/'prepared.json.gz'))
+        write(args.output/'prepared.json.gz', previous)
+        print('Reused identical fitting vectors with fresh evaluation queries', previous['query_sha256'], flush=True)
+        return
     source = native_rows(args.archive)
     fit_rows = [r for r in source if r['size'] == 450]
     labels = qrels(args.data, fit_rows)

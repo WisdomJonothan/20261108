@@ -113,6 +113,21 @@ def per_query_loss(logits, positive, steps, objective):
     return torch.stack(output)
 
 
+def adapter_state(paths):
+    return {label+'.'+side: getattr(module, side).weight.detach().cpu().clone()
+            for label, module in paths.items() for side in ('down', 'up')}
+
+
+def load_adapter(paths, state):
+    import torch
+
+    with torch.no_grad():
+        for label, module in paths.items():
+            for side in ('down', 'up'):
+                parameter = getattr(module, side).weight
+                parameter.copy_(state[label+'.'+side].to(parameter.device))
+
+
 def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, fold):
     import torch
 
@@ -128,8 +143,9 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
     torch.cuda.synchronize()
     begun = perf_counter()
     batches, updates, token_count, padded, losses = 0, 0, 0, 0, []
+    epoch_seconds = {}
     generator = random.Random(SEED)
-    for epoch in range(2):
+    for epoch in range(args.epochs):
         order = indices.copy()
         generator.shuffle(order)
         for first in range(0, len(order), 16):
@@ -157,21 +173,25 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
             torch.nn.utils.clip_grad_norm_(trainable, 1.)
             optimizer.step()
             updates += 1
+        torch.cuda.synchronize()
+        epoch_seconds[str(epoch+1)] = perf_counter()-begun
         print('Fit', objective, fold, 'epoch', epoch+1, 'updates', updates,
-              'seconds', round(perf_counter()-begun, 1), flush=True)
+              'seconds', round(epoch_seconds[str(epoch+1)], 1), flush=True)
+        if epoch+1 in args.snapshots and epoch+1 < args.epochs:
+            torch.save(adapter_state(paths), args.output/f'{objective}-{fold}-e{epoch+1}.pt')
     torch.cuda.synchronize()
     seconds = perf_counter()-begun
     name = f'{objective}-{fold}'
-    state = {label+'.'+side: getattr(module, side).weight.detach().cpu()
-             for label, module in paths.items() for side in ('down', 'up')}
+    state = adapter_state(paths)
     path = args.output/f'{name}.pt'
     torch.save(state, path)
     profile = {'objective': objective, 'fold': fold, 'seed': SEED, 'fit_questions': len(indices),
-               'domains': dict(domains), 'held_domains': list(held), 'updates': updates, 'epochs': 2,
-               'model_inputs': 2*len(indices), 'forward_batches': batches, 'input_tokens': token_count,
+               'domains': dict(domains), 'held_domains': list(held), 'updates': updates, 'epochs': args.epochs,
+               'model_inputs': args.epochs*len(indices), 'forward_batches': batches, 'input_tokens': token_count,
                'padded_tokens': padded, 'initial_adapter_sha256': initial, 'adapter_sha256': digest_file(path),
                'trainable_parameters': sum(p.numel() for p in trainable), 'seconds': seconds,
                'average_microbatch_loss': sum(losses)/len(losses),
+               'epoch_elapsed_seconds': epoch_seconds,
                'peak_allocated_mib': torch.cuda.max_memory_allocated()/2**20,
                'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20}
     (args.output/f'{name}.json').write_text(json.dumps(profile, indent=2)+'\n', encoding='utf-8')
@@ -183,7 +203,12 @@ def main():
     for name in ('prepared', 'model', 'output'):
         parser.add_argument('--'+name, required=True, type=Path)
     parser.add_argument('--gpu-fraction', type=float, default=.2)
+    parser.add_argument('--epochs', type=int, default=2)
+    parser.add_argument('--objectives', choices=OBJECTIVES, nargs='+', default=OBJECTIVES)
+    parser.add_argument('--snapshots', type=int, nargs='*', default=())
     args = parser.parse_args()
+    if args.epochs < 1 or any(e < 1 or e > args.epochs for e in args.snapshots):
+        parser.error('Check epoch and snapshot bounds')
     args.output.mkdir(parents=True, exist_ok=False)
     with gzip.open(args.prepared/'prepared.json.gz', 'rt', encoding='utf-8') as stream:
         metadata = json.load(stream)
@@ -207,27 +232,44 @@ def main():
     np.save(args.output/'vectors-frozen.npy', baseline)
     results = {'frozen': profile}
     fits = []
-    for objective in OBJECTIVES:
-        vector_bank = np.zeros_like(baseline)
+    epochs = sorted({*args.snapshots, args.epochs})
+    for objective in args.objectives:
+        vector_banks = {e: np.zeros_like(baseline) for e in epochs}
         assigned = np.zeros(len(baseline), dtype=bool)
-        profiles = []
+        profiles = {e: [] for e in epochs}
         for fold in ('0', '1', 'transfer'):
             record = fit_one(args, model, tokenizer, paths, metadata, arrays, fit_tokens, objective, fold)
             fits.append(record)
             chosen = [i for i, row in enumerate(metadata['queries']) if
                       ((fold == 'transfer' and row['dataset'] != 'reteco') or
                        (fold != 'transfer' and row['dataset'] == 'reteco' and row['domain'] in HELD[int(fold)]))]
-            values, cost = query_vectors(model, tokenizer, evaluation, chosen)
-            vector_bank[chosen] = values
+            final_state = adapter_state(paths)
+            for epoch in epochs:
+                if epoch < args.epochs:
+                    state = torch.load(args.output/f'{objective}-{fold}-e{epoch}.pt',
+                                       map_location='cpu', weights_only=True)
+                else:
+                    state = final_state
+                load_adapter(paths, state)
+                values, cost = query_vectors(model, tokenizer, evaluation, chosen)
+                vector_banks[epoch][chosen] = values
+                checkpoint = (args.output/f'{objective}-{fold}-e{epoch}.pt' if epoch < args.epochs
+                              else args.output/f'{objective}-{fold}.pt')
+                profiles[epoch].append(cost | {'fold': fold, 'epoch': epoch,
+                                                'adapter_sha256': digest_file(checkpoint)})
             assigned[chosen] = True
-            profiles.append(cost | {'fold': fold})
-        if not assigned.all() or not np.allclose(np.linalg.norm(vector_bank, axis=1), 1, atol=1e-5):
+        if not assigned.all():
             raise ValueError('The adapter query vectors are incomplete or unnormalized')
-        np.save(args.output/f'vectors-{objective}.npy', vector_bank)
-        results[objective] = profiles
+        for epoch in epochs:
+            vector_bank = vector_banks[epoch]
+            if not np.allclose(np.linalg.norm(vector_bank, axis=1), 1, atol=1e-5):
+                raise ValueError('The adapter query vectors are unnormalized')
+            arm = objective if args.epochs == 2 and not args.snapshots else f'{objective}_e{epoch}'
+            np.save(args.output/f'vectors-{arm}.npy', vector_bank)
+            results[arm] = profiles[epoch]
     summary = {'query_sha256': metadata['query_sha256'], 'fit_sha256': metadata['fit_sha256'],
                'queries': [{k: v for k, v in r.items() if k != 'query'} for r in metadata['queries']],
-               'fits': fits, 'query_profiles': results, 'gpu': torch.cuda.get_device_name(),
+               'fits': fits, 'query_profiles': results, 'arms': list(results), 'gpu': torch.cuda.get_device_name(),
                'query_dtype': 'bfloat16', 'document_space': 'original fixed mxbai embeddings'}
     (args.output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     print('All query adapters and query embeddings completed', flush=True)

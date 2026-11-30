@@ -113,16 +113,19 @@ def freeze(args):
     print('Rankings frozen', digest(output), {k: len(v) for k, v in output.items()}, flush=True)
 
 
-def panel_grade(rows, labels, steps):
+def panel_grade(rows, labels, steps, *, arms=ARMS, contrasts=None, agreement=('gain', 'support')):
+    if contrasts is None:
+        contrasts = (('gain', 'support'), ('gain', 'score_only'),
+                     ('gain', 'uniform'), ('support', 'uniform'), ('score_only', 'uniform'))
     original, start_recall = defaultdict(list), defaultdict(list)
-    scores = {m: {a: defaultdict(list) for a in ARMS} for m in MODES}
-    recalls = {m: {a: defaultdict(list) for a in ARMS} for m in MODES}
+    scores = {m: {a: defaultdict(list) for a in arms} for m in MODES}
+    recalls = {m: {a: defaultdict(list) for a in arms} for m in MODES}
     effects = {m: defaultdict(lambda: defaultdict(lambda: defaultdict(list))) for m in MODES}
-    counts = {m: {a: Counter() for a in ARMS} for m in MODES}
+    counts = {m: {a: Counter() for a in arms} for m in MODES}
     domain_counts = defaultdict(Counter)
     repairable = Counter()
-    choice_accuracy = {a: Counter() for a in ARMS}
-    detection = {a: defaultdict(list) for a in ARMS}
+    choice_accuracy = {a: Counter() for a in arms}
+    detection = {a: defaultdict(list) for a in arms}
     same_nominees = Counter()
     for row in rows:
         d, q = key(row)
@@ -132,12 +135,12 @@ def panel_grade(rows, labels, steps):
         supports = list(steps.get((d, q), {}).values()) if steps is not None else [{doc} for doc in gold]
         if supports:
             start_recall[d].append(coverage(ids, supports))
-        action = {a: exact_swap(ids, row['nominations'][a], gold, before) for a in ARMS}
+        action = {a: exact_swap(ids, row['nominations'][a], gold, before) for a in arms}
         possible = ids[0] not in gold and bool(set(ids[1:]) & gold)
         repairable.update(questions=1, repairable=possible,
                           in_fixed_mask=possible and row['proposed_by_original'])
-        same_nominees.update(text_agree=row['nominations']['gain'] == row['nominations']['support'])
-        for arm in ARMS:
+        same_nominees.update(text_agree=row['nominations'][agreement[0]] == row['nominations'][agreement[1]])
+        for arm in arms:
             detection[arm][d].append((int(possible), row['priorities'][arm]))
             choice_accuracy[arm].update(repairable_queries=possible,
                                         useful_nominee=possible and action[arm][1] > 1e-12)
@@ -145,7 +148,7 @@ def panel_grade(rows, labels, steps):
         changes = {m: {} for m in MODES}
         domain_counts[d].update(questions=1, old_edits=row['proposed_by_original'])
         for mode in MODES:
-            for arm in ARMS:
+            for arm in arms:
                 apply = row['proposed_by_original'] if mode == 'fixed_queries' else row['same_count'][arm]
                 ranking, delta = action[arm]
                 delta = delta if apply else 0.
@@ -159,14 +162,13 @@ def panel_grade(rows, labels, steps):
                 effects[mode][arm+'_vs_current'][d][src].append(delta)
                 if mode == 'same_count':
                     domain_counts[d].update({arm: apply})
-            for arm, reference in (('gain', 'support'), ('gain', 'score_only'),
-                                    ('gain', 'uniform'), ('support', 'uniform'), ('score_only', 'uniform')):
+            for arm, reference in contrasts:
                 effects[mode][arm+'_vs_'+reference][d][src].append(
                     changes[mode][arm]-changes[mode][reference])
-    if any(v[a] != v['old_edits'] for v in domain_counts.values() for a in ARMS):
+    if any(v[a] != v['old_edits'] for v in domain_counts.values() for a in arms):
         raise ValueError('The action budgets do not match')
     for mode in MODES:
-        for arm in ARMS:
+        for arm in arms:
             value = counts[mode][arm]
             value['repairable_query_recall'] = (value['repairable_activated']/repairable['repairable']
                                                  if repairable['repairable'] else 0.)
