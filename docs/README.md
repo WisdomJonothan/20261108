@@ -1,0 +1,164 @@
+# 研究文档目录
+
+由 `python scripts/build_repository_index.py` 生成。原文档路径保持不变；日期是文件名中的阶段标识，当前状态从中文汇报进入。
+
+[仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
+
+本目录收录 127 份文档。另有[历史便签说明](archive/README.md)。
+
+## 当前入口、复现与稿件
+
+| 日期 | 文档 | 类型 |
+| --- | --- | --- |
+| — | [Reproducing the frozen system from nothing](REPRODUCE.md) | 说明 / 分析 |
+| — | [仓库导航与维护约定](REPOSITORY_GUIDE.md) | 说明 / 分析 |
+| — | [Team Name at SemEval-2027 Task 1: Multi-evidence re-ranking with a frozen first stage (4-page system description draft)](PAPER_4PAGE.md) | 说明 / 分析 |
+| 20261201 | [仓库文件核查与整理记录：2026-12-01](FILE_AUDIT_20261201.md) | 说明 / 分析 |
+| 20261130 | [2026-11-30：本轮研究结果与贡献定位](RESEARCH_STATUS_20261130.md) | 说明 / 分析 |
+| 20261130 | [Manuscript and research-result versions](PAPER_VERSION_NOTE_20261130.md) | 说明 / 分析 |
+
+## 查询适配、训练覆盖与证据保留
+
+| 日期 | 文档 | 类型 |
+| --- | --- | --- |
+| 20261130 | [Move step supervision into the first-stage query encoder](STEP_QUERY_ADAPTER_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Three-seed evidence protection and fixed-CE integration — 2026-11-30](QUERY_STABILITY_AND_FUSION_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Query-relative representation selection: complete controlled test](QUERY_RELATIVE_STATE_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Fit the representation subspace after conditioning on the query](QUERY_RELATIVE_STATE_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Multi-seed stability and end-to-end query protection](QUERY_PROTECTION_STABILITY_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Query-update direction and radius: complete mechanism audit](QUERY_DIRECTION_AUDIT_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Separate query-update direction from update magnitude](QUERY_DIRECTION_AUDIT_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Official-query coverage under matched training budgets: complete results](QUERY_DATA_COVERAGE_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Official-query coverage under matched training budgets](QUERY_DATA_COVERAGE_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Query-adapter optimization budget follow-up](QUERY_BUDGET_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Fixed-document query adaptation: first-stage results and budget curve](QUERY_ADAPTER_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Query adaptation: related work and the precise current hypothesis](QUERY_ADAPTATION_RELATED_WORK_20261130.md) | 说明 / 分析 |
+| 20261130 | [Post-assessment radius audit for fixed-candidate query correction](FUSION_QUERY_RADIUS_AUDIT_20261130.md) | 说明 / 分析 |
+| 20261130 | [Fixed-candidate fusion query correction: completed results — 2026-11-30](FUSION_QUERY_CORRECTION_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Fixed-candidate query correction: registered next comparison](FUSION_QUERY_CORRECTION_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Evidence-preserving query adaptation: complete five-way comparison](EVIDENCE_PRESERVING_QUERY_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Protect already retrievable evidence during query adaptation](EVIDENCE_PRESERVING_QUERY_PROTOCOL_20261130.md) | 协议 |
+
+## 融合、评分与最终排序
+
+| 日期 | 文档 | 类型 |
+| --- | --- | --- |
+| 20261130 | [Learning which order errors matter inside a fixed ten](SAME_TEN_DISCOUNT_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Which order errors matter in the same ten documents?](SAME_TEN_DISCOUNT_20261130.md) | 说明 / 分析 |
+| 20261127 | [Train the reranker for the ranking that actually gets served](FUSION_OBJECTIVE_SAME_TEN_20261127.md) | 说明 / 分析 |
+| 20261127 | [Test a fifth vote from a separate cross-encoder](FIFTH_RANKER_20261127.md) | 说明 / 分析 |
+| 20261127 | [Compare two independent textual scores under the same rank constraint](DUAL_CROSS_ENCODER_20261127.md) | 说明 / 分析 |
+| 20261127 | [Learn which vote combinations predict relevance](CONDITIONAL_RANK_FUSION_20261127.md) | 说明 / 分析 |
+| 20261127 | [Calibrate a stable rank correction on training data](CALIBRATED_SAME_TEN_20261127.md) | 说明 / 分析 |
+| 20261125 | [Add a specialist relevance score on the fixed 34-document pool](SPECIALIST_SHORTLIST_FUSION_20261125.md) | 说明 / 分析 |
+| 20261125 | [Where the current RETECO ranking can gain more](RERANKING_HEADROOM_20261125.md) | 说明 / 分析 |
+| 20261125 | [When to replace the first result after an accepted rerank](RANK1_CONFIRMATION_20261125.md) | 说明 / 分析 |
+| 20261125 | [Train against the fused rank at ten](FUSION_AWARE_RANKING_20261125.md) | 说明 / 分析 |
+| 20261125 | [Fusion calibration at a fixed 8B inference budget](ANCHOR_FUSION_CALIBRATION_20261125.md) | 说明 / 分析 |
+| 20261124 | [Fixed-budget position repair · 2026-11-24](POSITION_REPAIR_20261124.md) | 说明 / 分析 |
+| 20261122 | [Why the dev score is 0.3581](SCORE_DIAGNOSIS_20261122.md) | 说明 / 分析 |
+
+## 时间条件与独立任务
+
+| 日期 | 文档 | 类型 |
+| --- | --- | --- |
+| 20261129 | [Separate event identity, support, and explicit contradiction on TimeQA facts](TIMEQA_PROOF_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Locate the event interval before checking the requested year](TIMEQA_INTERVAL_SELECTION_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Test whether the requested event owns the time in natural RETECO evidence](TEMPORAL_BINDING_REPLAY_20261129.md) | 说明 / 分析 |
+| 20261129 | [Locate time evidence in unmodified source excerpts](NATURAL_INTERVAL_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Rank the first results with a minimal time-condition edit](MINIMAL_TIME_HEAD_20261129.md) | 说明 / 分析 |
+| 20261128 | [Check which event a year belongs to before editing rank ten](EVENT_YEAR_ADMISSION_20261128.md) | 说明 / 分析 |
+| 20261127 | [Which event owns the date?](TEMPORAL_DATE_BINDING_20261127.md) | 说明 / 分析 |
+| 20261127 | [Select an excerpt by the event near its date](EVENT_DATE_WINDOW_20261127.md) | 说明 / 分析 |
+| 20261127 | [Change the date while preserving the excerpt](DATE_ONLY_MASKING_20261127.md) | 说明 / 分析 |
+| 20261126 | [Separate temporal contradictions from missing evidence](TEMPORAL_CONFLICT_RERANKING_20261126.md) | 说明 / 分析 |
+| 20261125 | [Retrieve separate evidence with the original query text](TEMPORAL_QUERY_VIEWS_20261125.md) | 说明 / 分析 |
+| 20261125 | [Temporal conditions on fixed evidence pairs](TEMPORAL_QUERY_CONTRAST_20261125.md) | 说明 / 分析 |
+
+## 证据判断、候选交换与迁移
+
+| 日期 | 文档 | 类型 |
+| --- | --- | --- |
+| — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
+| — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261130 | [Learn whether a first-place exchange helps](TEXT_SWAP_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Reading the text to find useful first-place exchanges](TEXT_SWAP_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Applying the rank-ten protocol to the archived reserve offers](TAIL_PROOF_RESERVE_AMENDMENT_20261130.md) | 说明 / 分析 |
+| 20261130 | [Independent evidence scores for a protected rank-ten exchange](TAIL_PROOF_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Reversal projection and frozen-reranker state: complete results](SWAP_PROJECTION_RESULTS_20261130.md) | 结果 |
+| 20261130 | [Passage reversal and information discarded by a scalar reranker](SWAP_PROJECTION_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Test source competition on fresh temporal revision pages](REVISION_PRESENTATION_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Real revisions, evidence attention and source presentation](REVISION_EVIDENCE_AND_PRESENTATION_20261130.md) | 说明 / 分析 |
+| 20261130 | [Independent evidence scores for a rank-ten exchange](INDEPENDENT_EVIDENCE_TAIL_20261130.md) | 说明 / 分析 |
+| 20261130 | [Conditional release of the original first result](HEAD_RELEASE_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [When to release the first result in a fixed ranking](HEAD_RELEASE_20261130.md) | 说明 / 分析 |
+| 20261130 | [Nominate the challenger for a single first-place swap](HEAD_NOMINATION_PROTOCOL_20261130.md) | 协议 |
+| 20261130 | [Choosing the challenger to the first result](HEAD_NOMINATION_20261130.md) | 说明 / 分析 |
+| 20261129 | [Find the changed evidence in a temporal comparison](REVISION_EVIDENCE_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Locked confirmation of evidence removal on RETECO History](RETECO_EVIDENCE_CONFIRMATION_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Confirmation of matched evidence removal on RETECO History](RETECO_EVIDENCE_CONFIRMATION_20261129.md) | 说明 / 分析 |
+| 20261129 | [Preserve the identity of a requirement during a ranking edit](REQUIREMENT_IDENTITY_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Requirement identity, evidence retention and retrieval ranking](REQUIREMENT_IDENTITY_AND_RANKING_20261129.md) | 说明 / 分析 |
+| 20261129 | [Spend the same calls on pair judgment or on more candidates](REFERENCE_OR_DEPTH_20261129.md) | 说明 / 分析 |
+| 20261129 | [Rank the same evidence against competing questions](QUESTION_CONTRAST_HEAD_20261129.md) | 说明 / 分析 |
+| 20261129 | [Check whether score gains come from the same passage](PASSAGE_ALIGNMENT_HEAD_20261129.md) | 说明 / 分析 |
+| 20261129 | [Transfer the fixed three-outcome head model to archived external system ranks](PAIR_TRANSFER_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Predict when a head exchange changes judged relevance](PAIR_OUTCOME_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Head exchange decisions and temporal evidence selection](PAIR_OUTCOMES_AND_INTERVAL_EVIDENCE_20261129.md) | 说明 / 分析 |
+| 20261129 | [Freeze the RETECO Track 1a dev exchange audit](OFFICIAL_HEAD_EXCHANGE_PROTOCOL_20261129.md) | 协议 |
+| 20261129 | [Natural time evidence and exchange transfer](NATURAL_EVIDENCE_AND_EXCHANGE_20261129.md) | 说明 / 分析 |
+| 20261129 | [Transfer the frozen paper system to independent evidence collections](FROZEN_EXTERNAL_STACK_20261129.md) | 说明 / 分析 |
+| 20261129 | [Route extra reading by previewing evidence beyond the current head](EVIDENCE_PREVIEW_ROUTING_20261129.md) | 说明 / 分析 |
+| 20261129 | [Balanced evidence pairing and independent transfer](BALANCED_EVIDENCE_TRANSFER_20261129.md) | 说明 / 分析 |
+| 20261128 | [Compare evidence gained and lost by a proposed replacement](LIST_CONDITIONED_EVIDENCE_ADMISSION_20261128.md) | 说明 / 分析 |
+| 20261128 | [Retrieve the difference between missing and already represented evidence](CONTRASTIVE_EVIDENCE_RETRIEVAL_20261128.md) | 说明 / 分析 |
+| 20261127 | [Test a single top-ten membership change](PAIRED_MEMBERSHIP_20261127.md) | 说明 / 分析 |
+| 20261127 | [Official replay of the fixed one-swap policy](LOCKED_ONE_SWAP_20261127.md) | 说明 / 分析 |
+| 20261127 | [Transfer check for replacement decisions](INDEPENDENT_ADMISSION_CHECK_20261127.md) | 说明 / 分析 |
+| 20261127 | [Route one admission by expected coverage of the existing list](COVERAGE_ROUTED_ADMISSION_20261127.md) | 说明 / 分析 |
+| 20261125 | [Extractive evidence pointers on fixed replacement pairs](SWAP_EVIDENCE_SPANS_20261125.md) | 说明 / 分析 |
+| 20261125 | [Reduce near-duplicate evidence in the 34-document fallback](SHORTLIST_REDUNDANCY_20261125.md) | 说明 / 分析 |
+| 20261125 | [Fixed-budget candidate shortlists and accepted-list protection](ROUTED_SHORTLISTS_20261125.md) | 说明 / 分析 |
+| 20261125 | [Select the duplicate penalty on 523 disjoint training-fold queries](REDUNDANCY_ACCUMULATION_20261125.md) | 说明 / 分析 |
+| 20261125 | [Task adaptation and tie-aware evidence comparisons](QWEN_ADAPTATION_AND_PAIR_EVIDENCE_20261125.md) | 说明 / 分析 |
+| 20261125 | [Choosing complementary evidence at a fixed 8B budget](EVIDENCE_SHORTLIST_20261125.md) | 说明 / 分析 |
+| 20261125 | [Select a ranking or restore one displaced document](EVIDENCE_SELECTION_AND_REPAIR_20261125.md) | 说明 / 分析 |
+| 20261125 | [Grade individual documents after checking their evidence](EVIDENCE_REASONER_20261125.md) | 说明 / 分析 |
+| 20261125 | [Where the RETECO dev gains come from](DEV_GAIN_ATTRIBUTION_20261125.md) | 说明 / 分析 |
+| 20261125 | [Candidate width and duplicate severity in the 8B fallback](CANDIDATE_WIDTH_AND_DUPLICATE_SEVERITY_20261125.md) | 说明 / 分析 |
+| 20261125 | [Candidate admission and directional passage overlap](CANDIDATE_ADMISSION_AND_CONTAINMENT_20261125.md) | 说明 / 分析 |
+| 20261125 | [Reduce the 8B reranking budget with protected shortlists](BUDGETED_ANCHOR_FALLBACK_20261125.md) | 说明 / 分析 |
+| 20261125 | [Oversized tokens in the anchor reranker inputs](ANCHOR_PROMPT_LENGTH_20261125.md) | 说明 / 分析 |
+| 20261125 | [Qwen3-8B at depth 100 on official dev](ANCHOR_OFFICIAL_DEV_20261125.md) | 说明 / 分析 |
+| 20261125 | [Candidate admission and reordering with fixed relevance scores](ANCHOR_EDIT_SCOPE_20261125.md) | 说明 / 分析 |
+| 20261125 | [Choosing which queries receive a deeper candidate pool](ADAPTIVE_CANDIDATE_DEPTH_20261125.md) | 说明 / 分析 |
+| 20261125 | [Adaptive shortlist width at the same 8B prompt budget](ADAPTIVE_ANCHOR_WIDTH_20261125.md) | 说明 / 分析 |
+| 20261125 | [Judge weight transfer on accepted lists](ACCEPTED_WEIGHT_TRANSFER_20261125.md) | 说明 / 分析 |
+| 20261125 | [Verify judge weighting across every accepted list](ACCEPTED_WEIGHT_FULL_DEV_20261125.md) | 说明 / 分析 |
+| 20261124 | [Supervised selection follow-up](SWAP_RISK_FOLLOWUP_20261124.md) | 说明 / 分析 |
+| 20261124 | [Changing the judge on fixed replacement pairs](SWAP_JUDGE_CHECKPOINT_20261124.md) | 说明 / 分析 |
+| 20261124 | [Fixed-budget semantic window selection](SEMANTIC_JUDGE_WINDOWS_20261124.md) | 说明 / 分析 |
+| 20261124 | [Evidence in rejected replacement pairs](REJECTED_SWAP_EVIDENCE_20261124.md) | 说明 / 分析 |
+| 20261124 | [Measuring evidence gained and lost in a replacement](JOINT_SWAP_SUPPORT_20261124.md) | 说明 / 分析 |
+| 20261124 | [Confirming changes to the first three ranks](HEAD_AGREEMENT_20261124.md) | 说明 / 分析 |
+| 20261124 | [CE disagreement and fixed-pool retrieval follow-up](CE_DISAGREEMENT_FOLLOWUP_20261124.md) | 说明 / 分析 |
+| 20261124 | [Shared-reference relevance scoring](ANCHOR_RERANKER_20261124.md) | 说明 / 分析 |
+| 20261124 | [Reaching new relevant documents with six comparisons](ABSTENTION_SHORTLIST_20261124.md) | 说明 / 分析 |
+| 20261123 | [Experiment A/B (2026-11-23)](EXPERIMENT_A_B_20261123.md) | 说明 / 分析 |
+
+## 历史计划、交接与阶段决策
+
+| 日期 | 文档 | 类型 |
+| --- | --- | --- |
+| — | [SemEval 2027 RETECO system paper — submission plan](SUBMISSION_PLAN_SEMEVAL2027.md) | 说明 / 分析 |
+| — | [Submission pipeline](SUBMISSION.md) | 说明 / 分析 |
+| — | [RETECO Track 1a — 下一阶段实验计划（v1，2026-11-10）](RESEARCH_PLAN_NEXT.md) | 说明 / 分析 |
+| — | [RETECO Track 1a — 研究全过程梳理](RESEARCH_NARRATIVE.md) | 说明 / 分析 |
+| — | [RETECO Track 1a — 研究日志（长期参考版）](RESEARCH_LOG.md) | 说明 / 分析 |
+| — | [Dense–cross-encoder fusion for RETECO Track 1a, and a negative result on explicit temporal modelling](PAPER_DRAFT.md) | 说明 / 分析 |
+| 20261121 | [Status after the reviewer's next-phase program (2026-11-21)](STATUS_20261121.md) | 说明 / 分析 |
+| 20261121 | [Decision record, 2026-11-21 (second phase, reviewer plan m02980)](DECISIONS_20261121.md) | 说明 / 分析 |
+| 20261120 | [Go / no-go decisions (2026-11-20)](DECISIONS_20261120.md) | 说明 / 分析 |
+| 20261119 | [RETECO research update · 2026-11-19](RESEARCH_UPDATE_20261119.md) | 说明 / 分析 |
+| 20261115 | [RETECO 下一阶段：融合感知的边界纠错](archive/FUSION_RESEARCH_20261115.md) | 说明 / 分析 |
+| 20261110 | [交接便签：2026-11-10 13:20 暂停，18:00 恢复](archive/HANDOFF_20261110.md) | 说明 / 分析 |

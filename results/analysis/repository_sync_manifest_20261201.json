@@ -1,0 +1,1471 @@
+{
+  "date": "2026-12-01",
+  "source_repository_commit": "8e15b3c67f408ce029efb8466a81197b197944fc",
+  "readme_history_sha256": "6a9598fd3ff07fb049b8b75750312eccf5669eb85a177f203f728bbe28927b3e",
+  "synced_local_files": [
+    {
+      "source": "docs/HANDOFF_20261110.md",
+      "destination": "docs/archive/HANDOFF_20261110.md",
+      "bytes": 3033,
+      "sha256": "52d955d5ff2568897711f947a8d5f32dd5115c1c45e47e5572adc8cf5c7de87e",
+      "source_timestamp": 1794287910.3734043,
+      "published_normalized_sha256": "52d955d5ff2568897711f947a8d5f32dd5115c1c45e47e5572adc8cf5c7de87e"
+    },
+    {
+      "source": "docs/FUSION_RESEARCH_20261115.md",
+      "destination": "docs/archive/FUSION_RESEARCH_20261115.md",
+      "bytes": 4068,
+      "sha256": "c204fecc607a2a9991c201e52cca0dcabe4358492f052550be6c052aaf6754cf",
+      "source_timestamp": 1794673672.3821795,
+      "published_normalized_sha256": "44aa0b8ef92a0d48b78148a91162b61b452df1ef86e65a7c5f228d15d59ab12f"
+    },
+    {
+      "source": "scripts/build_constraint_response_pilot.py",
+      "destination": "scripts/build_constraint_response_pilot.py",
+      "bytes": 5434,
+      "sha256": "4d16f908e36ef4e260413738806e9b455a6fade6a124cfa2ae335e3f32ed2b3e",
+      "source_timestamp": 1794842746.0430355,
+      "published_normalized_sha256": "082f4df26f802974ddd6a1f765fb236938b9b7d931a484afe7a1dad4b8566d93"
+    },
+    {
+      "source": "scripts/audit_qwen_samepool.py",
+      "destination": "scripts/audit_qwen_samepool.py",
+      "bytes": 3498,
+      "sha256": "4d5d4504a55c5dbe23e9394411c96758baf1d6b90e76642b923c1c178197b7a9",
+      "source_timestamp": 1794982513.9756775,
+      "published_normalized_sha256": "f4f9d20aa2ada4ae5afb686ef5797e829ead321680a21b05e400b6f1873eeb9b"
+    },
+    {
+      "source": "scripts/audit_fusion100_statistics.py",
+      "destination": "scripts/audit_fusion100_statistics.py",
+      "bytes": 3756,
+      "sha256": "e73dcf46627e904aa8a56d3745a477010f248cfe01efaaa8b154f3a36b782df8",
+      "source_timestamp": 1794841996.1734278,
+      "published_normalized_sha256": "fd6ec72c7c92bd69f199289a904990850f4ad866db5ae38009c9b9c3387136da"
+    },
+    {
+      "source": "scripts/audit_candidate_oracles.py",
+      "destination": "scripts/audit_candidate_oracles.py",
+      "bytes": 4075,
+      "sha256": "623e33f503bc6e198ddb525e374d381b1518613d684bcf2eae15c8b5a260530b",
+      "source_timestamp": 1794946515.9418945,
+      "published_normalized_sha256": "623e33f503bc6e198ddb525e374d381b1518613d684bcf2eae15c8b5a260530b"
+    },
+    {
+      "source": "scripts/analyze_trainval_alpha_stability.py",
+      "destination": "scripts/analyze_trainval_alpha_stability.py",
+      "bytes": 4394,
+      "sha256": "85182e4a7bd51a3f6fec94cb42143d72a0bae41439db5608cd0f4516227e2c6e",
+      "source_timestamp": 1794981750.944337,
+      "published_normalized_sha256": "85182e4a7bd51a3f6fec94cb42143d72a0bae41439db5608cd0f4516227e2c6e"
+    },
+    {
+      "source": "scripts/score_constraint_response_pilot.py",
+      "destination": "scripts/score_constraint_response_pilot.py",
+      "bytes": 5839,
+      "sha256": "aba0f715301457e45555aa44e245974b2bdb6654a2dcf5f772bb0d7244693931",
+      "source_timestamp": 1794944680.9823065,
+      "published_normalized_sha256": "0ebd658101f67d59980fac6e29ca9e3a70e075444ac52113b0e0940afa6e9d99"
+    },
+    {
+      "source": "scripts/revise_constraint_response_pilot.py",
+      "destination": "scripts/revise_constraint_response_pilot.py",
+      "bytes": 4024,
+      "sha256": "6ee42f6eeb4b3dbb938d35398ea434865181026bca0784aa8bf1505a0c5fbaa7",
+      "source_timestamp": 1794895060.7525277,
+      "published_normalized_sha256": "cc7cdb15faa6eda8a9a9e15a73d88d23573082f6c87992f0db338f03fb6d5a9b"
+    },
+    {
+      "source": "scripts/prepare_teacher_pilot.py",
+      "destination": "scripts/prepare_teacher_pilot.py",
+      "bytes": 5903,
+      "sha256": "969d4f5def71b39497086c282a9ffdf2cabe961ac7f479dee840c7d39cbc248e",
+      "source_timestamp": 1794946540.7488804,
+      "published_normalized_sha256": "05711eca1050cd53f6b50e4daab749fdf9433bd562174513a03ea8d5396a64dc"
+    },
+    {
+      "source": "ops/fuse_at_weight.sh",
+      "destination": "ops/fuse_at_weight.sh",
+      "bytes": 1222,
+      "sha256": "0660006ddc37cd2158e2ecc5c49b487c238e30fb9f46cf14521e6d940ffbaef0",
+      "source_timestamp": 1794592221.4536295,
+      "published_normalized_sha256": "0660006ddc37cd2158e2ecc5c49b487c238e30fb9f46cf14521e6d940ffbaef0"
+    },
+    {
+      "source": "ops/run_fusion100_research.ps1",
+      "destination": "ops/run_fusion100_research.ps1",
+      "bytes": 1236,
+      "sha256": "938a487580289e1758973e9f8e45feebe6b3a918011a6c4efbeeeb0daafdff85",
+      "source_timestamp": 1794674513.7088509,
+      "published_normalized_sha256": "7102f3d3fd0c1ee2682bff8f96249df581c8330b4058c65dbeefc14bca7cba32",
+      "publication_adjustment": "Removed trailing blank line at EOF; original source file retained unchanged."
+    },
+    {
+      "source": "ops/requeue_fixed_qvar.sh",
+      "destination": "ops/requeue_fixed_qvar.sh",
+      "bytes": 758,
+      "sha256": "5c5455ce911c4de01ab7edbcf890a86d0961f7ce607f5bdfa3f884a6b4f3b9a2",
+      "source_timestamp": 1794550982.6852853,
+      "published_normalized_sha256": "5c5455ce911c4de01ab7edbcf890a86d0961f7ce607f5bdfa3f884a6b4f3b9a2"
+    },
+    {
+      "source": "ops/run_qwen3_rest.ps1",
+      "destination": "ops/run_qwen3_rest.ps1",
+      "bytes": 193,
+      "sha256": "5e3f1b97adcccdf10ca45a1875dd9d7fec970369483f57c75683ea35cf8ff2e0",
+      "source_timestamp": 1794632098.8718,
+      "published_normalized_sha256": "5e3f1b97adcccdf10ca45a1875dd9d7fec970369483f57c75683ea35cf8ff2e0"
+    },
+    {
+      "source": "paper/archive/system_draft_20261114.tex",
+      "destination": "paper/archive/system_draft_20261114.tex",
+      "bytes": 34233,
+      "sha256": "5bcbf6d47070a120819d2625893716bdcbd6cd4d3eb57aedb3f21f336fc679d4",
+      "source_timestamp": 1794649852.136089,
+      "published_normalized_sha256": "a7ccacd3f10a53225a925eddcbf53320a101df60c59fef708e02505cf4f12aad"
+    },
+    {
+      "source": "paper/archive/system_draft_20261114.pdf",
+      "destination": "paper/archive/system_draft_20261114.pdf",
+      "bytes": 142034,
+      "sha256": "d03039e55587c7f9181da895c6f53dceebe04382bd350782937316c12acc4e48",
+      "source_timestamp": 1794649859.1088223,
+      "published_normalized_sha256": "d03039e55587c7f9181da895c6f53dceebe04382bd350782937316c12acc4e48"
+    }
+  ],
+  "local_source_comparison": {
+    "by_root": {
+      "docs": {
+        "identical": 6,
+        "different": 2,
+        "missing_in_repo": 2,
+        "ignored": 0
+      },
+      "scripts": {
+        "identical": 140,
+        "different": 11,
+        "missing_in_repo": 9,
+        "ignored": 42
+      },
+      "ops": {
+        "identical": 32,
+        "different": 1,
+        "missing_in_repo": 4,
+        "ignored": 17
+      },
+      "paper": {
+        "identical": 7,
+        "different": 0,
+        "missing_in_repo": 103,
+        "ignored": 0
+      }
+    },
+    "missing": [
+      {
+        "path": "docs/HANDOFF_20261110.md",
+        "bytes": 3033,
+        "mtime": 1794287910.3734043
+      },
+      {
+        "path": "docs/FUSION_RESEARCH_20261115.md",
+        "bytes": 4068,
+        "mtime": 1794673672.3821795
+      },
+      {
+        "path": "scripts/build_constraint_response_pilot.py",
+        "bytes": 5434,
+        "mtime": 1794842746.0430355
+      },
+      {
+        "path": "scripts/audit_qwen_samepool.py",
+        "bytes": 3498,
+        "mtime": 1794982513.9756775
+      },
+      {
+        "path": "scripts/audit_fusion100_statistics.py",
+        "bytes": 3756,
+        "mtime": 1794841996.1734278
+      },
+      {
+        "path": "scripts/audit_candidate_oracles.py",
+        "bytes": 4075,
+        "mtime": 1794946515.9418945
+      },
+      {
+        "path": "scripts/analyze_trainval_alpha_stability.py",
+        "bytes": 4394,
+        "mtime": 1794981750.944337
+      },
+      {
+        "path": "scripts/score_constraint_response_pilot.py",
+        "bytes": 5839,
+        "mtime": 1794944680.9823065
+      },
+      {
+        "path": "scripts/revise_constraint_response_pilot.py",
+        "bytes": 4024,
+        "mtime": 1794895060.7525277
+      },
+      {
+        "path": "scripts/prepare_teacher_pilot.py",
+        "bytes": 5903,
+        "mtime": 1794946540.7488804
+      },
+      {
+        "path": "scripts/_patch_paper_fixed.py",
+        "bytes": 10600,
+        "mtime": 1794590231.3013012
+      },
+      {
+        "path": "ops/fuse_at_weight.sh",
+        "bytes": 1222,
+        "mtime": 1794592221.4536295
+      },
+      {
+        "path": "ops/run_fusion100_research.ps1",
+        "bytes": 1236,
+        "mtime": 1794674513.7088509
+      },
+      {
+        "path": "ops/requeue_fixed_qvar.sh",
+        "bytes": 758,
+        "mtime": 1794550982.6852853
+      },
+      {
+        "path": "ops/run_qwen3_rest.ps1",
+        "bytes": 193,
+        "mtime": 1794632098.8718
+      },
+      {
+        "path": "paper/apos.png",
+        "bytes": 6836,
+        "mtime": 1794518981.4596474
+      },
+      {
+        "path": "paper/b20.log",
+        "bytes": 8702,
+        "mtime": 1794649857.5235825
+      },
+      {
+        "path": "paper/b19.log",
+        "bytes": 8617,
+        "mtime": 1794638821.341352
+      },
+      {
+        "path": "paper/b18.log",
+        "bytes": 8702,
+        "mtime": 1794638819.1292598
+      },
+      {
+        "path": "paper/b17.log",
+        "bytes": 10416,
+        "mtime": 1794518886.840253
+      },
+      {
+        "path": "paper/b16.log",
+        "bytes": 10416,
+        "mtime": 1794518885.127743
+      },
+      {
+        "path": "paper/b15.log",
+        "bytes": 11521,
+        "mtime": 1794518837.1210544
+      },
+      {
+        "path": "paper/b14.log",
+        "bytes": 11373,
+        "mtime": 1794518835.5790222
+      },
+      {
+        "path": "paper/t6.png",
+        "bytes": 43367,
+        "mtime": 1794519275.1079338
+      },
+      {
+        "path": "paper/t5.png",
+        "bytes": 267836,
+        "mtime": 1794519275.0794873
+      },
+      {
+        "path": "paper/splice1.py",
+        "bytes": 1116,
+        "mtime": 1794518830.9338446
+      },
+      {
+        "path": "paper/section5_v2.md",
+        "bytes": 14218,
+        "mtime": 1794518862.5804863
+      },
+      {
+        "path": "paper/section5_trim.md",
+        "bytes": 9552,
+        "mtime": 1794518611.206917
+      },
+      {
+        "path": "paper/sec5u.md",
+        "bytes": 1863,
+        "mtime": 1794518776.6590202
+      },
+      {
+        "path": "paper/s5.png",
+        "bytes": 266779,
+        "mtime": 1794519254.71405
+      },
+      {
+        "path": "paper/restructure.py",
+        "bytes": 4143,
+        "mtime": 1794519166.0724754
+      },
+      {
+        "path": "paper/restore_s8.py",
+        "bytes": 1415,
+        "mtime": 1794519171.9744296
+      },
+      {
+        "path": "paper/r5.png",
+        "bytes": 265875,
+        "mtime": 1794519079.7481422
+      },
+      {
+        "path": "paper/r4.png",
+        "bytes": 245732,
+        "mtime": 1794519079.6973586
+      },
+      {
+        "path": "paper/q4.png",
+        "bytes": 245732,
+        "mtime": 1794519039.1729755
+      },
+      {
+        "path": "paper/q3.png",
+        "bytes": 288042,
+        "mtime": 1794519039.1159036
+      },
+      {
+        "path": "paper/priorwork.md",
+        "bytes": 977,
+        "mtime": 1794518749.037918
+      },
+      {
+        "path": "paper/patch_tables2.py",
+        "bytes": 1023,
+        "mtime": 1794519029.5886295
+      },
+      {
+        "path": "paper/patch_tables.py",
+        "bytes": 743,
+        "mtime": 1794519018.404
+      },
+      {
+        "path": "paper/patch_md2tex3.py",
+        "bytes": 597,
+        "mtime": 1794518756.399212
+      },
+      {
+        "path": "paper/patch_md2tex2.py",
+        "bytes": 1055,
+        "mtime": 1794518697.060496
+      },
+      {
+        "path": "paper/patch_md2tex.py",
+        "bytes": 374,
+        "mtime": 1794518964.2029033
+      },
+      {
+        "path": "paper/patch_author.py",
+        "bytes": 270,
+        "mtime": 1794519218.3228593
+      },
+      {
+        "path": "paper/patch_anon.py",
+        "bytes": 281,
+        "mtime": 1794519208.555977
+      },
+      {
+        "path": "paper/page9.png",
+        "bytes": 23411,
+        "mtime": 1794518564.1892922
+      },
+      {
+        "path": "paper/page5.png",
+        "bytes": 329367,
+        "mtime": 1794518564.168825
+      },
+      {
+        "path": "paper/page1.png",
+        "bytes": 299143,
+        "mtime": 1794518549.519041
+      },
+      {
+        "path": "paper/p7.png",
+        "bytes": 242235,
+        "mtime": 1794518894.362158
+      },
+      {
+        "path": "paper/p6b.png",
+        "bytes": 313215,
+        "mtime": 1794518918.9091828
+      },
+      {
+        "path": "paper/p6.png",
+        "bytes": 307026,
+        "mtime": 1794518894.3149552
+      },
+      {
+        "path": "paper/p5b.png",
+        "bytes": 308001,
+        "mtime": 1794592689.384863
+      },
+      {
+        "path": "paper/new_s8.md",
+        "bytes": 1560,
+        "mtime": 1794518906.681226
+      },
+      {
+        "path": "paper/new_s7.md",
+        "bytes": 1771,
+        "mtime": 1794518827.4985356
+      },
+      {
+        "path": "paper/new_s6.md",
+        "bytes": 725,
+        "mtime": 1794518925.6299264
+      },
+      {
+        "path": "paper/new_s4.md",
+        "bytes": 1178,
+        "mtime": 1794518824.1427488
+      },
+      {
+        "path": "paper/new_abstract.md",
+        "bytes": 1856,
+        "mtime": 1794518820.3166287
+      },
+      {
+        "path": "paper/b54.log",
+        "bytes": 8673,
+        "mtime": 1794519222.9003353
+      },
+      {
+        "path": "paper/b53.log",
+        "bytes": 8673,
+        "mtime": 1794519215.1314688
+      },
+      {
+        "path": "paper/b52.log",
+        "bytes": 8673,
+        "mtime": 1794519213.5282423
+      },
+      {
+        "path": "paper/b51.log",
+        "bytes": 8673,
+        "mtime": 1794519205.5974867
+      },
+      {
+        "path": "paper/b50.log",
+        "bytes": 8673,
+        "mtime": 1794519203.9942644
+      },
+      {
+        "path": "paper/b49.log",
+        "bytes": 8673,
+        "mtime": 1794519190.5781696
+      },
+      {
+        "path": "paper/b48.log",
+        "bytes": 8673,
+        "mtime": 1794519188.9391596
+      },
+      {
+        "path": "paper/b47.log",
+        "bytes": 8673,
+        "mtime": 1794519178.4721105
+      },
+      {
+        "path": "paper/b46.log",
+        "bytes": 8673,
+        "mtime": 1794519176.9116988
+      },
+      {
+        "path": "paper/h2.log",
+        "bytes": 8543,
+        "mtime": 1794551018.327287
+      },
+      {
+        "path": "paper/b43.log",
+        "bytes": 8808,
+        "mtime": 1794519076.5489872
+      },
+      {
+        "path": "paper/b42.log",
+        "bytes": 8808,
+        "mtime": 1794519074.688456
+      },
+      {
+        "path": "paper/h1.log",
+        "bytes": 9037,
+        "mtime": 1794551016.756462
+      },
+      {
+        "path": "paper/b41.log",
+        "bytes": 8808,
+        "mtime": 1794519066.3117056
+      },
+      {
+        "path": "paper/b40.log",
+        "bytes": 8808,
+        "mtime": 1794519064.6277995
+      },
+      {
+        "path": "paper/b39.log",
+        "bytes": 8808,
+        "mtime": 1794519058.159268
+      },
+      {
+        "path": "paper/b38.log",
+        "bytes": 8808,
+        "mtime": 1794519056.5051677
+      },
+      {
+        "path": "paper/b37.log",
+        "bytes": 8808,
+        "mtime": 1794519048.338859
+      },
+      {
+        "path": "paper/b36.log",
+        "bytes": 8808,
+        "mtime": 1794519046.5607057
+      },
+      {
+        "path": "paper/b35.log",
+        "bytes": 8808,
+        "mtime": 1794519036.153942
+      },
+      {
+        "path": "paper/g2.log",
+        "bytes": 8699,
+        "mtime": 1794550997.6228817
+      },
+      {
+        "path": "paper/b34.log",
+        "bytes": 8808,
+        "mtime": 1794519034.6915567
+      },
+      {
+        "path": "paper/b33.log",
+        "bytes": 8882,
+        "mtime": 1794519025.4641068
+      },
+      {
+        "path": "paper/b32.log",
+        "bytes": 8882,
+        "mtime": 1794519023.5723112
+      },
+      {
+        "path": "paper/g1.log",
+        "bytes": 8784,
+        "mtime": 1794550995.7855163
+      },
+      {
+        "path": "paper/b31.log",
+        "bytes": 9576,
+        "mtime": 1794519015.9913123
+      },
+      {
+        "path": "paper/b30.log",
+        "bytes": 9576,
+        "mtime": 1794519014.420041
+      },
+      {
+        "path": "paper/f2.log",
+        "bytes": 8699,
+        "mtime": 1794519429.579527
+      },
+      {
+        "path": "paper/b29.log",
+        "bytes": 9576,
+        "mtime": 1794518997.0759163
+      },
+      {
+        "path": "paper/f1.log",
+        "bytes": 8699,
+        "mtime": 1794519427.8391542
+      },
+      {
+        "path": "paper/b28.log",
+        "bytes": 9576,
+        "mtime": 1794518995.4580011
+      },
+      {
+        "path": "paper/build9.log",
+        "bytes": 11116,
+        "mtime": 1794518690.1054852
+      },
+      {
+        "path": "paper/b27.log",
+        "bytes": 9576,
+        "mtime": 1794518970.3827941
+      },
+      {
+        "path": "paper/build8.log",
+        "bytes": 10083,
+        "mtime": 1794518677.0840964
+      },
+      {
+        "path": "paper/b26.log",
+        "bytes": 9576,
+        "mtime": 1794518968.8203478
+      },
+      {
+        "path": "paper/build7.log",
+        "bytes": 11333,
+        "mtime": 1794518642.9754782
+      },
+      {
+        "path": "paper/b25.log",
+        "bytes": 9576,
+        "mtime": 1794518960.6838634
+      },
+      {
+        "path": "paper/build6.log",
+        "bytes": 13614,
+        "mtime": 1794518576.5503163
+      },
+      {
+        "path": "paper/build5.log",
+        "bytes": 11591,
+        "mtime": 1794518561.3440814
+      },
+      {
+        "path": "paper/b24.log",
+        "bytes": 9576,
+        "mtime": 1794518959.165697
+      },
+      {
+        "path": "paper/build4.log",
+        "bytes": 11404,
+        "mtime": 1794518544.12761
+      },
+      {
+        "path": "paper/b23.log",
+        "bytes": 8616,
+        "mtime": 1794592743.9928286
+      },
+      {
+        "path": "paper/build3.log",
+        "bytes": 10907,
+        "mtime": 1794518529.9306698
+      },
+      {
+        "path": "paper/build2.log",
+        "bytes": 11153,
+        "mtime": 1794518511.1882114
+      },
+      {
+        "path": "paper/b22.log",
+        "bytes": 8595,
+        "mtime": 1794592738.607815
+      },
+      {
+        "path": "paper/b21.log",
+        "bytes": 8617,
+        "mtime": 1794649859.2172363
+      },
+      {
+        "path": "paper/b61.log",
+        "bytes": 8677,
+        "mtime": 1794519271.2247608
+      },
+      {
+        "path": "paper/b60.log",
+        "bytes": 8677,
+        "mtime": 1794519269.5331423
+      },
+      {
+        "path": "paper/b59.log",
+        "bytes": 8677,
+        "mtime": 1794519249.5175977
+      },
+      {
+        "path": "paper/b58.log",
+        "bytes": 8677,
+        "mtime": 1794519248.0001473
+      },
+      {
+        "path": "paper/b57.log",
+        "bytes": 8742,
+        "mtime": 1794519238.6696024
+      },
+      {
+        "path": "paper/b56.log",
+        "bytes": 8742,
+        "mtime": 1794519237.143566
+      },
+      {
+        "path": "paper/b55.log",
+        "bytes": 8673,
+        "mtime": 1794519224.415341
+      },
+      {
+        "path": "paper/build1.log",
+        "bytes": 11413,
+        "mtime": 1794518500.633489
+      },
+      {
+        "path": "paper/b63.log",
+        "bytes": 8699,
+        "mtime": 1794519288.7091084
+      },
+      {
+        "path": "paper/b62.log",
+        "bytes": 8777,
+        "mtime": 1794519287.306219
+      },
+      {
+        "path": "paper/build11.log",
+        "bytes": 10665,
+        "mtime": 1794518708.638458
+      },
+      {
+        "path": "paper/build10.log",
+        "bytes": 11339,
+        "mtime": 1794518702.0655005
+      },
+      {
+        "path": "paper/build12.log",
+        "bytes": 11471,
+        "mtime": 1794518760.9213722
+      },
+      {
+        "path": "paper/build13.log",
+        "bytes": 10658,
+        "mtime": 1794518762.7607648
+      },
+      {
+        "path": "paper/archive/system_draft_20261114.tex",
+        "bytes": 34233,
+        "mtime": 1794649852.136089
+      },
+      {
+        "path": "paper/archive/system_draft_20261114.pdf",
+        "bytes": 142034,
+        "mtime": 1794649859.1088223
+      }
+    ],
+    "different": [
+      {
+        "path": "docs/RESEARCH_LOG.md",
+        "source_mtime": 1794649869.0998926,
+        "repository_mtime": 1796050223.2401316,
+        "source_bytes": 115977,
+        "repository_bytes": 131468
+      },
+      {
+        "path": "docs/REPRODUCE.md",
+        "source_mtime": 1794507665.8241458,
+        "repository_mtime": 1796050296.9858768,
+        "source_bytes": 5198,
+        "repository_bytes": 34709
+      },
+      {
+        "path": "scripts/eval_semantic_replacement.py",
+        "source_mtime": 1795069305.946248,
+        "repository_mtime": 1795101822.63394,
+        "source_bytes": 9334,
+        "repository_bytes": 9341
+      },
+      {
+        "path": "scripts/eval_replacement_pilot.py",
+        "source_mtime": 1795069060.3849978,
+        "repository_mtime": 1795154950.139215,
+        "source_bytes": 9190,
+        "repository_bytes": 14378
+      },
+      {
+        "path": "scripts/benchmark_pairwise_replacement.py",
+        "source_mtime": 1795069533.6694224,
+        "repository_mtime": 1795101822.6078246,
+        "source_bytes": 8190,
+        "repository_bytes": 8197
+      },
+      {
+        "path": "scripts/audit_restricted_replacement.py",
+        "source_mtime": 1795068838.3634865,
+        "repository_mtime": 1795101890.6056654,
+        "source_bytes": 5656,
+        "repository_bytes": 5644
+      },
+      {
+        "path": "scripts/check_claims.py",
+        "source_mtime": 1794649848.6083446,
+        "repository_mtime": 1796050025.0033736,
+        "source_bytes": 6235,
+        "repository_bytes": 52329
+      },
+      {
+        "path": "scripts/analyze_pair_corrections.py",
+        "source_mtime": 1795013121.6394918,
+        "repository_mtime": 1795101703.430932,
+        "source_bytes": 8303,
+        "repository_bytes": 8293
+      },
+      {
+        "path": "scripts/make_report.py",
+        "source_mtime": 1794074853.4948106,
+        "repository_mtime": 1795114407.3017328,
+        "source_bytes": 8078,
+        "repository_bytes": 6433
+      },
+      {
+        "path": "scripts/diagnose_fusion100_depth_rrf.py",
+        "source_mtime": 1794947157.1600866,
+        "repository_mtime": 1795101703.434763,
+        "source_bytes": 3018,
+        "repository_bytes": 2985
+      },
+      {
+        "path": "scripts/run_dense_generic.py",
+        "source_mtime": 1794506307.582353,
+        "repository_mtime": 1796047752.871182,
+        "source_bytes": 11264,
+        "repository_bytes": 11353
+      },
+      {
+        "path": "scripts/test_fusion_boundary.py",
+        "source_mtime": 1794673586.762936,
+        "repository_mtime": 1794944694.8934238,
+        "source_bytes": 745,
+        "repository_bytes": 787
+      },
+      {
+        "path": "scripts/train_ce.py",
+        "source_mtime": 1794550906.3079286,
+        "repository_mtime": 1795415797.8319602,
+        "source_bytes": 34883,
+        "repository_bytes": 35274
+      },
+      {
+        "path": "ops/final_eval.sh",
+        "source_mtime": 1794592781.9526513,
+        "repository_mtime": 1794507717.6361089,
+        "source_bytes": 6282,
+        "repository_bytes": 5879
+      }
+    ]
+  },
+  "hash_scope": "sha256 records original source/initial local-copy bytes. published_normalized_sha256 records committed text after CRLF-to-LF normalization and any per-file publication_adjustment; PDF bytes are unchanged.",
+  "local_only_dispositions": [
+    {
+      "path": "scripts/_patch_paper_fixed.py",
+      "bytes": 10600,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/apos.png",
+      "bytes": 6836,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/b20.log",
+      "bytes": 8702,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b19.log",
+      "bytes": 8617,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b18.log",
+      "bytes": 8702,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b17.log",
+      "bytes": 10416,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b16.log",
+      "bytes": 10416,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b15.log",
+      "bytes": 11521,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b14.log",
+      "bytes": 11373,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/t6.png",
+      "bytes": 43367,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/t5.png",
+      "bytes": 267836,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/splice1.py",
+      "bytes": 1116,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/section5_v2.md",
+      "bytes": 14218,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/section5_trim.md",
+      "bytes": 9552,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/sec5u.md",
+      "bytes": 1863,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/s5.png",
+      "bytes": 266779,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/restructure.py",
+      "bytes": 4143,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/restore_s8.py",
+      "bytes": 1415,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/r5.png",
+      "bytes": 265875,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/r4.png",
+      "bytes": 245732,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/q4.png",
+      "bytes": 245732,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/q3.png",
+      "bytes": 288042,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/priorwork.md",
+      "bytes": 977,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/patch_tables2.py",
+      "bytes": 1023,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/patch_tables.py",
+      "bytes": 743,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/patch_md2tex3.py",
+      "bytes": 597,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/patch_md2tex2.py",
+      "bytes": 1055,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/patch_md2tex.py",
+      "bytes": 374,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/patch_author.py",
+      "bytes": 270,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/patch_anon.py",
+      "bytes": 281,
+      "action": "retain local; not added to public workflow",
+      "role": "one-off paper editing script"
+    },
+    {
+      "path": "paper/page9.png",
+      "bytes": 23411,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/page5.png",
+      "bytes": 329367,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/page1.png",
+      "bytes": 299143,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/p7.png",
+      "bytes": 242235,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/p6b.png",
+      "bytes": 313215,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/p6.png",
+      "bytes": 307026,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/p5b.png",
+      "bytes": 308001,
+      "action": "retain local; not added to public workflow",
+      "role": "paper preview rendering"
+    },
+    {
+      "path": "paper/new_s8.md",
+      "bytes": 1560,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/new_s7.md",
+      "bytes": 1771,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/new_s6.md",
+      "bytes": 725,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/new_s4.md",
+      "bytes": 1178,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/new_abstract.md",
+      "bytes": 1856,
+      "action": "retain local; not added to public workflow",
+      "role": "paper revision fragment"
+    },
+    {
+      "path": "paper/b54.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b53.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b52.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b51.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b50.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b49.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b48.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b47.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b46.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/h2.log",
+      "bytes": 8543,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b43.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b42.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/h1.log",
+      "bytes": 9037,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b41.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b40.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b39.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b38.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b37.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b36.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b35.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/g2.log",
+      "bytes": 8699,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b34.log",
+      "bytes": 8808,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b33.log",
+      "bytes": 8882,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b32.log",
+      "bytes": 8882,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/g1.log",
+      "bytes": 8784,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b31.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b30.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/f2.log",
+      "bytes": 8699,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b29.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/f1.log",
+      "bytes": 8699,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b28.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build9.log",
+      "bytes": 11116,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b27.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build8.log",
+      "bytes": 10083,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b26.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build7.log",
+      "bytes": 11333,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b25.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build6.log",
+      "bytes": 13614,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build5.log",
+      "bytes": 11591,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b24.log",
+      "bytes": 9576,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build4.log",
+      "bytes": 11404,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b23.log",
+      "bytes": 8616,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build3.log",
+      "bytes": 10907,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build2.log",
+      "bytes": 11153,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b22.log",
+      "bytes": 8595,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b21.log",
+      "bytes": 8617,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b61.log",
+      "bytes": 8677,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b60.log",
+      "bytes": 8677,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b59.log",
+      "bytes": 8677,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b58.log",
+      "bytes": 8677,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b57.log",
+      "bytes": 8742,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b56.log",
+      "bytes": 8742,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b55.log",
+      "bytes": 8673,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build1.log",
+      "bytes": 11413,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b63.log",
+      "bytes": 8699,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/b62.log",
+      "bytes": 8777,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build11.log",
+      "bytes": 10665,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build10.log",
+      "bytes": 11339,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build12.log",
+      "bytes": 11471,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    },
+    {
+      "path": "paper/build13.log",
+      "bytes": 10658,
+      "action": "retain local; not added to public workflow",
+      "role": "paper compilation log"
+    }
+  ]
+}

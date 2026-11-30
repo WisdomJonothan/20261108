@@ -20,3 +20,14 @@ ops/fix_paper_flags.py
 ops/launch_push_loop.ps1
 ops/patch_*.py
 ops/push_loop.sh
+
+# Rebuildable paper outputs. Existing tracked historical files remain retained.
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/_build/
+scripts/_patch_*.py
