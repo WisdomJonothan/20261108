@@ -20,7 +20,8 @@ DOMAINS = ('bitcoin', 'cardano', 'economics', 'genealogy', 'history', 'hsm',
            'iota', 'law', 'monero', 'politics', 'quant', 'travel', 'workplace')
 HELD = (DOMAINS[::2], DOMAINS[1::2])
 BASE_OBJECTIVES = ('mean', 'pooled', 'steps')
-OBJECTIVES = (*BASE_OBJECTIVES, 'kl_guard', 'positive_guard', 'step_guard', 'embedding_guard')
+FUSION_OBJECTIVES = ('dense_ndcg_guard', 'fusion_ndcg_guard')
+OBJECTIVES = (*BASE_OBJECTIVES, 'kl_guard', 'positive_guard', 'step_guard', 'embedding_guard', *FUSION_OBJECTIVES)
 
 
 def digest_file(path):
@@ -96,13 +97,40 @@ def query_vectors(model, tokenizer, encoded, rows):
         'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20}
 
 
-def per_query_loss(logits, positive, steps, objective, frozen_logits=None):
+def ndcg_swap_loss(scores, positive, cutoff=10):
+    """Weighted relevant/negative swaps, including pairs across the cutoff."""
+    import torch
+
+    count = scores.numel()
+    order = torch.argsort(scores.detach(), descending=True, stable=True)
+    ranks = torch.empty(count, dtype=torch.long, device=scores.device)
+    ranks[order] = torch.arange(count, device=scores.device)
+    discounts = torch.where(ranks < cutoff, 1/torch.log2(ranks.float()+2), 0.)
+    weights = (discounts[:, None]-discounts[None, :]).abs()
+    weights = weights*(positive[:, None] & ~positive[None, :])
+    total = weights.sum()
+    losses = torch.nn.functional.softplus(-(scores[:, None]-scores[None, :]))
+    return (losses*weights).sum()/total.clamp_min(1e-12)
+
+
+def per_query_loss(logits, positive, steps, objective, frozen_logits=None,
+                   fusion_positions=None, fusion_ce=None):
     import torch
 
     logp = logits.float().log_softmax(dim=-1)
     reference = frozen_logits.float().log_softmax(dim=-1) if frozen_logits is not None else None
     output = []
     for i in range(len(logp)):
+        if objective in FUSION_OBJECTIVES:
+            if reference is None or fusion_positions is None or fusion_ce is None:
+                raise ValueError('Complete candidate positions, CE targets and frozen logits are required')
+            selected = fusion_positions[i]
+            dense = logits[i, selected].float()
+            standardized = (dense-dense.mean())/dense.std(unbiased=False).clamp_min(1e-6)
+            final = standardized+fusion_ce[i] if objective == 'fusion_ndcg_guard' else standardized
+            kl = (reference[i].exp()*(reference[i]-logp[i])).sum()
+            output.append(ndcg_swap_loss(final, positive[i, selected])+kl)
+            continue
         mean = -logp[i, positive[i]].mean()
         if objective == 'mean':
             output.append(mean)
@@ -187,7 +215,11 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
                 else:
                     reference = (torch.from_numpy(arrays['baseline_logits'][batch]).to('cuda')
                                  if objective.endswith('_guard') else None)
-                    per_query = per_query_loss(logits, positive, step, objective, reference)
+                    positions = (torch.from_numpy(arrays['fusion_positions'][batch]).to('cuda')
+                                 if objective in FUSION_OBJECTIVES else None)
+                    ce = (torch.from_numpy(arrays['fusion_ce'][batch]).to('cuda')
+                          if objective in FUSION_OBJECTIVES else None)
+                    per_query = per_query_loss(logits, positive, step, objective, reference, positions, ce)
                 loss = (per_query*sample).sum()/len(group)
                 loss.backward()
                 losses.append(float(loss.detach()))
@@ -218,6 +250,9 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
                'epoch_elapsed_seconds': epoch_seconds,
                'peak_allocated_mib': torch.cuda.max_memory_allocated()/2**20,
                'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20}
+    if objective in FUSION_OBJECTIVES:
+        profile['fusion_targets_sha256'] = args.fusion_target_sha256
+        profile['loss_definition'] = 'weighted_pairwise_ndcg10_plus_full128_reference_KL; coefficients=1,1'
     (args.output/f'{name}.json').write_text(json.dumps(profile, indent=2)+'\n', encoding='utf-8')
     return profile
 
@@ -253,6 +288,7 @@ def main():
     parser.add_argument('--seed', type=int, default=SEED)
     parser.add_argument('--reuse-fits', type=Path)
     parser.add_argument('--reuse-prepared', type=Path)
+    parser.add_argument('--fusion-targets', type=Path)
     parser.add_argument('--objectives', choices=OBJECTIVES, nargs='+', default=BASE_OBJECTIVES)
     parser.add_argument('--snapshots', type=int, nargs='*', default=())
     args = parser.parse_args()
@@ -260,6 +296,8 @@ def main():
         parser.error('Check epoch and snapshot bounds')
     if args.reuse_fits and (not args.reuse_prepared or args.snapshots):
         parser.error('Checkpoint reuse requires its prepared manifest and no intermediate snapshots')
+    if any(o in FUSION_OBJECTIVES for o in args.objectives) and not args.fusion_targets:
+        parser.error('Fusion objectives require the complete frozen fusion target directory')
     args.output.mkdir(parents=True, exist_ok=False)
     with gzip.open(args.prepared/'prepared.json.gz', 'rt', encoding='utf-8') as stream:
         metadata = json.load(stream)
@@ -273,6 +311,22 @@ def main():
         raise ValueError('The fitting vectors changed')
     with np.load(args.prepared/'fitting-vectors.npz', allow_pickle=False) as archive:
         arrays = {k: archive[k] for k in ('vectors', 'positives', 'steps')}
+    if args.fusion_targets:
+        target_path = args.fusion_targets/'fusion-targets.npz'
+        target_meta = json.loads((args.fusion_targets/'fusion-targets.json').read_text(encoding='utf-8'))
+        args.fusion_target_sha256 = digest_file(target_path)
+        if (target_meta['fit_sha256'] != metadata['fit_sha256'] or
+                target_meta['query_sha256'] != metadata['query_sha256'] or
+                target_meta['target_file_sha256'] != args.fusion_target_sha256):
+            raise ValueError('Fusion target manifests or values changed')
+        with np.load(target_path, allow_pickle=False) as targets:
+            positions, ce = targets['positions'], targets['ce_zscores']
+        expected = (len(metadata['fit_rows']), 100)
+        if (positions.shape != expected or ce.shape != expected or positions.min() < 0 or
+                positions.max() >= 128 or not np.isfinite(ce).all() or
+                any(len(set(r)) != 100 for r in positions)):
+            raise ValueError('Fusion targets must cover the complete 100-document population')
+        arrays.update(fusion_positions=positions, fusion_ce=ce)
     import torch
     from transformers import AutoModel, AutoTokenizer
 
@@ -334,6 +388,8 @@ def main():
                'queries': [{k: v for k, v in r.items() if k != 'query'} for r in metadata['queries']],
                'fits': fits, 'query_profiles': results, 'arms': list(results), 'gpu': torch.cuda.get_device_name(),
                'query_dtype': 'bfloat16', 'document_space': 'original fixed mxbai embeddings'}
+    if args.fusion_targets:
+        summary['fusion_targets_sha256'] = args.fusion_target_sha256
     (args.output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     print('All query adapters and query embeddings completed', flush=True)
 

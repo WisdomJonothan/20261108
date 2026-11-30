@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "rank11 relevant receives corrective gradient across top10; outside/outside pairs inactive",
+    "empty effective pair population yields finite zero pair loss",
+    "empty effective pair population yields finite zero pair loss",
+    "pair loss is shift invariant",
+    "legacy pooled and KL losses retain original formulas",
+    "complete100 fused objective produces finite gradients with128 KL reference"
+  ],
+  "passed": true
+}
