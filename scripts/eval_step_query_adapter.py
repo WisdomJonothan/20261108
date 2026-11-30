@@ -1,7 +1,7 @@
 """Evaluate query adapters against full, original document-vector corpora."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from time import perf_counter
@@ -118,7 +118,7 @@ def grade_panel(rows, labels, steps, arms=ARMS):
     for arm in arms:
         if arm.startswith('step_guard'):
             contrasts += [(arm, arm.replace('step_guard', reference))
-                          for reference in ('kl_guard', 'positive_guard', 'pooled')]
+                          for reference in ('kl_guard', 'positive_guard', 'embedding_guard', 'pooled')]
         elif arm.startswith(('kl_guard', 'positive_guard')):
             contrasts += [(arm, arm.replace(arm.rsplit('_e', 1)[0], 'pooled'))]
     contrasts = [(a, b) for a, b in contrasts if a in arms and b in arms]
@@ -137,7 +137,8 @@ def grade_panel(rows, labels, steps, arms=ARMS):
                 a, b = metrics[arm][metric], metrics[reference][metric]
                 if a is not None and b is not None:
                     effects[metric][arm+'_vs_'+reference][domain][source].append(a-b)
-    return {'queries': len(rows), 'scores': {
+    return {'queries': len(rows), 'domain_query_counts': dict(Counter(r['domain'] for r in rows)),
+            'aggregation': 'equal mean over the observed domains or hop strata', 'scores': {
         m: {a: float(np.mean([np.mean(v) for v in groups.values()])) for a, groups in arms.items()}
         for m, arms in values.items()}, 'effects': {
             m: {c: grouped_effect(v) for c, v in comparisons.items()} for m, comparisons in effects.items()}}

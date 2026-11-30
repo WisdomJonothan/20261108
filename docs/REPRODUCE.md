@@ -148,10 +148,10 @@ python scripts/verify_reranker.py --root . --per-domain 2     --model models/Qwe
 qrels in `data/track1_tempo/<domain>/qrels_dev.txt`; `PROVENANCE.json` records
 the model shard hashes, library versions and GPU used for the runs it checks.
 
-A note on `check_claims.py`: it compares registered numbers with the JSON
-fields they came from. It does not read the README or the paper, so "all claims
-traceable" means "every registered number still matches its artefact", not
-"every sentence is supported".
+A note on `check_claims.py`: it compares registered numbers with their source
+JSON fields. Claims marked `in_paper=True` are additionally checked against the
+current paper source. The gate covers those registered numeric claims; prose
+and unregistered README/report numbers need their own review.
 
 ## 4. Submission
 
@@ -168,3 +168,41 @@ md5 `a210d92a9f06317cbb2a17adf22387a2`.
 * The Phase 11 out-of-fold weights were fit on 45 queries (SE ~0.02); they are
   reported as a sensitivity check, not as the system.
 * Seed ensembling was tried and rejected (`results/ENSEMBLE.md`).
+
+## 2026-11-30 query and state experiments
+
+The three complete result reports are [query adaptation](QUERY_ADAPTER_RESULTS_20261130.md),
+[reversal projection](SWAP_PROJECTION_RESULTS_20261130.md), and
+[query-relative state selection](QUERY_RELATIVE_STATE_RESULTS_20261130.md).
+Keep first-stage component scores, full-system external transfer, and official
+development scores in their respective tables. The historical 191-query panel
+contains eight domains; the 450 and 242 panels contain thirteen.
+
+Use the original thirteen corpus caches, official training qrels/step files,
+archived fifth-ranker excerpt inputs/scores under `tmp`, and frozen dense train
+runs. Local raw data, models and private excerpts stay outside the public Git
+tree. The preparation commands pin ID order and vector hashes. Independent
+corpora and their original author support labels are prepared by the reserved
+transfer scripts; inference reads only texts/candidates. Every phase writes to
+a fresh output directory.
+
+```text
+python scripts/prepare_step_query_adapter.py --archive tmp --data data/track1_tempo --emb emb --runs runs --transfer transfer/musique transfer/multihop_news --output query-prepared
+python scripts/train_step_query_adapter.py --prepared query-prepared --model models/mxbai-embed-large-v1 --output query-two-epoch
+python scripts/train_step_query_adapter.py --prepared query-prepared --model models/mxbai-embed-large-v1 --output query-budget --epochs 16 --objectives pooled steps --snapshots 2 8
+python scripts/train_step_query_adapter.py --prepared query-prepared --model models/mxbai-embed-large-v1 --output query-guards --epochs 8 --objectives pooled kl_guard positive_guard step_guard
+python scripts/eval_step_query_adapter.py rank --vectors query-budget --prepared query-prepared --data data/track1_tempo --emb emb --runs runs --transfer transfer/musique transfer/multihop_news --output query-ranks.json.gz
+python scripts/eval_step_query_adapter.py grade --ranks query-ranks.json.gz --data data/track1_tempo --external data/external_evidence_20261129 --output query-summary.json
+```
+
+Each external block has its own prepared manifest. Use `prepare_projection_transfer.py`
+with `--purpose projection`, `query_budget`, or `query_guard`, and the previous
+plan for that collection. Reuse the corpus vectors only after validating their
+corpus and ordered-document fingerprints. The query preparation `--reuse`
+option links the same fitting vectors while replacing only evaluation queries.
+For the state follow-up, reuse `extract_reranker_state.py --archive tmp` output;
+`replay_swap_projection.py rank --centered --native-cache` validates and reuses
+the global fits. Transfer uses `--native-fitted`. Full instructions and all
+control definitions are in the linked protocols. Freeze every ranking before
+opening a new block's grading result. The cost audit accepts experiment roots
+containing `server-results/summary.json` and `retrieval-ranks.json.gz`.

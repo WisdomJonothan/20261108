@@ -22,6 +22,20 @@ direct rating at **0.38815**.
 [Candidate scope, evidence and transfer audits](docs/TEMPORAL_CONFLICT_RERANKING_20261126.md) ·
 [Query views and retrieval ceilings](docs/TEMPORAL_QUERY_VIEWS_20261125.md)
 
+**Query adaptation and matched mechanism tests (2026-11-30).** Keeping every
+document vector fixed, eight-epoch query adaptation raises first-stage
+nDCG@10 from 0.20109 to 0.23707 on the 242-question panel and from 0.21405
+to 0.23153 on the 191-question panel. Recall@100 falls on one panel, and
+the fresh independent transfer block loses at that budget. The complete
+2/8/16-epoch curve motivates a registered evidence-preservation comparison
+against KL and aggregate-positive controls. The 242 panel covers thirteen
+domains; the historical 191 covers eight. These are retrieval component
+scores, separate from the official 0.40674 system reference.
+[Query adaptation, complete curves and costs](docs/QUERY_ADAPTER_RESULTS_20261130.md) ·
+[Reversal projection and full-system transfer](docs/SWAP_PROJECTION_RESULTS_20261130.md) ·
+[Query-relative state controls](docs/QUERY_RELATIVE_STATE_RESULTS_20261130.md) ·
+[Evidence-preservation protocol](docs/EVIDENCE_PRESERVING_QUERY_PROTOCOL_20261130.md)
+
 **Matched text correction (2026-11-30).** With identical paired text inputs,
 training the helpful, harmful and neutral outcomes raises the 242-query
 training-side score from 0.27935 to 0.29154, and adds +0.01880 over the

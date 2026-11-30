@@ -19,7 +19,7 @@ DOMAINS = ('bitcoin', 'cardano', 'economics', 'genealogy', 'history', 'hsm',
            'iota', 'law', 'monero', 'politics', 'quant', 'travel', 'workplace')
 HELD = (DOMAINS[::2], DOMAINS[1::2])
 BASE_OBJECTIVES = ('mean', 'pooled', 'steps')
-OBJECTIVES = (*BASE_OBJECTIVES, 'kl_guard', 'positive_guard', 'step_guard')
+OBJECTIVES = (*BASE_OBJECTIVES, 'kl_guard', 'positive_guard', 'step_guard', 'embedding_guard')
 
 
 def digest_file(path):
@@ -179,9 +179,15 @@ def fit_one(args, model, tokenizer, paths, metadata, arrays, tokens, objective, 
                 positive = torch.from_numpy(np.asarray(arrays['positives'][batch])).to('cuda')
                 step = torch.from_numpy(np.asarray(arrays['steps'][batch])).to('cuda')
                 sample = torch.tensor([weights[i] for i in batch], device='cuda')
-                reference = (torch.from_numpy(arrays['baseline_logits'][batch]).to('cuda')
-                             if objective.endswith('_guard') else None)
-                loss = (per_query_loss(logits, positive, step, objective, reference)*sample).sum()/len(group)
+                if objective == 'embedding_guard':
+                    query_reference = torch.from_numpy(arrays['baseline_queries'][batch]).to('cuda')
+                    per_query = (per_query_loss(logits, positive, step, 'pooled')
+                                 +20*(1-(vector*query_reference).sum(dim=-1)))
+                else:
+                    reference = (torch.from_numpy(arrays['baseline_logits'][batch]).to('cuda')
+                                 if objective.endswith('_guard') else None)
+                    per_query = per_query_loss(logits, positive, step, objective, reference)
+                loss = (per_query*sample).sum()/len(group)
                 loss.backward()
                 losses.append(float(loss.detach()))
                 batches += 1
@@ -249,6 +255,7 @@ def main():
     np.save(args.output/'vectors-frozen.npy', baseline)
     native = {(r['domain'], r['qid']): i for i, r in enumerate(metadata['queries']) if r['dataset'] == 'reteco'}
     fit_baseline = np.stack([baseline[native[r['domain'], r['qid']]] for r in metadata['fit_rows']])
+    arrays['baseline_queries'] = fit_baseline
     arrays['baseline_logits'] = 20*np.einsum('qnd,qd->qn', arrays['vectors'], fit_baseline)
     results = {'frozen': profile}
     fits = []

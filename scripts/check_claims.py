@@ -43,6 +43,18 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Query-only eight-epoch pooled nDCG on 242 (13 domains)", 0.237070,
+     lambda: jload("analysis/query_adapter_budget_20261130.json")["panels"]["242"]["scores"]["ndcg10"]["pooled_e8"],
+     "analysis/query_adapter_budget_20261130.json", False),
+    ("Query-only eight-epoch pooled nDCG on 191 (8 domains)", 0.231526,
+     lambda: jload("analysis/query_adapter_budget_20261130.json")["panels"]["191"]["scores"]["ndcg10"]["pooled_e8"],
+     "analysis/query_adapter_budget_20261130.json", False),
+    ("Query-only eight-epoch pooled Recall100 change on 242", -0.008537,
+     lambda: jload("analysis/query_adapter_budget_20261130.json")["panels"]["242"]["effects"]["recall100"]["pooled_e8_vs_frozen"]["point"],
+     "analysis/query_adapter_budget_20261130.json", False),
+    ("Query-only eight-epoch pooled Recall100 change on 191", 0.021195,
+     lambda: jload("analysis/query_adapter_budget_20261130.json")["panels"]["191"]["effects"]["recall100"]["pooled_e8_vs_frozen"]["point"],
+     "analysis/query_adapter_budget_20261130.json", False),
     ("Frozen paper system on MultiHop-RAG", 0.77193,
      lambda: jload("analysis/frozen_external_stack_20261129.json.gz")["multihop_news"]["macro"]["tuned_fusion"]["ndcg10"],
      "analysis/frozen_external_stack_20261129.json.gz", False),

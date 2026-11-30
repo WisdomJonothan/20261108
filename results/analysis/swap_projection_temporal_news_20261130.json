@@ -1,0 +1,1469 @@
+{
+  "rank_sha256": "ceeb723b927c3851a7d17cee936cccb5ebe8977efa43c80261ef8a03c58b0c0b",
+  "arms": [
+    "uniform",
+    "score_marginal",
+    "score_pair",
+    "full_pair",
+    "null_pair",
+    "shuffled_pair",
+    "null_point",
+    "paired_probability",
+    "paired_logit",
+    "projected_probability",
+    "projected_logit"
+  ],
+  "fit_sha256": "1a393a8f629781c5cad651a56183c54342802b88ed6bf66c6f87e7d7f08b9875",
+  "state_projection": {
+    "null_dot_max": 8.196568423990414e-16,
+    "classifier_norm": 0.6327811916751358,
+    "classifier_weight_sha256": "d96a8482a2298bf56138dadb13bbd1b819749e5c4f813a1df10627ee3adbd18a"
+  },
+  "state_metadata": {
+    "row_sha256": "456e9290f782ba5f0d90811770689fa457818ee0a4d6061b50d155b098d06cfb",
+    "states_sha256": "1dc3ac8b14f5ec76a92641c56787b135965b070d003794e8492f9a84ff38407c",
+    "state_shape": [
+      320,
+      1024
+    ],
+    "classifier_reconstruction_max_error": 0.015463933232240379,
+    "classifier_reconstruction_mean_error": 0.003931011738168877,
+    "archived_score_error": null,
+    "extra_reader_cost": {
+      "model_inputs": 320,
+      "forward_batches": 20,
+      "prompt_tokens": 111435,
+      "generated_tokens": 0,
+      "scoring_seconds": 15.415941499999462,
+      "total_seconds": 28.481997500002763,
+      "seconds_per_question": 0.4817481718749832,
+      "questions_per_second": 2.0757733155643536,
+      "tokens_per_second": 7228.556231872305,
+      "gpu_hours_per_1000": 0.13381893663193978,
+      "peak_allocated_mib": 1785.6875,
+      "peak_reserved_mib": 2134.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batch_size": 16
+    },
+    "population": {
+      "dataset": "multihop_news",
+      "queries": 32,
+      "documents": 609,
+      "group_sizes": {
+        "temporal_query": 32
+      },
+      "skip_per_group": 136,
+      "take_per_group": 32,
+      "prior_questions_excluded": 408,
+      "source_sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff",
+      "topic_sha256": "7f85c9db360276ab9548872dfc87397f5087b5171e0962159ad8ca15e51745a8",
+      "query_sha256": "dd46703a6095e983934ae61bceefdf1dfd5e2f3e1109362cfa5d292b293d0bd0",
+      "corpus_sha256": "5161fbca0691353ad5355dbcb870448350c0e1007c6a10b950f0b25249c4a6be"
+    },
+    "base_profiles": {
+      "dense-profile": {
+        "stage": "dense",
+        "total_seconds": 11.925779699999111,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "by_stage": {
+          "queries": {
+            "model_inputs": 32,
+            "forward_batches": 2,
+            "input_tokens": 2350,
+            "padded_tokens": 3744,
+            "peak_allocated_mib": 699.01611328125,
+            "seconds": 0.8831634000016493
+          }
+        }
+      },
+      "dense-meta": {
+        "system": "zero-shot dense bi-encoder D:/RETECO/models/mxbai-embed-large-v1 (mean pooling)",
+        "model": "D:/RETECO/models/mxbai-embed-large-v1",
+        "tag": "mxbai",
+        "pooling": "mean",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "doc_prefix": "",
+        "max_length": 512,
+        "dtype": "fp16",
+        "split": "transfer",
+        "num_docs": 609,
+        "num_queries": 32,
+        "data": "D:\\RETECO\\experiments\\swap-projection-20261130\\multihop_news\\data\\track1_tempo\\multihop_news",
+        "device": "cuda",
+        "search_latency_ms": {
+          "mean": 4.792609375158463
+        },
+        "embedding_dim": 1024,
+        "doc_emb_file": "D:\\RETECO\\experiments\\swap-projection-20261130\\multihop_news\\emb\\doc_emb_mxbai_609.npy",
+        "torch_version": "2.7.0+cu126",
+        "transformers_version": "5.22.2",
+        "python": "3.12.7",
+        "peak_gpu_mem_mb": 699.01611328125
+      },
+      "tuned-profile": {
+        "stage": "ce",
+        "total_seconds": 667.5337293999983,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "by_stage": {
+          "rerank": {
+            "model_inputs": 43796,
+            "forward_batches": 1384,
+            "input_tokens": 13767945,
+            "padded_tokens": 14112900,
+            "peak_allocated_mib": 1360.07861328125
+          }
+        }
+      },
+      "tuned-meta": {
+        "domain": "multihop_news",
+        "split": "transfer",
+        "candidate_run": "dense.trec",
+        "candidate_k": 100,
+        "model": "best",
+        "dtype": "float16",
+        "q_mode": "title",
+        "q_cap_words": 256,
+        "q_tokens": 256,
+        "window": 250,
+        "stride": 192,
+        "pool": "max",
+        "batch": 32,
+        "queries": 32,
+        "pairs_scored": 43796,
+        "windows": 43796,
+        "mean_windows_per_doc": 13.69,
+        "missing_docs": 0,
+        "seconds": 667.2,
+        "mean_ms_per_query": 18311.3
+      },
+      "tuned-fusion-meta": {
+        "run_a": "D:\\RETECO\\experiments\\swap-projection-20261130\\multihop_news\\dense.trec",
+        "run_b": "D:\\RETECO\\experiments\\swap-projection-20261130\\multihop_news\\tuned-ce.trec",
+        "wa": 1.0,
+        "wb": 1.0,
+        "norm": "z",
+        "queries": 32,
+        "common": 3200,
+        "a_only": 0,
+        "b_only": 0,
+        "all_tied": 0,
+        "note": "scores are fused values, not comparable across queries"
+      }
+    },
+    "dataset": "multihop_news",
+    "total_seconds": 30.201697300002706
+  },
+  "weak_cost": {
+    "paired": {
+      "variant": "paired",
+      "row_sha256": "56efc957bacbaba779aab877dba4db9920b0cce947a3d370d749c577ba1bac0f",
+      "profiles": [
+        {
+          "fold": "transfer",
+          "queries": 32,
+          "model_inputs": 576,
+          "forward_batches": 18,
+          "prompt_tokens": 208188,
+          "padded_tokens": 217664,
+          "generated_tokens": 0,
+          "scoring_seconds": 1.5897847000014735,
+          "load_seconds": 9.212770800000726,
+          "tokenization_seconds": 0.5365591999980097,
+          "model_sha256": "9215d3db8b5e9d6ee1852654aeb0d9af3b5ba3b3305fdb494b0827b70bc8c7ca",
+          "fit_topic_sha256": "050ed0ace07cb2a8e0f091308fdc2b07ce8062c92556671596bb480944ff9046",
+          "peak_allocated_mib": 276.32763671875,
+          "peak_reserved_mib": 526.0,
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+        }
+      ],
+      "driver_seconds": 11.376955799998541
+    },
+    "projected": {
+      "variant": "projected",
+      "row_sha256": "912fdda59053e188afb8cbfecefa53dd218e796f1aa5a21bd11ffe98ab56933e",
+      "profiles": [
+        {
+          "fold": "transfer",
+          "queries": 32,
+          "model_inputs": 576,
+          "forward_batches": 18,
+          "prompt_tokens": 208188,
+          "padded_tokens": 217664,
+          "generated_tokens": 0,
+          "scoring_seconds": 1.5970376999975997,
+          "load_seconds": 9.010329400000046,
+          "tokenization_seconds": 0.5417266999975254,
+          "model_sha256": "f14e07a324839dcedec543361a72f21e226da9deaf3e2fdfac47b6fe058ba1ed",
+          "fit_topic_sha256": "050ed0ace07cb2a8e0f091308fdc2b07ce8062c92556671596bb480944ff9046",
+          "peak_allocated_mib": 276.32763671875,
+          "peak_reserved_mib": 526.0,
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+        }
+      ],
+      "driver_seconds": 11.18357769999784
+    }
+  },
+  "dataset": "multihop_news",
+  "fit_and_predict_seconds": 1.4533243000005314,
+  "panels": {
+    "external": {
+      "queries": 32,
+      "original_ndcg": 0.8292544443944998,
+      "original_evidence_recall2": 0.5572916666666666,
+      "repairable": {
+        "questions": 32,
+        "repairable": 8,
+        "in_fixed_mask": 3
+      },
+      "nomination_counts": {
+        "uniform": {
+          "repairable_queries": 8,
+          "useful_nominee": 5
+        },
+        "score_marginal": {
+          "repairable_queries": 8,
+          "useful_nominee": 5
+        },
+        "score_pair": {
+          "repairable_queries": 8,
+          "useful_nominee": 5
+        },
+        "full_pair": {
+          "repairable_queries": 8,
+          "useful_nominee": 5
+        },
+        "null_pair": {
+          "repairable_queries": 8,
+          "useful_nominee": 6
+        },
+        "shuffled_pair": {
+          "repairable_queries": 8,
+          "useful_nominee": 6
+        },
+        "null_point": {
+          "repairable_queries": 8,
+          "useful_nominee": 5
+        },
+        "paired_probability": {
+          "repairable_queries": 8,
+          "useful_nominee": 6
+        },
+        "paired_logit": {
+          "repairable_queries": 8,
+          "useful_nominee": 4
+        },
+        "projected_probability": {
+          "repairable_queries": 8,
+          "useful_nominee": 6
+        },
+        "projected_logit": {
+          "repairable_queries": 8,
+          "useful_nominee": 7
+        }
+      },
+      "text_same_nominee": 10,
+      "repairability_auc_per_domain": {
+        "uniform": {
+          "temporal_query": 0.71875
+        },
+        "score_marginal": {
+          "temporal_query": 0.71875
+        },
+        "score_pair": {
+          "temporal_query": 0.6979166666666666
+        },
+        "full_pair": {
+          "temporal_query": 0.5520833333333333
+        },
+        "null_pair": {
+          "temporal_query": 0.5
+        },
+        "shuffled_pair": {
+          "temporal_query": 0.578125
+        },
+        "null_point": {
+          "temporal_query": 0.6927083333333334
+        },
+        "paired_probability": {
+          "temporal_query": 0.5729166666666666
+        },
+        "paired_logit": {
+          "temporal_query": 0.47395833333333337
+        },
+        "projected_probability": {
+          "temporal_query": 0.6302083333333334
+        },
+        "projected_logit": {
+          "temporal_query": 0.59375
+        }
+      },
+      "per_domain_counts": {
+        "temporal_query": {
+          "questions": 32,
+          "old_edits": 7,
+          "uniform": 7,
+          "score_marginal": 7,
+          "score_pair": 7,
+          "full_pair": 7,
+          "null_pair": 7,
+          "shuffled_pair": 7,
+          "null_point": 7,
+          "paired_probability": 7,
+          "paired_logit": 7,
+          "projected_probability": 7,
+          "projected_logit": 7
+        }
+      },
+      "modes": {
+        "fixed_queries": {
+          "scores": {
+            "uniform": 0.8275951453171866,
+            "score_marginal": 0.8346668448650277,
+            "score_pair": 0.8346668448650277,
+            "full_pair": 0.8144788706563058,
+            "null_pair": 0.8144788706563058,
+            "shuffled_pair": 0.8223312274916748,
+            "null_point": 0.8346668448650277,
+            "paired_probability": 0.8263729246666336,
+            "paired_logit": 0.8147112733037931,
+            "projected_probability": 0.8359533495535938,
+            "projected_logit": 0.846862070497121
+          },
+          "evidence_recall2": {
+            "uniform": 0.5572916666666666,
+            "score_marginal": 0.5572916666666666,
+            "score_pair": 0.5572916666666666,
+            "full_pair": 0.5416666666666666,
+            "null_pair": 0.5416666666666666,
+            "shuffled_pair": 0.5416666666666666,
+            "null_point": 0.5572916666666666,
+            "paired_probability": 0.5416666666666666,
+            "paired_logit": 0.5416666666666666,
+            "projected_probability": 0.5572916666666666,
+            "projected_logit": 0.5729166666666666
+          },
+          "counts": {
+            "uniform": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 1,
+              "neutral": 5,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "score_marginal": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 0,
+              "neutral": 6,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "score_pair": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 0,
+              "neutral": 6,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "full_pair": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 2,
+              "neutral": 4,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "null_pair": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 2,
+              "neutral": 4,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "shuffled_pair": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 1,
+              "neutral": 5,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "null_point": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 0,
+              "neutral": 6,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "paired_probability": {
+              "edits": 7,
+              "beneficial": 2,
+              "harmful": 2,
+              "neutral": 3,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "paired_logit": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 2,
+              "neutral": 4,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "projected_probability": {
+              "edits": 7,
+              "beneficial": 2,
+              "harmful": 1,
+              "neutral": 4,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "projected_logit": {
+              "edits": 7,
+              "beneficial": 3,
+              "harmful": 1,
+              "neutral": 3,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            }
+          },
+          "effects": {
+            "uniform_vs_current": {
+              "point": -0.0016592990773132994,
+              "per_domain_or_hop": {
+                "temporal_query": -0.0016592990773132994
+              },
+              "ci95": [
+                -0.021215098643523448,
+                0.016237201411583548
+              ]
+            },
+            "score_marginal_vs_current": {
+              "point": 0.00541240047052785,
+              "per_domain_or_hop": {
+                "temporal_query": 0.00541240047052785
+              },
+              "ci95": [
+                0.0,
+                0.016237201411583548
+              ]
+            },
+            "score_pair_vs_current": {
+              "point": 0.00541240047052785,
+              "per_domain_or_hop": {
+                "temporal_query": 0.00541240047052785
+              },
+              "ci95": [
+                0.0,
+                0.016237201411583548
+              ]
+            },
+            "full_pair_vs_current": {
+              "point": -0.01477557373819416,
+              "per_domain_or_hop": {
+                "temporal_query": -0.01477557373819416
+              },
+              "ci95": [
+                -0.04871199725030889,
+                0.0108248009410557
+              ]
+            },
+            "null_pair_vs_current": {
+              "point": -0.01477557373819416,
+              "per_domain_or_hop": {
+                "temporal_query": -0.01477557373819416
+              },
+              "ci95": [
+                -0.04871199725030889,
+                0.0108248009410557
+              ]
+            },
+            "shuffled_pair_vs_current": {
+              "point": -0.0069232169028250945,
+              "per_domain_or_hop": {
+                "temporal_query": -0.0069232169028250945
+              },
+              "ci95": [
+                -0.03700685212005883,
+                0.016237201411583548
+              ]
+            },
+            "null_point_vs_current": {
+              "point": 0.00541240047052785,
+              "per_domain_or_hop": {
+                "temporal_query": 0.00541240047052785
+              },
+              "ci95": [
+                0.0,
+                0.016237201411583548
+              ]
+            },
+            "paired_probability_vs_current": {
+              "point": -0.0028815197278662984,
+              "per_domain_or_hop": {
+                "temporal_query": -0.0028815197278662984
+              },
+              "ci95": [
+                -0.04658727700701912,
+                0.0407431971253204
+              ]
+            },
+            "paired_logit_vs_current": {
+              "point": -0.014543171090706696,
+              "per_domain_or_hop": {
+                "temporal_query": -0.014543171090706696
+              },
+              "ci95": [
+                -0.05674578793300095,
+                0.021817441887054218
+              ]
+            },
+            "projected_probability_vs_current": {
+              "point": 0.006698905159093989,
+              "per_domain_or_hop": {
+                "temporal_query": 0.006698905159093989
+              },
+              "ci95": [
+                -0.03159445164953098,
+                0.046278766656285095
+              ]
+            },
+            "projected_logit_vs_current": {
+              "point": 0.017607626102621097,
+              "per_domain_or_hop": {
+                "temporal_query": 0.017607626102621097
+              },
+              "ci95": [
+                -0.02467123474670589,
+                0.06266976635071177
+              ]
+            },
+            "score_marginal_vs_uniform": {
+              "point": 0.007071699547841149,
+              "per_domain_or_hop": {
+                "temporal_query": 0.007071699547841149
+              },
+              "ci95": [
+                0.0,
+                0.021215098643523448
+              ]
+            },
+            "score_pair_vs_uniform": {
+              "point": 0.007071699547841149,
+              "per_domain_or_hop": {
+                "temporal_query": 0.007071699547841149
+              },
+              "ci95": [
+                0.0,
+                0.021215098643523448
+              ]
+            },
+            "full_pair_vs_uniform": {
+              "point": -0.013116274660880861,
+              "per_domain_or_hop": {
+                "temporal_query": -0.013116274660880861
+              },
+              "ci95": [
+                -0.03330424886960287,
+                0.0
+              ]
+            },
+            "null_pair_vs_uniform": {
+              "point": -0.013116274660880861,
+              "per_domain_or_hop": {
+                "temporal_query": -0.013116274660880861
+              },
+              "ci95": [
+                -0.03330424886960287,
+                0.0
+              ]
+            },
+            "shuffled_pair_vs_uniform": {
+              "point": -0.005263917825511795,
+              "per_domain_or_hop": {
+                "temporal_query": -0.005263917825511795
+              },
+              "ci95": [
+                -0.015791753476535386,
+                0.0
+              ]
+            },
+            "null_point_vs_uniform": {
+              "point": 0.007071699547841149,
+              "per_domain_or_hop": {
+                "temporal_query": 0.007071699547841149
+              },
+              "ci95": [
+                0.0,
+                0.021215098643523448
+              ]
+            },
+            "paired_probability_vs_uniform": {
+              "point": -0.001222220650553,
+              "per_domain_or_hop": {
+                "temporal_query": -0.001222220650553
+              },
+              "ci95": [
+                -0.03400519248639265,
+                0.03560244836024545
+              ]
+            },
+            "paired_logit_vs_uniform": {
+              "point": -0.012883872013393397,
+              "per_domain_or_hop": {
+                "temporal_query": -0.012883872013393397
+              },
+              "ci95": [
+                -0.050025142278682225,
+                0.021901361889525628
+              ]
+            },
+            "projected_probability_vs_uniform": {
+              "point": 0.008358204236407287,
+              "per_domain_or_hop": {
+                "temporal_query": 0.008358204236407287
+              },
+              "ci95": [
+                -0.015791753476535386,
+                0.04086636618575725
+              ]
+            },
+            "projected_logit_vs_uniform": {
+              "point": 0.019266925179934398,
+              "per_domain_or_hop": {
+                "temporal_query": 0.019266925179934398
+              },
+              "ci95": [
+                -0.01052783565102359,
+                0.05997040695441949
+              ]
+            },
+            "null_pair_vs_score_pair": {
+              "point": -0.02018797420872201,
+              "per_domain_or_hop": {
+                "temporal_query": -0.02018797420872201
+              },
+              "ci95": [
+                -0.05349222307832488,
+                0.0
+              ]
+            },
+            "null_pair_vs_score_marginal": {
+              "point": -0.02018797420872201,
+              "per_domain_or_hop": {
+                "temporal_query": -0.02018797420872201
+              },
+              "ci95": [
+                -0.05349222307832488,
+                0.0
+              ]
+            },
+            "null_pair_vs_shuffled_pair": {
+              "point": -0.007852356835369067,
+              "per_domain_or_hop": {
+                "temporal_query": -0.007852356835369067
+              },
+              "ci95": [
+                -0.022776413218579282,
+                0.0
+              ]
+            },
+            "null_pair_vs_null_point": {
+              "point": -0.02018797420872201,
+              "per_domain_or_hop": {
+                "temporal_query": -0.02018797420872201
+              },
+              "ci95": [
+                -0.05349222307832488,
+                0.0
+              ]
+            },
+            "null_pair_vs_full_pair": {
+              "point": 0.0,
+              "per_domain_or_hop": {
+                "temporal_query": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "projected_logit_vs_paired_probability": {
+              "point": 0.020489145830487394,
+              "per_domain_or_hop": {
+                "temporal_query": 0.020489145830487394
+              },
+              "ci95": [
+                0.0,
+                0.051887012604501896
+              ]
+            },
+            "projected_logit_vs_paired_logit": {
+              "point": 0.03215079719332779,
+              "per_domain_or_hop": {
+                "temporal_query": 0.03215079719332779
+              },
+              "ci95": [
+                0.0,
+                0.07301716337908504
+              ]
+            },
+            "projected_logit_vs_projected_probability": {
+              "point": 0.010908720943527109,
+              "per_domain_or_hop": {
+                "temporal_query": 0.010908720943527109
+              },
+              "ci95": [
+                0.0,
+                0.03272616283058133
+              ]
+            },
+            "projected_logit_vs_score_marginal": {
+              "point": 0.012195225632093248,
+              "per_domain_or_hop": {
+                "temporal_query": 0.012195225632093248
+              },
+              "ci95": [
+                -0.026098131176531723,
+                0.05583010940620168
+              ]
+            }
+          }
+        },
+        "same_count": {
+          "scores": {
+            "uniform": 0.831763169733619,
+            "score_marginal": 0.8388348692814601,
+            "score_pair": 0.844247269751988,
+            "full_pair": 0.8071410854386243,
+            "null_pair": 0.786692330683638,
+            "shuffled_pair": 0.8125028858653724,
+            "null_point": 0.8419993249591333,
+            "paired_probability": 0.8056791030568734,
+            "paired_logit": 0.800458714158332,
+            "projected_probability": 0.8152595279438337,
+            "projected_logit": 0.8152595279438337
+          },
+          "evidence_recall2": {
+            "uniform": 0.5729166666666666,
+            "score_marginal": 0.5729166666666666,
+            "score_pair": 0.5729166666666666,
+            "full_pair": 0.5260416666666666,
+            "null_pair": 0.49999999999999994,
+            "shuffled_pair": 0.5364583333333333,
+            "null_point": 0.5677083333333333,
+            "paired_probability": 0.5260416666666666,
+            "paired_logit": 0.5208333333333333,
+            "projected_probability": 0.5416666666666666,
+            "projected_logit": 0.5416666666666666
+          },
+          "counts": {
+            "uniform": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 1,
+              "neutral": 5,
+              "repairable_activated": 2,
+              "repairable_query_recall": 0.25
+            },
+            "score_marginal": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 0,
+              "neutral": 6,
+              "repairable_activated": 2,
+              "repairable_query_recall": 0.25
+            },
+            "score_pair": {
+              "edits": 7,
+              "beneficial": 2,
+              "harmful": 0,
+              "neutral": 5,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "full_pair": {
+              "edits": 7,
+              "beneficial": 2,
+              "harmful": 3,
+              "neutral": 2,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "null_pair": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 4,
+              "neutral": 2,
+              "repairable_activated": 2,
+              "repairable_query_recall": 0.25
+            },
+            "shuffled_pair": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 2,
+              "neutral": 4,
+              "repairable_activated": 2,
+              "repairable_query_recall": 0.25
+            },
+            "null_point": {
+              "edits": 7,
+              "beneficial": 2,
+              "harmful": 0,
+              "neutral": 5,
+              "repairable_activated": 3,
+              "repairable_query_recall": 0.375
+            },
+            "paired_probability": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 3,
+              "neutral": 3,
+              "repairable_activated": 1,
+              "repairable_query_recall": 0.125
+            },
+            "paired_logit": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 3,
+              "neutral": 3,
+              "repairable_activated": 1,
+              "repairable_query_recall": 0.125
+            },
+            "projected_probability": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 2,
+              "neutral": 4,
+              "repairable_activated": 1,
+              "repairable_query_recall": 0.125
+            },
+            "projected_logit": {
+              "edits": 7,
+              "beneficial": 1,
+              "harmful": 2,
+              "neutral": 4,
+              "repairable_activated": 1,
+              "repairable_query_recall": 0.125
+            }
+          },
+          "effects": {
+            "uniform_vs_current": {
+              "point": 0.002508725339119138,
+              "per_domain_or_hop": {
+                "temporal_query": 0.002508725339119138
+              },
+              "ci95": [
+                -0.021215098643523448,
+                0.02874127466088086
+              ]
+            },
+            "score_marginal_vs_current": {
+              "point": 0.009580424886960287,
+              "per_domain_or_hop": {
+                "temporal_query": 0.009580424886960287
+              },
+              "ci95": [
+                0.0,
+                0.02874127466088086
+              ]
+            },
+            "score_pair_vs_current": {
+              "point": 0.014992825357488138,
+              "per_domain_or_hop": {
+                "temporal_query": 0.014992825357488138
+              },
+              "ci95": [
+                0.0,
+                0.03956607560193656
+              ]
+            },
+            "full_pair_vs_current": {
+              "point": -0.022113358955875535,
+              "per_domain_or_hop": {
+                "temporal_query": -0.022113358955875535
+              },
+              "ci95": [
+                -0.0690712476213019,
+                0.018157281035161267
+              ]
+            },
+            "null_pair_vs_current": {
+              "point": -0.042562113710861965,
+              "per_domain_or_hop": {
+                "temporal_query": -0.042562113710861965
+              },
+              "ci95": [
+                -0.09264367639220064,
+                0.0
+              ]
+            },
+            "shuffled_pair_vs_current": {
+              "point": -0.016751558529127443,
+              "per_domain_or_hop": {
+                "temporal_query": -0.016751558529127443
+              },
+              "ci95": [
+                -0.058742106249400336,
+                0.014664960188211139
+              ]
+            },
+            "null_point_vs_current": {
+              "point": 0.01274488056463342,
+              "per_domain_or_hop": {
+                "temporal_query": 0.01274488056463342
+              },
+              "ci95": [
+                0.0,
+                0.032822241223372406
+              ]
+            },
+            "paired_probability_vs_current": {
+              "point": -0.023575341337626527,
+              "per_domain_or_hop": {
+                "temporal_query": -0.023575341337626527
+              },
+              "ci95": [
+                -0.06398218963431543,
+                0.010169070602501704
+              ]
+            },
+            "paired_logit_vs_current": {
+              "point": -0.028795730236167882,
+              "per_domain_or_hop": {
+                "temporal_query": -0.028795730236167882
+              },
+              "ci95": [
+                -0.07635567610270141,
+                0.01385906285337574
+              ]
+            },
+            "projected_probability_vs_current": {
+              "point": -0.01399491645066624,
+              "per_domain_or_hop": {
+                "temporal_query": -0.01399491645066624
+              },
+              "ci95": [
+                -0.05100176857072507,
+                0.014664960188211139
+              ]
+            },
+            "projected_logit_vs_current": {
+              "point": -0.01399491645066624,
+              "per_domain_or_hop": {
+                "temporal_query": -0.01399491645066624
+              },
+              "ci95": [
+                -0.05100176857072507,
+                0.014664960188211139
+              ]
+            },
+            "score_marginal_vs_uniform": {
+              "point": 0.007071699547841149,
+              "per_domain_or_hop": {
+                "temporal_query": 0.007071699547841149
+              },
+              "ci95": [
+                0.0,
+                0.021215098643523448
+              ]
+            },
+            "score_pair_vs_uniform": {
+              "point": 0.012484100018368999,
+              "per_domain_or_hop": {
+                "temporal_query": 0.012484100018368999
+              },
+              "ci95": [
+                0.0,
+                0.032039899584579146
+              ]
+            },
+            "full_pair_vs_uniform": {
+              "point": -0.024622084294994673,
+              "per_domain_or_hop": {
+                "temporal_query": -0.024622084294994673
+              },
+              "ci95": [
+                -0.07572102956086989,
+                0.021738530642968282
+              ]
+            },
+            "null_pair_vs_uniform": {
+              "point": -0.045070839049981104,
+              "per_domain_or_hop": {
+                "temporal_query": -0.045070839049981104
+              },
+              "ci95": [
+                -0.099893928178119,
+                0.00388586495050693
+              ]
+            },
+            "shuffled_pair_vs_uniform": {
+              "point": -0.019260283868246582,
+              "per_domain_or_hop": {
+                "temporal_query": -0.019260283868246582
+              },
+              "ci95": [
+                -0.05657610859722894,
+                0.011469604631293118
+              ]
+            },
+            "null_point_vs_uniform": {
+              "point": 0.010236155225514281,
+              "per_domain_or_hop": {
+                "temporal_query": 0.010236155225514281
+              },
+              "ci95": [
+                -0.019160849773920574,
+                0.03956607560193656
+              ]
+            },
+            "paired_probability_vs_uniform": {
+              "point": -0.026084066676745666,
+              "per_domain_or_hop": {
+                "temporal_query": -0.026084066676745666
+              },
+              "ci95": [
+                -0.06251658648025397,
+                0.007153097569844627
+              ]
+            },
+            "paired_logit_vs_uniform": {
+              "point": -0.03130445557528702,
+              "per_domain_or_hop": {
+                "temporal_query": -0.03130445557528702
+              },
+              "ci95": [
+                -0.07764526543503263,
+                0.008991779171418867
+              ]
+            },
+            "projected_probability_vs_uniform": {
+              "point": -0.01650364178978538,
+              "per_domain_or_hop": {
+                "temporal_query": -0.01650364178978538
+              },
+              "ci95": [
+                -0.04815691736574513,
+                0.013005661110897841
+              ]
+            },
+            "projected_logit_vs_uniform": {
+              "point": -0.01650364178978538,
+              "per_domain_or_hop": {
+                "temporal_query": -0.01650364178978538
+              },
+              "ci95": [
+                -0.04815691736574513,
+                0.013005661110897841
+              ]
+            },
+            "null_pair_vs_score_pair": {
+              "point": -0.0575549390683501,
+              "per_domain_or_hop": {
+                "temporal_query": -0.0575549390683501
+              },
+              "ci95": [
+                -0.10884056766540243,
+                -0.013392859249559068
+              ]
+            },
+            "null_pair_vs_score_marginal": {
+              "point": -0.05214253859782225,
+              "per_domain_or_hop": {
+                "temporal_query": -0.05214253859782225
+              },
+              "ci95": [
+                -0.10493030861536051,
+                -0.007104729555973613
+              ]
+            },
+            "null_pair_vs_shuffled_pair": {
+              "point": -0.025810555181734522,
+              "per_domain_or_hop": {
+                "temporal_query": -0.025810555181734522
+              },
+              "ci95": [
+                -0.07627612872619235,
+                0.022355213573894247
+              ]
+            },
+            "null_pair_vs_null_point": {
+              "point": -0.05530699427549539,
+              "per_domain_or_hop": {
+                "temporal_query": -0.05530699427549539
+              },
+              "ci95": [
+                -0.10493461181919306,
+                -0.013392859249559068
+              ]
+            },
+            "null_pair_vs_full_pair": {
+              "point": -0.02044875475498643,
+              "per_domain_or_hop": {
+                "temporal_query": -0.02044875475498643
+              },
+              "ci95": [
+                -0.05401378417085373,
+                0.0
+              ]
+            },
+            "projected_logit_vs_paired_probability": {
+              "point": 0.009580424886960287,
+              "per_domain_or_hop": {
+                "temporal_query": 0.009580424886960287
+              },
+              "ci95": [
+                0.0,
+                0.02874127466088086
+              ]
+            },
+            "projected_logit_vs_paired_logit": {
+              "point": 0.014800813785501639,
+              "per_domain_or_hop": {
+                "temporal_query": 0.014800813785501639
+              },
+              "ci95": [
+                -0.0269753375142566,
+                0.06312910361803067
+              ]
+            },
+            "projected_logit_vs_projected_probability": {
+              "point": 0.0,
+              "per_domain_or_hop": {
+                "temporal_query": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "projected_logit_vs_score_marginal": {
+              "point": -0.023575341337626527,
+              "per_domain_or_hop": {
+                "temporal_query": -0.023575341337626527
+              },
+              "ci95": [
+                -0.06398218963431543,
+                0.009699113147426832
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "fitted_summary": {
+    "0": {
+      "fit_questions": 221,
+      "domains": {
+        "cardano": 29,
+        "genealogy": 34,
+        "hsm": 54,
+        "law": 19,
+        "politics": 54,
+        "travel": 31
+      },
+      "fit_topic_sha256": "eeffb7c0177b0e73349fcdac8118596757f95b3af50da97ba1e2dd7c927b05a1",
+      "pair_iterations": {
+        "score_pair": [
+          83
+        ],
+        "full_pair": [
+          139
+        ],
+        "null_pair": [
+          125
+        ],
+        "shuffled_pair": [
+          109
+        ],
+        "null_point": [
+          42
+        ]
+      },
+      "pca_singular_values": {
+        "full": [
+          242.34092851922816,
+          70.82699144657651,
+          39.76870753668374,
+          25.903017669404726,
+          22.02863557266473,
+          20.83821612270327,
+          19.784176236652197,
+          16.206562473085125,
+          15.51766016598464,
+          14.834117428909801,
+          13.57465989193561,
+          13.157310780538465,
+          12.684063778060029,
+          12.5289864894112,
+          12.09677694461254,
+          10.870101763738532,
+          10.698694260835223,
+          10.201558003635078,
+          9.86951054778574,
+          9.578274095700504,
+          9.452695165874994,
+          9.34668209281562,
+          9.106540235784394,
+          8.786056331237399,
+          8.650311940328091,
+          8.545778961982498,
+          8.357235886416992,
+          8.1498474429753,
+          7.932677291288423,
+          7.791913168741862,
+          7.51469480541902,
+          7.391286914522352
+        ],
+        "null": [
+          196.29005550378872,
+          70.62106391298647,
+          39.76239901480771,
+          25.742038087962563,
+          21.32255271355459,
+          20.753933700621157,
+          18.56887501966315,
+          16.206546580218912,
+          15.26180021579783,
+          14.832438461865593,
+          13.5711906981877,
+          13.153326878088384,
+          12.595810984562902,
+          12.52767644727797,
+          12.049834421221705,
+          10.869895909175595,
+          10.665606063296456,
+          10.201554678612016,
+          9.867221148656128,
+          9.574866069777713,
+          9.431311029466904,
+          9.34322847184852,
+          9.092599771114152,
+          8.785699005588445,
+          8.641530802881363,
+          8.544733157221287,
+          8.357717391932134,
+          8.150764882254734,
+          7.92755274280718,
+          7.791546988289445,
+          7.500767356570064,
+          7.389786756095205
+        ]
+      }
+    },
+    "1": {
+      "fit_questions": 229,
+      "domains": {
+        "bitcoin": 31,
+        "economics": 31,
+        "history": 91,
+        "iota": 6,
+        "monero": 31,
+        "quant": 19,
+        "workplace": 20
+      },
+      "fit_topic_sha256": "4bec46597b3afa60cf54c8742f17735473fcad2daed6b7f2177e434edafdf71e",
+      "pair_iterations": {
+        "score_pair": [
+          91
+        ],
+        "full_pair": [
+          133
+        ],
+        "null_pair": [
+          131
+        ],
+        "shuffled_pair": [
+          125
+        ],
+        "null_point": [
+          38
+        ]
+      },
+      "pca_singular_values": {
+        "full": [
+          244.92698727333058,
+          68.00355765997595,
+          37.78987474309908,
+          23.473976336638422,
+          21.946970067153494,
+          18.89532469300982,
+          18.541517070815868,
+          16.729005397136536,
+          16.070004121735966,
+          15.573993616836242,
+          13.904351746820925,
+          12.926083290702609,
+          12.549349072347331,
+          12.237556429623332,
+          11.860666809627855,
+          11.058445152878607,
+          10.468531127229395,
+          10.192169373499047,
+          10.096770036138318,
+          9.638653991666962,
+          9.321999969139792,
+          9.051290716238556,
+          8.77634126807079,
+          8.604660177360907,
+          8.505074527589784,
+          8.283860071994878,
+          8.019791782650096,
+          7.890069493659342,
+          7.82312775911346,
+          7.670557568638315,
+          7.428083484755908,
+          7.393838599608119
+        ],
+        "null": [
+          199.79241664987737,
+          67.85151389365274,
+          37.78977842645535,
+          23.41319437672004,
+          21.56484913934744,
+          18.877348174892465,
+          17.79119286955533,
+          16.21797263871343,
+          16.06760072240163,
+          15.368362216677282,
+          13.849937021448538,
+          12.91183806571459,
+          12.543458907387102,
+          12.233037149493912,
+          11.844031460855001,
+          10.997671777109367,
+          10.468128620083972,
+          10.191084299231104,
+          10.096753372214836,
+          9.636251944903128,
+          9.32007768174952,
+          9.050079318531575,
+          8.75575308036334,
+          8.600280775208969,
+          8.49552472132575,
+          8.259855132446912,
+          8.014537983777107,
+          7.872810778683862,
+          7.7463092601069885,
+          7.663302260830144,
+          7.41685526530449,
+          7.384843157681557
+        ]
+      }
+    },
+    "transfer": {
+      "fit_questions": 450,
+      "domains": {
+        "bitcoin": 31,
+        "cardano": 29,
+        "economics": 31,
+        "genealogy": 34,
+        "history": 91,
+        "hsm": 54,
+        "iota": 6,
+        "law": 19,
+        "monero": 31,
+        "politics": 54,
+        "quant": 19,
+        "travel": 31,
+        "workplace": 20
+      },
+      "fit_topic_sha256": "050ed0ace07cb2a8e0f091308fdc2b07ce8062c92556671596bb480944ff9046",
+      "pair_iterations": {
+        "score_pair": [
+          121
+        ],
+        "full_pair": [
+          181
+        ],
+        "null_pair": [
+          186
+        ],
+        "shuffled_pair": [
+          141
+        ],
+        "null_point": [
+          46
+        ]
+      },
+      "pca_singular_values": {
+        "full": [
+          344.8506217015556,
+          97.94206006205995,
+          55.32593245176304,
+          34.522447405075674,
+          30.386983348911556,
+          27.694932474888702,
+          26.226895103652698,
+          22.408987753794577,
+          21.148650400712665,
+          20.24370134286476,
+          20.035445451692684,
+          18.58185950404451,
+          17.768798743788672,
+          17.567243038895377,
+          16.01299077637605,
+          15.294576799915896,
+          14.59258458087935,
+          14.175000371708139,
+          13.352257868840022,
+          12.895008218609918,
+          12.629274526688347,
+          12.519052836516208,
+          12.392696436538719,
+          12.010309208660123,
+          11.871883986753929,
+          11.810578076020207,
+          11.344301228597905,
+          11.027606024014814,
+          10.806247034733044,
+          10.633283169048823,
+          10.535342459193163,
+          10.212416539107632
+        ],
+        "null": [
+          280.3782877397958,
+          97.68356333166969,
+          55.325081286356216,
+          34.34540327446919,
+          29.879040607234753,
+          27.222115634329416,
+          24.614078966647615,
+          22.157675763765898,
+          21.06901575338799,
+          20.19986349489404,
+          19.892692050278065,
+          18.564661127678455,
+          17.75238088236939,
+          17.56015424167036,
+          15.97273532671122,
+          15.2457521641294,
+          14.574566973049553,
+          14.171562617178514,
+          13.34570525300475,
+          12.889411502319222,
+          12.628936997870316,
+          12.513517357226034,
+          12.390646168082627,
+          11.979272142048035,
+          11.842193166264515,
+          11.794559987325202,
+          11.34736553421565,
+          11.02580139990306,
+          10.79904268771378,
+          10.628349307760374,
+          10.535576909227846,
+          10.196119953355845
+        ]
+      }
+    }
+  },
+  "independent_ndcg_check": true
+}

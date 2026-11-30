@@ -1,0 +1,3165 @@
+{
+  "rank_sha256": "5d6580f0651a4f6c1768573c99d45718c61164a9d1239b509826a0c188f47114",
+  "adapter_summary": {
+    "query_sha256": "377e893af16d3bccbcfd6100ae3998604d8d6fd1ab17400c4203d01946c45a08",
+    "fit_sha256": "b690db70f7c131007dbbd4d5f63480f1b087b220cb8c4a80d4046c133eac371c",
+    "fits": [
+      {
+        "objective": "mean",
+        "fold": "0",
+        "seed": 431,
+        "fit_questions": 221,
+        "domains": {
+          "cardano": 29,
+          "genealogy": 34,
+          "hsm": 54,
+          "law": 19,
+          "politics": 54,
+          "travel": 31
+        },
+        "held_domains": [
+          "bitcoin",
+          "economics",
+          "history",
+          "iota",
+          "monero",
+          "quant",
+          "workplace"
+        ],
+        "updates": 28,
+        "epochs": 2,
+        "model_inputs": 442,
+        "forward_batches": 222,
+        "input_tokens": 122074,
+        "padded_tokens": 159418,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "d99c88703ccf0ac09c09fd9fa4bb07452692fc8393f024750ce8321a00597a03",
+        "trainable_parameters": 131072,
+        "seconds": 8.854340853635222,
+        "average_microbatch_loss": 0.5916814081840687,
+        "peak_allocated_mib": 817.92724609375,
+        "peak_reserved_mib": 1080.0
+      },
+      {
+        "objective": "mean",
+        "fold": "1",
+        "seed": 431,
+        "fit_questions": 229,
+        "domains": {
+          "bitcoin": 31,
+          "economics": 31,
+          "history": 91,
+          "iota": 6,
+          "monero": 31,
+          "quant": 19,
+          "workplace": 20
+        },
+        "held_domains": [
+          "cardano",
+          "genealogy",
+          "hsm",
+          "law",
+          "politics",
+          "travel"
+        ],
+        "updates": 30,
+        "epochs": 2,
+        "model_inputs": 458,
+        "forward_batches": 230,
+        "input_tokens": 122386,
+        "padded_tokens": 161494,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "4dc10b07d1489e0f739bbd5e8215e27276cede65df7718b6859c9a072fcb22fb",
+        "trainable_parameters": 131072,
+        "seconds": 8.025697845965624,
+        "average_microbatch_loss": 0.6503537328346916,
+        "peak_allocated_mib": 817.638671875,
+        "peak_reserved_mib": 1146.0
+      },
+      {
+        "objective": "mean",
+        "fold": "transfer",
+        "seed": 431,
+        "fit_questions": 450,
+        "domains": {
+          "bitcoin": 31,
+          "cardano": 29,
+          "economics": 31,
+          "genealogy": 34,
+          "history": 91,
+          "hsm": 54,
+          "iota": 6,
+          "law": 19,
+          "monero": 31,
+          "politics": 54,
+          "quant": 19,
+          "travel": 31,
+          "workplace": 20
+        },
+        "held_domains": [],
+        "updates": 58,
+        "epochs": 2,
+        "model_inputs": 900,
+        "forward_batches": 450,
+        "input_tokens": 244460,
+        "padded_tokens": 324128,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "733af010b830cd82ee76c907db2f0569767924ec4b51a7719049cfadc3aa8bf9",
+        "trainable_parameters": 131072,
+        "seconds": 18.512060542125255,
+        "average_microbatch_loss": 0.6373854617277781,
+        "peak_allocated_mib": 818.201171875,
+        "peak_reserved_mib": 1146.0
+      },
+      {
+        "objective": "pooled",
+        "fold": "0",
+        "seed": 431,
+        "fit_questions": 221,
+        "domains": {
+          "cardano": 29,
+          "genealogy": 34,
+          "hsm": 54,
+          "law": 19,
+          "politics": 54,
+          "travel": 31
+        },
+        "held_domains": [
+          "bitcoin",
+          "economics",
+          "history",
+          "iota",
+          "monero",
+          "quant",
+          "workplace"
+        ],
+        "updates": 28,
+        "epochs": 2,
+        "model_inputs": 442,
+        "forward_batches": 222,
+        "input_tokens": 122074,
+        "padded_tokens": 159418,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "edc7f91e134006f8677a4aca4383cdaa9aa315044d81c3df8cbb46ac0ead4dd2",
+        "trainable_parameters": 131072,
+        "seconds": 9.679917847272009,
+        "average_microbatch_loss": 0.524387675295542,
+        "peak_allocated_mib": 817.92724609375,
+        "peak_reserved_mib": 1146.0
+      },
+      {
+        "objective": "pooled",
+        "fold": "1",
+        "seed": 431,
+        "fit_questions": 229,
+        "domains": {
+          "bitcoin": 31,
+          "economics": 31,
+          "history": 91,
+          "iota": 6,
+          "monero": 31,
+          "quant": 19,
+          "workplace": 20
+        },
+        "held_domains": [
+          "cardano",
+          "genealogy",
+          "hsm",
+          "law",
+          "politics",
+          "travel"
+        ],
+        "updates": 30,
+        "epochs": 2,
+        "model_inputs": 458,
+        "forward_batches": 230,
+        "input_tokens": 122386,
+        "padded_tokens": 161494,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "ab841471d08c526016d51e482e9bf223c0c79f05c3c34e887699b834083ba98f",
+        "trainable_parameters": 131072,
+        "seconds": 10.46219481062144,
+        "average_microbatch_loss": 0.5689472947431647,
+        "peak_allocated_mib": 817.638671875,
+        "peak_reserved_mib": 1146.0
+      },
+      {
+        "objective": "pooled",
+        "fold": "transfer",
+        "seed": 431,
+        "fit_questions": 450,
+        "domains": {
+          "bitcoin": 31,
+          "cardano": 29,
+          "economics": 31,
+          "genealogy": 34,
+          "history": 91,
+          "hsm": 54,
+          "iota": 6,
+          "law": 19,
+          "monero": 31,
+          "politics": 54,
+          "quant": 19,
+          "travel": 31,
+          "workplace": 20
+        },
+        "held_domains": [],
+        "updates": 58,
+        "epochs": 2,
+        "model_inputs": 900,
+        "forward_batches": 450,
+        "input_tokens": 244460,
+        "padded_tokens": 324128,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "9b74b38d94da0eca0fc0d538bf0df12a1518b88e7dd50a02f470cb994747839c",
+        "trainable_parameters": 131072,
+        "seconds": 18.793486990965903,
+        "average_microbatch_loss": 0.5595293889443079,
+        "peak_allocated_mib": 818.201171875,
+        "peak_reserved_mib": 1146.0
+      },
+      {
+        "objective": "steps",
+        "fold": "0",
+        "seed": 431,
+        "fit_questions": 221,
+        "domains": {
+          "cardano": 29,
+          "genealogy": 34,
+          "hsm": 54,
+          "law": 19,
+          "politics": 54,
+          "travel": 31
+        },
+        "held_domains": [
+          "bitcoin",
+          "economics",
+          "history",
+          "iota",
+          "monero",
+          "quant",
+          "workplace"
+        ],
+        "updates": 28,
+        "epochs": 2,
+        "model_inputs": 442,
+        "forward_batches": 222,
+        "input_tokens": 122074,
+        "padded_tokens": 159418,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "7b3fd3d16d434073b61eeaceb54fc110c74ce72cce67892c9535d5f60e55d35a",
+        "trainable_parameters": 131072,
+        "seconds": 9.206502278801054,
+        "average_microbatch_loss": 0.5623383151518332,
+        "peak_allocated_mib": 817.92724609375,
+        "peak_reserved_mib": 1146.0
+      },
+      {
+        "objective": "steps",
+        "fold": "1",
+        "seed": 431,
+        "fit_questions": 229,
+        "domains": {
+          "bitcoin": 31,
+          "economics": 31,
+          "history": 91,
+          "iota": 6,
+          "monero": 31,
+          "quant": 19,
+          "workplace": 20
+        },
+        "held_domains": [
+          "cardano",
+          "genealogy",
+          "hsm",
+          "law",
+          "politics",
+          "travel"
+        ],
+        "updates": 30,
+        "epochs": 2,
+        "model_inputs": 458,
+        "forward_batches": 230,
+        "input_tokens": 122386,
+        "padded_tokens": 161494,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "e705d3a2954ae1180e1249c8fe4715578bd0a906ca0fb99496146a2a9f53790f",
+        "trainable_parameters": 131072,
+        "seconds": 8.964418427087367,
+        "average_microbatch_loss": 0.6121241149695024,
+        "peak_allocated_mib": 817.638671875,
+        "peak_reserved_mib": 1146.0
+      },
+      {
+        "objective": "steps",
+        "fold": "transfer",
+        "seed": 431,
+        "fit_questions": 450,
+        "domains": {
+          "bitcoin": 31,
+          "cardano": 29,
+          "economics": 31,
+          "genealogy": 34,
+          "history": 91,
+          "hsm": 54,
+          "iota": 6,
+          "law": 19,
+          "monero": 31,
+          "politics": 54,
+          "quant": 19,
+          "travel": 31,
+          "workplace": 20
+        },
+        "held_domains": [],
+        "updates": 58,
+        "epochs": 2,
+        "model_inputs": 900,
+        "forward_batches": 450,
+        "input_tokens": 244460,
+        "padded_tokens": 324128,
+        "initial_adapter_sha256": "e880bd839c5d94048ddf4d7178c67f4a9a3a79b3dfb5d19cf05597e489bda4c0",
+        "adapter_sha256": "edeb57caa6b60cc050db643a3e9bc7c6553d766a59df12de9c3f21701e30e6e9",
+        "trainable_parameters": 131072,
+        "seconds": 22.62726147705689,
+        "average_microbatch_loss": 0.6024580345220036,
+        "peak_allocated_mib": 818.201171875,
+        "peak_reserved_mib": 1146.0
+      }
+    ],
+    "query_profiles": {
+      "frozen": {
+        "model_inputs": 1011,
+        "forward_batches": 64,
+        "input_tokens": 246724,
+        "padded_tokens": 460352,
+        "generated_tokens": 0,
+        "seconds": 11.370795336086303,
+        "peak_allocated_mib": 937.947265625,
+        "peak_reserved_mib": 1050.0
+      },
+      "mean": [
+        {
+          "model_inputs": 463,
+          "forward_batches": 29,
+          "input_tokens": 126783,
+          "padded_tokens": 235472,
+          "generated_tokens": 0,
+          "seconds": 4.681581457145512,
+          "peak_allocated_mib": 946.572265625,
+          "peak_reserved_mib": 1144.0,
+          "fold": "0"
+        },
+        {
+          "model_inputs": 420,
+          "forward_batches": 27,
+          "input_tokens": 114437,
+          "padded_tokens": 214904,
+          "generated_tokens": 0,
+          "seconds": 4.320389270316809,
+          "peak_allocated_mib": 946.572265625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "1"
+        },
+        {
+          "model_inputs": 128,
+          "forward_batches": 8,
+          "input_tokens": 5504,
+          "padded_tokens": 8160,
+          "generated_tokens": 0,
+          "seconds": 0.22485420620068908,
+          "peak_allocated_mib": 731.8759765625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "transfer"
+        }
+      ],
+      "pooled": [
+        {
+          "model_inputs": 463,
+          "forward_batches": 29,
+          "input_tokens": 126783,
+          "padded_tokens": 235472,
+          "generated_tokens": 0,
+          "seconds": 5.291589515749365,
+          "peak_allocated_mib": 946.572265625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "0"
+        },
+        {
+          "model_inputs": 420,
+          "forward_batches": 27,
+          "input_tokens": 114437,
+          "padded_tokens": 214904,
+          "generated_tokens": 0,
+          "seconds": 5.495222807861865,
+          "peak_allocated_mib": 946.572265625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "1"
+        },
+        {
+          "model_inputs": 128,
+          "forward_batches": 8,
+          "input_tokens": 5504,
+          "padded_tokens": 8160,
+          "generated_tokens": 0,
+          "seconds": 0.19847770687192678,
+          "peak_allocated_mib": 731.8759765625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "transfer"
+        }
+      ],
+      "steps": [
+        {
+          "model_inputs": 463,
+          "forward_batches": 29,
+          "input_tokens": 126783,
+          "padded_tokens": 235472,
+          "generated_tokens": 0,
+          "seconds": 4.752168153878301,
+          "peak_allocated_mib": 946.572265625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "0"
+        },
+        {
+          "model_inputs": 420,
+          "forward_batches": 27,
+          "input_tokens": 114437,
+          "padded_tokens": 214904,
+          "generated_tokens": 0,
+          "seconds": 4.99742554500699,
+          "peak_allocated_mib": 946.572265625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "1"
+        },
+        {
+          "model_inputs": 128,
+          "forward_batches": 8,
+          "input_tokens": 5504,
+          "padded_tokens": 8160,
+          "generated_tokens": 0,
+          "seconds": 0.19676355412229896,
+          "peak_allocated_mib": 731.8759765625,
+          "peak_reserved_mib": 1146.0,
+          "fold": "transfer"
+        }
+      ]
+    },
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "query_dtype": "bfloat16",
+    "document_space": "original fixed mxbai embeddings"
+  },
+  "search_profiles": [
+    {
+      "dataset": "reteco",
+      "corpus": "bitcoin",
+      "documents": 76706,
+      "queries": 70,
+      "setup_seconds": 3.474011700000119,
+      "search_seconds": {
+        "frozen": 0.39871189999757917,
+        "mean": 0.019497500001307344,
+        "pooled": 0.019085899999481626,
+        "steps": 0.018227300002763513
+      },
+      "peak_allocated_mib": 326.9775390625,
+      "peak_reserved_mib": 342.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "cardano",
+      "documents": 47509,
+      "queries": 36,
+      "setup_seconds": 1.6720032000011997,
+      "search_seconds": {
+        "frozen": 0.020150399999693036,
+        "mean": 0.008326700000907294,
+        "pooled": 0.008831899998767767,
+        "steps": 0.007735200000752229
+      },
+      "peak_allocated_mib": 202.56103515625,
+      "peak_reserved_mib": 208.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "economics",
+      "documents": 74692,
+      "queries": 58,
+      "setup_seconds": 2.703547699999035,
+      "search_seconds": {
+        "frozen": 0.019979000000603264,
+        "mean": 0.016288499999063788,
+        "pooled": 0.014958700001443503,
+        "steps": 0.01576809999824036
+      },
+      "peak_allocated_mib": 317.02197265625,
+      "peak_reserved_mib": 334.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "genealogy",
+      "documents": 136101,
+      "queries": 80,
+      "setup_seconds": 4.966377699998702,
+      "search_seconds": {
+        "frozen": 0.03015120000054594,
+        "mean": 0.026874200000747805,
+        "pooled": 0.027851500002725516,
+        "steps": 0.025657899997895584
+      },
+      "peak_allocated_mib": 573.478515625,
+      "peak_reserved_mib": 592.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "history",
+      "documents": 200252,
+      "queries": 233,
+      "setup_seconds": 9.469872300000134,
+      "search_seconds": {
+        "frozen": 0.09784840000065742,
+        "mean": 0.0925290999985009,
+        "pooled": 0.09507850000227336,
+        "steps": 0.10274390000267886
+      },
+      "peak_allocated_mib": 839.3740234375,
+      "peak_reserved_mib": 858.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "hsm",
+      "documents": 169552,
+      "queries": 105,
+      "setup_seconds": 6.474560400001792,
+      "search_seconds": {
+        "frozen": 0.043905499998800224,
+        "mean": 0.035581800002546515,
+        "pooled": 0.03528490000098827,
+        "steps": 0.04222010000012233
+      },
+      "peak_allocated_mib": 711.95703125,
+      "peak_reserved_mib": 730.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "iota",
+      "documents": 9680,
+      "queries": 7,
+      "setup_seconds": 0.8478930000019318,
+      "search_seconds": {
+        "frozen": 0.004111399997782428,
+        "mean": 0.0020041999996465165,
+        "pooled": 0.002058099998976104,
+        "steps": 0.0019314999990456272
+      },
+      "peak_allocated_mib": 52.232421875,
+      "peak_reserved_mib": 60.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "law",
+      "documents": 36110,
+      "queries": 24,
+      "setup_seconds": 1.2313590999983717,
+      "search_seconds": {
+        "frozen": 0.006693700001051184,
+        "mean": 0.004692700000305194,
+        "pooled": 0.00443960000120569,
+        "steps": 0.005177299997740192
+      },
+      "peak_allocated_mib": 156.8310546875,
+      "peak_reserved_mib": 164.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "monero",
+      "documents": 53955,
+      "queries": 46,
+      "setup_seconds": 1.808298100000684,
+      "search_seconds": {
+        "frozen": 0.015313800002331845,
+        "mean": 0.011142799998197006,
+        "pooled": 0.009971399998903507,
+        "steps": 0.010142999999516178
+      },
+      "peak_allocated_mib": 228.904296875,
+      "peak_reserved_mib": 254.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "politics",
+      "documents": 135207,
+      "queries": 105,
+      "setup_seconds": 4.96346800000174,
+      "search_seconds": {
+        "frozen": 0.04655759999877773,
+        "mean": 0.03974210000160383,
+        "pooled": 0.0402170000015758,
+        "steps": 0.03947899999911897
+      },
+      "peak_allocated_mib": 569.412109375,
+      "peak_reserved_mib": 588.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "quant",
+      "documents": 25040,
+      "queries": 24,
+      "setup_seconds": 1.0174096999980975,
+      "search_seconds": {
+        "frozen": 0.0057676999967952725,
+        "mean": 0.005239600002823863,
+        "pooled": 0.006472499997471459,
+        "steps": 0.005450000000564614
+      },
+      "peak_allocated_mib": 113.3720703125,
+      "peak_reserved_mib": 120.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "travel",
+      "documents": 158771,
+      "queries": 70,
+      "setup_seconds": 4.929704999998648,
+      "search_seconds": {
+        "frozen": 0.032357199997932184,
+        "mean": 0.028255400000489317,
+        "pooled": 0.03215740000086953,
+        "steps": 0.029390799998509465
+      },
+      "peak_allocated_mib": 668.44921875,
+      "peak_reserved_mib": 684.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "reteco",
+      "corpus": "workplace",
+      "documents": 43584,
+      "queries": 25,
+      "setup_seconds": 1.6575664000010875,
+      "search_seconds": {
+        "frozen": 0.0067347000003792346,
+        "mean": 0.007385100001556566,
+        "pooled": 0.007990499998413725,
+        "steps": 0.006285799998295261
+      },
+      "peak_allocated_mib": 186.7861328125,
+      "peak_reserved_mib": 214.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "musique",
+      "corpus": "musique",
+      "documents": 21100,
+      "queries": 96,
+      "setup_seconds": 0.4936694999996689,
+      "search_seconds": {
+        "frozen": 0.019293800000014016,
+        "mean": 0.018041499999526422,
+        "pooled": 0.018819600001734216,
+        "steps": 0.018415200000163168
+      },
+      "peak_allocated_mib": 97.404296875,
+      "peak_reserved_mib": 106.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    {
+      "dataset": "multihop_news",
+      "corpus": "multihop_news",
+      "documents": 609,
+      "queries": 32,
+      "setup_seconds": 0.10878360000060638,
+      "search_seconds": {
+        "frozen": 0.03392390000226442,
+        "mean": 0.0037037999973108526,
+        "pooled": 0.010652499997377163,
+        "steps": 0.0038284000002022367
+      },
+      "peak_allocated_mib": 13.4619140625,
+      "peak_reserved_mib": 22.0,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
+  ],
+  "query_sha256": "377e893af16d3bccbcfd6100ae3998604d8d6fd1ab17400c4203d01946c45a08",
+  "vector_file_sha256": {
+    "frozen": "4a8bcec4cfea211c5a73688c4ebee0682ed31cb94004db3039e458af470d747f",
+    "mean": "497a740c3f4e36305b5f8c51a638d40c3e0a78f65f8adbbafa7db2cf02d66c17",
+    "pooled": "c062d031ce2a5aa328c5935d9752d624d017f659453fa45d49c71cee082749a5",
+    "steps": "049813b7914311d7f7162763fcccdceaba6c5e037569e0eac6eff891ecbbd979"
+  },
+  "archived_frozen_mean_top10_overlap": 0.9949037372593431,
+  "panels": {
+    "450": {
+      "queries": 450,
+      "scores": {
+        "ndcg10": {
+          "frozen": 0.24281134443338706,
+          "mean": 0.24399270705788942,
+          "pooled": 0.24446860360801442,
+          "steps": 0.2443170043664694
+        },
+        "recall100": {
+          "frozen": 0.6795156393592687,
+          "mean": 0.6825444123199598,
+          "pooled": 0.6832566630322106,
+          "steps": 0.6839689137444613
+        },
+        "recall1000": {
+          "frozen": 0.9144147793789498,
+          "mean": 0.9166853600745011,
+          "pooled": 0.9171601938826682,
+          "steps": 0.9166853600745011
+        },
+        "positive100": {
+          "frozen": 0.8715393907884253,
+          "mean": 0.8699033097478778,
+          "pooled": 0.8713278111723792,
+          "steps": 0.8713278111723792
+        },
+        "step100": {
+          "frozen": 0.8143363027021425,
+          "mean": 0.8131758252485615,
+          "pooled": 0.8131758252485615,
+          "steps": 0.8131758252485615
+        }
+      },
+      "effects": {
+        "ndcg10": {
+          "steps_vs_pooled": {
+            "point": -0.00015159924154502122,
+            "per_domain_or_hop": {
+              "bitcoin": -0.0011659305940886228,
+              "cardano": -0.00013682093754481683,
+              "economics": 0.00035341916036178386,
+              "genealogy": 0.0,
+              "history": -0.0006751928346646923,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": -0.0003462649341489278,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.0003550243007293556,
+              6.136714251703862e-06
+            ],
+            "min_omit_one_group": -0.0001936841083705883
+          },
+          "steps_vs_mean": {
+            "point": 0.00032429730857994586,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0011217936727872639,
+              "economics": 0.00035341916036178386,
+              "genealogy": 0.0,
+              "history": -0.000630598227065192,
+              "hsm": 0.003207348426979466,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.00016390197847597487,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -6.065153253016351e-05,
+              0.0009132048391663051
+            ],
+            "min_omit_one_group": 8.404304871331921e-05
+          },
+          "mean_vs_frozen": {
+            "point": 0.0011813626245023886,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007343081268707061,
+              "cardano": 0.006481844818712572,
+              "economics": 0.0038385781563343886,
+              "genealogy": 0.0020658966652861775,
+              "history": 0.0007926691688009521,
+              "hsm": 0.006391665561912501,
+              "iota": 0.0,
+              "law": 0.0009580491996593551,
+              "monero": 0.0008405269782192619,
+              "politics": -0.00039374161097490795,
+              "quant": -0.01806314765500847,
+              "travel": 0.0054409906980373395,
+              "workplace": -0.00033869913115517903
+            },
+            "ci95": [
+              -0.0015050460680340872,
+              0.0037034335390142416
+            ],
+            "min_omit_one_group": 0.0006678860708186658
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0016572591746273563,
+            "per_domain_or_hop": {
+              "bitcoin": 0.008509011862795684,
+              "cardano": 0.007740459429044653,
+              "economics": 0.0038385781563343886,
+              "genealogy": 0.0020658966652861775,
+              "history": 0.0008372637764004525,
+              "hsm": 0.009599013988891967,
+              "iota": 0.0,
+              "law": 0.0009580491996593551,
+              "monero": 0.0011867919123681897,
+              "politics": -0.00022983963249893305,
+              "quant": -0.01806314765500847,
+              "travel": 0.0054409906980373395,
+              "workplace": -0.00033869913115517903
+            },
+            "ci95": [
+              -0.0010815333886531663,
+              0.004211138680003741
+            ],
+            "min_omit_one_group": 0.0009954462734386384
+          },
+          "steps_vs_frozen": {
+            "point": 0.001505659933082335,
+            "per_domain_or_hop": {
+              "bitcoin": 0.007343081268707061,
+              "cardano": 0.007603638491499836,
+              "economics": 0.004191997316696172,
+              "genealogy": 0.0020658966652861775,
+              "history": 0.00016207094173576015,
+              "hsm": 0.009599013988891967,
+              "iota": 0.0,
+              "law": 0.0009580491996593551,
+              "monero": 0.0008405269782192619,
+              "politics": -0.00022983963249893305,
+              "quant": -0.01806314765500847,
+              "travel": 0.0054409906980373395,
+              "workplace": -0.00033869913115517903
+            },
+            "ci95": [
+              -0.0012395115658765277,
+              0.004092995093780888
+            ],
+            "min_omit_one_group": 0.0008312137617648652
+          }
+        },
+        "recall100": {
+          "steps_vs_pooled": {
+            "point": 0.0007122507122507122,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.009259259259259259,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0021367521367521365
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0014245014245014244,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.009259259259259259,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.009259259259259259,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.003561253561253561
+            ],
+            "min_omit_one_group": 0.0007716049382716049
+          },
+          "mean_vs_frozen": {
+            "point": 0.003028772960691137,
+            "per_domain_or_hop": {
+              "bitcoin": -0.008064516129032258,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.00980392156862745,
+              "history": 0.016875981161695447,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.008064516129032258,
+              "politics": 0.004629629629629629,
+              "quant": 0.0,
+              "travel": 0.008064516129032258,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.00028215094016228385,
+              0.006127679964267948
+            ],
+            "min_omit_one_group": 0.0018748389439407782
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0037410236729418494,
+            "per_domain_or_hop": {
+              "bitcoin": -0.008064516129032258,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.00980392156862745,
+              "history": 0.016875981161695447,
+              "hsm": 0.009259259259259259,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.008064516129032258,
+              "politics": 0.004629629629629629,
+              "quant": 0.0,
+              "travel": 0.008064516129032258,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0007560261490865991,
+              0.007174001708167731
+            ],
+            "min_omit_one_group": 0.002646443882212383
+          },
+          "steps_vs_frozen": {
+            "point": 0.004453274385192562,
+            "per_domain_or_hop": {
+              "bitcoin": -0.008064516129032258,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.00980392156862745,
+              "history": 0.016875981161695447,
+              "hsm": 0.009259259259259259,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.008064516129032258,
+              "politics": 0.013888888888888888,
+              "quant": 0.0,
+              "travel": 0.008064516129032258,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.001165021532355811,
+              0.008161576543408183
+            ],
+            "min_omit_one_group": 0.003418048820483988
+          }
+        },
+        "recall1000": {
+          "steps_vs_pooled": {
+            "point": -0.0004748338081671415,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": -0.00617283950617284,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.0014245014245014244,
+              0.0
+            ],
+            "min_omit_one_group": -0.00051440329218107
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.0022705806955513113,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.010752688172043012,
+              "genealogy": 0.0,
+              "history": 0.0012210012210012217,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.01754385964912281,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.005796765885573513
+            ],
+            "min_omit_one_group": 0.0009978074494203528
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0027454145037184526,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.010752688172043012,
+              "genealogy": 0.0,
+              "history": 0.0012210012210012217,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.00617283950617284,
+              "quant": 0.01754385964912281,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              9.392317084624782e-05,
+              0.006317988987441775
+            ],
+            "min_omit_one_group": 0.0015122107416014228
+          },
+          "steps_vs_frozen": {
+            "point": 0.0022705806955513113,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.010752688172043012,
+              "genealogy": 0.0,
+              "history": 0.0012210012210012217,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.01754385964912281,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.005796765885573513
+            ],
+            "min_omit_one_group": 0.0009978074494203528
+          }
+        },
+        "positive100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0014245014245014244,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.018518518518518517,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.004273504273504273
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": -0.0016360810405475416,
+            "per_domain_or_hop": {
+              "bitcoin": -0.03225806451612903,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.01098901098901099,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.007444168734491315,
+              0.00253592561284869
+            ],
+            "min_omit_one_group": -0.0026881720430107525
+          },
+          "pooled_vs_frozen": {
+            "point": -0.0002115796160461171,
+            "per_domain_or_hop": {
+              "bitcoin": -0.03225806451612903,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.01098901098901099,
+              "hsm": 0.018518518518518517,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.006598860196875085,
+              0.005118812811120504
+            ],
+            "min_omit_one_group": -0.0017724211272598367
+          },
+          "steps_vs_frozen": {
+            "point": -0.0002115796160461171,
+            "per_domain_or_hop": {
+              "bitcoin": -0.03225806451612903,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.01098901098901099,
+              "hsm": 0.018518518518518517,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.006598860196875085,
+              0.005118812811120504
+            ],
+            "min_omit_one_group": -0.0017724211272598367
+          }
+        },
+        "step100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": -0.0011604774535809018,
+            "per_domain_or_hop": {
+              "bitcoin": -0.020833333333333332,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.005747126436781609,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.004807692307692308,
+              0.001326259946949602
+            ],
+            "min_omit_one_group": -0.001736111111111111
+          },
+          "pooled_vs_frozen": {
+            "point": -0.0011604774535809018,
+            "per_domain_or_hop": {
+              "bitcoin": -0.020833333333333332,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.005747126436781609,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.004807692307692308,
+              0.001326259946949602
+            ],
+            "min_omit_one_group": -0.001736111111111111
+          },
+          "steps_vs_frozen": {
+            "point": -0.0011604774535809018,
+            "per_domain_or_hop": {
+              "bitcoin": -0.020833333333333332,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.005747126436781609,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.004807692307692308,
+              0.001326259946949602
+            ],
+            "min_omit_one_group": -0.001736111111111111
+          }
+        }
+      },
+      "domain_query_counts": {
+        "bitcoin": 31,
+        "cardano": 29,
+        "economics": 31,
+        "genealogy": 34,
+        "history": 91,
+        "hsm": 54,
+        "iota": 6,
+        "law": 19,
+        "monero": 31,
+        "politics": 54,
+        "quant": 19,
+        "travel": 31,
+        "workplace": 20
+      },
+      "aggregation": "equal mean over the observed domains or hop strata"
+    },
+    "242": {
+      "queries": 242,
+      "scores": {
+        "ndcg10": {
+          "frozen": 0.20108956720836182,
+          "mean": 0.20429795050089325,
+          "pooled": 0.20430647282451847,
+          "steps": 0.20376707717764486
+        },
+        "recall100": {
+          "frozen": 0.6179885818807341,
+          "mean": 0.6211302318973841,
+          "pooled": 0.6211302318973841,
+          "steps": 0.6211302318973841
+        },
+        "recall1000": {
+          "frozen": 0.8954748130159316,
+          "mean": 0.8968484393895579,
+          "pooled": 0.8979963985732315,
+          "steps": 0.8979963985732315
+        },
+        "positive100": {
+          "frozen": 0.8522893772893774,
+          "mean": 0.8529761904761906,
+          "pooled": 0.8529761904761906,
+          "steps": 0.8529761904761906
+        },
+        "step100": {
+          "frozen": 0.7621711621711621,
+          "mean": 0.7626595626595626,
+          "pooled": 0.7626595626595626,
+          "steps": 0.7626595626595626
+        }
+      },
+      "effects": {
+        "ndcg10": {
+          "steps_vs_pooled": {
+            "point": -0.0005393956468736018,
+            "per_domain_or_hop": {
+              "bitcoin": -0.0007361466443878377,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.00018362101752852588,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": -0.006459617782497512,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.001589809662979976,
+              2.8249387312080906e-05
+            ],
+            "min_omit_one_group": -0.0005996470355737791
+          },
+          "steps_vs_mean": {
+            "point": -0.0005308733232484298,
+            "per_domain_or_hop": {
+              "bitcoin": -0.0007361466443878377,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0002944112246557616,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": -0.006459617782497512,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.0015868897093856723,
+              3.549885477377205e-05
+            ],
+            "min_omit_one_group": -0.0005996470355737791
+          },
+          "mean_vs_frozen": {
+            "point": 0.003208383292531411,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.013472067875357176,
+              "economics": 0.0,
+              "genealogy": 0.002738984427428214,
+              "history": 0.0033159616399996436,
+              "hsm": 0.008951119035364979,
+              "iota": 0.0,
+              "law": 0.006506403302166131,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.003421583608662443,
+              "travel": 0.0023237154650593323,
+              "workplace": 0.000979147448870421
+            },
+            "ci95": [
+              0.0012155588716533064,
+              0.005597144597598883
+            ],
+            "min_omit_one_group": 0.0023530762439625966
+          },
+          "pooled_vs_frozen": {
+            "point": 0.003216905616156583,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.013472067875357176,
+              "economics": 0.0,
+              "genealogy": 0.002738984427428214,
+              "history": 0.0034267518471268804,
+              "hsm": 0.008951119035364979,
+              "iota": 0.0,
+              "law": 0.006506403302166131,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.003421583608662443,
+              "travel": 0.0023237154650593323,
+              "workplace": 0.000979147448870421
+            },
+            "ci95": [
+              0.0012251867550190007,
+              0.005600716736767488
+            ],
+            "min_omit_one_group": 0.0023623087612232
+          },
+          "steps_vs_frozen": {
+            "point": 0.0026775099692829814,
+            "per_domain_or_hop": {
+              "bitcoin": -0.0007361466443878377,
+              "cardano": 0.013472067875357176,
+              "economics": 0.0,
+              "genealogy": 0.002738984427428214,
+              "history": 0.0036103728646554064,
+              "hsm": 0.008951119035364979,
+              "iota": 0.0,
+              "law": 0.006506403302166131,
+              "monero": 0.0,
+              "politics": -0.006459617782497512,
+              "quant": 0.003421583608662443,
+              "travel": 0.0023237154650593323,
+              "workplace": 0.000979147448870421
+            },
+            "ci95": [
+              0.00040764247489648905,
+              0.0052297511233509045
+            ],
+            "min_omit_one_group": 0.0017779634771101312
+          }
+        },
+        "recall100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.0031416500166500175,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.007508116883116882,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.03333333333333335
+            },
+            "ci95": [
+              6.243756243756241e-05,
+              0.008379120879120882
+            ],
+            "min_omit_one_group": 0.0006256764069264069
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0031416500166500175,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.007508116883116882,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.03333333333333335
+            },
+            "ci95": [
+              6.243756243756241e-05,
+              0.008379120879120882
+            ],
+            "min_omit_one_group": 0.0006256764069264069
+          },
+          "steps_vs_frozen": {
+            "point": 0.0031416500166500175,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.007508116883116882,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.03333333333333335
+            },
+            "ci95": [
+              6.243756243756241e-05,
+              0.008379120879120882
+            ],
+            "min_omit_one_group": 0.0006256764069264069
+          }
+        },
+        "recall1000": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0011479591836734697,
+            "per_domain_or_hop": {
+              "bitcoin": 0.01428571428571429,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0006377551020408163,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0033948194662480388
+            ],
+            "min_omit_one_group": 5.314625850340136e-05
+          },
+          "mean_vs_frozen": {
+            "point": 0.0013736263736263742,
+            "per_domain_or_hop": {
+              "bitcoin": -0.023809523809523808,
+              "cardano": 0.0,
+              "economics": 0.01388888888888889,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.02777777777777778,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.003663003663003663,
+              0.006105006105006106
+            ],
+            "min_omit_one_group": -0.0008267195767195766
+          },
+          "pooled_vs_frozen": {
+            "point": 0.002521585557299844,
+            "per_domain_or_hop": {
+              "bitcoin": -0.009523809523809518,
+              "cardano": 0.0,
+              "economics": 0.01388888888888889,
+              "genealogy": 0.0,
+              "history": 0.0006377551020408163,
+              "hsm": 0.02777777777777778,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.003156070120355834,
+              0.007832940868655155
+            ],
+            "min_omit_one_group": 0.0004169028722600157
+          },
+          "steps_vs_frozen": {
+            "point": 0.002521585557299844,
+            "per_domain_or_hop": {
+              "bitcoin": -0.009523809523809518,
+              "cardano": 0.0,
+              "economics": 0.01388888888888889,
+              "genealogy": 0.0,
+              "history": 0.0006377551020408163,
+              "hsm": 0.02777777777777778,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              -0.003156070120355834,
+              0.007832940868655155
+            ],
+            "min_omit_one_group": 0.0004169028722600157
+          }
+        },
+        "positive100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.0006868131868131868,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.008928571428571428,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0020604395604395605
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0006868131868131868,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.008928571428571428,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0020604395604395605
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": 0.0006868131868131868,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.008928571428571428,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0020604395604395605
+            ],
+            "min_omit_one_group": 0.0
+          }
+        },
+        "step100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.0004884004884004884,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.006349206349206349,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0014652014652014654
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0004884004884004884,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.006349206349206349,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0014652014652014654
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": 0.0004884004884004884,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "cardano": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.006349206349206349,
+              "hsm": 0.0,
+              "iota": 0.0,
+              "law": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "quant": 0.0,
+              "travel": 0.0,
+              "workplace": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0014652014652014654
+            ],
+            "min_omit_one_group": 0.0
+          }
+        }
+      },
+      "domain_query_counts": {
+        "bitcoin": 14,
+        "cardano": 7,
+        "economics": 12,
+        "genealogy": 16,
+        "history": 112,
+        "hsm": 21,
+        "iota": 1,
+        "law": 5,
+        "monero": 9,
+        "politics": 21,
+        "quant": 5,
+        "travel": 14,
+        "workplace": 5
+      },
+      "aggregation": "equal mean over the observed domains or hop strata"
+    },
+    "191": {
+      "queries": 191,
+      "scores": {
+        "ndcg10": {
+          "frozen": 0.2140535075126188,
+          "mean": 0.21658191780933783,
+          "pooled": 0.21670740592522678,
+          "steps": 0.21603133574622868
+        },
+        "recall100": {
+          "frozen": 0.6392734487734487,
+          "mean": 0.6450373376623377,
+          "pooled": 0.6450373376623377,
+          "steps": 0.6450373376623377
+        },
+        "recall1000": {
+          "frozen": 0.8562580567580567,
+          "mean": 0.852470177970178,
+          "pooled": 0.8566368446368446,
+          "steps": 0.8566368446368446
+        },
+        "positive100": {
+          "frozen": 0.8316666666666666,
+          "mean": 0.8358333333333333,
+          "pooled": 0.8358333333333333,
+          "steps": 0.8358333333333333
+        },
+        "step100": {
+          "frozen": 0.7852551997810617,
+          "mean": 0.7852551997810617,
+          "pooled": 0.7852551997810617,
+          "steps": 0.7852551997810617
+        }
+      },
+      "effects": {
+        "ndcg10": {
+          "steps_vs_pooled": {
+            "point": -0.000676070178998077,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0003756726409291885,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": -0.005490777673092987,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": -0.0002934563998208173
+            },
+            "ci95": [
+              -0.001964315994080835,
+              5.723611025469496e-05
+            ],
+            "min_omit_one_group": -0.0008263191532734006
+          },
+          "steps_vs_mean": {
+            "point": -0.0005505820631091428,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0003756726409291885,
+              "genealogy": 0.0,
+              "history": -0.0002585966980540718,
+              "hsm": -0.004521732447748259,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              -0.0017460302118812098,
+              9.391816023229712e-05
+            ],
+            "min_omit_one_group": -0.0006829041636860473
+          },
+          "mean_vs_frozen": {
+            "point": 0.0025284102967190274,
+            "per_domain_or_hop": {
+              "bitcoin": 0.004585543548512579,
+              "economics": -0.01181595245226985,
+              "genealogy": 0.0027503203465751467,
+              "history": 0.0004129660683494944,
+              "hsm": 0.008614555269813284,
+              "monero": 0.0,
+              "politics": 0.005907976226134926,
+              "travel": 0.00977187336663664
+            },
+            "ci95": [
+              -0.0016443812734123822,
+              0.006422641287358338
+            ],
+            "min_omit_one_group": 0.0014936298581593687
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0026538984126079617,
+            "per_domain_or_hop": {
+              "bitcoin": 0.004585543548512579,
+              "economics": -0.01181595245226985,
+              "genealogy": 0.0027503203465751467,
+              "history": 0.0001543693702954226,
+              "hsm": 0.009583600495158013,
+              "monero": 0.0,
+              "politics": 0.005907976226134926,
+              "travel": 0.010065329766457456
+            },
+            "ci95": [
+              -0.001524950455214752,
+              0.0066064178008549915
+            ],
+            "min_omit_one_group": 0.0015951225049151768
+          },
+          "steps_vs_frozen": {
+            "point": 0.001977828233609884,
+            "per_domain_or_hop": {
+              "bitcoin": 0.004585543548512579,
+              "economics": -0.01144027981134066,
+              "genealogy": 0.0027503203465751467,
+              "history": 0.0001543693702954226,
+              "hsm": 0.004092822822065025,
+              "monero": 0.0,
+              "politics": 0.005907976226134926,
+              "travel": 0.00977187336663664
+            },
+            "ci95": [
+              -0.0020825608063263033,
+              0.005780251818871385
+            ],
+            "min_omit_one_group": 0.0008643932146060626
+          }
+        },
+        "recall100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.00576388888888889,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.03333333333333333,
+              "history": 0.002777777777777779,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.01
+            },
+            "ci95": [
+              0.0,
+              0.015347222222222224
+            ],
+            "min_omit_one_group": 0.0018253968253968257
+          },
+          "pooled_vs_frozen": {
+            "point": 0.00576388888888889,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.03333333333333333,
+              "history": 0.002777777777777779,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.01
+            },
+            "ci95": [
+              0.0,
+              0.015347222222222224
+            ],
+            "min_omit_one_group": 0.0018253968253968257
+          },
+          "steps_vs_frozen": {
+            "point": 0.00576388888888889,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.03333333333333333,
+              "history": 0.002777777777777779,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.01
+            },
+            "ci95": [
+              0.0,
+              0.015347222222222224
+            ],
+            "min_omit_one_group": 0.0018253968253968257
+          }
+        },
+        "recall1000": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.004166666666666667,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.03333333333333333,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0125
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": -0.0037878787878787876,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.003030303030303031,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": -0.03333333333333333,
+              "travel": 0.0
+            },
+            "ci95": [
+              -0.0125,
+              0.0011363636363636367
+            ],
+            "min_omit_one_group": -0.0047619047619047615
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0003787878787878789,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.003030303030303031,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0011363636363636367
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": 0.0003787878787878789,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.003030303030303031,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0011363636363636367
+            ],
+            "min_omit_one_group": 0.0
+          }
+        },
+        "positive100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.004166666666666667,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.03333333333333333,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0125
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.004166666666666667,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.03333333333333333,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0125
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": 0.004166666666666667,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.03333333333333333,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0125
+            ],
+            "min_omit_one_group": 0.0
+          }
+        },
+        "step100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "bitcoin": 0.0,
+              "economics": 0.0,
+              "genealogy": 0.0,
+              "history": 0.0,
+              "hsm": 0.0,
+              "monero": 0.0,
+              "politics": 0.0,
+              "travel": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          }
+        }
+      },
+      "domain_query_counts": {
+        "bitcoin": 25,
+        "economics": 15,
+        "genealogy": 30,
+        "history": 30,
+        "hsm": 30,
+        "monero": 6,
+        "politics": 30,
+        "travel": 25
+      },
+      "aggregation": "equal mean over the observed domains or hop strata"
+    },
+    "musique": {
+      "queries": 96,
+      "scores": {
+        "ndcg10": {
+          "frozen": 0.47281010596401024,
+          "mean": 0.47882674804281705,
+          "pooled": 0.4790342630213229,
+          "steps": 0.47705583953485736
+        },
+        "recall100": {
+          "frozen": 0.7682291666666666,
+          "mean": 0.7682291666666666,
+          "pooled": 0.7682291666666666,
+          "steps": 0.765625
+        },
+        "recall1000": {
+          "frozen": 0.9348958333333334,
+          "mean": 0.9348958333333334,
+          "pooled": 0.9348958333333334,
+          "steps": 0.9348958333333334
+        },
+        "positive100": {
+          "frozen": 0.9895833333333334,
+          "mean": 0.9895833333333334,
+          "pooled": 0.9895833333333334,
+          "steps": 0.9895833333333334
+        },
+        "step100": {
+          "frozen": 0.7682291666666666,
+          "mean": 0.7682291666666666,
+          "pooled": 0.7682291666666666,
+          "steps": 0.765625
+        }
+      },
+      "effects": {
+        "ndcg10": {
+          "steps_vs_pooled": {
+            "point": -0.0019784234864655592,
+            "per_domain_or_hop": {
+              "2-hop": -0.005262143123323287,
+              "3-hop": 0.0,
+              "4-hop": -0.0006731273360733913
+            },
+            "ci95": [
+              -0.005987479269383755,
+              0.00018438972578547116
+            ],
+            "min_omit_one_group": -0.002967635229698339
+          },
+          "steps_vs_mean": {
+            "point": -0.0017709085079597557,
+            "per_domain_or_hop": {
+              "2-hop": -0.005262143123323287,
+              "3-hop": 0.0010166255159634562,
+              "4-hop": -0.0010672079165194364
+            },
+            "ci95": [
+              -0.005911324484359967,
+              0.000769945206868373
+            ],
+            "min_omit_one_group": -0.0031646755199213616
+          },
+          "mean_vs_frozen": {
+            "point": 0.006016642078806773,
+            "per_domain_or_hop": {
+              "2-hop": 0.006014457671635025,
+              "3-hop": -0.00024967391895952193,
+              "4-hop": 0.012285142483744814
+            },
+            "ci95": [
+              -0.0007287658090145198,
+              0.014125460534781623
+            ],
+            "min_omit_one_group": 0.0028823918763377517
+          },
+          "pooled_vs_frozen": {
+            "point": 0.006224157057312577,
+            "per_domain_or_hop": {
+              "2-hop": 0.006014457671635025,
+              "3-hop": 0.0007669515970039342,
+              "4-hop": 0.01189106190329877
+            },
+            "ci95": [
+              -0.0006069226481429403,
+              0.014369983018429547
+            ],
+            "min_omit_one_group": 0.0033907046343194798
+          },
+          "steps_vs_frozen": {
+            "point": 0.004245733570847018,
+            "per_domain_or_hop": {
+              "2-hop": 0.0007523145483117385,
+              "3-hop": 0.0007669515970039342,
+              "4-hop": 0.01121793456722538
+            },
+            "ci95": [
+              -0.003545328540325684,
+              0.012875599538829191
+            ],
+            "min_omit_one_group": 0.0007596330726578364
+          }
+        },
+        "recall100": {
+          "steps_vs_pooled": {
+            "point": -0.0026041666666666665,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": -0.0078125
+            },
+            "ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "min_omit_one_group": -0.00390625
+          },
+          "steps_vs_mean": {
+            "point": -0.0026041666666666665,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": -0.0078125
+            },
+            "ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "min_omit_one_group": -0.00390625
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": -0.0026041666666666665,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": -0.0078125
+            },
+            "ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "min_omit_one_group": -0.00390625
+          }
+        },
+        "recall1000": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          }
+        },
+        "positive100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          }
+        },
+        "step100": {
+          "steps_vs_pooled": {
+            "point": -0.0026041666666666665,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": -0.0078125
+            },
+            "ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "min_omit_one_group": -0.00390625
+          },
+          "steps_vs_mean": {
+            "point": -0.0026041666666666665,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": -0.0078125
+            },
+            "ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "min_omit_one_group": -0.00390625
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "min_omit_one_group": 0.0
+          },
+          "steps_vs_frozen": {
+            "point": -0.0026041666666666665,
+            "per_domain_or_hop": {
+              "2-hop": 0.0,
+              "3-hop": 0.0,
+              "4-hop": -0.0078125
+            },
+            "ci95": [
+              -0.0078125,
+              0.0
+            ],
+            "min_omit_one_group": -0.00390625
+          }
+        }
+      },
+      "domain_query_counts": {
+        "2-hop": 32,
+        "3-hop": 32,
+        "4-hop": 32
+      },
+      "aggregation": "equal mean over the observed domains or hop strata"
+    },
+    "multihop_news": {
+      "queries": 32,
+      "scores": {
+        "ndcg10": {
+          "frozen": 0.7810853432306634,
+          "mean": 0.7763311917788667,
+          "pooled": 0.7769183879023396,
+          "steps": 0.7763311917788667
+        },
+        "recall100": {
+          "frozen": 1.0,
+          "mean": 1.0,
+          "pooled": 1.0,
+          "steps": 1.0
+        },
+        "recall1000": {
+          "frozen": 1.0,
+          "mean": 1.0,
+          "pooled": 1.0,
+          "steps": 1.0
+        },
+        "positive100": {
+          "frozen": 1.0,
+          "mean": 1.0,
+          "pooled": 1.0,
+          "steps": 1.0
+        },
+        "step100": {
+          "frozen": 1.0,
+          "mean": 1.0,
+          "pooled": 1.0,
+          "steps": 1.0
+        }
+      },
+      "effects": {
+        "ndcg10": {
+          "steps_vs_pooled": {
+            "point": -0.0005871961234728794,
+            "per_domain_or_hop": {
+              "temporal_query": -0.0005871961234728794
+            },
+            "ci95": [
+              -0.0017615883704186382,
+              0.0
+            ]
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_vs_frozen": {
+            "point": -0.004754151451796695,
+            "per_domain_or_hop": {
+              "temporal_query": -0.004754151451796695
+            },
+            "ci95": [
+              -0.017356665248517672,
+              0.003441453067188873
+            ]
+          },
+          "pooled_vs_frozen": {
+            "point": -0.004166955328323816,
+            "per_domain_or_hop": {
+              "temporal_query": -0.004166955328323816
+            },
+            "ci95": [
+              -0.016918382772590234,
+              0.004146667367856893
+            ]
+          },
+          "steps_vs_frozen": {
+            "point": -0.004754151451796695,
+            "per_domain_or_hop": {
+              "temporal_query": -0.004754151451796695
+            },
+            "ci95": [
+              -0.017356665248517672,
+              0.003441453067188873
+            ]
+          }
+        },
+        "recall100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "recall1000": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "positive100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "step100": {
+          "steps_vs_pooled": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_mean": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "mean_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "pooled_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "steps_vs_frozen": {
+            "point": 0.0,
+            "per_domain_or_hop": {
+              "temporal_query": 0.0
+            },
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "domain_query_counts": {
+        "temporal_query": 32
+      },
+      "aggregation": "equal mean over the observed domains or hop strata"
+    }
+  }
+}

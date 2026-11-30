@@ -1,0 +1,14 @@
+{
+  "full": {
+    "between_query_fraction": 0.888620900600321,
+    "within_query_fraction": 0.11137909939967912,
+    "between_variance": 27.78724546468074,
+    "within_variance": 3.482833199807861
+  },
+  "null": {
+    "between_query_fraction": 0.8850830221583009,
+    "within_query_fraction": 0.1149169778416991,
+    "between_variance": 19.70277718089344,
+    "within_variance": 2.558159576030945
+  }
+}
