@@ -1,0 +1,20 @@
+{
+  "rank_sha256": "43ffbe872674225bd153e6ed92b327f639b48190673cc47079d5dd7d80fb2809",
+  "query_sha256": "b04324d785bf2b1990455ce425ed84a4bec75dd842fed6d4785964a50292192e",
+  "ce_row_sha256": "167653b4d75b9e7d1f6cf652ceb1cb7eb349318366395465cd5b5f4dfb2aef69",
+  "model_sha256": "0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682",
+  "recipe": {
+    "q_mode": "title",
+    "q_cap_words": 256,
+    "q_tokens": 256,
+    "window": 250,
+    "stride": 192,
+    "max_length": 510,
+    "pool": "max",
+    "batch": 32
+  },
+  "family": "frozen paper dense+canonical BGE equal-z; official competition system is separate",
+  "queries": 80,
+  "phase": "all fresh component and fusion predictions frozen before any confirmation grading",
+  "grading_started": false
+}
