@@ -8,11 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from check_head_release import label_bank
-from coverage_cf_bound import read_steps
-from eval_step_query_adapter import row_scores
 from fuse_scores import norm
-from ir_metrics import ndcg_at_k
 from query_seed_statistics import joint_effect
 from replay_query_fusion_objectives import digest, read, write
 
@@ -93,6 +89,7 @@ def merge_confirmation(args):
 
 
 def panel(rows,gold,steps):
+    from eval_step_query_adapter import row_scores
     scores={m:defaultdict(lambda:defaultdict(list)) for m in METRICS}
     effects={m:defaultdict(lambda:defaultdict(lambda:defaultdict(list))) for m in METRICS}
     pairs=[*PAIRS,*[(case,'frozen') for case in CASES]]
@@ -127,6 +124,8 @@ def panel(rows,gold,steps):
 
 
 def grade(args):
+    from check_head_release import label_bank
+    from coverage_cf_bound import read_steps
     bank=read(args.ranks)
     if digest(bank['rows'])!=bank['rank_sha256']:raise ValueError('Coverage prediction matrix changed')
     native=[r for r in bank['rows'] if r['dataset']=='reteco'];panels={}
@@ -193,6 +192,8 @@ def fusion_rank(args):
 
 
 def fusion_grade(args):
+    from check_head_release import label_bank
+    from ir_metrics import ndcg_at_k
     bank=read(args.ranks)
     if digest(bank['rows'])!=bank['rank_sha256']:raise ValueError('Fused coverage predictions changed')
     panels={}
@@ -219,7 +220,9 @@ def fusion_grade(args):
             result[name]={'mean':float(vector.mean()),'per_seed':vector.tolist(),'seed_sd':float(vector.std(ddof=1))}
         panels[dataset]={'queries':len(rows),'scores':result,'effects':{k:joint_effect(v) for k,v in effects.items()},
                           'logical_cost_per_query':{a:{m:float(np.mean(v)) for m,v in metrics.items()} for a,metrics in logical.items()}}
-    write(args.output,{k:v for k,v in bank.items() if k!='rows'}|{'panels':panels,'role':'assessed development transfer; not official-dev'})
+    write(args.output,{k:v for k,v in bank.items() if k!='rows'}|{'panels':panels,
+                       'role':('assessed development transfer; not official-dev' if args.role=='development' else
+                               'reserved fresh transfer confirmation; all predictions fixed before grading')})
     print(json.dumps({d:{k:v['mean'] for k,v in p['scores'].items() if k=='frozen' or k.endswith('__joint')}
                       for d,p in panels.items()},indent=2),flush=True)
 
@@ -230,7 +233,7 @@ def main():
     k=subs.add_parser('merge-confirmation');k.add_argument('--experiment',type=Path,required=True);k.add_argument('--confirmation',type=Path,required=True)
     g=subs.add_parser('grade');g.add_argument('--ranks',type=Path,required=True);g.add_argument('--data',type=Path,required=True);g.add_argument('--external',type=Path,required=True);g.add_argument('--role',choices=('development','confirmation'),default='development')
     f=subs.add_parser('fusion-rank');f.add_argument('--inputs',type=Path,required=True);f.add_argument('--ce-cache',type=Path,required=True)
-    h=subs.add_parser('fusion-grade');h.add_argument('--ranks',type=Path,required=True);h.add_argument('--external',type=Path,required=True)
+    h=subs.add_parser('fusion-grade');h.add_argument('--ranks',type=Path,required=True);h.add_argument('--external',type=Path,required=True);h.add_argument('--role',choices=('development','confirmation'),default='development')
     for p in (m,k,g,f,h):p.add_argument('--output',type=Path,required=True)
     args=cli.parse_args()
     if args.output.exists():cli.error('Use a fresh output')
