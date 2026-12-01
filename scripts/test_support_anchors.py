@@ -63,8 +63,12 @@ def bootstrap(records):
         mean[domain]=float(sums.sum()/counts.sum())
         ix=rng.integers(0,len(values),size=(len(boot),len(values)))
         boot+=sums[ix].sum(axis=1)/counts[ix].sum(axis=1)/len(by_domain)
+    total=float(sum(r[2] for r in records))
+    omitted=[np.mean([v for k,v in mean.items() if k!=d]) for d in mean] if len(mean)>1 else []
     return dict(n=len(records),domains=len(mean),point=float(np.mean(list(mean.values()))),per_domain=mean,
-                ci95=np.quantile(boot,[.025,.975]).tolist(),unweighted_sum=float(sum(r[2] for r in records)))
+                ci95=np.quantile(boot,[.025,.975]).tolist(),unweighted_sum=total,query_mean=total/len(records),
+                sources_per_domain={d:len(f) for d,f in by_domain.items()},
+                leave_one_domain_range=[float(min(omitted)),float(max(omitted))] if omitted else None)
 
 
 def grade(root, packet, output):
