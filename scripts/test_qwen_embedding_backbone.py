@@ -25,9 +25,10 @@ INSTRUCTIONS={
 }
 
 
-def predict(root,work,out):
+def predict(root,work,out,instructions=None,raw_questions=None,adapted_vectors=None):
     import torch
     from transformers import AutoModel,AutoTokenizer
+    instructions=INSTRUCTIONS if instructions is None else instructions
 
     folder=work/'qwen3-embedding'
     folder.mkdir(exist_ok=True)
@@ -71,7 +72,7 @@ def predict(root,work,out):
     native=load(work/'inputs.private.json.gz')['rows']
     meta=load(base/'merged-vectors/summary.json')['queries']
     index={(r['domain'],r['qid']):i for i,r in enumerate(meta) if r['dataset']=='reteco'}
-    oldq=np.load(base/'seed431/vectors-large_e8.npy',mmap_mode='r')
+    oldq=np.load(adapted_vectors or base/'seed431/vectors-large_e8.npy',mmap_mode='r')
     groups=defaultdict(list)
     for r in native:
         if r['size'] in (242,191):
@@ -80,7 +81,10 @@ def predict(root,work,out):
     profiles={}
     for d,rows in sorted(groups.items()):
         source=root/'data/track1_tempo'/d
-        queries=query_text(source/'examples_train.jsonl',{r['qid'] for r in rows})
+        if raw_questions is None:
+            queries=query_text(source/'examples_train.jsonl',{r['qid'] for r in rows})
+        else:
+            queries={r['qid']:raw_questions[d,r['qid']] for r in rows}
         selected={doc for r in rows for doc in r['top100']}
         ordered=sorted(selected)
         contents={}
@@ -104,38 +108,80 @@ def predict(root,work,out):
             docs=np.load(npy,mmap_mode='r')
             doc_cost=prev['document_cost']
         else:
-            docs,doc_cost=encode([contents[k] for k in ordered],16)
+            # Keep the exact globally length-sorted batches intact across restarts.
+            doc_order=sorted(range(len(ordered)),key=lambda i:len(contents[ordered[i]]))
+            cache_key=digest([sha,ids_hash,text_hash,16,512,51200,'sdpa-bf16-last'])
+            partials=folder/d/cache_key
+            partials.mkdir(parents=True,exist_ok=True)
+            docs=np.empty((len(ordered),net.config.hidden_size),dtype=np.float32)
+            doc_cost={}
+            for offset in range(0,len(ordered),256):
+                indices=doc_order[offset:offset+256]
+                part=partials/f'{offset}.npz'
+                if not part.exists():
+                    values,spent=encode([contents[ordered[i]] for i in indices],16)
+                    temp=part.with_suffix('.tmp.npz')
+                    np.savez(temp,vectors=values,cost=json.dumps(spent))
+                    temp.replace(part)
+                with np.load(part,allow_pickle=False) as item:
+                    docs[indices]=item['vectors']
+                    spent=json.loads(item['cost'].item())
+                assert spent['inputs']==len(indices)
+                for key,value in spent.items():
+                    if key.startswith('peak_'):
+                        doc_cost[key]=max(value,doc_cost.get(key,0))
+                    else:
+                        doc_cost[key]=value+doc_cost.get(key,0)
+            assert doc_cost['batches']==(len(ordered)+15)//16
             assert np.allclose(np.linalg.norm(docs,axis=1),1,atol=1e-5)
             temp=folder/(d+'.tmp.npy')
             np.save(temp,docs)
             temp.replace(npy)
-            profile.write_text(json.dumps(dict(sha256=sha,ids_sha256=ids_hash,text_sha256=text_hash,
-                                               document_cost=doc_cost)),encoding='utf-8')
+            temp_profile=profile.with_suffix('.tmp.json')
+            temp_profile.write_text(json.dumps(dict(sha256=sha,ids_sha256=ids_hash,text_sha256=text_hash,
+                                                    document_cost=doc_cost)),encoding='utf-8')
+            temp_profile.replace(profile)
+        assert docs.shape==(len(ordered),net.config.hidden_size) and np.allclose(np.linalg.norm(docs,axis=1),1,atol=1e-5)
+        vector_hash=hashlib.sha256(np.ascontiguousarray(docs)).hexdigest()
         lookup={doc:i for i,doc in enumerate(ordered)}
         qvec,cost={},{}
-        for arm,instruction in INSTRUCTIONS.items():
+        for arm,instruction in instructions.items():
             strings=[f"Instruct: {instruction}\nQuery:{queries[r['qid']]}" for r in rows]
             qvec[arm],cost[arm]=encode(strings,16)
         t=perf_counter()
         max_inversion=0.
+        reconstructed_heads=0
+        common_scan_seconds=0.
+        fusion_scan_seconds={arm:0. for arm in instructions}
         for i,r in enumerate(rows):
+            common_start=perf_counter()
             pool=r['top100']
             old=legacy[[original[k] for k in pool]].astype(float)@oldq[index[d,r['qid']]].astype(float)
             max_inversion=max(max_inversion,float(np.diff(old).max()))
-            assert max_inversion<.0001
+            if adapted_vectors is None:
+                assert max_inversion<.0001
             vectors=docs[[lookup[k] for k in pool]]
-            rankings={'adapted':pool[:10]}
-            for arm in INSTRUCTIONS:
+            reconstructed=[pool[j] for j in np.argsort(-old,kind='stable')[:10]]
+            reconstructed_heads+=int(reconstructed==pool[:10])
+            rankings={'adapted':pool[:10] if adapted_vectors is None else reconstructed}
+            common_scan_seconds+=perf_counter()-common_start
+            for arm in instructions:
+                arm_start=perf_counter()
                 new=vectors@qvec[arm][i]
-                for tag,z in [(arm,new),(arm+'_fusion',zscore(old)+zscore(new))]:
-                    rankings[tag]=[pool[j] for j in np.argsort(-z,kind='stable')[:10]]
+                fusion=zscore(old)+zscore(new)
+                rankings[arm+'_fusion']=[pool[j] for j in np.argsort(-fusion,kind='stable')[:10]]
+                fusion_scan_seconds[arm]+=perf_counter()-arm_start
+                rankings[arm]=[pool[j] for j in np.argsort(-new,kind='stable')[:10]]
             pred.append(dict(size=r['size'],domain=d,qid=r['qid'],rankings=rankings))
         profiles[d]=dict(documents=doc_cost,queries=cost,rank_seconds=perf_counter()-t,input_sha256=ids_hash,
+                         document_vectors_sha256=vector_hash,
+                         common_scan_seconds=common_scan_seconds, fusion_scan_seconds=fusion_scan_seconds,
                          max_legacy_rank_inversion=max_inversion)
+        profiles[d]['legacy_order_top10_matches']=reconstructed_heads
         print(d,len(rows),len(ordered),'documents',round(doc_cost['seconds'],1),'seconds',flush=True)
     assert len(pred)==433
     save(out,dict(rows=pred,sha256=digest(pred),model_sha256=sha,profiles=profiles,setup_seconds=load_s,
-                  gpu=torch.cuda.get_device_name(),api_calls=0,generated_tokens=0))
+                  gpu=torch.cuda.get_device_name(),instructions=instructions,api_calls=0,generated_tokens=0))
 
 
 def grade(root,path,out):
