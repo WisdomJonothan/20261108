@@ -37,17 +37,17 @@ def build_probes(row, query, anchors):
     return vectors
 
 
-def search(corpus, probes):
-    # Corpus positions break all score ties. Merge exact block top-100s.
+def search(corpus, probes, depth=100):
+    # Corpus positions break all score ties. Merge the exact top hits per block.
     queries = np.asarray(probes, dtype=np.float32)
     scores = np.empty((len(queries), 0), np.float32)
     idx = np.empty((len(queries), 0), np.int64)
     for start in range(0, len(corpus), 8192):
         block = queries @ corpus[start:start + 8192].T
-        order = np.argsort(-block, axis=1, kind="stable")[:, :100]
+        order = np.argsort(-block, axis=1, kind="stable")[:, :depth]
         scores = np.concatenate([scores, np.take_along_axis(block, order, axis=1)], axis=1)
         idx = np.concatenate([idx, order + start], axis=1)
-        keep = np.argsort(-scores, axis=1, kind="stable")[:, :100]
+        keep = np.argsort(-scores, axis=1, kind="stable")[:, :depth]
         idx = np.take_along_axis(idx, keep, axis=1)
         scores = np.take_along_axis(scores, keep, axis=1)
     return idx

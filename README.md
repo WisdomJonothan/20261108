@@ -5,7 +5,8 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
-[最新前十换位实验](docs/DEEP_NOMINATION_RESULTS_20261201.md) ·
+[全库补回遗漏文档](docs/TWO_PROBE_RESULTS_20261202.md) ·
+[前十换位实验](docs/DEEP_NOMINATION_RESULTS_20261201.md) ·
 [候补与证据步骤](docs/SUPPORT_ANCHOR_RESULTS_20261201.md) ·
 [训练答案与学生迁移](docs/TRAIN_ANSWER_SIGNAL_RESULTS_20261201.md) ·
 [融合机制与独立验证](docs/CANDIDATE_EVIDENCE_FLOW_RESULTS_20261201.md) ·
