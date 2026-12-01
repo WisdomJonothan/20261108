@@ -92,6 +92,13 @@ def grade(root, frozen, output):
                     record("bridge_recall", br)
                     record("final_recall", fr)
                     record("bridge_minus_final", br - fr)
+                    if name == "fused":
+                        pool_set = set(pool)
+                        bridge_loss = len(bridges & pool_set)/len(bridges) - br
+                        final_loss = len(final & pool_set)/len(final) - fr
+                        record("bridge_loss_from_pool", bridge_loss)
+                        record("final_loss_from_pool", final_loss)
+                        record("extra_final_loss_from_pool", final_loss - bridge_loss)
                     role = ("both" if final_hits else "bridge_only") if bridge_hits else (
                         "final_only" if final_hits else "neither")
                     by_group[group][name + "/" + role] += 1
