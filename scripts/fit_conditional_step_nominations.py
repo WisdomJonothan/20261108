@@ -18,6 +18,14 @@ from score_query_fusion_ce import digest
 PREFIXES=(1,5,10)
 
 
+def feature_matrix(cos, ranks, depth):
+    prefix=cos[:,:depth]
+    peak,avg=prefix.max(axis=1),prefix.mean(axis=1)
+    frac=depth/10.
+    return np.column_stack((np.log(ranks),cos[:,0],peak,avg,prefix.std(axis=1),
+                            np.full(len(ranks),frac),peak*frac,avg*frac))
+
+
 def load(path):
     with gzip.open(path,'rt',encoding='utf-8') as stream:
         return json.load(stream)
@@ -58,11 +66,7 @@ def prepare(root,work):
             features=[]
             targets=[]
             for depth in PREFIXES:
-                prefix=cos[:,:depth]
-                peak,avg=prefix.max(axis=1),prefix.mean(axis=1)
-                frac=depth/10.
-                features.append(np.column_stack((np.log([i for i,d in positions]),cos[:,0],peak,avg,
-                                 prefix.std(axis=1),np.full(len(docs),frac),peak*frac,avg*frac)))
+                features.append(feature_matrix(cos,[i for i,d in positions],depth))
                 if q in steps:
                     unseen=set().union(*(s for s in steps[q].values() if s.isdisjoint(h[:depth])))
                     targets.append([int(d in unseen) for d in docs])
