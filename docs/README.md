@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 141 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 143 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -85,9 +85,11 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261201 | [训练答案中有多少排序信号，学生能学到多少](TRAIN_ANSWER_SIGNAL_RESULTS_20261201.md) | 结果 |
 | 20261201 | [Training-answer vocabulary as a diagnostic for selecting evidence](TRAIN_ANSWER_SIGNAL_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [深处候补的提名：重复证据和缺失步骤](SUPPORT_ANCHOR_RESULTS_20261201.md) | 结果 |
 | 20261201 | [Does a genuinely relevant first piece of evidence lead to another?](SUPPORT_ANCHOR_DIAGNOSTIC_20261201.md) | 说明 / 分析 |
+| 20261201 | [Does training on arbitrary document pairs calibrate the actual selected exchange?](SELECTED_PAIR_CALIBRATION_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [Transfer the privileged signal through joint question–document representations](PAIRED_TEXT_ANSWER_STUDENT_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [Transfer the simple relevance nomination control and grade actual swaps](ORDINARY_NOMINATION_TRANSFER_20261201.md) | 说明 / 分析 |
 | 20261201 | [Freeze two independent transfers after the native matched comparison](ORDINARY_NOMINATION_FRESH_PROTOCOL_20261201.md) | 协议 |

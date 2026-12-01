@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native relevance nomination, 242-query final ranking", 0.2843,
+     lambda: jload("analysis/ordinary_nomination_native_20261201.json.gz")["panels"]["242"]["relevance/median"]["point"],
+     "analysis/ordinary_nomination_native_20261201.json.gz", False),
+    ("Native relevance nomination, 191-query final ranking", 0.2887,
+     lambda: jload("analysis/ordinary_nomination_native_20261201.json.gz")["panels"]["191"]["relevance/median"]["point"],
+     "analysis/ordinary_nomination_native_20261201.json.gz", False),
+    ("Copy-suppressed training answer teacher on 450 questions", 0.2866,
+     lambda: jload("analysis/train_answer_signal_20261201.json.gz")["stats"]["masked/ndcg"]["point"],
+     "analysis/train_answer_signal_20261201.json.gz", False),
     ("Native macro top-ten membership change after deleting bottom ten", 0.2407,
      lambda: jload("analysis/tail_normalization_20261201.json")["estimates"]["90/set_change"]["point"],
      "analysis/tail_normalization_20261201.json", False),
