@@ -18,6 +18,7 @@ from score_query_fusion_ce import digest
 from score_specialist_shortlists import evidence
 from test_deep_nominations import save
 from test_support_anchors import bootstrap
+from test_two_probe_recall import build_probes
 
 
 def fused(dense, logits, pool, ref):
@@ -29,7 +30,7 @@ def fused(dense, logits, pool, ref):
     return pool[np.argsort(-out, kind="stable")[:10]]
 
 
-def predict(root, work, frozen):
+def predict(root, work, frozen, deployed=False):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -39,7 +40,7 @@ def predict(root, work, frozen):
     meta = load(base / "merged-vectors/summary.json")["queries"]
     index = {(r["domain"], r["qid"]):i for i,r in enumerate(meta) if r["dataset"] == "reteco"}
     queries = np.load(base / "seed431/vectors-large_e8.npy", mmap_mode="r")
-    folder = work / "two-probe-minilm"
+    folder = work / ("two-probe-minilm-deployment" if deployed else "two-probe-minilm")
     folder.mkdir(exist_ok=True)
     model_dir = root / "models/ms-marco-MiniLM-L-6-v2"
     with (model_dir / "model.safetensors").open("rb") as f:
@@ -54,11 +55,16 @@ def predict(root, work, frozen):
     setup = perf_counter()-start
     groups = defaultdict(list)
     for r in source["rows"]:
-        groups[r["domain"]].append(r)
+        if deployed:
+            for arm in ("base","disagreement"):
+                groups[r["domain"]].append(dict(r,pools={arm:r["pools"][arm]},
+                                             seed_docs=r["pools"]["base"][:5],pool_name=arm))
+        else:
+            groups[r["domain"]].append(r)
     profiles, all_rows = {}, []
     for d, group in sorted(groups.items()):
         path = folder / (d+".json.gz")
-        signature = digest([source["sha256"], sha, d])
+        signature = digest([source["sha256"], sha, d, "deploy"]) if deployed else digest([source["sha256"], sha, d])
         if path.exists():
             old = load(path)
             assert old["signature"] == signature and digest(old["rows"]) == old["rows_sha256"]
@@ -84,6 +90,7 @@ def predict(root, work, frozen):
         scoring = 0.
         torch.cuda.reset_peak_memory_stats()
         for r in group:
+            query_start = perf_counter()
             q = questions[r["qid"]]
             short = tok.decode(tok.encode(q,add_special_tokens=False,truncation=True,max_length=96),
                                skip_special_tokens=True)
@@ -109,6 +116,22 @@ def predict(root, work, frozen):
             logits = np.asarray(logits)
             assert np.isfinite(logits).all() and np.isfinite(dense).all()
             ix = {a:np.array([lookup[k] for k in pool]) for a,pool in r["pools"].items()}
+            if deployed:
+                vec = queries[index[d,r["qid"]]].astype(float)
+                probes = build_probes(r,vec,corpus[[positions[k] for k in r["seed_docs"]]].astype(float))
+                pair_scores = corpus[[positions[k] for k in docs]].astype(float) @ np.array(probes).T
+                empty = np.zeros(len(docs))
+                rank = {}
+                pool = ix[r["pool_name"]]
+                scorers = {"original":dense,"probe":pair_scores[:,:2].max(1),
+                           "centroid":pair_scores[:,2:4].max(1),"random":pair_scores[:,4:].max(1)}
+                for name,scores in scorers.items():
+                    rank[name] = [docs[j] for j in fused(scores,logits,pool,pool)]
+                for name,scores in (("ce",logits),("dense",dense),("probe_only",scorers["probe"])):
+                    rank[name] = [docs[j] for j in fused(scores,empty,pool,pool)]
+                rows.append({k:r[k] for k in ("domain","qid","size","pool_name")}|dict(
+                    ranks=rank, tokens=sum(lengths),pairs=len(docs),seconds=perf_counter()-query_start))
+                continue
             ranks, logical = {}, {}
             for arm, pool in ix.items():
                 for mode, ref in (("joint",pool),("fixed",ix["base"])):
@@ -123,7 +146,7 @@ def predict(root, work, frozen):
         all_rows.extend(rows)
         profiles[d] = profile
         print(d, profile, flush=True)
-    assert len(all_rows) == 433
+    assert len(all_rows) == (866 if deployed else 433)
     save(frozen,dict(rows=all_rows,sha256=digest(all_rows),profiles=profiles,source=source["sha256"],
                      model_sha256=sha,setup_seconds=setup,gpu=torch.cuda.get_device_name()))
 
@@ -163,14 +186,56 @@ def grade(root, work, frozen, out):
     print({n:m["vs_base"]["point"] for n,m in panels.items()},gate)
 
 
+def grade_deployment(root, work, frozen, out):
+    p = load(frozen)
+    assert digest(p["rows"]) == p["sha256"]
+    archive = load(work/"two-probe.json.gz")
+    previous = load(work/"two-probe-ranked.json.gz")
+    assert p["source"] == digest(archive["rows"]) == previous["source"]
+    assert previous["sha256"] == digest(previous["rows"])
+    prior = {(r["domain"],r["qid"]):r["ranks"] for r in previous["rows"]}
+    base = {(r["domain"],r["qid"]):set(r["pools"]["base"]) for r in archive["rows"]}
+    gold = label_bank(p["rows"],root/"data/track1_tempo",None,"reteco")
+    by_query = defaultdict(dict)
+    for r in p["rows"]:
+        by_query[r["size"],r["domain"],r["qid"]][r["pool_name"]] = r
+    assert len(by_query)==433
+    groups=defaultdict(lambda:defaultdict(list))
+    for (n,d,q), pair in by_query.items():
+        g = gold[d,q]
+        values = {}
+        for a,r in pair.items():
+            for policy, seq in r["ranks"].items():
+                values[a+"/"+policy] = ndcg_at_k(seq,g,10)
+                values[a+"/"+policy+"_incoming_hit"] = int(bool((set(seq)-base[d,q]) & g))
+            values[a+"/batch_order_change"] = int(r["ranks"]["original"] != prior[d,q][a+"/joint"])
+            values[a+"/batch_score_delta"] = values[a+"/original"]-ndcg_at_k(prior[d,q][a+"/joint"],g,10)
+            values[a+"/seconds"] = r["seconds"]
+            values[a+"/tokens"] = r["tokens"]
+        values["integrated"] = values["disagreement/probe"]-values["base/original"]
+        values["same_pool"] = values["disagreement/probe"]-values["disagreement/original"]
+        values["interaction"] = values["same_pool"]-(values["base/probe"]-values["base/original"])
+        for c in ("centroid","random","ce"):
+            values["vs_"+c] = values["disagreement/probe"]-values["disagreement/"+c]
+        for k,v in values.items():
+            groups[n][k].append((d,q,v))
+    panels = {n:{k:bootstrap(v) for k,v in m.items()} for n,m in groups.items()}
+    gate = all(m[k]["point"]>0 for m in panels.values()
+               for k in ("integrated","same_pool","disagreement/probe_incoming_hit"))
+    save(out,{k:v for k,v in p.items() if k!="rows"}|dict(panels=panels,eligible=gate))
+    print({n:(m["integrated"]["point"],m["same_pool"]["point"]) for n,m in panels.items()},gate)
+
+
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage",choices=("predict","grade"))
+    p.add_argument("stage",choices=("predict","grade","deployment","grade-deployment"))
     for name in ("root","work","frozen","output"):
         p.add_argument("--"+name,type=Path,required=name!="output")
     args=p.parse_args()
     with threadpool_limits(limits=2):
-        if args.stage=="predict":
-            predict(args.root,args.work,args.frozen)
+        if args.stage in ("predict","deployment"):
+            predict(args.root,args.work,args.frozen,args.stage=="deployment")
+        elif args.stage=="grade-deployment":
+            grade_deployment(args.root,args.work,args.frozen,args.output)
         else:
             grade(args.root,args.work,args.frozen,args.output)

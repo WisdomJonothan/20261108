@@ -6,6 +6,8 @@ answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [全库补回遗漏文档](docs/TWO_PROBE_RESULTS_20261202.md) ·
+[独立新题上的证据链验证](docs/ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) ·
+[题面中作者提问与引用的对照](docs/SOURCE_ROLE_POOLING_RESULTS_20261202.md) ·
 [前十换位实验](docs/DEEP_NOMINATION_RESULTS_20261201.md) ·
 [候补与证据步骤](docs/SUPPORT_ANCHOR_RESULTS_20261201.md) ·
 [训练答案与学生迁移](docs/TRAIN_ANSWER_SIGNAL_RESULTS_20261201.md) ·
@@ -20,6 +22,8 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 | Result | Score / finding | Evidence |
 | --- | --- | --- |
 | Maintained competition system | **0.40674** on 519 official dev queries / 13 domains | [Official dev replay](results/analysis/evidence_consensus_head_official_dev_20261126.json) |
+| Native training panels, 242 / 191 questions | Three seeds recovered more relevant documents at a fixed 100-candidate budget, mean Recall@100 **+0.01799 / +0.02018**. The same frozen MiniLM with original dense-score fusion changed nDCG@10 by **+0.00120 / −0.00076** on seed 431. | [Candidate and scoring interventions](docs/TWO_PROBE_RESULTS_20261202.md) |
+| Independent evidence-chain study | On 192 new MuSiQue questions, 80.21% bridge recall versus 59.38% final-step recall in the fused top ten. Local exchanges missed their registered ranking gate across MuSiQue and 64 new temporal-news questions. | [Fresh transfers, intervals and inference costs](docs/ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) |
 | Frozen manuscript system | **0.3581**, versus matched zero-shot fusion **0.3249** | [Manuscript](docs/PAPER_4PAGE.md), [version note](docs/PAPER_VERSION_NOTE_20261130.md) |
 | Latest matched training-coverage study | 450 → 1,210 official fitting queries; **+0.01361 Recall@100** at matched updates on the 242-query / 13-domain panel | [Complete report](docs/QUERY_DATA_COVERAGE_RESULTS_20261130.md) |
 | Reserved independent confirmation | Fresh MuSiQue 48 + temporal-news 32; all four cases and three seeds retained | [Results, intervals and actual costs](docs/QUERY_DATA_COVERAGE_RESULTS_20261130.md) |
