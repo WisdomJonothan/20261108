@@ -92,7 +92,7 @@ def predict(root,work,output):
                        for name,(sc,model,_) in models.items()}
                 probs['frequency']=folds[domain]['selected']
                 gates={name:p[2]>p[0] for name,p in probs.items()}
-                gates['median']=scores[k][e]>np.median([scores[k][v] for v in r['head'][7:]])
+                gates['median']=bool(scores[k][e]>np.median([scores[k][v] for v in r['head'][7:]]))
                 outputs.append(dict(domain=k[0],qid=k[1],size=r['size'],arm=arm,head=r['head'],entrant=e,
                                     index=i,probabilities=probs,gates=gates))
     assert len(outputs)==2*433
