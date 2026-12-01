@@ -128,7 +128,7 @@ def run(root,work,ds):
     cpath=output/'ce.private.json.gz'
     if not cpath.exists():
         launch('score_query_fusion_ce.py','--inputs',ipath,'--data-root',source,'--model',root/'results/ce_ft/v2m3_pool8_e2/best',
-               '--output',cpath,'--gpu-fraction','.62')
+               '--output',cpath,'--gpu-fraction','.62','--checkpoint',output/'ce-progress.private.json.gz')
     ce=load(cpath)
     assert ce['input_sha256']==digest(ce_inputs) and ce['model_sha256']=='0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682'
     weights=load(root/'experiments/deep-nomination-20261201/ordinary-external.json.gz')['weights']

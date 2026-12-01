@@ -34,6 +34,8 @@ def predict(root,work,out):
     model_dir=root/'models/qwen3-embedding-0.6b-97b0c61'
     with (model_dir/'model.safetensors').open('rb') as f:
         sha=hashlib.file_digest(f,'sha256').hexdigest()
+    if sha != '0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd':
+        raise ValueError('Weights differ from the pinned Hugging Face revision')
     torch.set_num_threads(3)
     torch.cuda.set_per_process_memory_fraction(.52)
     start=perf_counter()

@@ -23,11 +23,19 @@ def key(row):
     return row['dataset'], row['domain'], row['qid']
 
 
+def atomic_packet(path, packet):
+    temp = path.with_name(path.name + '.tmp')
+    with gzip.open(temp, 'wt', encoding='utf-8', compresslevel=1) as stream:
+        json.dump(packet, stream, separators=(',', ':'), allow_nan=False)
+    temp.replace(path)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ('inputs', 'data-root', 'model', 'output'):
         cli.add_argument('--'+name, type=Path, required=True)
     cli.add_argument('--cache', type=Path)
+    cli.add_argument('--checkpoint', type=Path)
     cli.add_argument('--gpu-fraction', type=float, default=.35)
     args = cli.parse_args()
     if args.output.exists():
@@ -63,7 +71,21 @@ def main():
     torch.cuda.reset_peak_memory_stats()
     corpora, window_cache, output = {}, {}, []
     total_sequences, total_tokens, total_padded, forwards, scoring_seconds, preparation_seconds = 0, 0, 0, 0, 0., 0.
+    prior_wall = prior_allocated = prior_reserved = 0.
+    signature = digest([packet['input_sha256'], packet['query_sha256'], model_hash, expected,
+                        previous['row_sha256'] if previous else None, torch.cuda.get_device_name()])
+    if args.checkpoint and args.checkpoint.exists():
+        saved = load(args.checkpoint)
+        assert saved['signature'] == signature and saved['rows_sha256'] == digest(saved['rows'])
+        output = saved['rows']
+        assert [key(r) for r in output] == [key(r) for r in packet['rows'][:len(output)]]
+        total_sequences, total_tokens, total_padded, forwards, scoring_seconds, preparation_seconds = saved['totals']
+        prior_wall, saved_loading, prior_allocated, prior_reserved = saved['session_cost']
+        loading += saved_loading
+        print('Resuming CE after', len(output), 'verified rows', flush=True)
     for index, row in enumerate(packet['rows']):
+        if index < len(output):
+            continue
         started = perf_counter()
         dataset = row['dataset']
         if dataset not in corpora:
@@ -132,6 +154,12 @@ def main():
         total_sequences += len(flat)
         total_tokens += sum(real)
         total_padded += sum(padded)
+        if args.checkpoint and ((index + 1) % 4 == 0 or index + 1 == len(packet['rows'])):
+            atomic_packet(args.checkpoint, dict(signature=signature, rows=output, rows_sha256=digest(output),
+                          totals=[total_sequences, total_tokens, total_padded, forwards, scoring_seconds, preparation_seconds],
+                          session_cost=[prior_wall + perf_counter()-begun, loading,
+                                        max(prior_allocated, torch.cuda.max_memory_allocated()/2**20),
+                                        max(prior_reserved, torch.cuda.max_memory_reserved()/2**20)]))
         if (index+1) % 8 == 0 or index+1 == len(packet['rows']):
             print('CE union', index+1, '/', len(packet['rows']), 'new windows', total_sequences, flush=True)
     payload = {'rows': output, 'row_sha256': digest(output), 'query_sha256': packet['query_sha256'],
@@ -141,14 +169,13 @@ def main():
                'new_cost': {'model_inputs': total_sequences, 'forward_batches': forwards,
                             'input_tokens': total_tokens, 'padded_tokens': total_padded, 'generated_tokens': 0,
                             'scoring_seconds': scoring_seconds, 'loading_seconds': loading,
-                            'preparation_seconds': preparation_seconds, 'total_seconds': perf_counter()-begun,
-                            'peak_allocated_mib': torch.cuda.max_memory_allocated()/2**20,
-                            'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20,
+                            'preparation_seconds': preparation_seconds, 'total_seconds': prior_wall + perf_counter()-begun,
+                            'peak_allocated_mib': max(prior_allocated, torch.cuda.max_memory_allocated()/2**20),
+                            'peak_reserved_mib': max(prior_reserved, torch.cuda.max_memory_reserved()/2**20),
                             'gpu': torch.cuda.get_device_name()},
                'inherited_cache': {'row_sha256': previous['row_sha256'], 'new_cost': previous['new_cost']} if previous else None}
     args.output.parent.mkdir(exist_ok=True, parents=True)
-    with gzip.open(args.output, 'wt', encoding='utf-8', compresslevel=1) as stream:
-        json.dump(payload, stream, separators=(',', ':'), allow_nan=False)
+    atomic_packet(args.output, payload)
     print('CE cache locked', payload['row_sha256'], flush=True)
 
 
