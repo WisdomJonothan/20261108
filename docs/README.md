@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 127 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 131 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -43,6 +43,10 @@
 
 | 日期 | 文档 | 类型 |
 | --- | --- | --- |
+| 20261201 | [A fixed-budget reference sample for fusion](REFERENCE_SCALE_PILOT_20261201.md) | 说明 / 分析 |
+| 20261201 | [Reference-scale confirmation on previously unused MuSiQue questions](REFERENCE_SCALE_CONFIRMATION_20261201.md) | 说明 / 分析 |
+| 20261201 | [从召回到前十：候选集合、融合尺度与固定预算验证](CANDIDATE_EVIDENCE_FLOW_RESULTS_20261201.md) | 结果 |
+| 20261201 | [Candidate changes and the final ten](CANDIDATE_EVIDENCE_FLOW_PROTOCOL_20261201.md) | 协议 |
 | 20261130 | [Learning which order errors matter inside a fixed ten](SAME_TEN_DISCOUNT_PROTOCOL_20261130.md) | 协议 |
 | 20261130 | [Which order errors matter in the same ten documents?](SAME_TEN_DISCOUNT_20261130.md) | 说明 / 分析 |
 | 20261127 | [Train the reranker for the ranking that actually gets served](FUSION_OBJECTIVE_SAME_TEN_20261127.md) | 说明 / 分析 |

@@ -1,0 +1,30 @@
+{
+  "public_snapshot": "d873ca9",
+  "public_material_hits": {},
+  "musique_reservations": [
+    {
+      "study": "query-budget-20261130/musique/transfer-plan.json",
+      "overlap": []
+    },
+    {
+      "study": "query-data-coverage-20261130/confirmation/musique/transfer-plan.json",
+      "overlap": []
+    },
+    {
+      "study": "query-guard-20261130/musique/transfer-plan.json",
+      "overlap": []
+    },
+    {
+      "study": "query-stability-20261130/musique/transfer-plan.json",
+      "overlap": []
+    },
+    {
+      "study": "swap-projection-20261130/musique/transfer-plan.json",
+      "overlap": []
+    },
+    {
+      "study": "text-swap-20261130/musique/transfer-plan.json",
+      "overlap": []
+    }
+  ]
+}

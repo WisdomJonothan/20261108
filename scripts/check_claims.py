@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native macro top-ten membership change after deleting bottom ten", 0.2407,
+     lambda: jload("analysis/tail_normalization_20261201.json")["estimates"]["90/set_change"]["point"],
+     "analysis/tail_normalization_20261201.json", False),
+    ("Reference scales, 64 new MuSiQue questions", 0.6641,
+     lambda: jload("analysis/reference_scale_confirmation_20261201.json")["means"]["sampled_reference"],
+     "analysis/reference_scale_confirmation_20261201.json", False),
+    ("Same-candidate ordinary fusion, 64 new MuSiQue questions", 0.6603,
+     lambda: jload("analysis/reference_scale_confirmation_20261201.json")["means"]["ordinary"],
+     "analysis/reference_scale_confirmation_20261201.json", False),
     ("Expanded official query pool: primary 242 Recall100 gain", 0.013607804,
      lambda: jload("analysis/query_coverage_development_20261130.json")["panels"]["242"]["effects"]["recall100"]["large_e8_vs_small_e8"]["point"],
      "analysis/query_coverage_development_20261130.json", False),

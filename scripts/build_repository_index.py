@@ -36,7 +36,7 @@ def category(relative):
         return SECTIONS[1]
     if any(k in name for k in ('TEMPORAL', 'TIMEQA', 'EVENT_', 'DATE_ONLY', 'MINIMAL_TIME', 'NATURAL_INTERVAL')):
         return SECTIONS[3]
-    if any(k in name for k in ('FUSION', 'SCORE_DIAGNOSIS', 'DUAL_CROSS', 'FIFTH_RANKER',
+    if any(k in name for k in ('FUSION', 'REFERENCE_SCALE', 'CANDIDATE_EVIDENCE_FLOW', 'SCORE_DIAGNOSIS', 'DUAL_CROSS', 'FIFTH_RANKER',
                                'SAME_TEN', 'RERANKING', 'RANK1', 'POSITION_REPAIR')):
         return SECTIONS[2]
     return SECTIONS[4]

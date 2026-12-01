@@ -1,0 +1,465 @@
+{
+  "questions": 64,
+  "equal_order": 64,
+  "equal_set": 64,
+  "deployed_mean": 0.6641354906057663,
+  "locked_mean": 0.6641354906057663,
+  "locked_win_loss_tie": {
+    "ordinary_tie": 57,
+    "joint_tie": 54,
+    "joint_loss": 4,
+    "ordinary_win": 5,
+    "ordinary_loss": 2,
+    "joint_win": 6
+  },
+  "rows": [
+    {
+      "qid": "2hop__89460_75184",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.39564672360221187,
+      "deployed": 0.39564672360221187
+    },
+    {
+      "qid": "2hop__77263_84616",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__427249_20057",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.8065735963827293,
+      "deployed": 0.8065735963827293
+    },
+    {
+      "qid": "2hop__464479_70131",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "2hop__71871_494136",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.38685280723454163,
+      "deployed": 0.38685280723454163
+    },
+    {
+      "qid": "2hop__153573_45901",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "2hop__159741_40169",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.8503449055347546,
+      "deployed": 0.8503449055347546
+    },
+    {
+      "qid": "2hop__257831_123283",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__6827_86319",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6052602440527057,
+      "deployed": 0.6052602440527057
+    },
+    {
+      "qid": "2hop__663184_57816",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.9197207891481876,
+      "deployed": 0.9197207891481876
+    },
+    {
+      "qid": "2hop__84172_198548",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__460946_294723",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.0,
+      "deployed": 0.0
+    },
+    {
+      "qid": "2hop__22885_160040",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.8315546295836225,
+      "deployed": 0.8315546295836225
+    },
+    {
+      "qid": "2hop__215124_83837",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "2hop__166820_52835",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "2hop__227031_144857",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.0,
+      "deployed": 0.0
+    },
+    {
+      "qid": "2hop__153532_45326",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__557284_160249",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.18457569677956817,
+      "deployed": 0.18457569677956817
+    },
+    {
+      "qid": "2hop__145082_35034",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__698577_851686",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.8315546295836225,
+      "deployed": 0.8315546295836225
+    },
+    {
+      "qid": "2hop__478978_124498",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "2hop__347686_127399",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__422295_8311",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "2hop__538735_3299",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__685280_510757",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__203437_152093",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__34495_85544",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "2hop__80834_21969",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.45749452618986164,
+      "deployed": 0.45749452618986164
+    },
+    {
+      "qid": "2hop__160151_23241",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.9197207891481876,
+      "deployed": 0.9197207891481876
+    },
+    {
+      "qid": "2hop__476927_31270",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.8772153153380493,
+      "deployed": 0.8772153153380493
+    },
+    {
+      "qid": "2hop__6870_16335",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.38685280723454163,
+      "deployed": 0.38685280723454163
+    },
+    {
+      "qid": "2hop__622637_120171",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6131471927654584,
+      "deployed": 0.6131471927654584
+    },
+    {
+      "qid": "3hop2__132957_133292_40768",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "3hop2__90098_125104_10557",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7039180890341347,
+      "deployed": 0.7039180890341347
+    },
+    {
+      "qid": "3hop1__641921_42197_18397",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6364391809889587,
+      "deployed": 0.6364391809889587
+    },
+    {
+      "qid": "3hop1__19768_19788_10117",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7777061538487877,
+      "deployed": 0.7777061538487877
+    },
+    {
+      "qid": "3hop1__273571_834494_34109",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7653606369886217,
+      "deployed": 0.7653606369886217
+    },
+    {
+      "qid": "3hop1__280834_547811_41132",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7039180890341347,
+      "deployed": 0.7039180890341347
+    },
+    {
+      "qid": "3hop2__79512_16214_84681",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.38268031849431083,
+      "deployed": 0.38268031849431083
+    },
+    {
+      "qid": "3hop2__127483_76623_10557",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7928654229965442,
+      "deployed": 0.7928654229965442
+    },
+    {
+      "qid": "3hop1__694534_160088_85460",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.46927872602275644,
+      "deployed": 0.46927872602275644
+    },
+    {
+      "qid": "3hop1__79039_131926_90707",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.46927872602275644,
+      "deployed": 0.46927872602275644
+    },
+    {
+      "qid": "3hop1__850160_15840_36014",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.9469024295259745,
+      "deployed": 0.9469024295259745
+    },
+    {
+      "qid": "3hop1__86965_488922_4093",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.46927872602275644,
+      "deployed": 0.46927872602275644
+    },
+    {
+      "qid": "3hop1__568951_567566_84283",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.46927872602275644,
+      "deployed": 0.46927872602275644
+    },
+    {
+      "qid": "3hop2__20335_82856_9331",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.4632423659320675,
+      "deployed": 0.4632423659320675
+    },
+    {
+      "qid": "3hop1__346812_15840_36014",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.9134015924715543,
+      "deployed": 0.9134015924715543
+    },
+    {
+      "qid": "3hop1__418091_15840_36014",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.9217868789962071,
+      "deployed": 0.9217868789962071
+    },
+    {
+      "qid": "3hop1__135659_87694_64412",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.9060254355346823,
+      "deployed": 0.9060254355346823
+    },
+    {
+      "qid": "3hop1__174833_650651_7262",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.46927872602275644,
+      "deployed": 0.46927872602275644
+    },
+    {
+      "qid": "3hop1__673934_831637_91775",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.9674679834891693,
+      "deployed": 0.9674679834891693
+    },
+    {
+      "qid": "3hop2__28727_92991_76291",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6364391809889587,
+      "deployed": 0.6364391809889587
+    },
+    {
+      "qid": "3hop1__823336_228453_10972",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6713860725233041,
+      "deployed": 0.6713860725233041
+    },
+    {
+      "qid": "3hop1__823336_228453_86925",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.46927872602275644,
+      "deployed": 0.46927872602275644
+    },
+    {
+      "qid": "3hop1__36497_73181_68042",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.1480409554829326,
+      "deployed": 0.1480409554829326
+    },
+    {
+      "qid": "3hop1__516535_834494_34099",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.46927872602275644,
+      "deployed": 0.46927872602275644
+    },
+    {
+      "qid": "3hop2__368986_89048_66294",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7039180890341347,
+      "deployed": 0.7039180890341347
+    },
+    {
+      "qid": "3hop1__220023_503371_21711",
+      "same_order": true,
+      "same_set": true,
+      "locked": 1.0,
+      "deployed": 1.0
+    },
+    {
+      "qid": "3hop2__304722_796034_63959",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7039180890341347,
+      "deployed": 0.7039180890341347
+    },
+    {
+      "qid": "3hop1__401538_132457_47686",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.49818925746641285,
+      "deployed": 0.49818925746641285
+    },
+    {
+      "qid": "3hop1__21282_692112_236857",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7039180890341347,
+      "deployed": 0.7039180890341347
+    },
+    {
+      "qid": "3hop1__108833_720914_27537",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7653606369886217,
+      "deployed": 0.7653606369886217
+    },
+    {
+      "qid": "3hop2__304722_526346_63959",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.7039180890341347,
+      "deployed": 0.7039180890341347
+    },
+    {
+      "qid": "3hop2__57238_1926_54362",
+      "same_order": true,
+      "same_set": true,
+      "locked": 0.6049306994552042,
+      "deployed": 0.6049306994552042
+    }
+  ]
+}

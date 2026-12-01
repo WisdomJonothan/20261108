@@ -5,7 +5,8 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
-[中文研究汇报](docs/RESEARCH_STATUS_20261130.md) ·
+[最新机制与独立验证](docs/CANDIDATE_EVIDENCE_FLOW_RESULTS_20261201.md) ·
+[前期中文研究汇报](docs/RESEARCH_STATUS_20261130.md) ·
 [仓库导航](docs/REPOSITORY_GUIDE.md) ·
 [全部研究文档](docs/README.md) ·
 [完整历史首页](README_HISTORY.md)
@@ -14,12 +15,13 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 | Result | Score / finding | Evidence |
 | --- | --- | --- |
-| Maintained competition system | **0.40674** on 519 official dev queries / 13 domains | [System selection and repair](docs/EVIDENCE_SELECTION_AND_REPAIR_20261125.md) |
+| Maintained competition system | **0.40674** on 519 official dev queries / 13 domains | [Official dev replay](results/analysis/evidence_consensus_head_official_dev_20261126.json) |
 | Frozen manuscript system | **0.3581**, versus matched zero-shot fusion **0.3249** | [Manuscript](docs/PAPER_4PAGE.md), [version note](docs/PAPER_VERSION_NOTE_20261130.md) |
 | Latest matched training-coverage study | 450 → 1,210 official fitting queries; **+0.01361 Recall@100** at matched updates on the 242-query / 13-domain panel | [Complete report](docs/QUERY_DATA_COVERAGE_RESULTS_20261130.md) |
 | Reserved independent confirmation | Fresh MuSiQue 48 + temporal-news 32; all four cases and three seeds retained | [Results, intervals and actual costs](docs/QUERY_DATA_COVERAGE_RESULTS_20261130.md) |
+| Candidate-set intervention and fixed-budget reference scales | Dropping only the bottom ten changed top-ten membership on 24.1% of the 450-query native panel by domain macro. On 64 new MuSiQue questions the same-candidate comparison was 0.66028 → 0.66414 (paired 95% interval for the gain includes zero). | [Interventions, independent confirmation and costs](docs/CANDIDATE_EVIDENCE_FLOW_RESULTS_20261201.md) |
 
-The competition score was verified on 2026-11-26. The latest query study,
+The competition score was verified on 2026-11-26. The training-coverage study,
 completed on 2026-11-30, adds no official-dev/test evaluation. It finishes
 18 new trajectories and 36 budget checkpoints; the recent research programme
 totals 90 fits. External transfer scores use their own fixed corpora and
