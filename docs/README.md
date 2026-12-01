@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 137 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 141 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -88,9 +88,13 @@
 | 20261201 | [Training-answer vocabulary as a diagnostic for selecting evidence](TRAIN_ANSWER_SIGNAL_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [深处候补的提名：重复证据和缺失步骤](SUPPORT_ANCHOR_RESULTS_20261201.md) | 结果 |
 | 20261201 | [Does a genuinely relevant first piece of evidence lead to another?](SUPPORT_ANCHOR_DIAGNOSTIC_20261201.md) | 说明 / 分析 |
+| 20261201 | [Transfer the privileged signal through joint question–document representations](PAIRED_TEXT_ANSWER_STUDENT_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [Transfer the simple relevance nomination control and grade actual swaps](ORDINARY_NOMINATION_TRANSFER_20261201.md) | 说明 / 分析 |
+| 20261201 | [Freeze two independent transfers after the native matched comparison](ORDINARY_NOMINATION_FRESH_PROTOCOL_20261201.md) | 协议 |
+| 20261201 | [四篇候补能否真的改进前十](DEEP_NOMINATION_RESULTS_20261201.md) | 结果 |
 | 20261201 | [Can training-induced rank gains nominate a useful deep challenger?](DEEP_NOMINATION_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [Learn whether a candidate adds evidence when the visible result list changes](CONDITIONAL_STEP_NOMINATION_PROTOCOL_20261201.md) | 协议 |
+| 20261201 | [Query-only transfer of the answer-assisted training signal](ANSWER_DIRECTION_TRANSFER_PROTOCOL_20261201.md) | 协议 |
 | 20261130 | [Learn whether a first-place exchange helps](TEXT_SWAP_RESULTS_20261130.md) | 结果 |
 | 20261130 | [Reading the text to find useful first-place exchanges](TEXT_SWAP_PROTOCOL_20261130.md) | 协议 |
 | 20261130 | [Applying the rank-ten protocol to the archived reserve offers](TAIL_PROOF_RESERVE_AMENDMENT_20261130.md) | 说明 / 分析 |
