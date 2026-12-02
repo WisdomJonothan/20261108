@@ -1,0 +1,161 @@
+{
+  "queries": 1384,
+  "query_arm_comparisons": 13840,
+  "maximum_absolute_ndcg10_difference": 2.220446049250313e-16,
+  "maximum_absolute_recall100_difference": 0.0,
+  "per_collection_rounded_five": {
+    "biology": {
+      "frozen/dense": 0.1366,
+      "frozen/zero_ce": 0.159,
+      "frozen/zero_fusion": 0.1578,
+      "frozen/tuned_ce": 0.26914,
+      "frozen/tuned_fusion": 0.19922,
+      "adapted/dense": 0.17213,
+      "adapted/zero_ce": 0.16037,
+      "adapted/zero_fusion": 0.17567,
+      "adapted/tuned_ce": 0.25899,
+      "adapted/tuned_fusion": 0.20816
+    },
+    "earth_science": {
+      "frozen/dense": 0.27529,
+      "frozen/zero_ce": 0.30501,
+      "frozen/zero_fusion": 0.32715,
+      "frozen/tuned_ce": 0.27171,
+      "frozen/tuned_fusion": 0.3462,
+      "adapted/dense": 0.26718,
+      "adapted/zero_ce": 0.30114,
+      "adapted/zero_fusion": 0.32486,
+      "adapted/tuned_ce": 0.25409,
+      "adapted/tuned_fusion": 0.33204
+    },
+    "economics": {
+      "frozen/dense": 0.17374,
+      "frozen/zero_ce": 0.07971,
+      "frozen/zero_fusion": 0.15222,
+      "frozen/tuned_ce": 0.13388,
+      "frozen/tuned_fusion": 0.17014,
+      "adapted/dense": 0.13979,
+      "adapted/zero_ce": 0.07766,
+      "adapted/zero_fusion": 0.1398,
+      "adapted/tuned_ce": 0.1332,
+      "adapted/tuned_fusion": 0.14233
+    },
+    "psychology": {
+      "frozen/dense": 0.18752,
+      "frozen/zero_ce": 0.15757,
+      "frozen/zero_fusion": 0.19329,
+      "frozen/tuned_ce": 0.2172,
+      "frozen/tuned_fusion": 0.22386,
+      "adapted/dense": 0.18365,
+      "adapted/zero_ce": 0.14844,
+      "adapted/zero_fusion": 0.19187,
+      "adapted/tuned_ce": 0.21092,
+      "adapted/tuned_fusion": 0.24008
+    },
+    "robotics": {
+      "frozen/dense": 0.11086,
+      "frozen/zero_ce": 0.1063,
+      "frozen/zero_fusion": 0.13513,
+      "frozen/tuned_ce": 0.13153,
+      "frozen/tuned_fusion": 0.14471,
+      "adapted/dense": 0.11025,
+      "adapted/zero_ce": 0.10046,
+      "adapted/zero_fusion": 0.1374,
+      "adapted/tuned_ce": 0.12418,
+      "adapted/tuned_fusion": 0.1431
+    },
+    "stackoverflow": {
+      "frozen/dense": 0.13129,
+      "frozen/zero_ce": 0.11178,
+      "frozen/zero_fusion": 0.15158,
+      "frozen/tuned_ce": 0.12897,
+      "frozen/tuned_fusion": 0.17156,
+      "adapted/dense": 0.12126,
+      "adapted/zero_ce": 0.11469,
+      "adapted/zero_fusion": 0.1546,
+      "adapted/tuned_ce": 0.13336,
+      "adapted/tuned_fusion": 0.16166
+    },
+    "sustainable_living": {
+      "frozen/dense": 0.14097,
+      "frozen/zero_ce": 0.14236,
+      "frozen/zero_fusion": 0.15761,
+      "frozen/tuned_ce": 0.17656,
+      "frozen/tuned_fusion": 0.18037,
+      "adapted/dense": 0.12587,
+      "adapted/zero_ce": 0.14258,
+      "adapted/zero_fusion": 0.15061,
+      "adapted/tuned_ce": 0.17281,
+      "adapted/tuned_fusion": 0.16919
+    },
+    "pony": {
+      "frozen/dense": 0.02773,
+      "frozen/zero_ce": 0.05563,
+      "frozen/zero_fusion": 0.03559,
+      "frozen/tuned_ce": 0.1058,
+      "frozen/tuned_fusion": 0.04683,
+      "adapted/dense": 0.02224,
+      "adapted/zero_ce": 0.04755,
+      "adapted/zero_fusion": 0.02755,
+      "adapted/tuned_ce": 0.09813,
+      "adapted/tuned_fusion": 0.03947
+    },
+    "leetcode": {
+      "frozen/dense": 0.25008,
+      "frozen/zero_ce": 0.19785,
+      "frozen/zero_fusion": 0.27835,
+      "frozen/tuned_ce": 0.1855,
+      "frozen/tuned_fusion": 0.2726,
+      "adapted/dense": 0.24044,
+      "adapted/zero_ce": 0.19919,
+      "adapted/zero_fusion": 0.2643,
+      "adapted/tuned_ce": 0.18635,
+      "adapted/tuned_fusion": 0.26561
+    },
+    "aops": {
+      "frozen/dense": 0.05176,
+      "frozen/zero_ce": 0.04068,
+      "frozen/zero_fusion": 0.05166,
+      "frozen/tuned_ce": 0.04213,
+      "frozen/tuned_fusion": 0.05837,
+      "adapted/dense": 0.03427,
+      "adapted/zero_ce": 0.03679,
+      "adapted/zero_fusion": 0.04314,
+      "adapted/tuned_ce": 0.03629,
+      "adapted/tuned_fusion": 0.03908
+    },
+    "theoremqa_questions": {
+      "frozen/dense": 0.13018,
+      "frozen/zero_ce": 0.12772,
+      "frozen/zero_fusion": 0.13686,
+      "frozen/tuned_ce": 0.11789,
+      "frozen/tuned_fusion": 0.13764,
+      "adapted/dense": 0.13236,
+      "adapted/zero_ce": 0.13421,
+      "adapted/zero_fusion": 0.14881,
+      "adapted/tuned_ce": 0.11997,
+      "adapted/tuned_fusion": 0.14831
+    },
+    "theoremqa_theorems": {
+      "frozen/dense": 0.03412,
+      "frozen/zero_ce": 0.05695,
+      "frozen/zero_fusion": 0.0482,
+      "frozen/tuned_ce": 0.06166,
+      "frozen/tuned_fusion": 0.05635,
+      "adapted/dense": 0.04056,
+      "adapted/zero_ce": 0.05606,
+      "adapted/zero_fusion": 0.05615,
+      "adapted/tuned_ce": 0.0599,
+      "adapted/tuned_fusion": 0.05635
+    }
+  },
+  "evaluator": "pytrec_eval from pytrec-eval-terrier",
+  "version": "0.5.11",
+  "reference_implementation": {
+    "sha": "0ce9ef84f802b6318a9c195d3755a1b2103d4f54",
+    "html_url": "https://github.com/xlang-ai/BRIGHT/blob/main/retrievers.py",
+    "git_url": "https://api.github.com/repos/xlang-ai/BRIGHT/git/blobs/0ce9ef84f802b6318a9c195d3755a1b2103d4f54"
+  },
+  "rank_scores": "Unique descending integers preserve frozen decision order",
+  "scope": "Independent implementation check over all supplied rankings, same official relevance files"
+}

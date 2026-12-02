@@ -1,0 +1,558 @@
+{
+  "all_train": {
+    "queries": 1211,
+    "partition": {
+      "fit_group": 942,
+      "no_training_group": 140,
+      "held_out_group_unevaluated": 84,
+      "early_stop_evaluated": 45
+    },
+    "any_gold_in_fit_positive_inventory": 945,
+    "any_gold_in_fit_negative_inventory": 0,
+    "neither_fit_nor_early_stop": 224,
+    "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 222
+  },
+  "per_domain": {
+    "bitcoin": {
+      "queries": 70,
+      "partition": {
+        "fit_group": 47,
+        "no_training_group": 17,
+        "held_out_group_unevaluated": 2,
+        "early_stop_evaluated": 4
+      },
+      "any_gold_in_fit_positive_inventory": 49,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 19,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 18
+    },
+    "cardano": {
+      "queries": 36,
+      "partition": {
+        "fit_group": 27,
+        "no_training_group": 5,
+        "early_stop_evaluated": 4
+      },
+      "any_gold_in_fit_positive_inventory": 27,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 5,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 5
+    },
+    "economics": {
+      "queries": 58,
+      "partition": {
+        "fit_group": 42,
+        "no_training_group": 10,
+        "held_out_group_unevaluated": 2,
+        "early_stop_evaluated": 4
+      },
+      "any_gold_in_fit_positive_inventory": 42,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 12,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 12
+    },
+    "genealogy": {
+      "queries": 80,
+      "partition": {
+        "fit_group": 54,
+        "no_training_group": 19,
+        "held_out_group_unevaluated": 3,
+        "early_stop_evaluated": 4
+      },
+      "any_gold_in_fit_positive_inventory": 54,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 22,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 22
+    },
+    "history": {
+      "queries": 561,
+      "partition": {
+        "fit_group": 463,
+        "no_training_group": 35,
+        "held_out_group_unevaluated": 59,
+        "early_stop_evaluated": 4
+      },
+      "any_gold_in_fit_positive_inventory": 464,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 94,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 93
+    },
+    "hsm": {
+      "queries": 105,
+      "partition": {
+        "no_training_group": 13,
+        "fit_group": 81,
+        "held_out_group_unevaluated": 7,
+        "early_stop_evaluated": 4
+      },
+      "any_gold_in_fit_positive_inventory": 81,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 20,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 20
+    },
+    "iota": {
+      "queries": 7,
+      "partition": {
+        "fit_group": 6,
+        "early_stop_evaluated": 1
+      },
+      "any_gold_in_fit_positive_inventory": 6,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 0,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 0
+    },
+    "law": {
+      "queries": 24,
+      "partition": {
+        "fit_group": 21,
+        "early_stop_evaluated": 3
+      },
+      "any_gold_in_fit_positive_inventory": 21,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 0,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 0
+    },
+    "monero": {
+      "queries": 46,
+      "partition": {
+        "no_training_group": 8,
+        "fit_group": 33,
+        "early_stop_evaluated": 4,
+        "held_out_group_unevaluated": 1
+      },
+      "any_gold_in_fit_positive_inventory": 33,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 9,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 9
+    },
+    "politics": {
+      "queries": 105,
+      "partition": {
+        "no_training_group": 15,
+        "fit_group": 79,
+        "held_out_group_unevaluated": 7,
+        "early_stop_evaluated": 4
+      },
+      "any_gold_in_fit_positive_inventory": 79,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 22,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 22
+    },
+    "quant": {
+      "queries": 24,
+      "partition": {
+        "fit_group": 17,
+        "early_stop_evaluated": 2,
+        "no_training_group": 5
+      },
+      "any_gold_in_fit_positive_inventory": 17,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 5,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 5
+    },
+    "travel": {
+      "queries": 70,
+      "partition": {
+        "no_training_group": 10,
+        "fit_group": 53,
+        "early_stop_evaluated": 4,
+        "held_out_group_unevaluated": 3
+      },
+      "any_gold_in_fit_positive_inventory": 53,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 13,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 13
+    },
+    "workplace": {
+      "queries": 25,
+      "partition": {
+        "no_training_group": 3,
+        "fit_group": 19,
+        "early_stop_evaluated": 3
+      },
+      "any_gold_in_fit_positive_inventory": 19,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 3,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 3
+    }
+  },
+  "historical_panels": {
+    "191": {
+      "queries": 191,
+      "partition": {
+        "no_training_group": 32,
+        "fit_group": 136,
+        "early_stop_evaluated": 11,
+        "held_out_group_unevaluated": 12
+      },
+      "any_gold_in_fit_positive_inventory": 137,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 44,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 44,
+      "per_domain": {
+        "bitcoin": {
+          "queries": 25,
+          "partition": {
+            "no_training_group": 4,
+            "fit_group": 17,
+            "early_stop_evaluated": 3,
+            "held_out_group_unevaluated": 1
+          },
+          "any_gold_in_fit_positive_inventory": 18,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 5,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 5
+        },
+        "economics": {
+          "queries": 15,
+          "partition": {
+            "fit_group": 11,
+            "no_training_group": 4
+          },
+          "any_gold_in_fit_positive_inventory": 11,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 4,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 4
+        },
+        "genealogy": {
+          "queries": 30,
+          "partition": {
+            "fit_group": 17,
+            "no_training_group": 10,
+            "held_out_group_unevaluated": 2,
+            "early_stop_evaluated": 1
+          },
+          "any_gold_in_fit_positive_inventory": 17,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 12,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 12
+        },
+        "history": {
+          "queries": 30,
+          "partition": {
+            "fit_group": 27,
+            "held_out_group_unevaluated": 2,
+            "no_training_group": 1
+          },
+          "any_gold_in_fit_positive_inventory": 27,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 3,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 3
+        },
+        "hsm": {
+          "queries": 30,
+          "partition": {
+            "fit_group": 23,
+            "early_stop_evaluated": 2,
+            "held_out_group_unevaluated": 3,
+            "no_training_group": 2
+          },
+          "any_gold_in_fit_positive_inventory": 23,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 5,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 5
+        },
+        "monero": {
+          "queries": 6,
+          "partition": {
+            "early_stop_evaluated": 2,
+            "fit_group": 3,
+            "no_training_group": 1
+          },
+          "any_gold_in_fit_positive_inventory": 3,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 1,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 1
+        },
+        "politics": {
+          "queries": 30,
+          "partition": {
+            "early_stop_evaluated": 2,
+            "fit_group": 18,
+            "no_training_group": 7,
+            "held_out_group_unevaluated": 3
+          },
+          "any_gold_in_fit_positive_inventory": 18,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 10,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 10
+        },
+        "travel": {
+          "queries": 25,
+          "partition": {
+            "fit_group": 20,
+            "early_stop_evaluated": 1,
+            "no_training_group": 3,
+            "held_out_group_unevaluated": 1
+          },
+          "any_gold_in_fit_positive_inventory": 20,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 4,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 4
+        }
+      }
+    },
+    "242": {
+      "queries": 242,
+      "partition": {
+        "fit_group": 186,
+        "no_training_group": 29,
+        "early_stop_evaluated": 9,
+        "held_out_group_unevaluated": 18
+      },
+      "any_gold_in_fit_positive_inventory": 187,
+      "any_gold_in_fit_negative_inventory": 0,
+      "neither_fit_nor_early_stop": 47,
+      "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 46,
+      "per_domain": {
+        "bitcoin": {
+          "queries": 14,
+          "partition": {
+            "fit_group": 7,
+            "no_training_group": 5,
+            "early_stop_evaluated": 1,
+            "held_out_group_unevaluated": 1
+          },
+          "any_gold_in_fit_positive_inventory": 7,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 6,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 6
+        },
+        "cardano": {
+          "queries": 7,
+          "partition": {
+            "fit_group": 4,
+            "early_stop_evaluated": 2,
+            "no_training_group": 1
+          },
+          "any_gold_in_fit_positive_inventory": 4,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 1,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 1
+        },
+        "economics": {
+          "queries": 12,
+          "partition": {
+            "fit_group": 7,
+            "no_training_group": 3,
+            "early_stop_evaluated": 2
+          },
+          "any_gold_in_fit_positive_inventory": 7,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 3,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 3
+        },
+        "genealogy": {
+          "queries": 16,
+          "partition": {
+            "fit_group": 11,
+            "no_training_group": 4,
+            "early_stop_evaluated": 1
+          },
+          "any_gold_in_fit_positive_inventory": 11,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 4,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 4
+        },
+        "history": {
+          "queries": 112,
+          "partition": {
+            "fit_group": 90,
+            "no_training_group": 6,
+            "held_out_group_unevaluated": 16
+          },
+          "any_gold_in_fit_positive_inventory": 91,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 22,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 21
+        },
+        "hsm": {
+          "queries": 21,
+          "partition": {
+            "fit_group": 18,
+            "early_stop_evaluated": 1,
+            "no_training_group": 2
+          },
+          "any_gold_in_fit_positive_inventory": 18,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 2,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 2
+        },
+        "iota": {
+          "queries": 1,
+          "partition": {
+            "fit_group": 1
+          },
+          "any_gold_in_fit_positive_inventory": 1,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 0,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 0
+        },
+        "law": {
+          "queries": 5,
+          "partition": {
+            "fit_group": 4,
+            "early_stop_evaluated": 1
+          },
+          "any_gold_in_fit_positive_inventory": 4,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 0,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 0
+        },
+        "monero": {
+          "queries": 9,
+          "partition": {
+            "no_training_group": 3,
+            "fit_group": 6
+          },
+          "any_gold_in_fit_positive_inventory": 6,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 3,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 3
+        },
+        "politics": {
+          "queries": 21,
+          "partition": {
+            "fit_group": 17,
+            "no_training_group": 2,
+            "held_out_group_unevaluated": 1,
+            "early_stop_evaluated": 1
+          },
+          "any_gold_in_fit_positive_inventory": 17,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 3,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 3
+        },
+        "quant": {
+          "queries": 5,
+          "partition": {
+            "fit_group": 5
+          },
+          "any_gold_in_fit_positive_inventory": 5,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 0,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 0
+        },
+        "travel": {
+          "queries": 14,
+          "partition": {
+            "fit_group": 12,
+            "no_training_group": 2
+          },
+          "any_gold_in_fit_positive_inventory": 12,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 2,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 2
+        },
+        "workplace": {
+          "queries": 5,
+          "partition": {
+            "fit_group": 4,
+            "no_training_group": 1
+          },
+          "any_gold_in_fit_positive_inventory": 4,
+          "any_gold_in_fit_negative_inventory": 0,
+          "neither_fit_nor_early_stop": 1,
+          "neither_fit_nor_early_stop_and_no_positive_id_in_fit_groups": 1
+        }
+      }
+    }
+  },
+  "source_identities": {
+    "bitcoin": {
+      "qrels_file_sha256": "b80a22b36d1be87c93a90bf404a4d4b5b27d3854de507c30d946a9f3486c09ef",
+      "group_rows_sha256": "8d0ba38b822f56c579ab39e81deddf79087ae76fb5a24210457aa9e8822cd271"
+    },
+    "cardano": {
+      "qrels_file_sha256": "fc518d681792084500e242ac72a26da50fdfe2f94b83c2114fbe5835cf655e97",
+      "group_rows_sha256": "7be50a231d223400ac6da0892964b516b166f61803178154e78f7e1f6c235b2f"
+    },
+    "economics": {
+      "qrels_file_sha256": "2e4e5b805e96301bbff00bcbce2c3956e5c4d68b71b31c830903057cfb9b506f",
+      "group_rows_sha256": "ffa0f11b27bf77b562cc7197db4c07ff41b85149e30e936782ec79c24e013a98"
+    },
+    "genealogy": {
+      "qrels_file_sha256": "c75d5d94996a9ee0861a6b83d7138e7f6a1c081c2b9746130c6881a0c235aa7a",
+      "group_rows_sha256": "48bf45c74c425cc1315a10f7031dabdc77f9e72fb9d3fb6e94f03b88a008667f"
+    },
+    "history": {
+      "qrels_file_sha256": "a00fba44cba8f940a12c3fd59619384922ee59c7010a0a974e19997edde15549",
+      "group_rows_sha256": "9f9341af5c695605668a097016cb62bee1f26911cfd22f27229b0b60aa2f7aed"
+    },
+    "hsm": {
+      "qrels_file_sha256": "1f0b91f360fc10c466cbbf50051d2fca341926294c0398cef348f5c4f232beb6",
+      "group_rows_sha256": "aceabb2796278bb406610d48a15f0f60d79ad9e50e07992f27ce9da7937422b9"
+    },
+    "iota": {
+      "qrels_file_sha256": "140520306501b3dad9eafeeaf975e3221c830e3719d8cf518f336577357e4635",
+      "group_rows_sha256": "05d5aae99eae1fd667385c0687333aa238d3a232528045e3fba4f2990360c3fa"
+    },
+    "law": {
+      "qrels_file_sha256": "c0893d200c5718e956cab75b1fde08c9bdfebcb753a768d23621b46e82ec7814",
+      "group_rows_sha256": "6bbcc44f98ee2bebed8f38bf4db8794d5764eb79612e6e8935e38205aed7d771"
+    },
+    "monero": {
+      "qrels_file_sha256": "5f9868d316ea993a0ab59ae5466b136a62ee8ebac8fe03c6bab86a74baf91196",
+      "group_rows_sha256": "fd43ecaee0aea4f5392fff901fa9a078990aa79deb9ee99a7e439695cba92337"
+    },
+    "politics": {
+      "qrels_file_sha256": "2a5c4b6e272906da16fc96f26ecd1face4aca36b52eb8f5c357151bbc113dc3e",
+      "group_rows_sha256": "14f32ceb69d4b92e87bf11db909bf8ca134449bdafdbbdc0af40bd9df0cebddc"
+    },
+    "quant": {
+      "qrels_file_sha256": "c80472c80e8eb6b969fc0d4083a4b4d59b52367a50c67b13fb86748fec345655",
+      "group_rows_sha256": "3d590488743a6053e9148b06ba3447b581495f525d4a135c8cc4b26129a7f054"
+    },
+    "travel": {
+      "qrels_file_sha256": "01104e3ad490ab0638680f2b554ce420756867968c327111b2c28f21779f4ee3",
+      "group_rows_sha256": "abf929f77ecf6bc612c1df7f99438ee1cbf3bda60d04b167c820c2dd91e345ab"
+    },
+    "workplace": {
+      "qrels_file_sha256": "e25e3aa0a7b11ad6f511b67eb91d8ef6231b88d69f0f7f8f763cecacc15c6c04",
+      "group_rows_sha256": "884846a11cf2c01c7d741931eb1196039831960b253dfbe22cac602d1638d52f"
+    }
+  },
+  "split_sha256": "05e913017d85ad53adba509a58eb91a270f25abfdefae6b903b1691b6613ec23",
+  "panel_sha256": "d0fcb3ea29410ecaa025763c46d607a19cdd18829b77b1a00ad0f48c92b9e542",
+  "training_log_record": {
+    "event": "data_loaded",
+    "train_groups": 942,
+    "val_queries": {
+      "bitcoin": 4,
+      "cardano": 4,
+      "economics": 4,
+      "genealogy": 4,
+      "history": 4,
+      "hsm": 4,
+      "iota": 1,
+      "law": 3,
+      "monero": 4,
+      "politics": 4,
+      "quant": 2,
+      "travel": 4,
+      "workplace": 3
+    },
+    "docs_loaded": {
+      "bitcoin": 1100,
+      "cardano": 613,
+      "economics": 1139,
+      "genealogy": 1363,
+      "history": 12489,
+      "hsm": 2165,
+      "iota": 159,
+      "law": 588,
+      "monero": 741,
+      "politics": 2151,
+      "quant": 438,
+      "travel": 1416,
+      "workplace": 497
+    },
+    "seconds": 32.5,
+    "model": "models/bge-reranker-v2-m3",
+    "dtype": "bf16",
+    "grad_ckpt": true,
+    "params_m": 567.8
+  },
+  "partition_definition": "Actual canonical checkpoint group split and early-stopping inventory",
+  "scope": "Native TRAIN only. Membership in a fit group is exposure eligibility, independent of which sampled windows entered an optimizer step. Document identity is domain and released document ID. No rankings or dev/test judgments accessed."
+}

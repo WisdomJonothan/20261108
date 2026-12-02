@@ -41,11 +41,13 @@ def attribute(dense, zero, tuned, gold):
                 outside_has_positive=bool(gold.intersection(dense[10:])))
 
 
-def primary_intervals(rows, by_collection, values):
+def paired_intervals(rows, by_collection, values, group_names, measures):
     draws = 10000
+    width = len(measures)
+    assert values.shape == (len(rows), width) and len(by_collection) == len(group_names)
     point = np.mean([values[g].mean(axis=0) for g in by_collection], axis=0)
     rng = np.random.default_rng(20261203)
-    query = np.zeros((draws, 3))
+    query = np.zeros((draws, width))
     for g in by_collection:
         indices = rng.choice(g, size=(draws, len(g)), replace=True)
         query += values[indices].mean(axis=1) / len(by_collection)
@@ -62,7 +64,7 @@ def primary_intervals(rows, by_collection, values):
         ids = rng.integers(0, n, size=(64, n))
         weights = np.zeros((64, n), dtype=int)
         np.add.at(weights, (np.arange(64)[:, None], ids), 1)
-        batch = np.zeros((64, 3))
+        batch = np.zeros((64, width))
         valid = np.ones(64, dtype=bool)
         for g in by_collection:
             w = weights[:, cluster[g]]
@@ -74,13 +76,13 @@ def primary_intervals(rows, by_collection, values):
         accepted += int(valid.sum())
     cluster_draws = np.concatenate(samples)[:draws]
     stats = {}
-    for j, key in enumerate(ESTIMATES):
-        lodo = [float(np.mean([values[g, j].mean() for i, g in enumerate(by_collection) if i != k]))
-                for k in range(len(by_collection))]
+    for j, key in enumerate(measures):
+        lodo = {name: float(np.mean([values[g, j].mean() for i, g in enumerate(by_collection) if i != k]))
+                for k, name in enumerate(group_names) if len(by_collection)>1}
         stats[key] = dict(point=float(point[j]), paired_query_ci95=np.quantile(query[:, j], [.025,.975]).tolist(),
             simultaneous_ci95=[float(point[j]-radius[j]),float(point[j]+radius[j])],
             shared_support_ci95=np.quantile(cluster_draws[:, j], [.025,.975]).tolist(),
-            leave_one_collection_out=dict(zip(DOMAINS, lodo, strict=True)))
+            leave_one_collection_out=lodo)
     return dict(estimates=stats, draws=draws, components=n, attempted_component_draws=attempts)
 
 
@@ -102,7 +104,7 @@ def summarize(rows):
             questions_with_judged_outside_positive=sum(r['outside_has_positive'] for r in records))
         if key == 'frozen/fusion':
             inside, outside = changes.sum(axis=2).T
-            cells[key]['paired_inference'] = primary_intervals(rows, groups, np.column_stack((inside,outside,outside-inside)))
+            cells[key]['paired_inference'] = paired_intervals(rows, groups, np.column_stack((inside,outside,outside-inside)), DOMAINS, ESTIMATES)
     return dict(questions=len(rows), cells=cells)
 
 
