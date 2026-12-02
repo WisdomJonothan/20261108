@@ -1,0 +1,11 @@
+# Label-free numerical check for the query-length control
+
+The new frozen backbone's 2048/512 query arms produce identical token IDs on **375 of 433 questions**, yet their minimum vector cosine is 0.9993589. The other 58 really receive different token sequences. Keep the main query vectors and full-corpus indexing protocol unchanged; add a small bounded diagnostic so extra text and numerical execution context are distinguished correctly.
+
+Choose at most two identical-token questions per native domain/panel using SHA-256 of `position-budget-audit-20261202`, domain, cohort and qid. Selection uses neither relevance judgments nor the size of the observed vector change. This yields at most 41 questions. Freeze identities before the extra forwards.
+
+Use the same pinned 1.7B weights, instruction, BF16, SDPA and last-token pooling. Tokenize once at512 and assert each question's token hash equals its earlier profile. Compare five arms: default positions padded to512/2048, per-sequence cumulative positions padded to512/2048, and cumulative positions shifted by1536 with width512. All arms read exactly the same real question tokens. The fixed-width shifted arm helps separate position offsets from changes in tensor shape. Record vector cosines, loading/scoring time, forwards, actual/padded tokens and peak memory. Use no labels, nDCG, fitting or generated text.
+
+The bounded explanatory criterion is at least50% reduction in mean width-induced cosine gap and minimum normalized-position cosine at least0.99999. Passing means that this control explains a substantial part of numerical variation in this setup; it does not select a new ranking policy. Keep this as inference quality control rather than an originality claim.
+
+[When Precision Meets Position, TMLR2025](https://arxiv.org/abs/2411.13476) already analyzes BF16 violations of ideal RoPE shift invariance. [TEI's upstream consistency fix](https://github.com/huggingface/text-embeddings-inference/pull/648) concerns padding and attention handling in its Candle backend. Our current control runs in the Transformers path with the already frozen model. The causes and any ranking consequences are measured separately; the primary index remains unchanged.
