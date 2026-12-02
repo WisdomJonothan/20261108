@@ -1,0 +1,184 @@
+{
+  "accounting": "Original successful shard clocks, excluding model startup before timers, upstream inference and failed work. Two-device interrupted shard has a last completed checkpoint clock rounded to seconds. Generation output IDs including EOS were not archived. Reply counts use decoded text retokenization. A logical prompt counts once per document and phase, independently of batching and decoding steps.",
+  "combined": {
+    "allocated_gpu_hours_lower_bound_per_1000": 7.417292050393263,
+    "device_seconds_lower_bound": 13858.468466954771,
+    "device_seconds_lower_bound_per_query": 26.702251381415746,
+    "logical_prompt_evaluations_per_query": 162,
+    "nonpadding_input_tokens": 47549445,
+    "nonpadding_input_tokens_per_query": 91617.42774566474,
+    "serial_device_equivalent_throughput_upper_bound_qps": 0.037450025681953575
+  },
+  "domains": 13,
+  "external_api_calls": 0,
+  "generation_4b": {
+    "amortized_serial_device_seconds_per_query": 11.131037251337437,
+    "batches_for_each_of_three_calls": 929,
+    "peak_allocated_mib": 12936.35009765625,
+    "per_domain_tokens": {
+      "bitcoin": {
+        "decoded_reply_retokenized": 27563,
+        "direct": 207641,
+        "generation_prefill": 206381,
+        "rating_with_reply": 235360
+      },
+      "cardano": {
+        "decoded_reply_retokenized": 12955,
+        "direct": 96991,
+        "generation_prefill": 96361,
+        "rating_with_reply": 109999
+      },
+      "economics": {
+        "decoded_reply_retokenized": 23159,
+        "direct": 200617,
+        "generation_prefill": 199567,
+        "rating_with_reply": 223912
+      },
+      "genealogy": {
+        "decoded_reply_retokenized": 30425,
+        "direct": 341454,
+        "generation_prefill": 339984,
+        "rating_with_reply": 372065
+      },
+      "history": {
+        "decoded_reply_retokenized": 216724,
+        "direct": 2078318,
+        "generation_prefill": 2068238,
+        "rating_with_reply": 2296279
+      },
+      "hsm": {
+        "decoded_reply_retokenized": 40846,
+        "direct": 383338,
+        "generation_prefill": 381448,
+        "rating_with_reply": 424408
+      },
+      "iota": {
+        "decoded_reply_retokenized": 2594,
+        "direct": 20705,
+        "generation_prefill": 20579,
+        "rating_with_reply": 23309
+      },
+      "law": {
+        "decoded_reply_retokenized": 9473,
+        "direct": 90619,
+        "generation_prefill": 90157,
+        "rating_with_reply": 100145
+      },
+      "monero": {
+        "decoded_reply_retokenized": 16216,
+        "direct": 129860,
+        "generation_prefill": 129062,
+        "rating_with_reply": 146154
+      },
+      "politics": {
+        "decoded_reply_retokenized": 38543,
+        "direct": 384731,
+        "generation_prefill": 382841,
+        "rating_with_reply": 423477
+      },
+      "quant": {
+        "decoded_reply_retokenized": 8476,
+        "direct": 81890,
+        "generation_prefill": 81470,
+        "rating_with_reply": 90412
+      },
+      "travel": {
+        "decoded_reply_retokenized": 28112,
+        "direct": 194128,
+        "generation_prefill": 192868,
+        "rating_with_reply": 222399
+      },
+      "workplace": {
+        "decoded_reply_retokenized": 8560,
+        "direct": 78688,
+        "generation_prefill": 78226,
+        "rating_with_reply": 87276
+      }
+    },
+    "shards": [
+      {
+        "pairs": 1820,
+        "peak_mib": 11592.4375,
+        "seconds": 1381.6175777288154
+      },
+      {
+        "pairs": 1820,
+        "peak_mib": 12936.35009765625,
+        "seconds": 1406.85537349293
+      },
+      {
+        "pairs": 1820,
+        "peak_mib": 10801.54443359375,
+        "seconds": 1426.1263007372618
+      },
+      {
+        "pairs": 1806,
+        "peak_mib": 11261.06201171875,
+        "seconds": 1562.4090814851224
+      }
+    ],
+    "token_counts": {
+      "decoded_reply_retokenized": 463646,
+      "direct": 4288980,
+      "generation_prefill": 4267182,
+      "rating_with_reply": 4755195
+    }
+  },
+  "pointwise_8b": {
+    "all_portions_device_seconds_lower_bound": 6753.44376241276,
+    "input_tokens": 17119044,
+    "one_gpu_portions": [
+      {
+        "peak_mib": 17515.28369140625,
+        "prompts": 10380,
+        "resumed_domains": 0,
+        "seconds": 1829.0542896408588,
+        "tokens": 5764194
+      },
+      {
+        "peak_mib": 17058.125,
+        "prompts": 10380,
+        "resumed_domains": 0,
+        "seconds": 1807.365304493811,
+        "tokens": 5728105
+      },
+      {
+        "peak_mib": 16644.5029296875,
+        "prompts": 4140,
+        "resumed_domains": 0,
+        "seconds": 678.918752220925,
+        "tokens": 2119386
+      },
+      {
+        "peak_mib": 16514.60693359375,
+        "prompts": 4140,
+        "resumed_domains": 0,
+        "seconds": 699.1054160571657,
+        "tokens": 2209913
+      }
+    ],
+    "pairs": 31140,
+    "single_gpu_max_observed_mib": 17515.28369140625,
+    "two_gpu_completed_prompts": 2100,
+    "two_gpu_min_elapsed_seconds": 869.5
+  },
+  "pointwise_yuanbao": {
+    "peak_mib": 3745.30810546875,
+    "prompts": 31140,
+    "resumed_domains": 0,
+    "seconds": 1328.0163710978813,
+    "tokens": 17119044
+  },
+  "private_raw_archive_sha256": "92e458b3f1e245088da0ce79ef3f1ae15bb3ea2b86bd22e8645bb3146757936f",
+  "public_archive_sha256": {
+    "evidence_reasoner_official_scores_20261126.tar.gz": "4274b38396cfc5222cac0955f521957cc95fe8eeacb04ef75e91f8cfbc910c10",
+    "reasoner_candidate_official_scores_20261126.tar.gz": "5ddb44717059e73ff8b69efab3b66015d4e49d45dcb4b873687aa8813631ffc3"
+  },
+  "queries": 519,
+  "scope": "additional candidate judges and evidence generation above cached 0.39589 reference",
+  "tokenizer_sha256": {
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3"
+  }
+}

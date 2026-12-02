@@ -1,0 +1,68 @@
+{
+  "anchor_8b": {
+    "batches": 9201,
+    "gpu_peak_mb": 21965.10302734375,
+    "prompt_tokens": 59314056,
+    "prompt_tokens_per_s": 3685.700069669979,
+    "prompts": 102762,
+    "prompts_per_s": 6.385500100674726,
+    "resumed_queries": 316,
+    "seconds": 16087.569926315919,
+    "seconds_total": 16093.023002089001
+  },
+  "archived_full_score_banks": {
+    "device_equivalent_throughput_upper_bound_qps": 0.014058126420183342,
+    "device_seconds_lower_bound": 36918.148584499024,
+    "device_seconds_lower_bound_per_query": 71.13323426685747,
+    "gpu_hours_lower_bound_per_1000_queries": 19.75923174079374,
+    "llm_input_tokens": 133541500,
+    "llm_input_tokens_per_query": 257305.3949903661,
+    "llm_logical_calls_per_query": 456,
+    "max_observed_single_device_allocated_mib": 21965.10302734375
+  },
+  "cross_checks": {
+    "external18_input_tokens": 10687270,
+    "external6_input_tokens": 3558256,
+    "identical_full_top_tens": 519,
+    "skipped_direct_calls": 3856,
+    "skipped_direct_input_tokens": 2134819
+  },
+  "excluded": "Dense query and corpus encoders, two CE score features, index access and CPU policies. The 18-action cache is timed as executed; the six-action deployment has no independent service latency trace. Recovered stages and concurrent devices are counted in allocated device-seconds. Conditional grading replays actual scores with verified direct scores removed; fresh batch timing is unmeasured.",
+  "external18_cache": {
+    "ce_tag": "fusion100_full_ce_s17_20261115",
+    "gpu_peak_mb": 9438.2255859375,
+    "prompts": 18684,
+    "seconds": 3805.405436038971,
+    "start_tag": "sub_sft_e2bc"
+  },
+  "matched_4b_reference_repair": {
+    "dispersed": {
+      "archive_sha256": "6d5334f3d3157c389622f9fe83cad7447590578235eb40983add277ea8f2496f",
+      "peak_mib": 11499.04443359375,
+      "prompts": 15570,
+      "seconds": 1802.199607072398,
+      "tokens": 8586155
+    },
+    "temporal": {
+      "archive_sha256": "bb0c7c71c5272e3e7a21d76cc115b74f9d306a57e7ed0b080ab04b855e187c97",
+      "peak_mib": 10996.080078125,
+      "prompts": 15570,
+      "seconds": 1364.5051481169648,
+      "tokens": 7404574
+    }
+  },
+  "queries": 519,
+  "released_policy": {
+    "conditional_direct_input_tokens_per_query": 239456.0057803468,
+    "conditional_direct_logical_calls_per_query": 424.5703275529865,
+    "llm_input_tokens": 126412486,
+    "llm_input_tokens_per_query": 243569.33718689787,
+    "llm_logical_calls_per_query": 432
+  },
+  "scope": "LLM stages of released official dev rankings, conditioned on dense indices and frozen CE scores",
+  "source_files_sha256": {
+    "anchor_reranker_qwen8b_dev100_20261125.json": "0d6e39712f20909758055403b27ea184e3f62eb3fa3d40f8b4202fc23fcae67f",
+    "expanded3_fixed_dev.json": "93c8bdc755a7df035c194b51eeaab58109ae0076c384a8f96c9adb0795528117",
+    "official_consensus_compute_20261203.json": "c8a819bc688b9a1bb873636bcc0ed0222491ab5f0a85b1fb8eed45cc0786a157"
+  }
+}
