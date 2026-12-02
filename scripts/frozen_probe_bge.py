@@ -14,7 +14,7 @@ from score_query_fusion_ce import digest
 ARMS=('original','one_centroid','two_probe')
 
 
-def prepare(root,work):
+def prepare(root,work,adapted=False):
     start=perf_counter()
     work.mkdir(parents=True,exist_ok=True)
     if (work/'retrieval.json.gz').exists():
@@ -27,6 +27,25 @@ def prepare(root,work):
     assert file_sha(source/'queries.npy')==prepared['queries_sha256']
     queries=np.load(source/'queries.npy')
     original={(r['domain'],r['qid']):(i,r) for i,r in enumerate(prepared['rows'])}
+    query_identity=prepared['queries_sha256']
+    query_metadata_identity=file_sha(source/'prepared.json.gz')
+    if adapted:
+        old=load(root/'github_repo/results/analysis/two_probe_pools_20261201.json.gz')
+        assert digest(old['rows'])==old['sha256']
+        normalized=[dict(qid=r['qid'],domain=r['domain'],cohort=str(r['size']),
+                    pools={'original':r['pools']['base'],'one_centroid':r['pools']['one_centroid'],
+                           'two_probe':r['pools']['disagreement']}) for r in old['rows']]
+        pools=dict(rows=normalized,sha256=digest(normalized),source_sha256=old['sha256'])
+        study=root/'experiments/query-data-coverage-20261130'
+        qmeta=json.loads((study/'merged-vectors/summary.json').read_text(encoding='utf8'))['queries']
+        qindex={(r['domain'],r['qid']):i for i,r in enumerate(qmeta) if r['dataset']=='reteco'}
+        qfile=study/'seed431/vectors-large_e8.npy'
+        queries=np.load(qfile)
+        assert len(queries)==len(qmeta)
+        original={(r['domain'],r['qid']):(qindex[r['domain'],r['qid']],dict(docs=r['pools']['original'],dense=None))
+                  for r in normalized}
+        query_identity=file_sha(qfile)
+        query_metadata_identity=file_sha(study/'merged-vectors/summary.json')
     reference=root/'experiments/native-entity-expansion-20261202'
     canonical=load(reference/'ce-inputs.private.json.gz')
     assert digest(canonical['rows'])==canonical['input_sha256']
@@ -52,7 +71,7 @@ def prepare(root,work):
             selected={a:r['pools'][a] for a in ARMS}
             docs=list(dict.fromkeys(d for a in ARMS for d in selected[a]))
             dense=(np.asarray(vectors[[positions[d] for d in docs]],dtype=np.float32)@queries[qix]).astype(float)
-            exact=dict(zip(base['docs'],base['dense'],strict=True))
+            exact=dict(zip(base['docs'],base['dense'],strict=True)) if base['dense'] is not None else {}
             dense=[exact.get(d,float(score)) for d,score in zip(docs,dense,strict=True)]
             inputs.append(dict(row,docs=docs))
             retrieval.append({k:r[k] for k in ('qid','domain','cohort')}|dict(docs=docs,pools=selected,dense=dense))
@@ -64,6 +83,9 @@ def prepare(root,work):
     save(work/'ce-inputs.private.json.gz',dict(rows=inputs,input_sha256=digest(inputs),query_sha256=canonical['query_sha256']))
     save(work/'retrieval.json.gz',dict(rows=retrieval,sha256=digest(retrieval),
                     source_pools_sha256=pools['sha256'],prepared_sha256=file_sha(source/'prepared.json.gz'),
+                    query_source_sha256=query_identity,query_metadata_sha256=query_metadata_identity,
+                    query_mode='adapted_seed431' if adapted else 'frozen',
+                    original_pool_source_sha256=pools.get('source_sha256',pools['sha256']),
                     seconds=perf_counter()-start))
 
 
@@ -144,8 +166,9 @@ if __name__=='__main__':
     cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--predictions',type=Path)
     cli.add_argument('--output',type=Path)
+    cli.add_argument('--adapted',action='store_true',help='Use the previously frozen seed-431 adapted-query pools')
     args=cli.parse_args()
     with threadpool_limits(limits=2):
-        if args.stage=='prepare':prepare(args.root,args.work)
+        if args.stage=='prepare':prepare(args.root,args.work,args.adapted)
         elif args.stage=='predict':predict(args.work,args.predictions)
         else:grade(args.root,args.predictions,args.output)
