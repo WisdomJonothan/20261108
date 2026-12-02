@@ -1,0 +1,23 @@
+# Active research, 2026-12-02 night
+
+The standing instruction is to continue research until the user stops it. Preserve earlier runs and negative results. The maintained official RETECO dev score is **0.40674178096988606**; official dev/test remain closed during this stage.
+
+## Competition-score route
+
+The pinned public DiVeR-Retriever-1.7B is encoding all thirteen native corpora, replacing the entire first-stage embedding representation. Primary full-question2048, fixed512 query control, document512, top100 and canonical BGE equal-z fusion are frozen. Bitcoin's 76,706 documents are complete, checksum-verified and backed up persistently; both query-budget pools for its39 screening questions are frozen. Remaining domains continue encoding. A separate consumer waits for the earlier own BRIGHT CE queue and then scores completed native domains, reusing matching canonical scores. No new fitting or score-based selection occurs in that consumer. Native242/191 are reused TRAIN screening panels, not new tests. See STRONG_DENSE_BACKBONE_PROTOCOL_20261202.md for advancement criteria.
+
+## Independent transfer route
+
+All twelve BRIGHT corpora and 1,384 legal queries are prepared from a pinned release. Four complete rank sets (biology, earth_science, economics, psychology;423 queries) are frozen. Robotics and leetcode full-corpus candidate pools are also frozen; their zero-shot/tuned BGE scorer queue is active. Leetcode's413,932 document embeddings finished, and the next large corpus is aops. A local stackoverflow encoder resumed from a preserved checkpoint after a CUDA illegal-memory-access failure; the other encoder continued. This transfers our actual frozen/adapted query encoder crossed with zero-shot/tuned BGE core. Earlier seven-collection rank replays and three exact native-query overlaps are disclosed. All twelve rank lists must exist before this run reads gold. The grader's incomplete-run gate was exercised and stopped before label access. Equal collection macro, per-collection results, four-cell contrasts, interaction, paired query intervals, corpus-scoped shared-support sensitivity and no-overlap1381 are prepared.
+
+## Numerical quality control
+
+A 41-question, five-arm label-free audit found that cumulative positions reduce padding-width-induced mean cosine gap by21.15%, below the registered50% criterion. Minimum controlled cosine0.9993818 also misses0.99999. Primary inference remains unchanged. This is a reproducibility control, credited against prior numerical literature, not an original ranking method or score improvement. Costs and all outcomes are retained in POSITION_BUDGET_AUDIT_RESULTS_20261202.md.
+
+## Research interpretation
+
+The current new backbone is a stronger reference system, not an originality claim. The research question remains which changes supply genuinely useful candidates or corrective ordering after fusion, and which merely alter score calibration. Earlier full-window teacher, positive-tail screening and fresh two-probe confirmation failed their registered advancement gates; no extra distillation, full tail index or coefficient sweep follows those results. Once the two active evidence blocks finish, assess their fixed comparisons before proposing a new mechanism or opening dev. Independent BRIGHT scores always remain separate from competition scores.
+
+## Verification and provenance
+
+The paper-number claims gate passes. Binary nDCG analytic checks and corpus-scoped shared-document component isolation pass. Official BRIGHT metric-source Git blobs are recorded. Git remote716444b was confirmed despite a transport-error response after upload. The new pending evaluator/consumer/prediction scripts will be committed separately; all previous project records remain.

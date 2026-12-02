@@ -1,0 +1,12 @@
+{
+  "run": {
+    "sha": "6a22eb46c6cee797cbd719a0890e1ed0420561da",
+    "html_url": "https://github.com/xlang-ai/BRIGHT/blob/main/run.py",
+    "git_url": "https://api.github.com/repos/xlang-ai/BRIGHT/git/blobs/6a22eb46c6cee797cbd719a0890e1ed0420561da"
+  },
+  "retrievers": {
+    "sha": "0ce9ef84f802b6318a9c195d3755a1b2103d4f54",
+    "html_url": "https://github.com/xlang-ai/BRIGHT/blob/main/retrievers.py",
+    "git_url": "https://api.github.com/repos/xlang-ai/BRIGHT/git/blobs/0ce9ef84f802b6318a9c195d3755a1b2103d4f54"
+  }
+}
