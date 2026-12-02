@@ -69,7 +69,7 @@ def main():
         return dict(model_inputs=0,forward_batches=0,input_tokens=0,padded_tokens=0,generated_tokens=0,
                     scoring_seconds=0.,empty_inputs=0,token_cap_reached=0,character_cap_binds=0)
 
-    def infer(texts,cap,account):
+    def infer(texts,cap,account,token_records=None):
         encoded=tokenizer(texts,truncation=True,max_length=cap,padding=False,return_attention_mask=True)
         account['token_cap_reached']+=sum(len(ids)==cap for ids in encoded['input_ids'])
         for i,ids in enumerate(encoded['input_ids']):
@@ -77,6 +77,9 @@ def main():
                 encoded['input_ids'][i]=[tokenizer.eos_token_id]
                 encoded['attention_mask'][i]=[1]
                 account['empty_inputs']+=1
+        if token_records is not None:
+            token_records.extend(dict(input_tokens=len(ids),token_ids_sha256=hashlib.sha256(np.asarray(ids,dtype='int32').tobytes()).hexdigest())
+                                 for ids in encoded['input_ids'])
         batch=tokenizer.pad(encoded,padding=True,return_tensors='pt').to('cuda')
         torch.cuda.synchronize()
         tick=perf_counter()
@@ -104,14 +107,28 @@ def main():
         account=cost()
         torch.cuda.reset_peak_memory_stats()
         arrays=[]
+        token_records=[]
         for start in range(0,len(packet['rows']),4):
             texts=[packet['instruction']+r['query'] for r in packet['rows'][start:start+4]]
-            arrays.append(infer(texts,cap,account))
+            arrays.append(infer(texts,cap,account,token_records))
         np.save(target,np.concatenate(arrays))
         write(profile,dict(cost=account,query_sha256=packet['sha256'],model_manifest_sha256=identity['model_manifest_sha256'],
+                  token_records=token_records,
                   vector_sha256=sha(target),peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,
                   peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20))
         print('Frozen native backbone query cap',cap,len(packet['rows']),flush=True)
+
+    long=json.loads((a.work/'query-profile-2048.json').read_text(encoding='utf8'))
+    short=json.loads((a.work/'query-profile-512.json').read_text(encoding='utf8'))
+    same=np.array([x['token_ids_sha256']==y['token_ids_sha256'] for x,y in zip(long['token_records'],short['token_records'],strict=True)])
+    left=np.load(a.work/'queries-2048.npy')
+    right=np.load(a.work/'queries-512.npy')
+    cosine=(left*right).sum(1)
+    write(a.work/'query-context-control.json',dict(queries=len(same),identical_token_inputs=int(same.sum()),
+          changed_token_inputs=int((~same).sum()),
+          same_input_cosine_min=float(cosine[same].min()) if same.any() else None,
+          changed_input_cosine_mean=float(cosine[~same].mean()) if (~same).any() else None,
+          scope='Separate actual extra question context from padding/kernel numerical differences; no fitting or labels'))
 
     for domain in a.domain or sorted(packet['source_corpora']):
         folder=a.work/domain
