@@ -1,0 +1,73 @@
+{
+  "status": "secondary_complete",
+  "gpu": 0,
+  "domains": [
+    "law"
+  ],
+  "gpu_preflight": [
+    {
+      "free_mib": 8553,
+      "utilization_percent": 21
+    },
+    {
+      "free_mib": 8553,
+      "utilization_percent": 26
+    },
+    {
+      "free_mib": 8553,
+      "utilization_percent": 26
+    },
+    {
+      "free_mib": 8553,
+      "utilization_percent": 23
+    },
+    {
+      "free_mib": 8553,
+      "utilization_percent": 26
+    }
+  ],
+  "secondary_returncode": 0,
+  "secondary_driver_seconds": 1771.0834402237087,
+  "reused_query_vectors": true,
+  "new_query_model_inputs": 0,
+  "published_complete": {
+    "law": {
+      "completed": 36110,
+      "cost": {
+        "model_inputs": 36110,
+        "forward_batches": 2257,
+        "input_tokens": 8595805,
+        "padded_tokens": 18035200,
+        "generated_tokens": 0,
+        "scoring_seconds": 1702.081247402355,
+        "empty_inputs": 0,
+        "token_cap_reached": 4546,
+        "character_cap_binds": 147
+      },
+      "vector_sha256": "28d980140f4c05285c8314f5f49aa05ffe6e425b674b3482b228a3b480ecaf64"
+    }
+  },
+  "prefix_replication": {
+    "rows": 16,
+    "cost": {
+      "model_inputs": 16,
+      "forward_batches": 1,
+      "input_tokens": 5062,
+      "padded_tokens": 8192,
+      "generated_tokens": 0,
+      "scoring_seconds": 1.2986503359861672,
+      "empty_inputs": 0,
+      "token_cap_reached": 4,
+      "character_cap_binds": 0
+    },
+    "reference_cache_sha256": "12b8575f3a17f953d721a37b7fd37aa16d0dc205a8eb1e8fbd3d69159b000495",
+    "ordered_ids_sha256": "55338b82a0d68aebc75656ecaaf141ac5c43e2c2e955faeb773ef57012c4b900",
+    "minimum_normalized_cosine": 0.9999998807907104,
+    "mean_normalized_cosine": 1.0,
+    "maximum_cached_value_difference": 0.0,
+    "passed": true,
+    "criterion": "Minimum normalized cache cosine >=0.99999; no quality labels",
+    "scope": "Execution-only secondary-GPU prefix replication, not a ranking improvement"
+  },
+  "archive_sha256": "4980da50e8cb25906564827b63dd98046669e2a1fa3b3523318448189c6d650c"
+}

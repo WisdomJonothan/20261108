@@ -1,0 +1,19 @@
+{"event": "freeze", "layers": 8, "trainable_params_m": 202.6}
+{"event": "data_loaded", "train_groups": 715, "val_queries": {"bitcoin": 0, "cardano": 0, "economics": 0, "genealogy": 0, "history": 0, "hsm": 0, "iota": 0, "law": 0, "monero": 0, "politics": 0, "quant": 0, "travel": 0, "workplace": 0}, "docs_loaded": {"bitcoin": 570, "cardano": 381, "economics": 615, "genealogy": 785, "history": 6907, "hsm": 1221, "iota": 91, "law": 319, "monero": 434, "politics": 1140, "quant": 252, "travel": 793, "workplace": 291}, "seconds": 32.8, "model": "D:\\RETECO\\models\\bge-reranker-v2-m3", "dtype": "bf16", "grad_ckpt": true, "params_m": 567.8}
+{"epoch": 0, "val_ndcg10": 0.0, "val_ndcg10_domain_macro": 0.0, "val_auc": 0.0, "per_domain": {}, "n_val_queries": 0, "event": "epoch0_zeroshot"}
+{"event": "step", "epoch": 1, "step": 50, "loss": 2.5738, "lr": 1.2857142857142857e-05, "pairs_s": 13.0, "gpu_mb": 3542.3}
+{"event": "step", "epoch": 1, "step": 100, "loss": 2.6394, "lr": 1.4e-05, "pairs_s": 12.9, "gpu_mb": 3542.3}
+{"event": "step", "epoch": 1, "step": 150, "loss": 2.4348, "lr": 1.290909090909091e-05, "pairs_s": 12.6, "gpu_mb": 3561.4}
+{"event": "step", "epoch": 1, "step": 200, "loss": 2.3865, "lr": 1.1727272727272728e-05, "pairs_s": 12.6, "gpu_mb": 3563.3}
+{"event": "step", "epoch": 1, "step": 250, "loss": 2.3687, "lr": 1.0636363636363636e-05, "pairs_s": 12.4, "gpu_mb": 3563.3}
+{"event": "step", "epoch": 1, "step": 300, "loss": 2.3467, "lr": 9.454545454545454e-06, "pairs_s": 12.4, "gpu_mb": 3563.3}
+{"event": "step", "epoch": 1, "step": 350, "loss": 2.3, "lr": 8.363636363636365e-06, "pairs_s": 12.3, "gpu_mb": 3583.8}
+{"event": "step", "epoch": 1, "step": 400, "loss": 2.2726, "lr": 7.1818181818181815e-06, "pairs_s": 12.2, "gpu_mb": 3583.8}
+{"event": "step", "epoch": 1, "step": 450, "loss": 2.2783, "lr": 6.090909090909091e-06, "pairs_s": 12.3, "gpu_mb": 3583.8}
+{"event": "step", "epoch": 1, "step": 500, "loss": 2.2561, "lr": 4.90909090909091e-06, "pairs_s": 12.3, "gpu_mb": 3583.8}
+{"event": "step", "epoch": 1, "step": 550, "loss": 2.2315, "lr": 3.818181818181818e-06, "pairs_s": 12.3, "gpu_mb": 3583.8}
+{"event": "step", "epoch": 1, "step": 600, "loss": 2.179, "lr": 2.6363636363636364e-06, "pairs_s": 12.3, "gpu_mb": 3655.6}
+{"event": "step", "epoch": 1, "step": 650, "loss": 2.1687, "lr": 1.5454545454545454e-06, "pairs_s": 12.3, "gpu_mb": 3655.6}
+{"event": "step", "epoch": 1, "step": 700, "loss": 2.1492, "lr": 3.6363636363636366e-07, "pairs_s": 12.2, "gpu_mb": 3655.6}
+{"epoch": 1, "val_ndcg10": 0.0, "val_ndcg10_domain_macro": 0.0, "val_auc": 0.0, "per_domain": {}, "n_val_queries": 0, "event": "epoch", "train_loss": 2.1394, "train_seconds": 1174.3, "gpu_peak_mb": 3655.6}
+{"event": "fixed_epoch_complete", "full_state_sha256": "b3bb15f5c694a5ce7fe0539379d09a360bbb6d470982e7150ffc8ef233ea7359", "fit_cost": {"model_inputs": 24086, "forward_batches": 1103, "input_tokens": 5088943, "padded_tokens": 6539298}, "optimizer_steps": 179, "groups": 715, "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU", "peak_reserved_mib": 4296.0, "train_loop_wall_seconds": 1174.3, "driver_wall_seconds": 1239.8467388999998, "accounting": "Top-level training forwards; backward and activation recomputation included in elapsed time"}
