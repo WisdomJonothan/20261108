@@ -59,7 +59,9 @@ def prepare(root,work):
                "--model",root/"models/mxbai-embed-large-v1","--output",enc,
                "--adapter","adapted="+str(checkpoint),"--gpu-fraction",".25")
     profile=load(enc/"summary.json")
-    assert profile["query_sha256"]==plan["query_sha256"]
+    encoded_rows=[{k:r[k] for k in ("dataset","domain","qid","query","size")} for r in raw["rows"]]
+    assert profile["query_sha256"]==digest(encoded_rows)
+    assert profile["source_query_sha256"]==plan["query_sha256"]
     assert profile["checkpoint_sha256"]["adapted"]==file_hash(checkpoint)
     study=root/"experiments/query-data-coverage-20261130/confirmation/musique"
     corpuspath=study/"data/track1_tempo/musique/documents.jsonl"
