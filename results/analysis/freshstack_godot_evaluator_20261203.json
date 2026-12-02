@@ -1,0 +1,12 @@
+{
+  "commit": "a1c8c45bb8e6b0d5ec2b61852977b67207f0c9d4",
+  "official_files": {
+    "freshstack/datasets/data_loader.py": "8a48feaf7bc79e9c994f6b327ce8ca444045c975b491d1562e93e38c5e6fa372",
+    "freshstack/datasets/util.py": "95498839d26692635f56067bf9ca425ea05bff902ea19e1f9433f0017815d580",
+    "freshstack/retrieval/evaluation.py": "3364658d9ffb004dfc6179071bc4a7193848fdffd70598aea25fb6c766a8b610",
+    "freshstack/retrieval/metrics.py": "0f3316491bb6adfcf06c6fbc91bd2734cba0f19575602cd99c0b652c0fb3e0b9",
+    "freshstack/retrieval/util.py": "91b381d85be4915dfeb3937613778c987b39b76319b96a5bdd9ad0fbe6fdfe81"
+  },
+  "pyndeval_wheel": "pyndeval-0.0.8-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "5ad1fdb01535de3ccb6f513df0844e17d73df95af219d2981c82551250d69bfc"
+}
