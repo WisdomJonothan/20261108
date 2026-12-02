@@ -121,6 +121,7 @@ def grade(root,path,out):
                            (values[a+"/ndcg"]-values["original/ndcg"]))<1e-9
         for a in r["ranks"]:
             values["restored_minus_"+a]=values["restored/ndcg"]-values[a+"/ndcg"]
+            values[a+"_minus_original"]=values[a+"/ndcg"]-values["original/ndcg"]
         for k,v in values.items():
             groups[c][k].append((d,q+"_single",v))
     metrics={c:{k:bootstrap(v) for k,v in m.items()} for c,m in groups.items()}
