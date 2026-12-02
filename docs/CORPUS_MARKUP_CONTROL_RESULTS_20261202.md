@@ -1,0 +1,11 @@
+# Corpus markup control: existing retrieval already suppresses the pattern
+
+A complete text-only scan of1,167,159 native documents found104,719 with at least two BBCode opening URL tags (8.97%). The pattern is concentrated in travel58,625, bitcoin14,954, cardano14,722, genealogy14,595 and monero1,815; the other domains have zero or single-digit counts. This is a markup proxy, not a semantic spam annotation. The initial source examples did include mixed-topic advertising passages. Official deduplication was already applied, and no identifier/filename pattern was used as a ranking feature.
+
+On the locked stronger-baseline TRAIN panels, the242-query candidate pools contain only3 flagged query–document entries and none in the first ten. The191-query pools contain10 such entries and one in the first ten. None is qrels-positive. The fixed blind stable partition and the optimistic label-informed diagnostic both change domain-macro nDCG@10 by exactly0 on both panels; baseline scores remain0.28156906 /0.28933649. The paired interval is[0,0] for these identical observed per-query score differences; this describes this exact fixed rule and these reused panels.
+
+The opportunity and advancement gates both fail. Close the exact two-tag feature without threshold or penalty searches. The measured candidate/front-ten incidence explains why this simple corpus cleanup supplies no score headroom here. Keep pursuing semantic candidate quality in the already active full-backbone experiment. Do not alter the native index or the independent BRIGHT pipeline.
+
+Cost: the complete CPU/I/O scan took50.150s elapsed wall time. A separate CPU-process counter was not recorded in the initial preparation. The stable partition adds zero model calls, prompt tokens, GPU inference or paid API requests. These are training-panel diagnostics, separate from the maintained official dev0.40674178. The optimistic arm uses train relevance judgments and is not an executable submission.
+
+The protocol and label-free inventory were committed and pushed as715195f before this new grading call. Preparation/result packets contain all corpus identities, domain counts, prediction hashes and both policy outcomes. Reproduce with check_corpus_markup_control.py prepare, then grade. No official dev/test labels were opened.

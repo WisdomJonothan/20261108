@@ -1,0 +1,9 @@
+{
+  "n": 375,
+  "mean_cosine": 0.9998877048492432,
+  "median_cosine": 1.0,
+  "minimum_cosine": 0.9993588924407959,
+  "below_09999": 130,
+  "below_09995": 6,
+  "scope": "Production dynamic-padding query-budget comparison, not the fixed-width41-question audit. No relevance fields."
+}

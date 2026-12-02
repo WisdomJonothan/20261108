@@ -43,6 +43,21 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Text-only multi-BBCode-link corpus inventory", 104719.,
+     lambda: sum(x['flagged_documents'] for x in jload('analysis/corpus_markup_preparation_20261202.json.gz')['inventory'].values()),
+     'analysis/corpus_markup_preparation_20261202.json.gz', False),
+    ("Markup control optimistic nDCG gain, historical 242", 0.,
+     lambda: jload('analysis/corpus_markup_results_20261202.json.gz')['panels']['242']['optimistic_delta']['point'],
+     'analysis/corpus_markup_results_20261202.json.gz', False),
+    ("Markup control optimistic nDCG gain, historical 191", 0.,
+     lambda: jload('analysis/corpus_markup_results_20261202.json.gz')['panels']['191']['optimistic_delta']['point'],
+     'analysis/corpus_markup_results_20261202.json.gz', False),
+    ("Same-input position audit explanatory gate", 0.,
+     lambda: jload('analysis/position_budget_audit_20261202.json')['registered_explanatory_criterion'],
+     'analysis/position_budget_audit_20261202.json', False),
+    ("Pinned BRIGHT full-corpus document row count", 1333166.,
+     lambda: sum(x['documents'] for x in jload('analysis/bright_full_pipeline_sources_20261202.json')['sources'] if x['kind']=='prepared'),
+     'analysis/bright_full_pipeline_sources_20261202.json', False),
     ("Optimistic positive-tail Recall100 gain, historical 242", 0.0105,
      lambda: jload("analysis/dense_prefix_screen_20261202.json.gz")["panels"]["242"]["tail_minus_old/recall100"]["point"],
      "analysis/dense_prefix_screen_20261202.json.gz", False),
