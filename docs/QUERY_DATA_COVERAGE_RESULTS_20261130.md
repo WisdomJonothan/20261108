@@ -113,7 +113,7 @@ Leaving one domain out recomputes the observed-domain point estimate. It is a de
 
 ## Final fusion: full candidate/scoring factorial
 
-Every deployed arm reranks exactly 100 documents with the same canonical task-tuned BGE checkpoint. Within-query population z scores are fused equally. CE uses the title query, 256-word / 256-token cap, 250-word document windows, 192-word stride, pair length 510, FP16, max pooling, batch 32. The model SHA is `0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682`.
+Every deployed arm reranks exactly 100 documents with the same canonical task-tuned BGE checkpoint. Within-query population z scores are fused equally. CE uses the title query, 256-word / 256-token cap, 250-BGE-token document windows, 192-BGE-token stride, pair length 510, FP16, max pooling, batch 32. The model SHA is `0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682`.
 
 CE-only changes candidate membership; score-only fixes original membership and changes dense scores; candidate-only changes membership but retains original dense scoring; joint changes both. The two off-diagonal diagnostics need two query inputs, while joint deployment needs one. Shared score caching changes research compute, never the per-arm document budget.
 
@@ -260,3 +260,5 @@ Each cell lists seeds 431 / 432 / 433. Complete Recall@1000, source-stratified e
 | fresh | multihop_news | 450 / 3x | 0.681197 / 0.685550 / 0.687165 | 0.968750 / 0.953125 / 0.968750 |
 | fresh | multihop_news | 1,210 / 1x | 0.723576 / 0.714730 / 0.711599 | 0.984375 / 0.984375 / 0.984375 |
 | fresh | multihop_news | 1,210 / 3x | 0.711335 / 0.710903 / 0.712942 | 0.968750 / 0.968750 / 0.968750 |
+
+Unit clarification (2026-12-02): the previous wording called the 250/192 document window units words. The unchanged `windows_of` implementation slices BGE tokenizer token IDs. This corrects the description only; no input, score or experiment parameter changed. The separate 256-word query pre-cap remains as implemented.

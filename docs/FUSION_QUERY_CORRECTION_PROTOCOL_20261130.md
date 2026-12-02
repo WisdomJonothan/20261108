@@ -17,7 +17,7 @@ experiment, not an increase of first-stage Recall@100.
 Use the original 450 RETECO fitting queries and their exact 128-document
 training pools. All 450 frozen dense top-100 lists must be subsets of these
 pools; preparation checks this before training. Compute canonical title-mode,
-250/192-word max-window CE scores on the complete top-100 lists using the
+250/192-BGE-token max-window CE scores on the complete top-100 lists using the
 unchanged BGE checkpoint SHA256
 `0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682`.
 Never estimate normalization statistics from sampled negatives.
@@ -92,3 +92,5 @@ and generated tokens are zero. This tests a specific mechanism and has
 precedents in fusion-aware learning and index-preserving adaptation; method
 novelty will be assessed from the completed contrasts rather than assumed.
 The maintained official-dev reference stays 0.40674178096988606.
+
+Unit clarification (2026-12-02): the previous wording called the 250/192 document window units words. The unchanged `windows_of` implementation slices BGE tokenizer token IDs. This corrects the description only; no input, score or experiment parameter changed. The separate 256-word query pre-cap remains as implemented.
