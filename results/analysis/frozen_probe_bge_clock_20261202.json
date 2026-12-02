@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-12-02T09:12:08.1613588Z",
+  "finished_utc": "2026-12-02T09:29:05.3624062Z",
+  "phase_seconds": 1017.2010474,
+  "scope": "Synchronous cached BGE scoring invocation, including imports and startup"
+}
