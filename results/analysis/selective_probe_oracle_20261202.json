@@ -1,0 +1,1193 @@
+{
+  "panels": {
+    "reteco/242": {
+      "base": {
+        "n": 242,
+        "domains": 13,
+        "point": 0.6417021946568469,
+        "per_domain": {
+          "bitcoin": 0.4773809523809524,
+          "cardano": 0.8095238095238094,
+          "economics": 0.6,
+          "genealogy": 0.59375,
+          "history": 0.7781404353009146,
+          "hsm": 0.6865079365079365,
+          "iota": 0.3333333333333333,
+          "law": 0.64,
+          "monero": 0.5833333333333334,
+          "politics": 0.7301587301587301,
+          "quant": 0.7833333333333333,
+          "travel": 0.6666666666666666,
+          "workplace": 0.6599999999999999
+        },
+        "ci95": [
+          0.5860186329667356,
+          0.6956819891320302
+        ],
+        "unweighted_sum": 171.28506208703578,
+        "query_mean": 0.7077895127563462,
+        "sources_per_domain": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "leave_one_domain_range": [
+          0.6277170600846,
+          0.6673995997671397
+        ]
+      },
+      "oracle_minus_base": {
+        "n": 242,
+        "domains": 13,
+        "point": 0.04187305997573854,
+        "per_domain": {
+          "bitcoin": 0.03571428571428571,
+          "cardano": 0.07142857142857142,
+          "economics": 0.08333333333333333,
+          "genealogy": 0.052083333333333336,
+          "history": 0.02964739873222016,
+          "hsm": 0.0,
+          "iota": 0.16666666666666669,
+          "law": 0.040000000000000015,
+          "monero": 0.0,
+          "politics": 0.0,
+          "quant": 0.0,
+          "travel": 0.06547619047619048,
+          "workplace": 0.0
+        },
+        "ci95": [
+          0.02513730596040864,
+          0.06292887395342751
+        ],
+        "unweighted_sum": 7.437175324675325,
+        "query_mean": 0.030732129440807127,
+        "sources_per_domain": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "leave_one_domain_range": [
+          0.031473592751494535,
+          0.04536248164038342
+        ]
+      },
+      "one_centroid": {
+        "n": 242,
+        "domains": 13,
+        "point": 0.6325568633016941,
+        "per_domain": {
+          "bitcoin": 0.513095238095238,
+          "cardano": 0.8095238095238094,
+          "economics": 0.49583333333333335,
+          "genealogy": 0.5729166666666666,
+          "history": 0.7834574768902777,
+          "hsm": 0.6865079365079365,
+          "iota": 0.3333333333333333,
+          "law": 0.64,
+          "monero": 0.5833333333333334,
+          "politics": 0.7142857142857142,
+          "quant": 0.7166666666666667,
+          "travel": 0.7142857142857143,
+          "workplace": 0.6599999999999999
+        },
+        "ci95": [
+          0.5742068741161198,
+          0.6888135866131049
+        ],
+        "unweighted_sum": 170.7972374117111,
+        "query_mean": 0.7057737083128558,
+        "sources_per_domain": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "leave_one_domain_range": [
+          0.6178096177831846,
+          0.6574921574657242
+        ]
+      },
+      "oracle_minus_one_centroid": {
+        "n": 242,
+        "domains": 13,
+        "point": 0.05101839133089134,
+        "per_domain": {
+          "bitcoin": 0.0,
+          "cardano": 0.07142857142857142,
+          "economics": 0.1875,
+          "genealogy": 0.07291666666666667,
+          "history": 0.024330357142857143,
+          "hsm": 0.0,
+          "iota": 0.16666666666666669,
+          "law": 0.040000000000000015,
+          "monero": 0.0,
+          "politics": 0.015873015873015876,
+          "quant": 0.06666666666666667,
+          "travel": 0.017857142857142856,
+          "workplace": 0.0
+        },
+        "ci95": [
+          0.02997853708791209,
+          0.07466016101953593
+        ],
+        "unweighted_sum": 7.925,
+        "query_mean": 0.03274793388429752,
+        "sources_per_domain": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "leave_one_domain_range": [
+          0.03964492394179894,
+          0.05526992394179895
+        ]
+      },
+      "disagreement": {
+        "n": 242,
+        "domains": 13,
+        "point": 0.6537512418398226,
+        "per_domain": {
+          "bitcoin": 0.48928571428571427,
+          "cardano": 0.8809523809523808,
+          "economics": 0.5791666666666667,
+          "genealogy": 0.6458333333333333,
+          "history": 0.7796391597907105,
+          "hsm": 0.6746031746031745,
+          "iota": 0.5,
+          "law": 0.6,
+          "monero": 0.5833333333333334,
+          "politics": 0.7142857142857142,
+          "quant": 0.7166666666666667,
+          "travel": 0.7083333333333333,
+          "workplace": 0.6266666666666667
+        },
+        "ci95": [
+          0.5988351006273647,
+          0.7075786915967544
+        ],
+        "unweighted_sum": 172.16958589655957,
+        "query_mean": 0.7114445698204941,
+        "sources_per_domain": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "leave_one_domain_range": [
+          0.6348178135804429,
+          0.6674567024693316
+        ]
+      },
+      "oracle_minus_disagreement": {
+        "n": 242,
+        "domains": 13,
+        "point": 0.029824012792762793,
+        "per_domain": {
+          "bitcoin": 0.023809523809523808,
+          "cardano": 0.0,
+          "economics": 0.10416666666666667,
+          "genealogy": 0.0,
+          "history": 0.02814867424242424,
+          "hsm": 0.011904761904761904,
+          "iota": 0.0,
+          "law": 0.08000000000000003,
+          "monero": 0.0,
+          "politics": 0.015873015873015876,
+          "quant": 0.06666666666666667,
+          "travel": 0.023809523809523808,
+          "workplace": 0.033333333333333326
+        },
+        "ci95": [
+          0.013746965707903208,
+          0.048900839178182935
+        ],
+        "unweighted_sum": 6.552651515151515,
+        "query_mean": 0.027077072376659152,
+        "sources_per_domain": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "leave_one_domain_range": [
+          0.02362879163660414,
+          0.03230934719215969
+        ]
+      },
+      "oracle": {
+        "n": 242,
+        "domains": 13,
+        "point": 0.6835752546325854,
+        "per_domain": {
+          "bitcoin": 0.513095238095238,
+          "cardano": 0.8809523809523808,
+          "economics": 0.6833333333333332,
+          "genealogy": 0.6458333333333333,
+          "history": 0.8077878340331347,
+          "hsm": 0.6865079365079365,
+          "iota": 0.5,
+          "law": 0.68,
+          "monero": 0.5833333333333334,
+          "politics": 0.7301587301587301,
+          "quant": 0.7833333333333333,
+          "travel": 0.7321428571428571,
+          "workplace": 0.6599999999999999
+        },
+        "ci95": [
+          0.6317157742072569,
+          0.7344181744725095
+        ],
+        "unweighted_sum": 178.7222374117111,
+        "query_mean": 0.7385216421971532,
+        "sources_per_domain": {
+          "bitcoin": 14,
+          "cardano": 7,
+          "economics": 12,
+          "genealogy": 16,
+          "history": 112,
+          "hsm": 21,
+          "iota": 1,
+          "law": 5,
+          "monero": 9,
+          "politics": 21,
+          "quant": 5,
+          "travel": 14,
+          "workplace": 5
+        },
+        "leave_one_domain_range": [
+          0.6671271607726025,
+          0.6988731925186342
+        ]
+      }
+    },
+    "reteco/191": {
+      "base": {
+        "n": 191,
+        "domains": 8,
+        "point": 0.6595376683501684,
+        "per_domain": {
+          "bitcoin": 0.5766666666666667,
+          "economics": 0.6067724867724869,
+          "genealogy": 0.5827777777777778,
+          "history": 0.8075288600288599,
+          "hsm": 0.7138888888888888,
+          "monero": 0.6666666666666666,
+          "politics": 0.6666666666666665,
+          "travel": 0.6553333333333333
+        },
+        "ci95": [
+          0.5998191122534873,
+          0.7201231143278018
+        ],
+        "unweighted_sum": 127.02745310245311,
+        "query_mean": 0.6650651994892833,
+        "sources_per_domain": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "leave_one_domain_range": [
+          0.6383960695389267,
+          0.6713763828763828
+        ]
+      },
+      "oracle_minus_base": {
+        "n": 191,
+        "domains": 8,
+        "point": 0.05088690476190476,
+        "per_domain": {
+          "bitcoin": 0.04766666666666666,
+          "economics": 0.0,
+          "genealogy": 0.02333333333333333,
+          "history": 0.03698412698412699,
+          "hsm": 0.027777777777777776,
+          "monero": 0.16666666666666666,
+          "politics": 0.05,
+          "travel": 0.05466666666666667
+        },
+        "ci95": [
+          0.021749206349206348,
+          0.09536046626984124
+        ],
+        "unweighted_sum": 7.701190476190476,
+        "query_mean": 0.04032036898529045,
+        "sources_per_domain": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "leave_one_domain_range": [
+          0.0343469387755102,
+          0.058156462585034006
+        ]
+      },
+      "one_centroid": {
+        "n": 191,
+        "domains": 8,
+        "point": 0.6660135281385281,
+        "per_domain": {
+          "bitcoin": 0.6113333333333334,
+          "economics": 0.5826984126984127,
+          "genealogy": 0.5783333333333333,
+          "history": 0.8312987012987013,
+          "hsm": 0.6722222222222222,
+          "monero": 0.6666666666666666,
+          "politics": 0.6888888888888888,
+          "travel": 0.6966666666666668
+        },
+        "ci95": [
+          0.6068069309163058,
+          0.7264552895021644
+        ],
+        "unweighted_sum": 128.56277056277057,
+        "query_mean": 0.6731035107998459,
+        "sources_per_domain": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "leave_one_domain_range": [
+          0.6424013605442175,
+          0.6785392702535559
+        ]
+      },
+      "oracle_minus_one_centroid": {
+        "n": 191,
+        "domains": 8,
+        "point": 0.04441104497354497,
+        "per_domain": {
+          "bitcoin": 0.013000000000000001,
+          "economics": 0.024074074074074074,
+          "genealogy": 0.027777777777777776,
+          "history": 0.013214285714285713,
+          "hsm": 0.06944444444444443,
+          "monero": 0.16666666666666666,
+          "politics": 0.02777777777777778,
+          "travel": 0.013333333333333332
+        },
+        "ci95": [
+          0.015266178902116402,
+          0.08926254960317453
+        ],
+        "unweighted_sum": 6.165873015873016,
+        "query_mean": 0.03228205767472783,
+        "sources_per_domain": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "leave_one_domain_range": [
+          0.026945956160241872,
+          0.04889833711262282
+        ]
+      },
+      "disagreement": {
+        "n": 191,
+        "domains": 8,
+        "point": 0.6887585678210677,
+        "per_domain": {
+          "bitcoin": 0.5996666666666667,
+          "economics": 0.5993650793650793,
+          "genealogy": 0.5494444444444445,
+          "history": 0.8184812409812409,
+          "hsm": 0.7333333333333333,
+          "monero": 0.8333333333333334,
+          "politics": 0.6944444444444444,
+          "travel": 0.6819999999999999
+        },
+        "ci95": [
+          0.6380280280483406,
+          0.7411182539682539
+        ],
+        "unweighted_sum": 129.90324675324675,
+        "query_mean": 0.680121710749983,
+        "sources_per_domain": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "leave_one_domain_range": [
+          0.6681050298907442,
+          0.7086605854462997
+        ]
+      },
+      "oracle_minus_disagreement": {
+        "n": 191,
+        "domains": 8,
+        "point": 0.02166600529100529,
+        "per_domain": {
+          "bitcoin": 0.024666666666666663,
+          "economics": 0.007407407407407407,
+          "genealogy": 0.056666666666666664,
+          "history": 0.026031746031746034,
+          "hsm": 0.008333333333333333,
+          "monero": 0.0,
+          "politics": 0.022222222222222223,
+          "travel": 0.027999999999999997
+        },
+        "ci95": [
+          0.011653455687830687,
+          0.03223419312169312
+        ],
+        "unweighted_sum": 4.825396825396825,
+        "query_mean": 0.025263857724590708,
+        "sources_per_domain": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "leave_one_domain_range": [
+          0.01666591080876795,
+          0.024761148904006044
+        ]
+      },
+      "oracle": {
+        "n": 191,
+        "domains": 8,
+        "point": 0.7104245731120732,
+        "per_domain": {
+          "bitcoin": 0.6243333333333334,
+          "economics": 0.6067724867724869,
+          "genealogy": 0.6061111111111112,
+          "history": 0.8445129870129869,
+          "hsm": 0.7416666666666667,
+          "monero": 0.8333333333333334,
+          "politics": 0.7166666666666666,
+          "travel": 0.71
+        },
+        "ci95": [
+          0.6593576246091871,
+          0.7625776845839347
+        ],
+        "unweighted_sum": 134.72864357864358,
+        "query_mean": 0.7053855684745738,
+        "sources_per_domain": {
+          "bitcoin": 25,
+          "economics": 15,
+          "genealogy": 30,
+          "history": 30,
+          "hsm": 30,
+          "monero": 6,
+          "politics": 30,
+          "travel": 25
+        },
+        "leave_one_domain_range": [
+          0.6912690854119425,
+          0.7253264962550677
+        ]
+      }
+    },
+    "musique/replay/2-3-hop": {
+      "base": {
+        "n": 192,
+        "domains": 2,
+        "point": 0.8628472222222221,
+        "per_domain": {
+          "2-hop": 0.8541666666666666,
+          "3-hop": 0.8715277777777777
+        },
+        "ci95": [
+          0.8298611111111112,
+          0.8932291666666667
+        ],
+        "unweighted_sum": 165.66666666666666,
+        "query_mean": 0.8628472222222222,
+        "sources_per_domain": {
+          "2-hop": 96,
+          "3-hop": 96
+        },
+        "leave_one_domain_range": [
+          0.8541666666666666,
+          0.8715277777777777
+        ]
+      },
+      "oracle_minus_base": {
+        "n": 192,
+        "domains": 2,
+        "point": 0.029513888888888888,
+        "per_domain": {
+          "2-hop": 0.041666666666666664,
+          "3-hop": 0.017361111111111112
+        },
+        "ci95": [
+          0.014756944444444444,
+          0.046875
+        ],
+        "unweighted_sum": 5.666666666666667,
+        "query_mean": 0.02951388888888889,
+        "sources_per_domain": {
+          "2-hop": 96,
+          "3-hop": 96
+        },
+        "leave_one_domain_range": [
+          0.017361111111111112,
+          0.041666666666666664
+        ]
+      },
+      "one_centroid": {
+        "n": 192,
+        "domains": 2,
+        "point": 0.8776041666666667,
+        "per_domain": {
+          "2-hop": 0.8802083333333334,
+          "3-hop": 0.875
+        },
+        "ci95": [
+          0.8463541666666666,
+          0.90625
+        ],
+        "unweighted_sum": 168.5,
+        "query_mean": 0.8776041666666666,
+        "sources_per_domain": {
+          "2-hop": 96,
+          "3-hop": 96
+        },
+        "leave_one_domain_range": [
+          0.875,
+          0.8802083333333334
+        ]
+      },
+      "oracle_minus_one_centroid": {
+        "n": 192,
+        "domains": 2,
+        "point": 0.014756944444444444,
+        "per_domain": {
+          "2-hop": 0.015625,
+          "3-hop": 0.01388888888888889
+        },
+        "ci95": [
+          0.004340277777777778,
+          0.026909722222222224
+        ],
+        "unweighted_sum": 2.8333333333333335,
+        "query_mean": 0.014756944444444446,
+        "sources_per_domain": {
+          "2-hop": 96,
+          "3-hop": 96
+        },
+        "leave_one_domain_range": [
+          0.01388888888888889,
+          0.015625
+        ]
+      },
+      "disagreement": {
+        "n": 192,
+        "domains": 2,
+        "point": 0.8706597222222221,
+        "per_domain": {
+          "2-hop": 0.8697916666666666,
+          "3-hop": 0.8715277777777777
+        },
+        "ci95": [
+          0.8394097222222221,
+          0.9001736111111112
+        ],
+        "unweighted_sum": 167.16666666666666,
+        "query_mean": 0.8706597222222222,
+        "sources_per_domain": {
+          "2-hop": 96,
+          "3-hop": 96
+        },
+        "leave_one_domain_range": [
+          0.8697916666666666,
+          0.8715277777777777
+        ]
+      },
+      "oracle_minus_disagreement": {
+        "n": 192,
+        "domains": 2,
+        "point": 0.021701388888888888,
+        "per_domain": {
+          "2-hop": 0.026041666666666668,
+          "3-hop": 0.017361111111111112
+        },
+        "ci95": [
+          0.009548611111111112,
+          0.035590277777777776
+        ],
+        "unweighted_sum": 4.166666666666667,
+        "query_mean": 0.02170138888888889,
+        "sources_per_domain": {
+          "2-hop": 96,
+          "3-hop": 96
+        },
+        "leave_one_domain_range": [
+          0.017361111111111112,
+          0.026041666666666668
+        ]
+      },
+      "oracle": {
+        "n": 192,
+        "domains": 2,
+        "point": 0.8923611111111112,
+        "per_domain": {
+          "2-hop": 0.8958333333333334,
+          "3-hop": 0.8888888888888888
+        },
+        "ci95": [
+          0.8628472222222221,
+          0.9192708333333334
+        ],
+        "unweighted_sum": 171.33333333333334,
+        "query_mean": 0.8923611111111112,
+        "sources_per_domain": {
+          "2-hop": 96,
+          "3-hop": 96
+        },
+        "leave_one_domain_range": [
+          0.8888888888888888,
+          0.8958333333333334
+        ]
+      }
+    },
+    "multihop_news/replay": {
+      "base": {
+        "n": 64,
+        "domains": 1,
+        "point": 1.0,
+        "per_domain": {
+          "temporal_query": 1.0
+        },
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unweighted_sum": 64.0,
+        "query_mean": 1.0,
+        "sources_per_domain": {
+          "temporal_query": 64
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle_minus_base": {
+        "n": 64,
+        "domains": 1,
+        "point": 0.0,
+        "per_domain": {
+          "temporal_query": 0.0
+        },
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unweighted_sum": 0.0,
+        "query_mean": 0.0,
+        "sources_per_domain": {
+          "temporal_query": 64
+        },
+        "leave_one_domain_range": null
+      },
+      "one_centroid": {
+        "n": 64,
+        "domains": 1,
+        "point": 1.0,
+        "per_domain": {
+          "temporal_query": 1.0
+        },
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unweighted_sum": 64.0,
+        "query_mean": 1.0,
+        "sources_per_domain": {
+          "temporal_query": 64
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle_minus_one_centroid": {
+        "n": 64,
+        "domains": 1,
+        "point": 0.0,
+        "per_domain": {
+          "temporal_query": 0.0
+        },
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unweighted_sum": 0.0,
+        "query_mean": 0.0,
+        "sources_per_domain": {
+          "temporal_query": 64
+        },
+        "leave_one_domain_range": null
+      },
+      "disagreement": {
+        "n": 64,
+        "domains": 1,
+        "point": 1.0,
+        "per_domain": {
+          "temporal_query": 1.0
+        },
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unweighted_sum": 64.0,
+        "query_mean": 1.0,
+        "sources_per_domain": {
+          "temporal_query": 64
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle_minus_disagreement": {
+        "n": 64,
+        "domains": 1,
+        "point": 0.0,
+        "per_domain": {
+          "temporal_query": 0.0
+        },
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unweighted_sum": 0.0,
+        "query_mean": 0.0,
+        "sources_per_domain": {
+          "temporal_query": 64
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle": {
+        "n": 64,
+        "domains": 1,
+        "point": 1.0,
+        "per_domain": {
+          "temporal_query": 1.0
+        },
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unweighted_sum": 64.0,
+        "query_mean": 1.0,
+        "sources_per_domain": {
+          "temporal_query": 64
+        },
+        "leave_one_domain_range": null
+      }
+    },
+    "musique/prospective/2-3-hop": {
+      "base": {
+        "n": 123,
+        "domains": 2,
+        "point": 0.8892346398305084,
+        "per_domain": {
+          "2-hop": 0.9140625,
+          "3-hop": 0.864406779661017
+        },
+        "ci95": [
+          0.8538356285310734,
+          0.9211467161016949
+        ],
+        "unweighted_sum": 109.5,
+        "query_mean": 0.8902439024390244,
+        "sources_per_domain": {
+          "2-hop": 64,
+          "3-hop": 59
+        },
+        "leave_one_domain_range": [
+          0.864406779661017,
+          0.9140625
+        ]
+      },
+      "oracle_minus_base": {
+        "n": 123,
+        "domains": 2,
+        "point": 0.02758651129943503,
+        "per_domain": {
+          "2-hop": 0.015625,
+          "3-hop": 0.03954802259887006
+        },
+        "ci95": [
+          0.01129943502824859,
+          0.04561705508474576
+        ],
+        "unweighted_sum": 3.3333333333333335,
+        "query_mean": 0.02710027100271003,
+        "sources_per_domain": {
+          "2-hop": 64,
+          "3-hop": 59
+        },
+        "leave_one_domain_range": [
+          0.015625,
+          0.03954802259887006
+        ]
+      },
+      "one_centroid": {
+        "n": 123,
+        "domains": 2,
+        "point": 0.9083465748587571,
+        "per_domain": {
+          "2-hop": 0.9296875,
+          "3-hop": 0.8870056497175142
+        },
+        "ci95": [
+          0.8751103460451977,
+          0.9391772598870056
+        ],
+        "unweighted_sum": 111.83333333333333,
+        "query_mean": 0.9092140921409214,
+        "sources_per_domain": {
+          "2-hop": 64,
+          "3-hop": 59
+        },
+        "leave_one_domain_range": [
+          0.8870056497175142,
+          0.9296875
+        ]
+      },
+      "oracle_minus_one_centroid": {
+        "n": 123,
+        "domains": 2,
+        "point": 0.00847457627118644,
+        "per_domain": {
+          "2-hop": 0.0,
+          "3-hop": 0.01694915254237288
+        },
+        "ci95": [
+          0.0,
+          0.016949152542372885
+        ],
+        "unweighted_sum": 1.0,
+        "query_mean": 0.008130081300813009,
+        "sources_per_domain": {
+          "2-hop": 64,
+          "3-hop": 59
+        },
+        "leave_one_domain_range": [
+          0.0,
+          0.01694915254237288
+        ]
+      },
+      "disagreement": {
+        "n": 123,
+        "domains": 2,
+        "point": 0.8864097810734464,
+        "per_domain": {
+          "2-hop": 0.9140625,
+          "3-hop": 0.8587570621468926
+        },
+        "ci95": [
+          0.8496866172316384,
+          0.9196460098870056
+        ],
+        "unweighted_sum": 109.16666666666667,
+        "query_mean": 0.8875338753387534,
+        "sources_per_domain": {
+          "2-hop": 64,
+          "3-hop": 59
+        },
+        "leave_one_domain_range": [
+          0.8587570621468926,
+          0.9140625
+        ]
+      },
+      "oracle_minus_disagreement": {
+        "n": 123,
+        "domains": 2,
+        "point": 0.03041137005649718,
+        "per_domain": {
+          "2-hop": 0.015625,
+          "3-hop": 0.04519774011299436
+        },
+        "ci95": [
+          0.014124293785310734,
+          0.04952330508474576
+        ],
+        "unweighted_sum": 3.666666666666667,
+        "query_mean": 0.029810298102981032,
+        "sources_per_domain": {
+          "2-hop": 64,
+          "3-hop": 59
+        },
+        "leave_one_domain_range": [
+          0.015625,
+          0.04519774011299436
+        ]
+      },
+      "oracle": {
+        "n": 123,
+        "domains": 2,
+        "point": 0.9168211511299436,
+        "per_domain": {
+          "2-hop": 0.9296875,
+          "3-hop": 0.903954802259887
+        },
+        "ci95": [
+          0.884666313559322,
+          0.9465704449152541
+        ],
+        "unweighted_sum": 112.83333333333333,
+        "query_mean": 0.9173441734417344,
+        "sources_per_domain": {
+          "2-hop": 64,
+          "3-hop": 59
+        },
+        "leave_one_domain_range": [
+          0.903954802259887,
+          0.9296875
+        ]
+      }
+    },
+    "musique/prospective/4-hop": {
+      "base": {
+        "n": 4,
+        "domains": 1,
+        "point": 0.5,
+        "per_domain": {
+          "4-hop": 0.5
+        },
+        "ci95": [
+          0.25,
+          0.8125
+        ],
+        "unweighted_sum": 2.0,
+        "query_mean": 0.5,
+        "sources_per_domain": {
+          "4-hop": 4
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle_minus_base": {
+        "n": 4,
+        "domains": 1,
+        "point": 0.0,
+        "per_domain": {
+          "4-hop": 0.0
+        },
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unweighted_sum": 0.0,
+        "query_mean": 0.0,
+        "sources_per_domain": {
+          "4-hop": 4
+        },
+        "leave_one_domain_range": null
+      },
+      "one_centroid": {
+        "n": 4,
+        "domains": 1,
+        "point": 0.5,
+        "per_domain": {
+          "4-hop": 0.5
+        },
+        "ci95": [
+          0.25,
+          0.8125
+        ],
+        "unweighted_sum": 2.0,
+        "query_mean": 0.5,
+        "sources_per_domain": {
+          "4-hop": 4
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle_minus_one_centroid": {
+        "n": 4,
+        "domains": 1,
+        "point": 0.0,
+        "per_domain": {
+          "4-hop": 0.0
+        },
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unweighted_sum": 0.0,
+        "query_mean": 0.0,
+        "sources_per_domain": {
+          "4-hop": 4
+        },
+        "leave_one_domain_range": null
+      },
+      "disagreement": {
+        "n": 4,
+        "domains": 1,
+        "point": 0.5,
+        "per_domain": {
+          "4-hop": 0.5
+        },
+        "ci95": [
+          0.25,
+          0.8125
+        ],
+        "unweighted_sum": 2.0,
+        "query_mean": 0.5,
+        "sources_per_domain": {
+          "4-hop": 4
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle_minus_disagreement": {
+        "n": 4,
+        "domains": 1,
+        "point": 0.0,
+        "per_domain": {
+          "4-hop": 0.0
+        },
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unweighted_sum": 0.0,
+        "query_mean": 0.0,
+        "sources_per_domain": {
+          "4-hop": 4
+        },
+        "leave_one_domain_range": null
+      },
+      "oracle": {
+        "n": 4,
+        "domains": 1,
+        "point": 0.5,
+        "per_domain": {
+          "4-hop": 0.5
+        },
+        "ci95": [
+          0.25,
+          0.8125
+        ],
+        "unweighted_sum": 2.0,
+        "query_mean": 0.5,
+        "sources_per_domain": {
+          "4-hop": 4
+        },
+        "leave_one_domain_range": null
+      }
+    }
+  },
+  "winners": {
+    "reteco/242": {
+      "base+one_centroid+disagreement": 201,
+      "base+one_centroid": 7,
+      "one_centroid+disagreement": 5,
+      "disagreement": 11,
+      "base": 8,
+      "one_centroid": 8,
+      "base+disagreement": 2
+    },
+    "reteco/191": {
+      "base+one_centroid+disagreement": 157,
+      "one_centroid": 13,
+      "disagreement": 9,
+      "one_centroid+disagreement": 2,
+      "base": 5,
+      "base+disagreement": 4,
+      "base+one_centroid": 1
+    },
+    "musique/replay/2-3-hop": {
+      "base+one_centroid+disagreement": 176,
+      "one_centroid": 7,
+      "disagreement": 5,
+      "base": 2,
+      "one_centroid+disagreement": 1,
+      "base+one_centroid": 1
+    },
+    "multihop_news/replay": {
+      "base+one_centroid+disagreement": 64
+    },
+    "musique/prospective/2-3-hop": {
+      "base+one_centroid+disagreement": 108,
+      "one_centroid": 5,
+      "disagreement": 1,
+      "base+one_centroid": 4,
+      "one_centroid+disagreement": 3,
+      "base": 1,
+      "base+disagreement": 1
+    },
+    "musique/prospective/4-hop": {
+      "base+one_centroid+disagreement": 4
+    }
+  }
+}

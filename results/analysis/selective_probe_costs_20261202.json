@@ -1,0 +1,128 @@
+{
+  "groups": {
+    "multihop_news/multihop_news": {
+      "n": 64,
+      "training_questions": 0,
+      "documents": 609,
+      "feature_seconds": 0.23101839999890217,
+      "additional_training_search_seconds": 3.4000004234258085e-06,
+      "total_seconds": 0.3339587999998912
+    },
+    "musique/musique": {
+      "n": 319,
+      "training_questions": 0,
+      "documents": 21100,
+      "feature_seconds": 0.9978059999984907,
+      "additional_training_search_seconds": 3.3999995139311068e-06,
+      "total_seconds": 1.261478200000056
+    },
+    "reteco/bitcoin": {
+      "n": 70,
+      "training_questions": 31,
+      "documents": 76706,
+      "feature_seconds": 0.2726801999970121,
+      "additional_training_search_seconds": 1.8953520000004573,
+      "total_seconds": 4.7940552000000025
+    },
+    "reteco/cardano": {
+      "n": 36,
+      "training_questions": 29,
+      "documents": 47509,
+      "feature_seconds": 0.13886129999718833,
+      "additional_training_search_seconds": 1.2356933000000936,
+      "total_seconds": 3.0236110000005283
+    },
+    "reteco/economics": {
+      "n": 58,
+      "training_questions": 31,
+      "documents": 74692,
+      "feature_seconds": 0.23816619999615796,
+      "additional_training_search_seconds": 1.864675000000716,
+      "total_seconds": 4.248933800000486
+    },
+    "reteco/genealogy": {
+      "n": 80,
+      "training_questions": 34,
+      "documents": 136101,
+      "feature_seconds": 0.2663977999964118,
+      "additional_training_search_seconds": 4.242871799999193,
+      "total_seconds": 8.562756399999671
+    },
+    "reteco/history": {
+      "n": 561,
+      "training_questions": 91,
+      "documents": 200252,
+      "feature_seconds": 20.127411200005554,
+      "additional_training_search_seconds": 40.05497550000018,
+      "total_seconds": 79.01661820000027
+    },
+    "reteco/hsm": {
+      "n": 105,
+      "training_questions": 54,
+      "documents": 169552,
+      "feature_seconds": 88.44965359999969,
+      "additional_training_search_seconds": 39.252270099999805,
+      "total_seconds": 167.11954810000043
+    },
+    "reteco/iota": {
+      "n": 7,
+      "training_questions": 6,
+      "documents": 9680,
+      "feature_seconds": 0.25135039999986475,
+      "additional_training_search_seconds": 0.142431299999771,
+      "total_seconds": 1.678881800000454
+    },
+    "reteco/law": {
+      "n": 24,
+      "training_questions": 19,
+      "documents": 36110,
+      "feature_seconds": 0.6929673999993611,
+      "additional_training_search_seconds": 1.5698943999996118,
+      "total_seconds": 3.7328609999995024
+    },
+    "reteco/monero": {
+      "n": 46,
+      "training_questions": 31,
+      "documents": 53955,
+      "feature_seconds": 2.7817784999979267,
+      "additional_training_search_seconds": 3.448425700000371,
+      "total_seconds": 8.679244500000095
+    },
+    "reteco/politics": {
+      "n": 105,
+      "training_questions": 54,
+      "documents": 135207,
+      "feature_seconds": 4.04734300000473,
+      "additional_training_search_seconds": 8.750846199999614,
+      "total_seconds": 18.753551799999514
+    },
+    "reteco/quant": {
+      "n": 24,
+      "training_questions": 19,
+      "documents": 25040,
+      "feature_seconds": 0.561698499999693,
+      "additional_training_search_seconds": 0.5682223000003432,
+      "total_seconds": 2.0743333999998868
+    },
+    "reteco/travel": {
+      "n": 70,
+      "training_questions": 31,
+      "documents": 158771,
+      "feature_seconds": 2.214014699998188,
+      "additional_training_search_seconds": 5.487963300000047,
+      "total_seconds": 12.503345099999933
+    },
+    "reteco/workplace": {
+      "n": 25,
+      "training_questions": 20,
+      "documents": 43584,
+      "feature_seconds": 2.8003153999998176,
+      "additional_training_search_seconds": 2.693452900000011,
+      "total_seconds": 7.76827300000059
+    }
+  },
+  "sample_sha256": "ab4884bf6f7a106bfd2eb3ffb8db2b5105d4ec51e2978fabe0d70370ff568ad9",
+  "cpu_threads": 3,
+  "additional_neural_calls": 0,
+  "additional_prompt_tokens": 0
+}
