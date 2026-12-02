@@ -11,6 +11,21 @@ from evaluate_bright_full_pipeline import components, ndcg
 from score_query_fusion_ce import digest
 
 
+def load_nugget_judgments(source, expected_sha):
+    import pyarrow.parquet as pq
+    from freshstack.datasets.util import nuggets_to_query_qrels
+
+    assert file_sha(source)==expected_sha
+    nugget_rels={}
+    for item in pq.read_table(source,columns=['nuggets']).column('nuggets').to_pylist():
+        for nugget in item:
+            rel=nugget_rels.setdefault(str(nugget['_id']),{})
+            rel.update(dict.fromkeys(nugget['relevant_corpus_ids'],1))
+            rel.update(dict.fromkeys(nugget['non_relevant_corpus_ids'],0))
+    mapping,gold=nuggets_to_query_qrels(nugget_rels)
+    return nugget_rels,mapping,gold
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--work',type=Path,default=Path('D:/RETECO/experiments/freshstack-godot-20261203'))
@@ -44,9 +59,7 @@ def main():
             r['qid']:r['new_scoring_seconds'] for r in scores['rows']})
 
     # Gold-dependent imports and source-column access start after all fixed rank checks.
-    from freshstack.datasets.util import nuggets_to_query_qrels
     from freshstack.retrieval.evaluation import EvaluateRetrieval
-    import pyarrow.parquet as pq
     import pyndeval
     work=a.work
     provenance=json.loads(path('evaluator','json').read_text())
@@ -56,15 +69,8 @@ def main():
     for filename,sha in provenance['official_files'].items():
         assert file_sha(official_root/filename)==sha
     source=work/'raw/queries.parquet'
-    assert file_sha(source)==lock['source']['queries']['archive_sha256']
     # Match the pinned loader's precedence if a doc occurs in both source lists.
-    nugget_rels={}
-    for item in pq.read_table(source,columns=['nuggets']).column('nuggets').to_pylist():
-        for nugget in item:
-            rel=nugget_rels.setdefault(str(nugget['_id']),{})
-            rel.update(dict.fromkeys(nugget['relevant_corpus_ids'],1))
-            rel.update(dict.fromkeys(nugget['non_relevant_corpus_ids'],0))
-    mapping,gold=nuggets_to_query_qrels(nugget_rels)
+    nugget_rels,mapping,gold=load_nugget_judgments(source,lock['source']['queries']['archive_sha256'])
     assert set(mapping)==set(gold) and set(gold)<=set(lock['query_text_hashes'])
     qids=sorted(gold)
     pyqrels=[pyndeval.SubtopicQrel(q,n,d,y) for q in qids for n in mapping[q] for d,y in nugget_rels[n].items()]

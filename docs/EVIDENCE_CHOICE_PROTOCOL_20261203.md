@@ -9,3 +9,12 @@ For a query with P judged-positive candidates, h positive positions in the head,
 **Independent FreshStack Godot4.** Apply the same calculation after its full original evaluation has completed. Use all official eligible questions and separately those with a positive for every nugget and no single document supporting all nuggets. Report empty annotation counts, query-weighted means, paired query intervals and shared-document sensitivities. The benchmark's published alpha-nDCG@10 remains its primary retrieval outcome. The exact binary invariance here applies to ordinary binary document nDCG. Compare the directions and uncertainties across tasks in separate tables.
 
 This diagnostic uses recorded ranks and labels after prediction, with zero additional model calls. Its reference averages over all eligible choices, including keeping the current documents. The native dense coverage and maximum achievable coverage had already been analyzed when this contrast was registered. Neither the three-fold comparison nor the independent Godot4 results had been graded.
+
+## First measurement on frozen dense TRAIN ranks
+
+| Official TRAIN population | Questions | Actual mean step coverage | Uniform choices at equal binary relevance | Difference | Paired query 95% interval | Shared-source 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All annotated | 1,121 | 45.10% | 42.37% | +2.73 pp | [+1.61, +3.86] pp | [+1.51, +3.89] pp |
+| At least two distinct documents needed | 584 | 42.13% | 39.99% | +2.14 pp | [+0.78, +3.51] pp | [+0.59, +3.60] pp |
+
+In the multiple-document population, 161 questions achieved higher coverage than the uniform reference, 82 lower and 341 equal. Eleven of thirteen domains had a positive mean difference and each leave-one-domain-out estimate remained positive (+1.88 to +2.67 pp). This gives dense retrieval an observed preference for document identities that cover more of the annotated evidence at a fixed positive count. The held-out tuning comparison will measure how this preference changes. Exhaustive subset enumeration verified the formula and the fixed nDCG on 180 small configurations. [Query-level records and intervals](../results/analysis/evidence_choice_dense_20261203.json.gz) · [Analysis code](../scripts/measure_evidence_choice.py)
