@@ -1,0 +1,11 @@
+# Test the successful frozen-query control with the canonical BGE reranker
+
+The conditional residual pilot misses its primary gate. On the same frozen-query pools, the ordinary two-sided probe raises Recall@100 from 0.617989 to 0.651192 on 242 questions and from 0.639273 to 0.650881 on 191. Advance this measured system lead, separately from the failed contextual-training hypothesis. The probe algorithm itself was already implemented earlier; this experiment makes no new-architecture claim.
+
+Use the already frozen candidate IDs from the conditional-retrieval experiment. Compare original, one-centroid and two-probe pools, exactly 100 documents each. Keep the original frozen query's actual dense scores for every pool, the canonical BGE checkpoint and title/window recipe, and the same document evidence. Reuse existing query-document scores only when question, model, recipe and input hashes match. Score missing union documents once. This is distinct from the earlier adapted-query MiniLM experiment.
+
+Primary outcome is local-z 1:1 fusion nDCG@10, each proposed pool compared with the matched original pool on both historical native panels. A candidate merits further confirmation if its point change is positive on both and at least +0.005 on one. Record CE-only, the previously fixed coefficient-2 research control, and a fixed-original-reference normalization control. The latter computes both means and standard deviations on the original 100, even when sorting a different pool; it isolates candidate-set effects from changing normalization references. No coefficient is fitted on these panels.
+
+Report qrel-positive newcomer/departure counts, exact gain decomposition, domain effects, step coverage and uncertainty. Relevance labels enter only after complete rankings are frozen. Corpus, query-vector source, CE input and inherited-cache hashes must be preserved. Shared research scoring and logical per-pool window/token budgets are distinct cost quantities.
+
+Do not score official dev/test. The reserved independent 192/42 questions remain closed until a fixed policy earns confirmation. Keep the competition reference, native training panels and independent benchmark scores separate.
