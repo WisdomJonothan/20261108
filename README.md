@@ -5,7 +5,7 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
-[本轮研究进度](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [官方训练集上的提分空间](docs/NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) · [独立数据集的系统对照](docs/TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) · [复现与文档索引](docs/README.md)
+[本轮研究进度](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [1,211 题三折实测与提分空间](docs/NATIVE_SUPPORT_DISJOINT_CROSSFIT_RESULTS_20261203.md) · [独立时间检索实测](docs/LONGMEMEVAL_DATE_BINDING_PROTOCOL_20261203.md) · [独立数据集的系统对照](docs/TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) · [复现与文档索引](docs/README.md)
 
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
