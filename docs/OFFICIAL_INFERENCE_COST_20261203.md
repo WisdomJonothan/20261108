@@ -52,6 +52,12 @@ This schedule can omit **3,856 of 7,266 direct grades** and **2,134,819 input to
 
 ## Reproduce the accounting
 
+### Paired hardware test for the two 4B evidence views
+
+The two reference views use the same instruction and checkpoint. The dispersed view appends a passage only when it covers a previously missing query term. For the same candidate, reuse the single-excerpt logit when both views yield identical unpadded model input IDs, otherwise evaluate both. A separate replay on 519 archived queries measures tokens and exact downstream equality, including any numerical variation in historically separate batches.
+
+For a live timing comparison, select the first query in each of the 13 domains by SHA-256 of `reference-view-clock-v1|domain|qid`. Use all 30 reference candidates in original order for each selected query. Compare the two full views with identical-token reuse on a single RTX 3090, BF16, left padding and at most eight documents per forward call. Keep the model resident, warm up on an input from the selected sample and use both orders of the two schedules for each query. Report mean time per query, throughput, GPU-hours per 1,000, device memory, actual calls, unpadded and padded tokens and score drift. These 13 queries measure the reference stage. Use the frozen reference and consensus head to check live rank agreement where downstream observations exist. Query labels play no role in sampling, scoring or comparison.
+
 Use the original 14-document manifest, unredacted evidence shards, four interrupted-shard domain checkpoints, rounded completion log and original local 4B tokenizer. The experiment workspace retains their private source archive, the original per-question anchor cost records, the pointwise-tokenizer directories, and hashed server output timestamps. Generated text and corpus content stay in the private workspace. The repository publishes source hashes and aggregate counts. The commands read inference records, official query text, and corpus documents. They compute no relevance scores from labels.
 
 ```bash
