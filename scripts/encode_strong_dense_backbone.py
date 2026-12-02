@@ -31,7 +31,12 @@ def main():
     cli.add_argument('--batch',type=int,default=16)
     cli.add_argument('--gpu-fraction',type=float,default=.25)
     cli.add_argument('--domain',action='append')
+    cli.add_argument('--verify-prefix-cache',type=Path,
+                     help='Optional execution-only check against an existing same-model prefix cache')
+    cli.add_argument('--verify-corpus',type=Path)
     a=cli.parse_args()
+    if bool(a.verify_prefix_cache) != bool(a.verify_corpus):
+        cli.error('Provide both prefix verification paths or neither')
     a.work.mkdir(parents=True,exist_ok=True)
     packet=load(a.inputs)
     # Same canonical JSON identity used in preparation, including exact query strings.
@@ -129,6 +134,34 @@ def main():
           same_input_cosine_min=float(cosine[same].min()) if same.any() else None,
           changed_input_cosine_mean=float(cosine[~same].mean()) if (~same).any() else None,
           scope='Separate actual extra question context from padding/kernel numerical differences; no fitting or labels'))
+
+    if a.verify_prefix_cache:
+        # This optional check is used only by the separately launched parallel
+        # worker. The already running primary process and its vectors stay fixed.
+        first=[]
+        with a.verify_corpus.open(encoding='utf8') as stream:
+            for line in stream:
+                if line.strip():
+                    first.append(json.loads(line))
+                if len(first)==a.batch:
+                    break
+        assert len(first)==a.batch
+        account=cost()
+        values=infer([r['content'][:51200] for r in first],512,account).astype('float16').astype('float32')
+        reference=np.load(a.verify_prefix_cache,mmap_mode='r')[:a.batch].astype('float32')
+        assert values.shape==reference.shape
+        left=values/np.linalg.norm(values,axis=1,keepdims=True)
+        right=reference/np.linalg.norm(reference,axis=1,keepdims=True)
+        cosine=np.clip((left*right).sum(1),-1,1)
+        passed=bool(cosine.min()>=.99999)
+        write(a.work/'prefix-replication.json',dict(rows=len(first),cost=account,
+              reference_cache_sha256=sha(a.verify_prefix_cache),ordered_ids_sha256=hashlib.sha256(json.dumps([r['id'] for r in first],sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+              minimum_normalized_cosine=float(cosine.min()),mean_normalized_cosine=float(cosine.mean()),
+              maximum_cached_value_difference=float(np.max(np.abs(values-reference))),
+              passed=passed,criterion='Minimum normalized cache cosine >=0.99999; no quality labels',
+              scope='Execution-only secondary-GPU prefix replication, not a ranking improvement'))
+        assert passed,'Parallel GPU prefix check failed; primary worker remains unchanged'
+        print('Parallel GPU prefix cache check passed',len(first),flush=True)
 
     for domain in a.domain or sorted(packet['source_corpora']):
         folder=a.work/domain

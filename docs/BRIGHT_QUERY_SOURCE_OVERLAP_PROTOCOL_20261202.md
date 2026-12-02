@@ -1,0 +1,7 @@
+# Additional label-free source-text overlap sensitivity
+
+Before opening BRIGHT relevance fields, supplement the already fixed exact-text overlap audit with a lexical containment audit. This changes no model, candidate pool, ranking, cost sample or primary full-benchmark comparison.
+
+Strip HTML, unescape entities, lowercase and retain English alphanumeric tokens. Require both questions to contain at least50 tokens; compare distinct contiguous five-word shingles. Flag a BRIGHT/native train-or-dev question pair only when at least25 shingles are shared and their intersection covers at least80% of the smaller shingle set. Fix these thresholds before the audit and do not sweep them. Access native query text only, never native dev judgments. Publish IDs, overlap counts and source hashes, with raw question text retained privately.
+
+Keep full1384 and the earlier exact-overlap-removed1381 as the registered main summaries. Add a descriptive sensitivity removing the union of exact and flagged lexical source overlaps, retaining equal weighting of all twelve collections if each remains represented. This audits substantial text reuse rather than all paraphrases or all pretrained-model exposure; matched source text need not imply identical temporal questions. The existing disclosed earlier BRIGHT rank-replay exposure remains. No score from this sensitivity selects a method or modifies a training target.

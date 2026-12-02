@@ -119,6 +119,9 @@ def main():
     public = Path(__file__).resolve().parents[1] / 'results/analysis'
     legal = load(a.work / 'queries.private.json.gz')
     assert digest(legal['rows']) == legal['input_sha256']
+    overlap_audit = json.loads((public / 'bright_query_shingle_overlap_20261202.json').read_text())
+    assert overlap_audit['no_gold_read'] and overlap_audit['query_sha256'] == legal['query_sha256']
+    lexical_overlap = {(r['bright_domain'],r['bright_qid']) for r in overlap_audit['matches']}
     source_manifest = json.loads((public / 'bright_full_pipeline_sources_20261202.json').read_text())
     source_hashes = {(r['domain'], r['kind']): r['sha256'] for r in source_manifest['sources'] if 'sha256' in r}
     locked, profiles = {}, {}
@@ -152,6 +155,7 @@ def main():
             assert all(not excluded.intersection(rank) for rank in rankrow['ranks'].values())
             rows.append(dict(domain=domain, qid=rankrow['qid'], positive_ids=sorted(positive),
                 native_exact_overlap=rankrow['native_exact_overlap'],
+                lexical_source_overlap=(domain,rankrow['qid']) in lexical_overlap,
                 corpus_sha256=profiles[domain]['signature']['corpus_sha256'],
                 ndcg10={arm: ndcg(rank, positive) for arm, rank in rankrow['ranks'].items()},
                 recall100={encoder: len(positive.intersection(source['pools'][encoder])) / len(positive)
@@ -159,10 +163,13 @@ def main():
     assert len(rows) == 1384
     clean = [r for r in rows if not r['native_exact_overlap']]
     assert len(clean) == 1381
+    lexical_clean = [r for r in clean if not r['lexical_source_overlap']]
+    assert len(lexical_clean) == overlap_audit['remaining_queries'] == 1377
     report = dict(scope='Independent BRIGHT full-corpus core pipeline, separate from RETECO official dev',
         metric='Binary nDCG@10, equal twelve-collection macro; official BRIGHT run.py/retrievers.py semantics',
         bootstrap_draws=a.draws, frozen_file_sha256={d: v['file_sha256'] for d, v in locked.items()},
         full=summarize(rows, a.draws), exact_native_query_overlap_removed=summarize(clean, a.draws),
+        exact_or_lexical_source_overlap_removed=summarize(lexical_clean, a.draws),
         caveat='Fixed transfer with documented earlier project benchmark exposure; no selection from these results')
     save(a.output, report)
     save(a.work / 'graded-query-metrics.private.json.gz', dict(rows=rows, sha256=digest(rows)))
