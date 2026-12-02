@@ -1,0 +1,273 @@
+{
+  "dataset": "xlangai/BRIGHT",
+  "revision": "8c3fa985016abc6b0e914d82dd01950e0669c0b7",
+  "sources": [
+    {
+      "domain": "biology",
+      "kind": "documents",
+      "path": "documents/biology-00000-of-00001.parquet",
+      "bytes": 11046045,
+      "sha256": "8516d0c233f9c34e9eb6922b56e8a1698e5a6f6e504a9499fcd511cdd5741670"
+    },
+    {
+      "domain": "biology",
+      "kind": "examples",
+      "path": "examples/biology-00000-of-00001.parquet",
+      "bytes": 195907,
+      "sha256": "936f849302ddb98ed78f0531e27b5e3da6332a4f9da8f5c230c133a7868339fd"
+    },
+    {
+      "domain": "biology",
+      "kind": "prepared",
+      "documents": 57359,
+      "queries": 103,
+      "corpus_sha256": "df418f6860af5d7c53177cc6dfcd6cb3fdaef516b438bcd388c8fdc2e4394f00",
+      "legal_query_sha256": "1e3a1195c231829722e4cb490176b0e4d75f9700b514dc75cd067ce68540627d"
+    },
+    {
+      "domain": "earth_science",
+      "kind": "documents",
+      "path": "documents/earth_science-00000-of-00001.parquet",
+      "bytes": 23084671,
+      "sha256": "abcb2cd130d7d333b364bf5c89b7ff3829e0f88eb6a2de8232c3df1173eeb8a2"
+    },
+    {
+      "domain": "earth_science",
+      "kind": "examples",
+      "path": "examples/earth_science-00000-of-00001.parquet",
+      "bytes": 176411,
+      "sha256": "4a906bd2ae55adcab7964a542e523b4b4a189c2bbb183654e41b36c47afa82ce"
+    },
+    {
+      "domain": "earth_science",
+      "kind": "prepared",
+      "documents": 121249,
+      "queries": 116,
+      "corpus_sha256": "e73fca542b17fa957e6bdfe5d8da23886c123deb3cf062e8e24f3e5fdab4ed1b",
+      "legal_query_sha256": "dd4441915a6ffa6f7bfd9c011dc388e944fa99ae9e09f48888880393b97228e4"
+    },
+    {
+      "domain": "economics",
+      "kind": "documents",
+      "path": "documents/economics-00000-of-00001.parquet",
+      "bytes": 10969621,
+      "sha256": "f3ba8a0fbc9a9aed07b4970cc686e32cfefcd06d6922402587adf871f006394c"
+    },
+    {
+      "domain": "economics",
+      "kind": "examples",
+      "path": "examples/economics-00000-of-00001.parquet",
+      "bytes": 219518,
+      "sha256": "2a79f0f3a881c7c03a258cf8ef8ac2db1ca9080963252d9a020bb45a264aa037"
+    },
+    {
+      "domain": "economics",
+      "kind": "prepared",
+      "documents": 50220,
+      "queries": 103,
+      "corpus_sha256": "da55e66da5aa028f886d9ecfc8be1220e36348e428209c8de8a2e37100d5779c",
+      "legal_query_sha256": "e663111a7c96e17f0aa9d9878496f5bc755185f7c3ff8e47fbc21ddb69a8d69e"
+    },
+    {
+      "domain": "psychology",
+      "kind": "documents",
+      "path": "documents/psychology-00000-of-00001.parquet",
+      "bytes": 11430533,
+      "sha256": "085d381739cb24b4227dfaf577f39d0adcad8b7b1ae74be028ac239d37be3c1d"
+    },
+    {
+      "domain": "psychology",
+      "kind": "examples",
+      "path": "examples/psychology-00000-of-00001.parquet",
+      "bytes": 183889,
+      "sha256": "404e7dff2a4528419df0bdc162541e92138e35b78918d82d3a04ade5b8f7876b"
+    },
+    {
+      "domain": "psychology",
+      "kind": "prepared",
+      "documents": 52835,
+      "queries": 101,
+      "corpus_sha256": "5af2445ba3f520000fd016b0830a93075f0ba8b00fb77b3a076732b0ad84542d",
+      "legal_query_sha256": "c42e302455a2fb5b36baaba03f052a3f8791ad0ca6323f7c039d89caf2160aee"
+    },
+    {
+      "domain": "robotics",
+      "kind": "documents",
+      "path": "documents/robotics-00000-of-00001.parquet",
+      "bytes": 7874186,
+      "sha256": "2c83f286006a3b2e11a677abe88f382009c5ee79f97c1f43f6a571f3f94e6d15"
+    },
+    {
+      "domain": "robotics",
+      "kind": "examples",
+      "path": "examples/robotics-00000-of-00001.parquet",
+      "bytes": 174059,
+      "sha256": "eecff659c7acde0358ce48791cb944f890c616f72b4d8fe58971098d410bb68e"
+    },
+    {
+      "domain": "robotics",
+      "kind": "prepared",
+      "documents": 61961,
+      "queries": 101,
+      "corpus_sha256": "082be5aa6935453785671f7dd19f7e47cf9ece95d4ebc4449886fc9a95e9a0f3",
+      "legal_query_sha256": "5b08f936a1ef57c6641292d707e7660db37467ab174501ab92b097d9bdbe40c6"
+    },
+    {
+      "domain": "stackoverflow",
+      "kind": "documents",
+      "path": "documents/stackoverflow-00000-of-00001.parquet",
+      "bytes": 39493317,
+      "sha256": "d54559692f925666c3c6b1d33a696a64ef324cf5aaeff9d6f4d11fba5cd5ac8b"
+    },
+    {
+      "domain": "stackoverflow",
+      "kind": "examples",
+      "path": "examples/stackoverflow-00000-of-00001.parquet",
+      "bytes": 241614,
+      "sha256": "620ce4a28ed2e53376d01518ebc9d58b064322023e0583fbf8e4252c37533869"
+    },
+    {
+      "domain": "stackoverflow",
+      "kind": "prepared",
+      "documents": 107081,
+      "queries": 117,
+      "corpus_sha256": "52a6e1a93e56125b8370c0057721ac6d439877e01068a9dbad511d11f1f7202f",
+      "legal_query_sha256": "757b5c6237f876466b82044391c57c14df11e7ab292261bb11b18c07a1b58d54"
+    },
+    {
+      "domain": "sustainable_living",
+      "kind": "documents",
+      "path": "documents/sustainable_living-00000-of-00001.parquet",
+      "bytes": 11720059,
+      "sha256": "474628623cf9de252bd80a7d1b667aa5070e21b87e1dd33f6723db4d24121fdf"
+    },
+    {
+      "domain": "sustainable_living",
+      "kind": "examples",
+      "path": "examples/sustainable_living-00000-of-00001.parquet",
+      "bytes": 218151,
+      "sha256": "61f97837a16b47a0d9953039cf0b6a53d0fc5deae96a34f839b7cb5e798eb117"
+    },
+    {
+      "domain": "sustainable_living",
+      "kind": "prepared",
+      "documents": 60792,
+      "queries": 108,
+      "corpus_sha256": "df70309a20f37787b0370af7f3c8aba7bc86c9c2c1797ae04a43775c9a434499",
+      "legal_query_sha256": "54c6768c0d1c4f78e342cd038d1113ce9dfe9c9904bcf57b8f6f6987b9c58232"
+    },
+    {
+      "domain": "pony",
+      "kind": "documents",
+      "path": "documents/pony-00000-of-00001.parquet",
+      "bytes": 1125040,
+      "sha256": "afc23dc0a1db170b2e86364b85cbc0bc17a713b583d360668cdce0135a173fc3"
+    },
+    {
+      "domain": "pony",
+      "kind": "examples",
+      "path": "examples/pony-00000-of-00001.parquet",
+      "bytes": 27722,
+      "sha256": "0c0718d3e0ef05da42f75b7c03e755d3e03d9fcdbd32b67dddd221768a8377d7"
+    },
+    {
+      "domain": "pony",
+      "kind": "prepared",
+      "documents": 7894,
+      "queries": 112,
+      "corpus_sha256": "1b642f7fc5dba224bb049a691cf3f8eed41c125bb2745b4b014ce95847552dd1",
+      "legal_query_sha256": "e1ab10f19cca6275fc984516a4bb950f1e4ced833e9861bf85e792a1d5b5eff4"
+    },
+    {
+      "domain": "leetcode",
+      "kind": "documents",
+      "path": "documents/leetcode-00000-of-00001.parquet",
+      "bytes": 210510658,
+      "sha256": "a31aa55116b5ea9e31cd5ca6117a5822a9ba64d1e63dda463b0908859cbba240"
+    },
+    {
+      "domain": "leetcode",
+      "kind": "examples",
+      "path": "examples/leetcode-00000-of-00001.parquet",
+      "bytes": 168560,
+      "sha256": "3c4aa60809c396ae806252f3713f636ebf808a235a27b382cdaf5978894f7fd0"
+    },
+    {
+      "domain": "leetcode",
+      "kind": "prepared",
+      "documents": 413932,
+      "queries": 142,
+      "corpus_sha256": "0ed6b71fbad6c31a36a92c5b6b4774f3078e51c9f25369a385b32b8b451f7783",
+      "legal_query_sha256": "afc87a582a887a37213c43c52cd8b5fcc54a3e2d8137330ca14cb29cbd080881"
+    },
+    {
+      "domain": "aops",
+      "kind": "documents",
+      "path": "documents/aops-00000-of-00001.parquet",
+      "bytes": 65301334,
+      "sha256": "751ece1ee01b37adb6016aeba0ac0fb40a1697145e58c640eafa178306ff84ee"
+    },
+    {
+      "domain": "aops",
+      "kind": "examples",
+      "path": "examples/aops-00000-of-00001.parquet",
+      "bytes": 1338908,
+      "sha256": "e079c1dcc39e4ed54486d4ab8a9166427a9149cbdc4a27a52893c0b252038557"
+    },
+    {
+      "domain": "aops",
+      "kind": "prepared",
+      "documents": 188002,
+      "queries": 111,
+      "corpus_sha256": "c645767da363f03cea7776799699af5c11b6910ee9f7c311b60300d2a5260c14",
+      "legal_query_sha256": "459e329ac48b7f0252e8990ba6f1b1eff3103ea6ddf2a7144edafc83298f742f"
+    },
+    {
+      "domain": "theoremqa_questions",
+      "kind": "documents",
+      "path": "documents/theoremqa_questions-00000-of-00001.parquet",
+      "bytes": 65301334,
+      "sha256": "751ece1ee01b37adb6016aeba0ac0fb40a1697145e58c640eafa178306ff84ee"
+    },
+    {
+      "domain": "theoremqa_questions",
+      "kind": "examples",
+      "path": "examples/theoremqa_questions-00000-of-00001.parquet",
+      "bytes": 1494939,
+      "sha256": "cc31b6e1fea17624a9a0fbe6e5e4e7a98b8f338c0034ecca966166adfb51fbb0"
+    },
+    {
+      "domain": "theoremqa_questions",
+      "kind": "prepared",
+      "documents": 188002,
+      "queries": 194,
+      "corpus_sha256": "c645767da363f03cea7776799699af5c11b6910ee9f7c311b60300d2a5260c14",
+      "legal_query_sha256": "fc75882c06df7b041f37a8088dcecb4fdf568bf8221d8060fd4573fa006a22e6"
+    },
+    {
+      "domain": "theoremqa_theorems",
+      "kind": "documents",
+      "path": "documents/theoremqa_theorems-00000-of-00001.parquet",
+      "bytes": 7632381,
+      "sha256": "450dc6c107f42c4e4fc4c12cae3ffc29ba1d5ff62c34f0040bb84f37c35f2033"
+    },
+    {
+      "domain": "theoremqa_theorems",
+      "kind": "examples",
+      "path": "examples/theoremqa_theorems-00000-of-00001.parquet",
+      "bytes": 124476,
+      "sha256": "d11177052447457c45b73a9270ac4003d479d5264343d494f045af14325b88a3"
+    },
+    {
+      "domain": "theoremqa_theorems",
+      "kind": "prepared",
+      "documents": 23839,
+      "queries": 76,
+      "corpus_sha256": "b8ad4c62e518e92c4166c7fd4e56c0ef2b817ad65a94115d3f130d2d5bc2866f",
+      "legal_query_sha256": "ef49391377b5ef598f8541e0306c454a540a1dd69b436663c240173ee47f7083"
+    }
+  ],
+  "seconds": 190.4142673000024,
+  "no_gold_read": true,
+  "scope": "All official short-document corpora, no generated reasoning or answer inputs"
+}

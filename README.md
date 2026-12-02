@@ -6,6 +6,8 @@ answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [234 道独立新题确认与实测成本](docs/PROBE_BGE_FRESH_CONFIRMATION_RESULTS_20261202.md) ·
+[全窗口教师能力筛查](docs/FULL_WINDOW_TEACHER_RESULTS_20261202.md) ·
+[BRIGHT 实际全语料流水线协议](docs/BRIGHT_FULL_PIPELINE_PROTOCOL_20261202.md) ·
 [较强底座的内部提分](docs/ADAPTED_TWO_PROBE_BGE_RESULTS_20261202.md) ·
 [十二组条件训练与后续选择](docs/CONDITIONAL_RESIDUAL_RESULTS_20261202.md) ·
 [窗口聚合的原生与独立数据检验](docs/MAX_WINDOW_OPPORTUNITY_EXTERNAL_RESULTS_20261202.md) ·

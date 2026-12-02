@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Full-window 4B teacher capacity gate", 0.,
+     lambda: jload("analysis/full_window_teacher_results_20261202.json.gz")["screening_gate"],
+     "analysis/full_window_teacher_results_20261202.json.gz", False),
+    ("Full-window 4B minus canonical BGE, thirteen-query screen", -0.0693,
+     lambda: jload("analysis/full_window_teacher_results_20261202.json.gz")["panels"]["242"]["full_minus_bge"]["point"],
+     "analysis/full_window_teacher_results_20261202.json.gz", False),
+    ("Pinned full-corpus BRIGHT query count", 1384.,
+     lambda: jload("analysis/bright_full_pipeline_query_lock_20261202.json")["n"],
+     "analysis/bright_full_pipeline_query_lock_20261202.json", False),
     ("Fresh 192 MuSiQue two-probe fusion", 0.6927,
      lambda: jload("analysis/probe_bge_confirmation_summary_20261202.json")["datasets"]["musique"]["metrics"]["two_probe/local/ndcg"]["point"],
      "analysis/probe_bge_confirmation_summary_20261202.json", False),

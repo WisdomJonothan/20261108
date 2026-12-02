@@ -54,7 +54,18 @@ def grade(path, output):
             groups[r['cohort']][key].append((r['domain'], r['qid'], value))
             if r['domain'] != 'iota':
                 groups[r['cohort']+'_no_iota'][key].append((r['domain'], r['qid'], value))
-    panels = {c: {k: bootstrap(v) for k, v in group.items()} for c, group in groups.items()}
+    def summarize(records):
+        summary = bootstrap(records)
+        # One question/domain cannot estimate within-domain query uncertainty.
+        assert len(records) == len(summary['per_domain'])
+        summary['ci95'] = None
+        summary['within_domain_interval_reason'] = 'One query per domain; no within-domain replication'
+        values = np.array(list(summary['per_domain'].values()))
+        rng = np.random.default_rng(431)
+        draws = rng.integers(len(values), size=(5000, len(values)))
+        summary['domain_resampling_ci95_sensitivity'] = np.quantile(values[draws].mean(1), [.025,.975]).tolist()
+        return summary
+    panels = {c: {k: summarize(v) for k, v in group.items()} for c, group in groups.items()}
     eligible = all(panels[c]['full_minus_bge']['point'] >= .02 and
                    panels[c]['full_minus_title']['point'] > 0 for c in ('242', '191'))
     save(output, dict(panels=panels, screening_gate=eligible, prediction_sha256=packet['sha256'],
