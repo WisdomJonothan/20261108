@@ -43,6 +43,18 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("BRIGHT net gain from deep dense candidates", 0.0102,
+     lambda: jload("analysis/bright_boundary_transfer_20261203.json.gz")["full"]["cells"]["frozen/fusion"]["group_totals"]["dense_11_to_100"],
+     "analysis/bright_boundary_transfer_20261203.json.gz", False),
+    ("MuSiQue matched tuned CE transfer, adapted retrieval", -0.0297,
+     lambda: jload("analysis/boundary_multihop_replication_results_20261203.json.gz")["datasets"]["musique"]["paired_inference"]["estimates"]["ndcg10_delta"]["point"],
+     "analysis/boundary_multihop_replication_results_20261203.json.gz", False),
+    ("Temporal-news matched tuned CE transfer, adapted retrieval", -0.0180,
+     lambda: jload("analysis/boundary_multihop_replication_results_20261203.json.gz")["datasets"]["multihop_news"]["paired_inference"]["estimates"]["ndcg10_delta"]["point"],
+     "analysis/boundary_multihop_replication_results_20261203.json.gz", False),
+    ("Canonical BGE fit groups", 942.,
+     lambda: jload("analysis/native_ce_exposure_20261203.json")["all_train"]["partition"]["fit_group"],
+     "analysis/native_ce_exposure_20261203.json", False),
     ("BRIGHT 12-collection unadapted core", 0.15212,
      lambda: jload("analysis/bright_full_pipeline_results_20261202.json.gz")["full"]["collection_macro_ndcg10"]["frozen/zero_fusion"],
      "analysis/bright_full_pipeline_results_20261202.json.gz", False),

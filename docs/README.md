@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 193 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 216 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -66,6 +66,7 @@
 
 | 日期 | 文档 | 类型 |
 | --- | --- | --- |
+| 20261202 | [Train-only temporal supervision audit and next decisions](TRAIN_TEMPORAL_SIGNAL_AUDIT_20261202.md) | 说明 / 分析 |
 | 20261129 | [Separate event identity, support, and explicit contradiction on TimeQA facts](TIMEQA_PROOF_PROTOCOL_20261129.md) | 协议 |
 | 20261129 | [Locate the event interval before checking the requested year](TIMEQA_INTERVAL_SELECTION_PROTOCOL_20261129.md) | 协议 |
 | 20261129 | [Test whether the requested event owns the time in natural RETECO evidence](TEMPORAL_BINDING_REPLAY_20261129.md) | 说明 / 分析 |
@@ -85,6 +86,12 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261203 | [A native reranker comparison on held-out positive evidence](NATIVE_SUPPORT_DISJOINT_CROSSFIT_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [RETECO-trained retrieval components on BRIGHT](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) | 结果 |
+| 20261203 | [微调重排器在 BRIGHT 上找回了哪些文档](BRIGHT_BOUNDARY_TRANSFER_RESULTS_20261203.md) | 结果 |
+| 20261203 | [Where does the transferred reranking gain occur?](BRIGHT_BOUNDARY_TRANSFER_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [同一个微调重排器，在多跳段落和时间新闻上的表现](BOUNDARY_MULTIHOP_REPLICATION_RESULTS_20261203.md) | 结果 |
+| 20261203 | [Does task-tuned reranking recover deeper evidence on multi-hop questions?](BOUNDARY_MULTIHOP_REPLICATION_PROTOCOL_20261203.md) | 协议 |
 | 20261202 | [用首批文档的分歧寻找遗漏证据](TWO_PROBE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Do the documents recovered by two retrieval probes reach the final ten?](TWO_PROBE_RERANK_20261202.md) | 说明 / 分析 |
 | 20261202 | [Does the direction help at equal amounts of candidate replacement?](TWO_PROBE_REPLICATION_20261202.md) | 说明 / 分析 |
@@ -94,26 +101,35 @@
 | 20261202 | [Preserve the old relative order while inserting newly retrieved evidence](SURVIVOR_ORDER_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [128 道未使用新题上的确认结果](SURVIVOR_FRESH_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Confirm the frozen evidence insertion rule on unused questions](SURVIVOR_FRESH_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Replace the full first-stage representation, not another shortlist score](STRONG_DENSE_BACKBONE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [独立稀疏匹配信号能否帮助新增文档进入前十](SPARSE_NOMINATION_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Can an independent lexical signal identify the useful disagreements?](SPARSE_NOMINATION_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [长问题拆出一段以后，哪一步改变了检索结果？](SOURCE_ROLE_POOLING_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does an author's question retrieve better when it is read in context?](SOURCE_ROLE_POOLING_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [从首轮文档选择反馈方向的结果](SELECTIVE_PROBE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Can the first retrieval predict which feedback direction helps?](SELECTIVE_PROBE_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Active research, 2026-12-02 night](RESEARCH_STATUS_20261202_NIGHT.md) | 说明 / 分析 |
 | 20261202 | [Does naming time in the retrieval instruction change the ranking?](QWEN_TIME_WORD_CONTROL_20261202.md) | 说明 / 分析 |
 | 20261202 | [Match the query text used by the two fixed retrieval backbones](QWEN_QUERY_SURFACE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [同一百篇候选上，更换向量检索模型有多大作用](QWEN_EMBEDDING_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does the multi-probe retrieval signal survive the final scorer?](PROBE_SCORE_TRANSFER_20261202.md) | 说明 / 分析 |
 | 20261202 | [只给新文档使用检索来源分数：结果与边界](PROBE_NEWCOMER_SCORING_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Score newcomers using the query that retrieved them, while preserving old scores](PROBE_NEWCOMER_SCORING_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Fixed two-probe BGE: fresh independent confirmation](PROBE_BGE_FRESH_CONFIRMATION_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Open the reserved independent questions for the fixed two-probe BGE pipeline](PROBE_BGE_FRESH_CONFIRMATION_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Query-budget numerical audit results, 2026-12-02](POSITION_BUDGET_AUDIT_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Label-free numerical check for the query-length control](POSITION_BUDGET_AUDIT_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [在 256 道新题上追踪前十换位与多步证据](ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) | 结果 |
 | 20261202 | [新候选是否值得继续投入](NEWCOMER_CONVERSION_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Diagnose candidate novelty versus rank conversion](NEWCOMER_CONVERSION_DIAGNOSTIC_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Execution-only parallelization of the unchanged native index](NATIVE_INDEX_PARALLEL_EXECUTION_20261202.md) | 说明 / 分析 |
 | 20261202 | [Does the number of scored passages distort final fusion?](MAX_WINDOW_OPPORTUNITY_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [文档窗口机会校正：原生面板结果](MAX_WINDOW_OPPORTUNITY_NATIVE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [窗口机会校正的独立数据检验](MAX_WINDOW_OPPORTUNITY_EXTERNAL_RESULTS_20261202.md) | 结果 |
 | 20261202 | [328 道 History 训练题的来源、重复与模型暴露审计](HISTORY_PROBE_PANEL_20261202.md) | 说明 / 分析 |
+| 20261202 | [Grounded training pairs and temporal-class audit](GROUNDED_TIME_PAIRS_PREPARATION_20261202.md) | 说明 / 分析 |
+| 20261202 | [Full-window 4B specialist capacity pilot](FULL_WINDOW_TEACHER_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Full-window specialist capacity pilot](FULL_WINDOW_TEACHER_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [双向探针与 BGE：召回收益如何进入最终排名](FROZEN_TWO_PROBE_BGE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Test the successful frozen-query control with the canonical BGE reranker](FROZEN_TWO_PROBE_BGE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Frozen evidence expansion on the native RETECO panels](EXTRACTIVE_NATIVE_RESULTS_20261202.md) | 结果 |
@@ -124,10 +140,17 @@
 | 20261202 | [Does entity expansion help the complete dense-plus-BGE system?](EXTRACTIVE_BGE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [从初检证据生成续问的可运行先导](EVIDENCE_FOLLOWUP_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Generate a follow-up query from the first retrieval](EVIDENCE_FOLLOWUP_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [A model-specific optimistic bound on document-tail retrieval](DENSE_PREFIX_COVERAGE_RESULTS_20261202.md) | 结果 |
+| 20261202 | [First-stage document coverage: optimistic tail-window screening](DENSE_PREFIX_COVERAGE_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Corpus markup control: existing retrieval already suppresses the pattern](CORPUS_MARKUP_CONTROL_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Text-only corpus markup inventory before a ranking control](CORPUS_MARKUP_CONTROL_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Learn additional retrieval utility conditional on a protected candidate set](CONDITIONAL_RESIDUAL_RETRIEVAL_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [条件残差检索：十二组训练与全库检验](CONDITIONAL_RESIDUAL_RESULTS_20261202.md) | 结果 |
 | 20261202 | [候选内分数完全保持时，全库检索仍会变化](CANDIDATE_OBSERVABILITY_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does candidate-local preservation leave global retrieval unconstrained?](CANDIDATE_OBSERVABILITY_DIAGNOSTIC_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Additional label-free source-text overlap sensitivity](BRIGHT_QUERY_SOURCE_OVERLAP_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Full-corpus BRIGHT transfer of the actual retrieval core](BRIGHT_FULL_PIPELINE_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Matched cost reporting before effectiveness grading](BRIGHT_COST_BENCHMARK_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Does resolving the intermediate reference recover the final evidence?](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) | 说明 / 分析 |
 | 20261202 | [较强适配查询底座：通过内部推进门槛](ADAPTED_TWO_PROBE_BGE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Confirm the candidate-by-reranker interaction on the stronger adapted-query base](ADAPTED_TWO_PROBE_BGE_PROTOCOL_20261202.md) | 协议 |

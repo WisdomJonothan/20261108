@@ -41,7 +41,7 @@ def attribute(dense, zero, tuned, gold):
                 outside_has_positive=bool(gold.intersection(dense[10:])))
 
 
-def paired_intervals(rows, by_collection, values, group_names, measures):
+def paired_intervals(rows, by_collection, values, group_names, measures, cluster_labels=None):
     draws = 10000
     width = len(measures)
     assert values.shape == (len(rows), width) and len(by_collection) == len(group_names)
@@ -55,7 +55,8 @@ def paired_intervals(rows, by_collection, values, group_names, measures):
     centered = np.divide(np.abs(query-point), stderr, out=np.zeros_like(query), where=stderr>0)
     radius = np.quantile(centered.max(axis=1), .95) * stderr
 
-    cluster = components(rows)
+    cluster = components(rows) if cluster_labels is None else np.unique(cluster_labels,return_inverse=True)[1]
+    assert len(cluster)==len(rows)
     n = int(cluster.max()) + 1
     rng = np.random.default_rng(20261204)
     samples = []

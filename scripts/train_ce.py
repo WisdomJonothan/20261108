@@ -296,6 +296,8 @@ def main():
     ap.add_argument("--max-steps", type=int, default=0, help="0 = full epoch")
     ap.add_argument("--limit-groups", type=int, default=0)
     ap.add_argument("--keep-last", type=int, default=1)
+    ap.add_argument("--fixed-bf16-snapshot", action="store_true",
+                    help="Fit one fixed epoch on a pre-isolated fold, profile its inputs, and save a lossless trainable-weight snapshot")
     ap.add_argument("--max-windows", type=int, default=0,
                     help="cap the number of document windows used per training step "
                          "(0 = all windows; a random subset is drawn each epoch)")
@@ -329,6 +331,9 @@ def main():
                     help="compatibility no-op: step diagnostics are always logged "
                          "when --step-targets is given")
     args = ap.parse_args()
+    if args.fixed_bf16_snapshot and (args.epochs != 1 or args.dtype != "bf16" or not args.freeze_layers or args.init_from):
+        ap.error("The fixed snapshot requires one BF16 epoch from the specified base with frozen layers")
+    driver_started = time.perf_counter()
 
     torch.manual_seed(args.seed)
     random.seed(args.seed)
@@ -378,6 +383,8 @@ def main():
     if args.val_qids:
         with open(args.val_qids, encoding="utf-8") as f:
             pinned = json.load(f)
+    if args.fixed_bf16_snapshot and (pinned is None or any(pinned[k].get(d) for k in ("exclude", "eval") for d in args.domains)):
+        ap.error("Use pre-isolated fit groups and an explicitly empty internal validation inventory")
     rng = random.Random(args.seed)
     for d in args.domains:
         path = os.path.join(ROOT, f"{args.groups_prefix}_{d}.jsonl")
@@ -605,6 +612,17 @@ def main():
 
     best = sel_metric(v0) if sel_metric(v0) == sel_metric(v0) else -1.0
     global_step = 0
+    fit_cost = dict(model_inputs=0, forward_batches=0, input_tokens=0, padded_tokens=0)
+
+    def training_inputs(enc):
+        if args.fixed_bf16_snapshot:
+            mask = enc["attention_mask"]
+            fit_cost["model_inputs"] += mask.shape[0]
+            fit_cost["forward_batches"] += 1
+            fit_cost["input_tokens"] += int(mask.sum())
+            fit_cost["padded_tokens"] += mask.numel()
+        return enc.to(device)
+
     for epoch in range(1, args.epochs + 1):
         if args.sampler == "sqrt":
             # draw n_train_groups groups with P(domain) ~ sqrt(n_domain): small
@@ -656,16 +674,16 @@ def main():
                     chunk = flat[j:j + args.pool_chunk]
                     enc = tok([qtxt] * len(chunk), chunk, padding=True,
                               truncation=True, max_length=args.max_len,
-                              return_tensors="pt").to(device)
-                    parts.append(model(**enc).logits.view(-1).float())
+                              return_tensors="pt")
+                    parts.append(model(**training_inputs(enc)).logits.view(-1).float())
                 allsc = torch.cat(parts)
                 logits = torch.stack([allsc[a:b].max() for a, b in spans])
             else:
                 enc = tok([qtxt] * len(docs),
                           [doc_win_sample(d, x["id"], wrng) for x in docs],
                           padding=True, truncation=True, max_length=args.max_len,
-                          return_tensors="pt").to(device)
-                logits = model(**enc).logits.view(-1).float()
+                          return_tensors="pt")
+                logits = model(**training_inputs(enc)).logits.view(-1).float()
             pos = labels > 0
             if not bool(pos.any()):
                 continue
@@ -723,6 +741,15 @@ def main():
         if args.step_lambda:
             v["step_loss"] = round(ep_step / max(1, ep_step_n), 4)
         log(v)
+        if args.fixed_bf16_snapshot:
+            from crossfit_snapshot import save_snapshot
+            full_sha = save_snapshot(model, args.model, os.path.join(run_dir, "epoch1-trainable.safetensors"))
+            log(dict(event="fixed_epoch_complete", full_state_sha256=full_sha, fit_cost=fit_cost,
+                     optimizer_steps=(nb + args.grad_accum - 1) // args.grad_accum, groups=nb,
+                     gpu=torch.cuda.get_device_name(), peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,
+                     train_loop_wall_seconds=v["train_seconds"], driver_wall_seconds=time.perf_counter()-driver_started,
+                     accounting="Top-level training forwards; backward and activation recomputation included in elapsed time"))
+            return
         # save
         ckpt = os.path.join(run_dir, f"epoch{epoch}")
         model.save_pretrained(ckpt, safe_serialization=True)

@@ -36,9 +36,13 @@ def main():
         cli.add_argument('--'+name, type=Path, required=True)
     cli.add_argument('--cache', type=Path)
     cli.add_argument('--checkpoint', type=Path)
+    cli.add_argument('--trainable-snapshot', type=Path,
+                     help='Restore a lossless cross-fit BF16 snapshot over the original base before FP16 inference')
     cli.add_argument('--gpu-fraction', type=float, default=.35)
     cli.add_argument('--retain-window-scores', action='store_true',
                      help='Retain individual logits for aggregation research; existing default caches are unchanged')
+    cli.add_argument('--stream-domains', action='store_true',
+                     help='Discard previous domains’ raw corpus and window caches when changing datasets')
     args = cli.parse_args()
     if args.output.exists():
         cli.error('Use a fresh output')
@@ -46,6 +50,12 @@ def main():
     if digest(packet['rows']) != packet['input_sha256']:
         raise ValueError('The locked CE input rows changed')
     model_hash = hashlib.file_digest((args.model/'model.safetensors').open('rb'), 'sha256').hexdigest()
+    base_hash = model_hash
+    snapshot_info = None
+    if args.trainable_snapshot:
+        snapshot_info = json.loads(args.trainable_snapshot.with_suffix('.json').read_text())
+        assert snapshot_info['base_sha256'] == base_hash
+        model_hash = snapshot_info['full_state_sha256']
     previous = load(args.cache) if args.cache else None
     if previous and (previous['model_sha256'] != model_hash or
                      previous['query_sha256'] != packet['query_sha256'] or
@@ -68,8 +78,14 @@ def main():
     torch.cuda.set_per_process_memory_fraction(args.gpu_fraction)
     begun = perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
+    load_dtype = torch.bfloat16 if args.trainable_snapshot else torch.float16
     model = AutoModelForSequenceClassification.from_pretrained(
-        args.model, torch_dtype=torch.float16, local_files_only=True).eval().to('cuda')
+        args.model, torch_dtype=load_dtype, local_files_only=True).eval()
+    if args.trainable_snapshot:
+        from crossfit_snapshot import restore_snapshot
+        assert restore_snapshot(model,base_hash,args.trainable_snapshot) == snapshot_info
+        model.to(dtype=torch.float16)
+    model.to('cuda')
     torch.cuda.synchronize()
     loading = perf_counter()-begun
     torch.cuda.reset_peak_memory_stats()
@@ -93,8 +109,12 @@ def main():
         started = perf_counter()
         dataset = row['dataset']
         if dataset not in corpora:
+            if args.stream_domains:
+                corpora.clear()
+                window_cache.clear()
             ids, texts = load_corpus(args.data_root/dataset)
             corpora[dataset] = dict(zip(ids, texts))
+            del ids, texts
         old = cached.get(key(row))
         query_hash = digest(row['query'])
         if old and old['query_sha256'] != query_hash:
@@ -179,6 +199,8 @@ def main():
                             'peak_reserved_mib': max(prior_reserved, torch.cuda.max_memory_reserved()/2**20),
                             'gpu': torch.cuda.get_device_name()},
                'inherited_cache': {'row_sha256': previous['row_sha256'], 'new_cost': previous['new_cost']} if previous else None}
+    if snapshot_info is not None:
+        payload['crossfit_snapshot'] = {k:snapshot_info[k] for k in ('base_sha256','snapshot_sha256','full_state_sha256','dtype')}
     args.output.parent.mkdir(exist_ok=True, parents=True)
     atomic_packet(args.output, payload)
     print('CE cache locked', payload['row_sha256'], flush=True)

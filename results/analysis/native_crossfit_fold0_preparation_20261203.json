@@ -1,0 +1,281 @@
+{
+  "fold": 0,
+  "assignment_sha256": "c764cb78184b49191c46df1f41594b56659ad881e15cb7ceb548794f8eb7ccb6",
+  "fit": {
+    "bitcoin": {
+      "fitting_questions": 46,
+      "held_out_questions": 24,
+      "group_rows_sha256": "aec3a23c2a3228e4b7c795aa4535aa61513b70f6a4ff967c98b9bc98bfe19f19",
+      "stats": {
+        "domain": "bitcoin",
+        "gold_any": 149,
+        "neg_dropped_cross_query_gold": 131,
+        "run": "dense_mxbai_bitcoin_train.trec",
+        "queries": 37,
+        "dropped_no_pos": 9,
+        "positives": 85,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 655,
+        "hard": 461,
+        "random": 194
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 6,
+      "dense_run_sha256": "2402f1fff2d082cfa119abc21cf81eb6178f275e44ef58ce755b2aa5b22588ce"
+    },
+    "cardano": {
+      "fitting_questions": 24,
+      "held_out_questions": 12,
+      "group_rows_sha256": "8058ed61421ea4cbe4bd0b91571ad5add3aed9333b6fcad1e6ab2f77c4c37bab",
+      "stats": {
+        "domain": "cardano",
+        "gold_any": 60,
+        "neg_dropped_cross_query_gold": 41,
+        "run": "dense_mxbai_cardano_train.trec",
+        "queries": 20,
+        "dropped_no_pos": 4,
+        "positives": 39,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 361,
+        "hard": 255,
+        "random": 106
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 12,
+      "dense_run_sha256": "ffe90f4508aada2d161c5a079a8d4177e469a9cf345cbb2761a57a1468f2fc31"
+    },
+    "economics": {
+      "fitting_questions": 38,
+      "held_out_questions": 20,
+      "group_rows_sha256": "68065fcf383258829895617e811016222c476e7fe90195e5ca1203df55971f9f",
+      "stats": {
+        "domain": "economics",
+        "gold_any": 143,
+        "neg_dropped_cross_query_gold": 24,
+        "run": "dense_mxbai_economics_train.trec",
+        "queries": 34,
+        "dropped_no_pos": 4,
+        "positives": 90,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 590,
+        "hard": 415,
+        "random": 175
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 2,
+      "dense_run_sha256": "d39a4bd154932b2b479bd6c193c5ad08584abdabbc7a2c2ad25ccb8150b5fa6e"
+    },
+    "genealogy": {
+      "fitting_questions": 53,
+      "held_out_questions": 27,
+      "group_rows_sha256": "80bd64e254f4b8fa57540509a1bd881ab04c078a25f5e2185a0944bc03a45eb7",
+      "stats": {
+        "domain": "genealogy",
+        "gold_any": 145,
+        "neg_dropped_cross_query_gold": 50,
+        "run": "dense_mxbai_genealogy_train.trec",
+        "queries": 37,
+        "dropped_no_pos": 16,
+        "positives": 83,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 657,
+        "hard": 460,
+        "random": 197
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 5,
+      "dense_run_sha256": "31cd25c5a13d2513e4521d103a0485d39d6d04478fecd04e67b314a7e99f4641"
+    },
+    "history": {
+      "fitting_questions": 374,
+      "held_out_questions": 187,
+      "group_rows_sha256": "4b5bc2d137a289ead33ff2265202be04923559f9fa24902d5483ce270a4af485",
+      "stats": {
+        "domain": "history",
+        "gold_any": 1722,
+        "neg_dropped_cross_query_gold": 304,
+        "run": "dense_mxbai_history_train.trec",
+        "queries": 349,
+        "dropped_no_pos": 25,
+        "positives": 1130,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 5850,
+        "hard": 4099,
+        "random": 1751
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 15,
+      "dense_run_sha256": "5b6b757328593bff08c2acaca5b4d3bf9960ccccc76469bba0f11c3789fc44ff"
+    },
+    "hsm": {
+      "fitting_questions": 70,
+      "held_out_questions": 35,
+      "group_rows_sha256": "0e60ca4c2569e0749e815ffd5cbb7451eea6a92f95da99948204295e1b0dadc9",
+      "stats": {
+        "domain": "hsm",
+        "gold_any": 167,
+        "neg_dropped_cross_query_gold": 35,
+        "run": "dense_mxbai_hsm_train.trec",
+        "queries": 63,
+        "dropped_no_pos": 7,
+        "positives": 114,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 1146,
+        "hard": 804,
+        "random": 342
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 5,
+      "dense_run_sha256": "7fb4d0fc30e050d36c09e657898b0a0153363302a0044c4b7d083c96eae8a81a"
+    },
+    "iota": {
+      "fitting_questions": 5,
+      "held_out_questions": 2,
+      "group_rows_sha256": "658f767ef0bd983da39c4def3de0a1a58521557a6591ccf3e7d3dbac1a479d40",
+      "stats": {
+        "domain": "iota",
+        "gold_any": 20,
+        "neg_dropped_cross_query_gold": 22,
+        "run": "dense_mxbai_iota_train.trec",
+        "queries": 5,
+        "dropped_no_pos": 0,
+        "positives": 9,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 91,
+        "hard": 64,
+        "random": 27
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 1,
+      "dense_run_sha256": "47239b1f59ba6387ea16694dcf549c599040624e85f27365a820983f574bd36e"
+    },
+    "law": {
+      "fitting_questions": 16,
+      "held_out_questions": 8,
+      "group_rows_sha256": "3beb6bfd3b2f064e80d721900df6869f6803d3a105cc30218f074ed55f65a4dd",
+      "stats": {
+        "domain": "law",
+        "gold_any": 52,
+        "neg_dropped_cross_query_gold": 2,
+        "run": "dense_mxbai_law_train.trec",
+        "queries": 16,
+        "dropped_no_pos": 0,
+        "positives": 44,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 276,
+        "hard": 191,
+        "random": 85
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 1,
+      "dense_run_sha256": "615e0171f892fa3efa80e0219e1d61b4888afe8b54aca696eb5b4fedfe37ffa5"
+    },
+    "monero": {
+      "fitting_questions": 30,
+      "held_out_questions": 16,
+      "group_rows_sha256": "10be2bedc22f2485d7d567897ded2763a1d0c3be91c967443a501f375ec10e1f",
+      "stats": {
+        "domain": "monero",
+        "gold_any": 73,
+        "neg_dropped_cross_query_gold": 87,
+        "run": "dense_mxbai_monero_train.trec",
+        "queries": 26,
+        "dropped_no_pos": 4,
+        "positives": 49,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 471,
+        "hard": 331,
+        "random": 140
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 7,
+      "dense_run_sha256": "13a2445ad8f3f5c1eb2d1f37a75bbbe9480c2334647b90277a3042755f2246ab"
+    },
+    "politics": {
+      "fitting_questions": 70,
+      "held_out_questions": 35,
+      "group_rows_sha256": "16191d38039ec8f1b1feef18cea066b5c3845111f0573b178639e07037a8fffa",
+      "stats": {
+        "domain": "politics",
+        "gold_any": 188,
+        "neg_dropped_cross_query_gold": 27,
+        "run": "dense_mxbai_politics_train.trec",
+        "queries": 61,
+        "dropped_no_pos": 9,
+        "positives": 137,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 1083,
+        "hard": 761,
+        "random": 322
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 2,
+      "dense_run_sha256": "add53f1373dd39891a77134e93aaf899594d0f221cd5eadeffe4231422e5db8e"
+    },
+    "quant": {
+      "fitting_questions": 16,
+      "held_out_questions": 8,
+      "group_rows_sha256": "784e5a16c20c5ce27e68187a965ccc82c424245e67f80217ebd38163788c88a6",
+      "stats": {
+        "domain": "quant",
+        "gold_any": 36,
+        "neg_dropped_cross_query_gold": 5,
+        "run": "dense_mxbai_quant_train.trec",
+        "queries": 11,
+        "dropped_no_pos": 5,
+        "positives": 20,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 200,
+        "hard": 139,
+        "random": 61
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 0,
+      "dense_run_sha256": "7d1b5fd6ad9fd5569e884f017f3563fda8c2f529dc8c78ee1e664c00983af252"
+    },
+    "travel": {
+      "fitting_questions": 46,
+      "held_out_questions": 24,
+      "group_rows_sha256": "887a75f0845793722a2ffade07f4c8f607df777dfb16382af4e4a2d51b93e540",
+      "stats": {
+        "domain": "travel",
+        "gold_any": 116,
+        "neg_dropped_cross_query_gold": 14,
+        "run": "dense_mxbai_travel_train.trec",
+        "queries": 38,
+        "dropped_no_pos": 8,
+        "positives": 73,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 687,
+        "hard": 480,
+        "random": 207
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 0,
+      "dense_run_sha256": "85f3cd44fed99174d78a8cd93a5ccd4e68a425dad37f9e57440685270c61563c"
+    },
+    "workplace": {
+      "fitting_questions": 17,
+      "held_out_questions": 8,
+      "group_rows_sha256": "1353f7c9072d63e4af7f989b3388fe4876cc032f26a95cc72e986a3cf12bf760",
+      "stats": {
+        "domain": "workplace",
+        "gold_any": 48,
+        "neg_dropped_cross_query_gold": 23,
+        "run": "dense_mxbai_workplace_train.trec",
+        "queries": 15,
+        "dropped_no_pos": 2,
+        "positives": 35,
+        "backfilled_queries": 0,
+        "backfilled_pos": 0,
+        "negatives": 265,
+        "hard": 186,
+        "random": 79
+      },
+      "held_out_positive_ids_in_fit_negative_inventory": 0,
+      "dense_run_sha256": "5badc49b985d9ab5869f8b7a4e5cbf85787250714f2867c5d9e861103ce5de35"
+    }
+  },
+  "held_input_sha256": "e20b3356b593ef0528e611d32c8866a1fa4cf9d08e5059f778b864b4ff12bcbf",
+  "held_retrieval_sha256": "95a59a628414e77b85f6c30a05a19e8a9342772687125cafa16f500fcdf9b650"
+}
