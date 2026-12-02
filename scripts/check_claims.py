@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native TRAIN distinct multi-document queries, complete at 100 but incomplete at 10", 271.,
+     lambda: jload("analysis/native_minimum_evidence_inventory_20261203.json.gz")["strata"]["multiple"]["complete_only_in_pool"],
+     "analysis/native_minimum_evidence_inventory_20261203.json.gz", False),
     ("MuSiQue crossed explicit supports, both questions correct, tuned minus zero", -0.0348,
      lambda: jload("analysis/musique_reciprocal_support_results_20261203.json.gz")["effects"]["both_correct"]["delta"],
      "analysis/musique_reciprocal_support_results_20261203.json.gz", False),
