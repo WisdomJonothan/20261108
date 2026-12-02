@@ -7,6 +7,8 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [全库补回遗漏文档](docs/TWO_PROBE_RESULTS_20261202.md) ·
 [独立新题上的证据链验证](docs/ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) ·
+[独立数据的召回复验](docs/TWO_PROBE_EXTERNAL_RESULTS_20261202.md) ·
+[末步证据为何难找](docs/BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) ·
 [题面中作者提问与引用的对照](docs/SOURCE_ROLE_POOLING_RESULTS_20261202.md) ·
 [前十换位实验](docs/DEEP_NOMINATION_RESULTS_20261201.md) ·
 [候补与证据步骤](docs/SUPPORT_ANCHOR_RESULTS_20261201.md) ·
@@ -66,13 +68,15 @@ questions. Expanded coverage supplies a stronger baseline for method research.
 
 ```text
 python scripts/check_claims.py
+python scripts/verify_probe_results.py --root D:/RETECO
 python scripts/build_query_coverage_report.py
 ```
 
-The first checks registered claims against their committed artifacts and,
-where applicable, the manuscript. The second rebuilds the latest tables,
-domain sensitivity and figures from public summary JSONs; model execution
-is unnecessary for these report checks.
+The claims checker verifies the registered manuscript and system claims.
+The probe verifier uses the local official training judgments and public
+rankings to recompute 106 native domain-macro scores and their per-domain
+components. The coverage report rebuilds its tables, domain sensitivity
+and figures from public summary JSONs.
 
 For training, retrieval, scoring and full pipeline commands, read
 [REPRODUCE.md](docs/REPRODUCE.md). The original submission wrapper is

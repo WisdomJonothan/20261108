@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 143 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 163 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -85,14 +85,34 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261202 | [用首批文档的分歧寻找遗漏证据](TWO_PROBE_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Do the documents recovered by two retrieval probes reach the final ten?](TWO_PROBE_RERANK_20261202.md) | 说明 / 分析 |
+| 20261202 | [Does the direction help at equal amounts of candidate replacement?](TWO_PROBE_REPLICATION_20261202.md) | 说明 / 分析 |
+| 20261202 | [扩展前百候选能找回哪一步证据？](TWO_PROBE_EXTERNAL_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Does two-direction retrieval recover the missing last step?](TWO_PROBE_EXTERNAL_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Can an independent lexical signal identify the useful disagreements?](SPARSE_NOMINATION_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [长问题拆出一段以后，哪一步改变了检索结果？](SOURCE_ROLE_POOLING_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Does an author's question retrieve better when it is read in context?](SOURCE_ROLE_POOLING_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Can the first retrieval predict which feedback direction helps?](SELECTIVE_PROBE_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Does naming time in the retrieval instruction change the ranking?](QWEN_TIME_WORD_CONTROL_20261202.md) | 说明 / 分析 |
+| 20261202 | [Match the query text used by the two fixed retrieval backbones](QWEN_QUERY_SURFACE_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [同一百篇候选上，更换向量检索模型有多大作用](QWEN_EMBEDDING_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Does the multi-probe retrieval signal survive the final scorer?](PROBE_SCORE_TRANSFER_20261202.md) | 说明 / 分析 |
+| 20261202 | [在 256 道新题上追踪前十换位与多步证据](ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) | 结果 |
+| 20261202 | [328 道 History 训练题的来源、重复与模型暴露审计](HISTORY_PROBE_PANEL_20261202.md) | 说明 / 分析 |
+| 20261202 | [Does resolving the intermediate reference recover the final evidence?](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) | 说明 / 分析 |
+| 20261201 | [Can disagreement in the first five hits recover missing evidence?](TWO_PROBE_RECALL_20261201.md) | 说明 / 分析 |
 | 20261201 | [训练答案中有多少排序信号，学生能学到多少](TRAIN_ANSWER_SIGNAL_RESULTS_20261201.md) | 结果 |
 | 20261201 | [Training-answer vocabulary as a diagnostic for selecting evidence](TRAIN_ANSWER_SIGNAL_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [深处候补的提名：重复证据和缺失步骤](SUPPORT_ANCHOR_RESULTS_20261201.md) | 结果 |
 | 20261201 | [Does a genuinely relevant first piece of evidence lead to another?](SUPPORT_ANCHOR_DIAGNOSTIC_20261201.md) | 说明 / 分析 |
 | 20261201 | [Does training on arbitrary document pairs calibrate the actual selected exchange?](SELECTED_PAIR_CALIBRATION_PROTOCOL_20261201.md) | 协议 |
+| 20261201 | [Can changing one fusion weight reproduce a local evidence exchange?](SCALAR_OR_LOCAL_EXCHANGE_PROTOCOL_20261201.md) | 协议 |
+| 20261201 | [Test a different retrieval backbone at a fixed candidate budget](QWEN_EMBEDDING_COMPARATOR_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [Transfer the privileged signal through joint question–document representations](PAIRED_TEXT_ANSWER_STUDENT_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [Transfer the simple relevance nomination control and grade actual swaps](ORDINARY_NOMINATION_TRANSFER_20261201.md) | 说明 / 分析 |
 | 20261201 | [Freeze two independent transfers after the native matched comparison](ORDINARY_NOMINATION_FRESH_PROTOCOL_20261201.md) | 协议 |
+| 20261201 | [Which part of the evidence chain survives retrieval?](EVIDENCE_CHAIN_RETRIEVAL_20261201.md) | 说明 / 分析 |
 | 20261201 | [四篇候补能否真的改进前十](DEEP_NOMINATION_RESULTS_20261201.md) | 结果 |
 | 20261201 | [Can training-induced rank gains nominate a useful deep challenger?](DEEP_NOMINATION_PROTOCOL_20261201.md) | 协议 |
 | 20261201 | [Learn whether a candidate adds evidence when the visible result list changes](CONDITIONAL_STEP_NOMINATION_PROTOCOL_20261201.md) | 协议 |
