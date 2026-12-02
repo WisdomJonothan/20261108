@@ -18,6 +18,7 @@ SECTIONS = (
 CURRENT = {
     'REPOSITORY_GUIDE.md', 'FILE_AUDIT_20261201.md', 'RESEARCH_STATUS_20261130.md',
     'PAPER_VERSION_NOTE_20261130.md', 'REPRODUCE.md', 'PAPER_4PAGE.md',
+    'RESEARCH_STATUS_20261202_NIGHT.md', 'OFFICIAL_INFERENCE_COST_20261203.md',
 }
 
 
@@ -34,7 +35,7 @@ def category(relative):
                                'QUERY_DATA_COVERAGE', 'QUERY_BUDGET', 'STEP_QUERY',
                                'EVIDENCE_PRESERVING', 'FUSION_QUERY')):
         return SECTIONS[1]
-    if any(k in name for k in ('TEMPORAL', 'TIMEQA', 'EVENT_', 'DATE_ONLY', 'MINIMAL_TIME', 'NATURAL_INTERVAL')):
+    if any(k in name for k in ('TEMPORAL', 'TIMEQA', 'LONGMEMEVAL', 'EVENT_', 'DATE_ONLY', 'MINIMAL_TIME', 'NATURAL_INTERVAL')):
         return SECTIONS[3]
     if any(k in name for k in ('FUSION', 'REFERENCE_SCALE', 'CANDIDATE_EVIDENCE_FLOW', 'SCORE_DIAGNOSIS', 'DUAL_CROSS', 'FIFTH_RANKER',
                                'SAME_TEN', 'RERANKING', 'RANK1', 'POSITION_REPAIR')):
@@ -61,7 +62,7 @@ def main():
         sections[category(relative)].append((date, relative.as_posix(), title, kind))
     lines = ['# 研究文档目录', '',
              '由 `python scripts/build_repository_index.py` 生成。原文档路径保持不变；日期是文件名中的阶段标识，当前状态从中文汇报进入。', '',
-             '[仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · '
+             '[仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · '
              '[仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · '
              '[完整历史首页](../README_HISTORY.md)', '',
              f"本目录收录 {sum(map(len, sections.values()))} 份文档。另有[历史便签说明](archive/README.md)。", '']

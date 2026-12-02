@@ -2,9 +2,9 @@
 
 由 `python scripts/build_repository_index.py` 生成。原文档路径保持不变；日期是文件名中的阶段标识，当前状态从中文汇报进入。
 
-[仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
+[仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 225 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 231 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -13,6 +13,8 @@
 | — | [Reproducing the frozen system from nothing](REPRODUCE.md) | 说明 / 分析 |
 | — | [仓库导航与维护约定](REPOSITORY_GUIDE.md) | 说明 / 分析 |
 | — | [Team Name at SemEval-2027 Task 1: Multi-evidence re-ranking with a frozen first stage (4-page system description draft)](PAPER_4PAGE.md) | 说明 / 分析 |
+| 20261203 | [Compute used by the maintained RETECO dev system](OFFICIAL_INFERENCE_COST_20261203.md) | 说明 / 分析 |
+| 20261202 | [Active research, 2026-12-02 night](RESEARCH_STATUS_20261202_NIGHT.md) | 说明 / 分析 |
 | 20261201 | [仓库文件核查与整理记录：2026-12-01](FILE_AUDIT_20261201.md) | 说明 / 分析 |
 | 20261130 | [2026-11-30：本轮研究结果与贡献定位](RESEARCH_STATUS_20261130.md) | 说明 / 分析 |
 | 20261130 | [Manuscript and research-result versions](PAPER_VERSION_NOTE_20261130.md) | 说明 / 分析 |
@@ -66,6 +68,7 @@
 
 | 日期 | 文档 | 类型 |
 | --- | --- | --- |
+| 20261203 | [Does binding a timestamp to its own passage help a frozen retrieval system?](LONGMEMEVAL_DATE_BINDING_PROTOCOL_20261203.md) | 协议 |
 | 20261202 | [Train-only temporal supervision audit and next decisions](TRAIN_TEMPORAL_SIGNAL_AUDIT_20261202.md) | 说明 / 分析 |
 | 20261129 | [Separate event identity, support, and explicit contradiction on TimeQA facts](TIMEQA_PROOF_PROTOCOL_20261129.md) | 协议 |
 | 20261129 | [Locate the event interval before checking the requested year](TIMEQA_INTERVAL_SELECTION_PROTOCOL_20261129.md) | 协议 |
@@ -96,11 +99,15 @@
 | 20261203 | [How many distinct documents do the released evidence steps require?](NATIVE_MINIMUM_EVIDENCE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [RETECO 里哪些题确实需要找齐多篇文档？](NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) | 说明 / 分析 |
 | 20261203 | [FreshStack Godot4 independent full-corpus transfer](FRESHSTACK_GODOT_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [Does a ranker choose complementary evidence among equally relevant documents?](EVIDENCE_CHOICE_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [同样多的相关段落，为什么会漏掉不同线索？](COVERAGEBENCH_CRUX_RESULTS_20261203.md) | 结果 |
+| 20261203 | [Transfer of the RETECO reranker to CoverageBench news passages](COVERAGEBENCH_CRUX_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [RETECO-trained retrieval components on BRIGHT](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) | 结果 |
 | 20261203 | [微调重排器在 BRIGHT 上找回了哪些文档](BRIGHT_BOUNDARY_TRANSFER_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Where does the transferred reranking gain occur?](BRIGHT_BOUNDARY_TRANSFER_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [同一个微调重排器，在多跳段落和时间新闻上的表现](BOUNDARY_MULTIHOP_REPLICATION_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Does task-tuned reranking recover deeper evidence on multi-hop questions?](BOUNDARY_MULTIHOP_REPLICATION_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [Can a diversity intervention preserve the relevance decisions shared by two rankers?](AGREEMENT_DIVERSIFICATION_PROTOCOL_20261203.md) | 协议 |
 | 20261202 | [用首批文档的分歧寻找遗漏证据](TWO_PROBE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Do the documents recovered by two retrieval probes reach the final ten?](TWO_PROBE_RERANK_20261202.md) | 说明 / 分析 |
 | 20261202 | [Does the direction help at equal amounts of candidate replacement?](TWO_PROBE_REPLICATION_20261202.md) | 说明 / 分析 |
@@ -117,7 +124,6 @@
 | 20261202 | [Does an author's question retrieve better when it is read in context?](SOURCE_ROLE_POOLING_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [从首轮文档选择反馈方向的结果](SELECTIVE_PROBE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Can the first retrieval predict which feedback direction helps?](SELECTIVE_PROBE_PROTOCOL_20261202.md) | 协议 |
-| 20261202 | [Active research, 2026-12-02 night](RESEARCH_STATUS_20261202_NIGHT.md) | 说明 / 分析 |
 | 20261202 | [Does naming time in the retrieval instruction change the ranking?](QWEN_TIME_WORD_CONTROL_20261202.md) | 说明 / 分析 |
 | 20261202 | [Match the query text used by the two fixed retrieval backbones](QWEN_QUERY_SURFACE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [同一百篇候选上，更换向量检索模型有多大作用](QWEN_EMBEDDING_RESULTS_20261202.md) | 结果 |
