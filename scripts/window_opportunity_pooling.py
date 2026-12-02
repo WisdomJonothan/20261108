@@ -48,7 +48,7 @@ def aggregations(windows):
     return {k:np.array(v) for k,v in out.items()}
 
 
-def predict(work,path):
+def predict(work,path,identities=None):
     ce=load(work/'window-ce.private.json.gz')
     previous=load(work/'ce.private.json.gz')
     retrieval=load(work/'retrieval.json.gz')
@@ -56,6 +56,17 @@ def predict(work,path):
         assert digest(p['rows'])==p[k]
     assert ce['input_sha256']==previous['input_sha256']
     assert ce['model_sha256']==previous['model_sha256']
+    window_ids={}
+    if identities is not None:
+        audit=load(identities)
+        assert audit['ce_sha256']==previous['row_sha256']
+        assert digest(audit['rows'])==audit['sha256']
+        window_ids={(r['domain'],r['docid']):r['window_sha256'] for r in audit['rows']}
+    reference=None
+    if (work/'predictions.json.gz').exists():
+        reference=load(work/'predictions.json.gz')
+        assert digest(reference['rows'])==reference['sha256']
+        reference={(r['domain'],r['qid']):r['ranks']['original'] for r in reference['rows']}
     rows=[]
     maximum_drift=0.
     def z(a):
@@ -72,6 +83,21 @@ def predict(work,path):
             assert len(doc['window_scores'])==doc['model_inputs']
             maximum_drift=max(maximum_drift,abs(doc['score']-prior['score']))
         stats=aggregations(windows)
+        duplicate_windows=0
+        if window_ids:
+            deduplicated=[]
+            for doc,values in zip(docs,windows,strict=True):
+                hashes=window_ids[r['domain'],doc]
+                assert len(hashes)==len(values)
+                unique={}
+                for h,value in zip(hashes,values,strict=True):
+                    unique[h]=max(unique.get(h,float('-inf')),value)
+                duplicate_windows+=len(values)-len(unique)
+                assert max(unique.values())==max(values)
+                deduplicated.append(list(unique.values()))
+            dedup_stats=aggregations(deduplicated)
+            for method in ('tail','opportunity'):
+                stats[method+'_dedup']=dedup_stats[method]
         dense=np.asarray(r['scores']['original'])[ix]
         ranks={}
         for method,values in stats.items():
@@ -84,8 +110,11 @@ def predict(work,path):
             for rank,i in enumerate(np.argsort(-values,kind='stable'),1):
                 rrf[i]+=1/(60+rank)
         ranks['rrf/joint']=[docs[i] for i in np.argsort(-rrf,kind='stable')]
+        if reference is not None:
+            assert ranks['max/joint']==reference[r['domain'],r['qid']], 'The original ranking changed'
         rows.append({k:r[k] for k in ('qid','domain','cohort')}|
                     dict(docs=docs,ranks=ranks,window_count=[len(s) for s in windows],
+                         duplicate_windows=duplicate_windows,
                          scores={k:v.tolist() for k,v in stats.items()}))
     save(path,dict(rows=rows,sha256=digest(rows),ce_sha256=ce['row_sha256'],
                    source_sha256=retrieval['sha256'],max_logit_replay_drift=maximum_drift,
@@ -117,6 +146,8 @@ def grade(root,path,output,dataset='reteco'):
         measured['opportunity_minus_tail']=measured['opportunity/joint/ndcg']-measured['tail/joint/ndcg']
         for control in ('max_ce2','rrf'):
             measured['opportunity_minus_'+control]=measured['opportunity/joint/ndcg']-measured[control+'/joint/ndcg']
+        if 'opportunity_dedup/joint' in r['ranks']:
+            measured['opportunity_dedup_minus_raw']=measured['opportunity_dedup/joint/ndcg']-measured['opportunity/joint/ndcg']
         for k,v in measured.items():
             groups[c][k].append((d,q,v))
     metrics={c:{k:bootstrap(v) for k,v in m.items()} for c,m in groups.items()}
@@ -134,9 +165,11 @@ if __name__=='__main__':
     cli.add_argument('--predictions',type=Path,required=True)
     cli.add_argument('--output',type=Path)
     cli.add_argument('--dataset',choices=('reteco','musique','multihop_news'),default='reteco')
+    cli.add_argument('--window-identities',type=Path,
+                     help='Optional precomputed literal-window identities for registered duplication sensitivity')
     args=cli.parse_args()
     if args.stage=='predict':
-        predict(args.work,args.predictions)
+        predict(args.work,args.predictions,args.window_identities)
     else:
         if args.output is None:
             cli.error('--output is required for grading')
