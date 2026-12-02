@@ -1,0 +1,2141 @@
+{
+  "datasets": {
+    "musique": {
+      "n": 192,
+      "prediction_sha256": "6bbe9ace45a688e430452c22797ebd6247df2adcba15db69ac2a2211c62f664e",
+      "metrics": {
+        "original/local/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6886319906283276,
+          "per_domain": {
+            "2-hop": 0.7092242823264302,
+            "3-hop": 0.6680396989302251
+          },
+          "ci95": [
+            0.6566609725696292,
+            0.7200954318179691
+          ],
+          "unweighted_sum": 132.2173422006389,
+          "query_mean": 0.6886319906283277,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6680396989302251,
+            0.7092242823264302
+          ]
+        },
+        "original/local/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8489583333333333,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.84375
+          },
+          "ci95": [
+            0.8171534920484151,
+            0.8793452821775319
+          ],
+          "unweighted_sum": 163.0,
+          "query_mean": 0.8489583333333334,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.84375,
+            0.8541666666666666
+          ]
+        },
+        "original/local/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.36979166666666663,
+          "per_domain": {
+            "2-hop": 0.5104166666666666,
+            "3-hop": 0.22916666666666666
+          },
+          "ci95": [
+            0.30526315789473685,
+            0.43614215952251756
+          ],
+          "unweighted_sum": 71.0,
+          "query_mean": 0.3697916666666667,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.22916666666666666,
+            0.5104166666666666
+          ]
+        },
+        "original/fixed/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6886319906283276,
+          "per_domain": {
+            "2-hop": 0.7092242823264302,
+            "3-hop": 0.6680396989302251
+          },
+          "ci95": [
+            0.6566609725696292,
+            0.7200954318179691
+          ],
+          "unweighted_sum": 132.2173422006389,
+          "query_mean": 0.6886319906283277,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6680396989302251,
+            0.7092242823264302
+          ]
+        },
+        "original/fixed/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8489583333333333,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.84375
+          },
+          "ci95": [
+            0.8171534920484151,
+            0.8793452821775319
+          ],
+          "unweighted_sum": 163.0,
+          "query_mean": 0.8489583333333334,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.84375,
+            0.8541666666666666
+          ]
+        },
+        "original/fixed/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.36979166666666663,
+          "per_domain": {
+            "2-hop": 0.5104166666666666,
+            "3-hop": 0.22916666666666666
+          },
+          "ci95": [
+            0.30526315789473685,
+            0.43614215952251756
+          ],
+          "unweighted_sum": 71.0,
+          "query_mean": 0.3697916666666667,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.22916666666666666,
+            0.5104166666666666
+          ]
+        },
+        "original/ce2/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.7024240966970394,
+          "per_domain": {
+            "2-hop": 0.7149609381014402,
+            "3-hop": 0.6898872552926386
+          },
+          "ci95": [
+            0.6701037118578836,
+            0.7346305881008194
+          ],
+          "unweighted_sum": 134.8654265658316,
+          "query_mean": 0.7024240966970395,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6898872552926386,
+            0.7149609381014402
+          ]
+        },
+        "original/ce2/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8489583333333333,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.84375
+          },
+          "ci95": [
+            0.8171534920484151,
+            0.8793452821775319
+          ],
+          "unweighted_sum": 163.0,
+          "query_mean": 0.8489583333333334,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.84375,
+            0.8541666666666666
+          ]
+        },
+        "original/ce2/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.3802083333333333,
+          "per_domain": {
+            "2-hop": 0.4895833333333333,
+            "3-hop": 0.2708333333333333
+          },
+          "ci95": [
+            0.3119223598745556,
+            0.4481286334392682
+          ],
+          "unweighted_sum": 73.0,
+          "query_mean": 0.3802083333333333,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.2708333333333333,
+            0.4895833333333333
+          ]
+        },
+        "original/ce/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6485569805558389,
+          "per_domain": {
+            "2-hop": 0.6358903917723898,
+            "3-hop": 0.6612235693392879
+          },
+          "ci95": [
+            0.6124174376630857,
+            0.6826988785563238
+          ],
+          "unweighted_sum": 124.52294026672108,
+          "query_mean": 0.648556980555839,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6358903917723898,
+            0.6612235693392879
+          ]
+        },
+        "original/ce/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8489583333333333,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.84375
+          },
+          "ci95": [
+            0.8171534920484151,
+            0.8793452821775319
+          ],
+          "unweighted_sum": 163.0,
+          "query_mean": 0.8489583333333334,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.84375,
+            0.8541666666666666
+          ]
+        },
+        "original/ce/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.36458333333333337,
+          "per_domain": {
+            "2-hop": 0.4375,
+            "3-hop": 0.2916666666666667
+          },
+          "ci95": [
+            0.2977156809549647,
+            0.4339846140834496
+          ],
+          "unweighted_sum": 70.0,
+          "query_mean": 0.3645833333333333,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.2916666666666667,
+            0.4375
+          ]
+        },
+        "two_probe/local/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6927359975718802,
+          "per_domain": {
+            "2-hop": 0.7123822027606904,
+            "3-hop": 0.67308979238307
+          },
+          "ci95": [
+            0.6604014875572684,
+            0.7232727852275906
+          ],
+          "unweighted_sum": 133.005311533801,
+          "query_mean": 0.6927359975718802,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.67308979238307,
+            0.7123822027606904
+          ]
+        },
+        "two_probe/local/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8480902777777778,
+          "per_domain": {
+            "2-hop": 0.8489583333333334,
+            "3-hop": 0.8472222222222222
+          },
+          "ci95": [
+            0.8151034813596492,
+            0.8789473684210527
+          ],
+          "unweighted_sum": 162.83333333333334,
+          "query_mean": 0.8480902777777778,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8472222222222222,
+            0.8489583333333334
+          ]
+        },
+        "two_probe/local/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.3645833333333333,
+          "per_domain": {
+            "2-hop": 0.5104166666666666,
+            "3-hop": 0.21875
+          },
+          "ci95": [
+            0.3,
+            0.42994023713324175
+          ],
+          "unweighted_sum": 70.0,
+          "query_mean": 0.3645833333333333,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.21875,
+            0.5104166666666666
+          ]
+        },
+        "two_probe/fixed/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6901740839146082,
+          "per_domain": {
+            "2-hop": 0.7092242823264302,
+            "3-hop": 0.6711238855027863
+          },
+          "ci95": [
+            0.6582299452815604,
+            0.7210837906702889
+          ],
+          "unweighted_sum": 132.51342411160476,
+          "query_mean": 0.6901740839146081,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6711238855027863,
+            0.7092242823264302
+          ]
+        },
+        "two_probe/fixed/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8480902777777778,
+          "per_domain": {
+            "2-hop": 0.8489583333333334,
+            "3-hop": 0.8472222222222222
+          },
+          "ci95": [
+            0.8151034813596492,
+            0.8789473684210527
+          ],
+          "unweighted_sum": 162.83333333333334,
+          "query_mean": 0.8480902777777778,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8472222222222222,
+            0.8489583333333334
+          ]
+        },
+        "two_probe/fixed/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.36979166666666663,
+          "per_domain": {
+            "2-hop": 0.5104166666666666,
+            "3-hop": 0.22916666666666666
+          },
+          "ci95": [
+            0.30526315789473685,
+            0.43614215952251756
+          ],
+          "unweighted_sum": 71.0,
+          "query_mean": 0.3697916666666667,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.22916666666666666,
+            0.5104166666666666
+          ]
+        },
+        "two_probe/ce2/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.7038493389690776,
+          "per_domain": {
+            "2-hop": 0.7150373590388938,
+            "3-hop": 0.6926613188992614
+          },
+          "ci95": [
+            0.6715940113107759,
+            0.7354418597121986
+          ],
+          "unweighted_sum": 135.1390730820629,
+          "query_mean": 0.7038493389690776,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6926613188992614,
+            0.7150373590388938
+          ]
+        },
+        "two_probe/ce2/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8480902777777778,
+          "per_domain": {
+            "2-hop": 0.8489583333333334,
+            "3-hop": 0.8472222222222222
+          },
+          "ci95": [
+            0.8151034813596492,
+            0.8789473684210527
+          ],
+          "unweighted_sum": 162.83333333333334,
+          "query_mean": 0.8480902777777778,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8472222222222222,
+            0.8489583333333334
+          ]
+        },
+        "two_probe/ce2/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.3802083333333333,
+          "per_domain": {
+            "2-hop": 0.4895833333333333,
+            "3-hop": 0.2708333333333333
+          },
+          "ci95": [
+            0.3119223598745556,
+            0.4481286334392682
+          ],
+          "unweighted_sum": 73.0,
+          "query_mean": 0.3802083333333333,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.2708333333333333,
+            0.4895833333333333
+          ]
+        },
+        "two_probe/ce/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6493365659689018,
+          "per_domain": {
+            "2-hop": 0.6374920927096107,
+            "3-hop": 0.6611810392281928
+          },
+          "ci95": [
+            0.6135308959543365,
+            0.6834324222667887
+          ],
+          "unweighted_sum": 124.67262066602913,
+          "query_mean": 0.6493365659689018,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6374920927096107,
+            0.6611810392281928
+          ]
+        },
+        "two_probe/ce/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8480902777777778,
+          "per_domain": {
+            "2-hop": 0.8489583333333334,
+            "3-hop": 0.8472222222222222
+          },
+          "ci95": [
+            0.8151034813596492,
+            0.8789473684210527
+          ],
+          "unweighted_sum": 162.83333333333334,
+          "query_mean": 0.8480902777777778,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8472222222222222,
+            0.8489583333333334
+          ]
+        },
+        "two_probe/ce/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.36458333333333337,
+          "per_domain": {
+            "2-hop": 0.4479166666666667,
+            "3-hop": 0.28125
+          },
+          "ci95": [
+            0.2967716320027971,
+            0.43394051535087713
+          ],
+          "unweighted_sum": 70.0,
+          "query_mean": 0.3645833333333333,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.28125,
+            0.4479166666666667
+          ]
+        },
+        "one_centroid/local/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6932170432111282,
+          "per_domain": {
+            "2-hop": 0.7148535608805044,
+            "3-hop": 0.671580525541752
+          },
+          "ci95": [
+            0.6616265147004937,
+            0.7243058858498331
+          ],
+          "unweighted_sum": 133.0976722965366,
+          "query_mean": 0.6932170432111281,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.671580525541752,
+            0.7148535608805044
+          ]
+        },
+        "one_centroid/local/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.859375,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.8645833333333334
+          },
+          "ci95": [
+            0.8279476313551737,
+            0.8895177007933026
+          ],
+          "unweighted_sum": 165.0,
+          "query_mean": 0.859375,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8541666666666666,
+            0.8645833333333334
+          ]
+        },
+        "one_centroid/local/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.36979166666666663,
+          "per_domain": {
+            "2-hop": 0.5104166666666666,
+            "3-hop": 0.22916666666666666
+          },
+          "ci95": [
+            0.30413481626835365,
+            0.4354183905317417
+          ],
+          "unweighted_sum": 71.0,
+          "query_mean": 0.3697916666666667,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.22916666666666666,
+            0.5104166666666666
+          ]
+        },
+        "one_centroid/fixed/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6886319906283276,
+          "per_domain": {
+            "2-hop": 0.7092242823264302,
+            "3-hop": 0.6680396989302251
+          },
+          "ci95": [
+            0.6566609725696292,
+            0.7200954318179691
+          ],
+          "unweighted_sum": 132.2173422006389,
+          "query_mean": 0.6886319906283277,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6680396989302251,
+            0.7092242823264302
+          ]
+        },
+        "one_centroid/fixed/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.859375,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.8645833333333334
+          },
+          "ci95": [
+            0.8279476313551737,
+            0.8895177007933026
+          ],
+          "unweighted_sum": 165.0,
+          "query_mean": 0.859375,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8541666666666666,
+            0.8645833333333334
+          ]
+        },
+        "one_centroid/fixed/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.36979166666666663,
+          "per_domain": {
+            "2-hop": 0.5104166666666666,
+            "3-hop": 0.22916666666666666
+          },
+          "ci95": [
+            0.30526315789473685,
+            0.43614215952251756
+          ],
+          "unweighted_sum": 71.0,
+          "query_mean": 0.3697916666666667,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.22916666666666666,
+            0.5104166666666666
+          ]
+        },
+        "one_centroid/ce2/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.7036296606700119,
+          "per_domain": {
+            "2-hop": 0.716826216603539,
+            "3-hop": 0.6904331047364848
+          },
+          "ci95": [
+            0.6715239114459898,
+            0.7359206646123182
+          ],
+          "unweighted_sum": 135.0968948486423,
+          "query_mean": 0.703629660670012,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6904331047364848,
+            0.716826216603539
+          ]
+        },
+        "one_centroid/ce2/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.859375,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.8645833333333334
+          },
+          "ci95": [
+            0.8279476313551737,
+            0.8895177007933026
+          ],
+          "unweighted_sum": 165.0,
+          "query_mean": 0.859375,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8541666666666666,
+            0.8645833333333334
+          ]
+        },
+        "one_centroid/ce2/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.38541666666666663,
+          "per_domain": {
+            "2-hop": 0.5,
+            "3-hop": 0.2708333333333333
+          },
+          "ci95": [
+            0.3178146233598875,
+            0.4543113101903695
+          ],
+          "unweighted_sum": 74.0,
+          "query_mean": 0.3854166666666667,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.2708333333333333,
+            0.5
+          ]
+        },
+        "one_centroid/ce/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6482211153809899,
+          "per_domain": {
+            "2-hop": 0.6384476184093958,
+            "3-hop": 0.657994612352584
+          },
+          "ci95": [
+            0.6125898612337997,
+            0.682473243866996
+          ],
+          "unweighted_sum": 124.45845415315007,
+          "query_mean": 0.6482211153809899,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6384476184093958,
+            0.657994612352584
+          ]
+        },
+        "one_centroid/ce/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.859375,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.8645833333333334
+          },
+          "ci95": [
+            0.8279476313551737,
+            0.8895177007933026
+          ],
+          "unweighted_sum": 165.0,
+          "query_mean": 0.859375,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.8541666666666666,
+            0.8645833333333334
+          ]
+        },
+        "one_centroid/ce/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.359375,
+          "per_domain": {
+            "2-hop": 0.4479166666666667,
+            "3-hop": 0.2708333333333333
+          },
+          "ci95": [
+            0.29268654336734695,
+            0.4290127709721082
+          ],
+          "unweighted_sum": 69.0,
+          "query_mean": 0.359375,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.2708333333333333,
+            0.4479166666666667
+          ]
+        },
+        "two_probe/calibration_only/ndcg": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.6911939042855997,
+          "per_domain": {
+            "2-hop": 0.7123822027606904,
+            "3-hop": 0.6700056058105089
+          },
+          "ci95": [
+            0.6594120172067519,
+            0.7219670471869216
+          ],
+          "unweighted_sum": 132.70922962283515,
+          "query_mean": 0.6911939042855998,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.6700056058105089,
+            0.7123822027606904
+          ]
+        },
+        "two_probe/calibration_only/recall100": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.8489583333333333,
+          "per_domain": {
+            "2-hop": 0.8541666666666666,
+            "3-hop": 0.84375
+          },
+          "ci95": [
+            0.8171534920484151,
+            0.8793452821775319
+          ],
+          "unweighted_sum": 163.0,
+          "query_mean": 0.8489583333333334,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.84375,
+            0.8541666666666666
+          ]
+        },
+        "two_probe/calibration_only/all10": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.3645833333333333,
+          "per_domain": {
+            "2-hop": 0.5104166666666666,
+            "3-hop": 0.21875
+          },
+          "ci95": [
+            0.3,
+            0.42994023713324175
+          ],
+          "unweighted_sum": 70.0,
+          "query_mean": 0.3645833333333333,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.21875,
+            0.5104166666666666
+          ]
+        },
+        "one_centroid/local_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.004585052582800429,
+          "per_domain": {
+            "2-hop": 0.005629278554074169,
+            "3-hop": 0.0035408266115266878
+          },
+          "ci95": [
+            0.0001126756234451839,
+            0.009917925392141617
+          ],
+          "unweighted_sum": 0.8803300958976823,
+          "query_mean": 0.004585052582800429,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.0035408266115266878,
+            0.005629278554074169
+          ]
+        },
+        "one_centroid/fixed_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.0,
+          "per_domain": {
+            "2-hop": 0.0,
+            "3-hop": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unweighted_sum": 0.0,
+          "query_mean": 0.0,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.0,
+            0.0
+          ]
+        },
+        "one_centroid/ce2_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.001205563972972376,
+          "per_domain": {
+            "2-hop": 0.0018652785020986662,
+            "3-hop": 0.0005458494438460859
+          },
+          "ci95": [
+            -0.00033607681886951596,
+            0.0035159229576044067
+          ],
+          "unweighted_sum": 0.2314682828106962,
+          "query_mean": 0.001205563972972376,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.0005458494438460859,
+            0.0018652785020986662
+          ]
+        },
+        "one_centroid/ce_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": -0.00033586517484900666,
+          "per_domain": {
+            "2-hop": 0.0025572266370059373,
+            "3-hop": -0.0032289569867039506
+          },
+          "ci95": [
+            -0.004714373464778673,
+            0.00411499454200363
+          ],
+          "unweighted_sum": -0.06448611357100925,
+          "query_mean": -0.0003358651748490065,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            -0.0032289569867039506,
+            0.0025572266370059373
+          ]
+        },
+        "two_probe/local_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.004104006943552577,
+          "per_domain": {
+            "2-hop": 0.0031579204342602938,
+            "3-hop": 0.00505009345284486
+          },
+          "ci95": [
+            -0.0005955227038626654,
+            0.009831304846372953
+          ],
+          "unweighted_sum": 0.7879693331620948,
+          "query_mean": 0.0041040069435525775,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.0031579204342602938,
+            0.00505009345284486
+          ]
+        },
+        "two_probe/fixed_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.0015420932862805481,
+          "per_domain": {
+            "2-hop": 0.0,
+            "3-hop": 0.0030841865725610962
+          },
+          "ci95": [
+            0.0,
+            0.004724711345199977
+          ],
+          "unweighted_sum": 0.2960819109658652,
+          "query_mean": 0.0015420932862805481,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.0,
+            0.0030841865725610962
+          ]
+        },
+        "two_probe/ce2_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.0014252422720380414,
+          "per_domain": {
+            "2-hop": 7.642093745333783e-05,
+            "3-hop": 0.002774063606622745
+          },
+          "ci95": [
+            -0.0006583818105900325,
+            0.004955926877465105
+          ],
+          "unweighted_sum": 0.2736465162313039,
+          "query_mean": 0.0014252422720380414,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            7.642093745333783e-05,
+            0.002774063606622745
+          ]
+        },
+        "two_probe/ce_minus_original": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.0007795854130628035,
+          "per_domain": {
+            "2-hop": 0.0016017009372207814,
+            "3-hop": -4.253011109517426e-05
+          },
+          "ci95": [
+            -0.0032938577248423813,
+            0.004960804562335141
+          ],
+          "unweighted_sum": 0.1496803993080583,
+          "query_mean": 0.0007795854130628036,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            -4.253011109517426e-05,
+            0.0016017009372207814
+          ]
+        },
+        "two_probe/local_minus_one_centroid": {
+          "n": 192,
+          "domains": 2,
+          "point": -0.0004810456392478512,
+          "per_domain": {
+            "2-hop": -0.0024713581198138753,
+            "3-hop": 0.0015092668413181729
+          },
+          "ci95": [
+            -0.0046211802557298435,
+            0.0038606114478504177
+          ],
+          "unweighted_sum": -0.09236076273558741,
+          "query_mean": -0.0004810456392478511,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            -0.0024713581198138753,
+            0.0015092668413181729
+          ]
+        },
+        "two_probe/calibration_only_delta": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.002561913657272029,
+          "per_domain": {
+            "2-hop": 0.0031579204342602938,
+            "3-hop": 0.0019659068802837646
+          },
+          "ci95": [
+            -0.001113878348499374,
+            0.007098832383694941
+          ],
+          "unweighted_sum": 0.4918874221962296,
+          "query_mean": 0.002561913657272029,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.0019659068802837646,
+            0.0031579204342602938
+          ]
+        },
+        "two_probe/candidate_effect_at_new_reference": {
+          "n": 192,
+          "domains": 2,
+          "point": 0.0015420932862805481,
+          "per_domain": {
+            "2-hop": 0.0,
+            "3-hop": 0.0030841865725610962
+          },
+          "ci95": [
+            0.0,
+            0.004724711345199977
+          ],
+          "unweighted_sum": 0.2960819109658652,
+          "query_mean": 0.0015420932862805481,
+          "sources_per_domain": {
+            "2-hop": 95,
+            "3-hop": 94
+          },
+          "leave_one_domain_range": [
+            0.0,
+            0.0030841865725610962
+          ]
+        }
+      },
+      "shared_execution": {
+        "model_inputs": 25057,
+        "forward_batches": 877,
+        "input_tokens": 3932801,
+        "padded_tokens": 6776619,
+        "generated_tokens": 0,
+        "scoring_seconds": 220.39752030001546,
+        "loading_seconds": 19.066875299991807,
+        "preparation_seconds": 13.756356699872413,
+        "total_seconds": 283.63303820000147,
+        "peak_allocated_mib": 1298.890625,
+        "peak_reserved_mib": 1860.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "logical_per_query": {
+        "original": {
+          "model_inputs": 107.07291666666667,
+          "input_tokens": 16860.088541666668
+        },
+        "one_centroid": {
+          "model_inputs": 107.3125,
+          "input_tokens": 17011.380208333332
+        },
+        "two_probe": {
+          "model_inputs": 107.27083333333333,
+          "input_tokens": 16875.307291666668
+        }
+      },
+      "shared_scoring_seconds_per_query": 1.1479037515625805,
+      "shared_windows_per_second": 113.69002684735851,
+      "shared_gpu_hours_per_1000": 0.3188621532118279,
+      "monetary_cost": "No paid API calls. Multiply measured GPU-hours by an explicitly supplied hourly tariff; electricity/depreciation unmeasured.",
+      "calls": "No generative calls; one query-encoder input per question, BGE window inputs as reported. Shared batched forwards are research execution, not per-question API calls.",
+      "prompt_tokens": 0,
+      "generated_tokens": 0
+    },
+    "multihop_news": {
+      "n": 42,
+      "prediction_sha256": "3d49352b1fe544333bf2652c01462cc2444c1c1e12e2eba5aa91ada145b1bf77",
+      "metrics": {
+        "original/local/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7551315769391096,
+          "per_domain": {
+            "temporal_query": 0.7551315769391096
+          },
+          "ci95": [
+            0.6888423126384736,
+            0.8200217227765467
+          ],
+          "unweighted_sum": 31.715526231442603,
+          "query_mean": 0.7551315769391096,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/local/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/local/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6666666666666666,
+          "per_domain": {
+            "temporal_query": 0.6666666666666666
+          },
+          "ci95": [
+            0.5238095238095238,
+            0.8095238095238095
+          ],
+          "unweighted_sum": 28.0,
+          "query_mean": 0.6666666666666666,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/fixed/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7551315769391096,
+          "per_domain": {
+            "temporal_query": 0.7551315769391096
+          },
+          "ci95": [
+            0.6888423126384736,
+            0.8200217227765467
+          ],
+          "unweighted_sum": 31.715526231442603,
+          "query_mean": 0.7551315769391096,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/fixed/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/fixed/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6666666666666666,
+          "per_domain": {
+            "temporal_query": 0.6666666666666666
+          },
+          "ci95": [
+            0.5238095238095238,
+            0.8095238095238095
+          ],
+          "unweighted_sum": 28.0,
+          "query_mean": 0.6666666666666666,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/ce2/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7540379264476587,
+          "per_domain": {
+            "temporal_query": 0.7540379264476587
+          },
+          "ci95": [
+            0.6820160266679984,
+            0.8222626978248482
+          ],
+          "unweighted_sum": 31.66959291080166,
+          "query_mean": 0.7540379264476587,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/ce2/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/ce2/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6428571428571429,
+          "per_domain": {
+            "temporal_query": 0.6428571428571429
+          },
+          "ci95": [
+            0.5,
+            0.7857142857142857
+          ],
+          "unweighted_sum": 27.0,
+          "query_mean": 0.6428571428571429,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/ce/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7320478169618875,
+          "per_domain": {
+            "temporal_query": 0.7320478169618875
+          },
+          "ci95": [
+            0.657924612781749,
+            0.8050603018528553
+          ],
+          "unweighted_sum": 30.746008312399272,
+          "query_mean": 0.7320478169618875,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/ce/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "original/ce/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6428571428571429,
+          "per_domain": {
+            "temporal_query": 0.6428571428571429
+          },
+          "ci95": [
+            0.5,
+            0.7857142857142857
+          ],
+          "unweighted_sum": 27.0,
+          "query_mean": 0.6428571428571429,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/local/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7551315769391096,
+          "per_domain": {
+            "temporal_query": 0.7551315769391096
+          },
+          "ci95": [
+            0.6888423126384736,
+            0.8200217227765467
+          ],
+          "unweighted_sum": 31.715526231442603,
+          "query_mean": 0.7551315769391096,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/local/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/local/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6666666666666666,
+          "per_domain": {
+            "temporal_query": 0.6666666666666666
+          },
+          "ci95": [
+            0.5238095238095238,
+            0.8095238095238095
+          ],
+          "unweighted_sum": 28.0,
+          "query_mean": 0.6666666666666666,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/fixed/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7551315769391096,
+          "per_domain": {
+            "temporal_query": 0.7551315769391096
+          },
+          "ci95": [
+            0.6888423126384736,
+            0.8200217227765467
+          ],
+          "unweighted_sum": 31.715526231442603,
+          "query_mean": 0.7551315769391096,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/fixed/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/fixed/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6666666666666666,
+          "per_domain": {
+            "temporal_query": 0.6666666666666666
+          },
+          "ci95": [
+            0.5238095238095238,
+            0.8095238095238095
+          ],
+          "unweighted_sum": 28.0,
+          "query_mean": 0.6666666666666666,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce2/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7594258880079184,
+          "per_domain": {
+            "temporal_query": 0.7594258880079184
+          },
+          "ci95": [
+            0.6880410151891614,
+            0.8272128480775165
+          ],
+          "unweighted_sum": 31.895887296332578,
+          "query_mean": 0.7594258880079185,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce2/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce2/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6428571428571429,
+          "per_domain": {
+            "temporal_query": 0.6428571428571429
+          },
+          "ci95": [
+            0.5,
+            0.7857142857142857
+          ],
+          "unweighted_sum": 27.0,
+          "query_mean": 0.6428571428571429,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7310357818711699,
+          "per_domain": {
+            "temporal_query": 0.7310357818711699
+          },
+          "ci95": [
+            0.6571948029294478,
+            0.8039698672436312
+          ],
+          "unweighted_sum": 30.703502838589134,
+          "query_mean": 0.7310357818711699,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6428571428571429,
+          "per_domain": {
+            "temporal_query": 0.6428571428571429
+          },
+          "ci95": [
+            0.5,
+            0.7857142857142857
+          ],
+          "unweighted_sum": 27.0,
+          "query_mean": 0.6428571428571429,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/local/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7553312266182681,
+          "per_domain": {
+            "temporal_query": 0.7553312266182681
+          },
+          "ci95": [
+            0.6890579322463328,
+            0.8202669725418243
+          ],
+          "unweighted_sum": 31.723911517967256,
+          "query_mean": 0.755331226618268,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/local/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/local/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6666666666666666,
+          "per_domain": {
+            "temporal_query": 0.6666666666666666
+          },
+          "ci95": [
+            0.5238095238095238,
+            0.8095238095238095
+          ],
+          "unweighted_sum": 28.0,
+          "query_mean": 0.6666666666666666,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/fixed/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7551315769391096,
+          "per_domain": {
+            "temporal_query": 0.7551315769391096
+          },
+          "ci95": [
+            0.6888423126384736,
+            0.8200217227765467
+          ],
+          "unweighted_sum": 31.715526231442603,
+          "query_mean": 0.7551315769391096,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/fixed/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/fixed/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6666666666666666,
+          "per_domain": {
+            "temporal_query": 0.6666666666666666
+          },
+          "ci95": [
+            0.5238095238095238,
+            0.8095238095238095
+          ],
+          "unweighted_sum": 28.0,
+          "query_mean": 0.6666666666666666,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce2/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7594258880079184,
+          "per_domain": {
+            "temporal_query": 0.7594258880079184
+          },
+          "ci95": [
+            0.6880410151891614,
+            0.8272128480775165
+          ],
+          "unweighted_sum": 31.895887296332578,
+          "query_mean": 0.7594258880079185,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce2/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce2/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6428571428571429,
+          "per_domain": {
+            "temporal_query": 0.6428571428571429
+          },
+          "ci95": [
+            0.5,
+            0.7857142857142857
+          ],
+          "unweighted_sum": 27.0,
+          "query_mean": 0.6428571428571429,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7320478169618875,
+          "per_domain": {
+            "temporal_query": 0.7320478169618875
+          },
+          "ci95": [
+            0.657924612781749,
+            0.8050603018528553
+          ],
+          "unweighted_sum": 30.746008312399272,
+          "query_mean": 0.7320478169618875,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6428571428571429,
+          "per_domain": {
+            "temporal_query": 0.6428571428571429
+          },
+          "ci95": [
+            0.5,
+            0.7857142857142857
+          ],
+          "unweighted_sum": 27.0,
+          "query_mean": 0.6428571428571429,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/calibration_only/ndcg": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.7551315769391096,
+          "per_domain": {
+            "temporal_query": 0.7551315769391096
+          },
+          "ci95": [
+            0.6888423126384736,
+            0.8200217227765467
+          ],
+          "unweighted_sum": 31.715526231442603,
+          "query_mean": 0.7551315769391096,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/calibration_only/recall100": {
+          "n": 42,
+          "domains": 1,
+          "point": 1.0,
+          "per_domain": {
+            "temporal_query": 1.0
+          },
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "unweighted_sum": 42.0,
+          "query_mean": 1.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/calibration_only/all10": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.6666666666666666,
+          "per_domain": {
+            "temporal_query": 0.6666666666666666
+          },
+          "ci95": [
+            0.5238095238095238,
+            0.8095238095238095
+          ],
+          "unweighted_sum": 28.0,
+          "query_mean": 0.6666666666666666,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/local_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.00019964967915840162,
+          "per_domain": {
+            "temporal_query": 0.00019964967915840162
+          },
+          "ci95": [
+            0.0,
+            0.0005989490374752049
+          ],
+          "unweighted_sum": 0.008385286524652869,
+          "query_mean": 0.00019964967915840162,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/fixed_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.0,
+          "per_domain": {
+            "temporal_query": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unweighted_sum": 0.0,
+          "query_mean": 0.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce2_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.005387961560259925,
+          "per_domain": {
+            "temporal_query": 0.005387961560259925
+          },
+          "ci95": [
+            0.0,
+            0.016163884680779776
+          ],
+          "unweighted_sum": 0.22629438553091685,
+          "query_mean": 0.005387961560259925,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "one_centroid/ce_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.0,
+          "per_domain": {
+            "temporal_query": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unweighted_sum": 0.0,
+          "query_mean": 0.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/local_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.0,
+          "per_domain": {
+            "temporal_query": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unweighted_sum": 0.0,
+          "query_mean": 0.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/fixed_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.0,
+          "per_domain": {
+            "temporal_query": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unweighted_sum": 0.0,
+          "query_mean": 0.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce2_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.005387961560259925,
+          "per_domain": {
+            "temporal_query": 0.005387961560259925
+          },
+          "ci95": [
+            0.0,
+            0.016163884680779776
+          ],
+          "unweighted_sum": 0.22629438553091685,
+          "query_mean": 0.005387961560259925,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/ce_minus_original": {
+          "n": 42,
+          "domains": 1,
+          "point": -0.0010120350907175774,
+          "per_domain": {
+            "temporal_query": -0.0010120350907175774
+          },
+          "ci95": [
+            -0.003036105272152732,
+            0.0
+          ],
+          "unweighted_sum": -0.04250547381013825,
+          "query_mean": -0.0010120350907175774,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/local_minus_one_centroid": {
+          "n": 42,
+          "domains": 1,
+          "point": -0.00019964967915840162,
+          "per_domain": {
+            "temporal_query": -0.00019964967915840162
+          },
+          "ci95": [
+            -0.0005989490374752049,
+            0.0
+          ],
+          "unweighted_sum": -0.008385286524652869,
+          "query_mean": -0.00019964967915840162,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/calibration_only_delta": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.0,
+          "per_domain": {
+            "temporal_query": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unweighted_sum": 0.0,
+          "query_mean": 0.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        },
+        "two_probe/candidate_effect_at_new_reference": {
+          "n": 42,
+          "domains": 1,
+          "point": 0.0,
+          "per_domain": {
+            "temporal_query": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unweighted_sum": 0.0,
+          "query_mean": 0.0,
+          "sources_per_domain": {
+            "temporal_query": 42
+          },
+          "leave_one_domain_range": null
+        }
+      },
+      "shared_execution": {
+        "model_inputs": 64835,
+        "forward_batches": 2046,
+        "input_tokens": 20674048,
+        "padded_tokens": 21191436,
+        "generated_tokens": 0,
+        "scoring_seconds": 716.1530613999203,
+        "loading_seconds": 17.862315899998066,
+        "preparation_seconds": 12.278367799983243,
+        "total_seconds": 750.2755903999932,
+        "peak_allocated_mib": 1364.90576171875,
+        "peak_reserved_mib": 1932.0,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+      },
+      "logical_per_query": {
+        "original": {
+          "model_inputs": 1328.547619047619,
+          "input_tokens": 423714.0
+        },
+        "one_centroid": {
+          "model_inputs": 1342.6666666666667,
+          "input_tokens": 428216.6666666667
+        },
+        "two_probe": {
+          "model_inputs": 1325.6904761904761,
+          "input_tokens": 422931.78571428574
+        }
+      },
+      "shared_scoring_seconds_per_query": 17.051263366664767,
+      "shared_windows_per_second": 90.5323226200583,
+      "shared_gpu_hours_per_1000": 4.7364620462957685,
+      "monetary_cost": "No paid API calls. Multiply measured GPU-hours by an explicitly supplied hourly tariff; electricity/depreciation unmeasured.",
+      "calls": "No generative calls; one query-encoder input per question, BGE window inputs as reported. Shared batched forwards are research execution, not per-question API calls.",
+      "prompt_tokens": 0,
+      "generated_tokens": 0
+    }
+  },
+  "joint_primary_gate": false,
+  "direction_specific_gate": false,
+  "protocol": "PROBE_BGE_FRESH_CONFIRMATION_PROTOCOL_20261202.md",
+  "official_dev_unchanged": 0.40674178096988606,
+  "scope": "Independent project-unseen questions in fixed external corpora, not the native competition metric or untouched pretraining data."
+}
