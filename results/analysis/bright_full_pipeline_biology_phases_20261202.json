@@ -1,0 +1,10 @@
+[
+  {
+    "arm": "zero",
+    "scorer_process_seconds": 106.8606838141568
+  },
+  {
+    "arm": "tuned",
+    "scorer_process_seconds": 120.63133429177105
+  }
+]

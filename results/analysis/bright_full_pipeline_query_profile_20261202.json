@@ -1,0 +1,8342 @@
+{
+  "queries": [
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "101",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "biology",
+      "domain": "biology",
+      "qid": "102",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "101",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "102",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "103",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "104",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "105",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "106",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "107",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "108",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "109",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "110",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "111",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "112",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "113",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "114",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "earth_science",
+      "domain": "earth_science",
+      "qid": "115",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "101",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "102",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "psychology",
+      "domain": "psychology",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "robotics",
+      "domain": "robotics",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "101",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "102",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "103",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "104",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "105",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "106",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "107",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "108",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "109",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "110",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "111",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "112",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "113",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "114",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "115",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "stackoverflow",
+      "domain": "stackoverflow",
+      "qid": "116",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "101",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "102",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "103",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "104",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "105",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "106",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "sustainable_living",
+      "domain": "sustainable_living",
+      "qid": "107",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "101",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "102",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "103",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "104",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "105",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "106",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "107",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "108",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "109",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "110",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "pony",
+      "domain": "pony",
+      "qid": "111",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "0",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "8",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "20",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "21",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "27",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "28",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "29",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "30",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "31",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "32",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "33",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "34",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "35",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "36",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "37",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "38",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "39",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "40",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "41",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "42",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "43",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "44",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "45",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "46",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "47",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "48",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "49",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "50",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "51",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "52",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "53",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "54",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "55",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "56",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "57",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "58",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "59",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "60",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "61",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "62",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "63",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "64",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "65",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "66",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "67",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "68",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "69",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "70",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "71",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "72",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "73",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "74",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "75",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "76",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "77",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "78",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "79",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "80",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "81",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "82",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "83",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "84",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "85",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "86",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "87",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "88",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "89",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "90",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "91",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "92",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "93",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "94",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "95",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "96",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "97",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "98",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "99",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "100",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "101",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "102",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "103",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "104",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "105",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "106",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "107",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "108",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "109",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "110",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "111",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "112",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "113",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "114",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "115",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "116",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "117",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "118",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "119",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "120",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "121",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "122",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "123",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "124",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "125",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "126",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "127",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "128",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "129",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "130",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "131",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "132",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "133",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "134",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "135",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "136",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "137",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "138",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "139",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "140",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "leetcode",
+      "domain": "leetcode",
+      "qid": "141",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2019_AMC_12A_Problems/Problem_17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_intermediate_algebra_1179",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_intermediate_algebra_513",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2015_AMC_10B_Problems/Problem_15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5024",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_7095",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_839",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_7012",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2008_AMC_12B_Problems/Problem_16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2000_AIME_I_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_7030",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2008_AMC_12A_Problems/Problem_15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_7016",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2021_AIME_I_Problems/Problem_14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2005_IMO_Problems/Problem_4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2024_AIME_I_Problems/Problem_13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2017_AMC_10B_Problems/Problem_14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2005_USAMO_Problems/Problem_2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5035",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2004_AIME_I_Problems/Problem_10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6173",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6018",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2023_AIME_I_Problems/Problem_5",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_geometry_454",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5011",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2001_AMC_10_Problems/Problem_19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_counting_and_probability_1009",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5131",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2007_AIME_I_Problems/Problem_10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2018_AMC_8_Problems/Problem_23",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2019_AMC_8_Problems/Problem_25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2018_AMC_10A_Problems/Problem_11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2020_AMC_10B_Problems/Problem_25",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2020_AMC_10A_Problems/Problem_24",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_7003",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1959_IMO_Problems/Problem_1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2021_AIME_I_Problems/Problem_10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2021_AIME_II_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2007_iTest_Problems/Problem_6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_counting_and_probability_838",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_7066",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1987_IMO_Problems/Problem_1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2020_AMC_8_Problems/Problem_12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2000_AMC_12_Problems/Problem_4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_intermediate_algebra_659",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1990_AIME_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_intermediate_algebra_477",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1981_IMO_Problems/Problem_3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2011_AMC_8_Problems/Problem_6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2017_AMC_10B_Problems/Problem_13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2005_AMC_12A_Problems/Problem_18",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5047",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5048",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2020_AIME_II_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5045",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2017_AIME_II_Problems/Problem_1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_counting_and_probability_430",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_prealgebra_1987",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_counting_and_probability_1003",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2007_AIME_II_Problems/Problem_10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_317",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6060",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1971_AHSME_Problems/Problem_26",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1985_AIME_Problems/Problem_6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1988_AIME_Problems/Problem_12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6022",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6116",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2016_AMC_10A_Problems/Problem_19",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6115",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_intermediate_algebra_2060",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_algebra_2521",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_intermediate_algebra_951",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_algebra_1208",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_intermediate_algebra_1822",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_number_theory_7078",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2009_AMC_12A_Problems/Problem_17",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2021_Fall_AMC_12A_Problems/Problem_12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_test_intermediate_algebra_1812",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2008_AMC_12A_Problems/Problem_16",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2021_AMC_12B_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_intermediate_algebra_1268",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2002_AIME_I_Problems/Problem_6",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5111",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_822",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_747",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_counting_and_probability_5064",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1994_AIME_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2015_AMC_12A_Problems/Problem_22",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2022_AMC_10B_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_algebra_2826",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2019_AMC_10A_Problems/Problem_12",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2016_AMC_10A_Problems/Problem_7",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2000_AMC_12_Problems/Problem_14",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2023_AIME_II_Problems/Problem_9",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1971_Canadian_MO_Problems/Problem_1",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2024_AIME_I_Problems/Problem_10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2016_AIME_I_Problems/Problem_15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2022_AIME_I_Problems/Problem_11",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2016_AIME_II_Problems/Problem_10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2020_AIME_I_Problems/Problem_15",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6092",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_1998_AIME_Problems/Problem_2",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2013_AMC_12A_Problems/Problem_13",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6105",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6112",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2015_AIME_I_Problems/Problem_4",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2002_AIME_I_Problems/Problem_10",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2019_AIME_I_Problems/Problem_3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6078",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "math_train_geometry_6051",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "aops",
+      "domain": "aops",
+      "qid": "aops_2017_AIME_II_Problems/Problem_3",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_5_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-imageprocessing6-histogram.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_algebra_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/rotation.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/eigen_value1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/definite_matrix1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_algebra_1_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/future_value_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/optics2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/L'H\u00f4pital_rule1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_2_11.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_algebra_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/optics7.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_2_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/gauss_lemma.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/dividend_discount_model_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/similarity2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/stopping-time1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/maximum_entropy_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing11-nyquist.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-colorsci2-hsi.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_first_kind_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/euler-graph3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/forward_price_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/ipnetwork13-hammingdist.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/combination_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/linear_projection.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/semiconductor1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing15-DB.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/Lebesgue-measure1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/series2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/ODE2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/Liouville\u2019s_theorem1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_abstact_algebra_7_8.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/rigid-body3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/cramer_rao_lower_bound_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_algebra_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/taylors_approximation_theorem.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing5-nyquist.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/spot_rate.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/binomial_model_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/molar_heat_capacity2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/cauchy-integral-theorem1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/determinant2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_abstact_algebra_7_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/wave2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/determinant1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/trapezoidal_rule2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/huffman_code_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/ODE3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/ipnetwork4-mac.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory5-vertexcover.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/dividend_discount_model_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/ipnetwork5-mac.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/optics8.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/t_test1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing6-Ztransform.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/semiconductor5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/ipnetwork14-hammingdist.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/viterbi2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/molar_heat_capacity1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_algebra_3_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_12.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory7-shortestpath.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/econ_micro_7.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/dag_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/particle6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/semiconductor3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/statisticalphysics2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/gauss_lemma2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/angular_frequency3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/trapezoid1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/t_test2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_second_kind_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/channel_capacity_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/Rolle's_theorem.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-cnn4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory3-vertexcover.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_second_kind_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/econ_micro_14_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/euler's_method1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory10-shortestpath.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/euler's_method2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Catalan_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/double_integral2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/forward_price_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/cauchy_integral1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/gravitational_force1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing13-Ztransform.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/ipnetwork21-ip-2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/kepler's_law1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-imageprocessing9-digital-image.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_second_kind_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/dag_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Graph_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/euler-graph2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_first_kind_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/present_value_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory4-vertexcover.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing19-period.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/dividend_discount_model_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing9-signalrep.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Cayley_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/infinite_series_sum3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-colorsci3-rgb.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/trapezoidal_rule3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_3_8.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Binomial_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/econ_micro_7_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/effective_rates_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-colorsci1-rgb.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/similarity3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-cnn1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/t_test3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing7-phaseshift.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/sum_product_algorithm.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Binomial_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/fourier6-FT.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/neural_networks.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/kernel_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/viterbi1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/kepler's_law3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/L'H\u00f4pital_rule2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_2_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/future_value_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/Poisson_process2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/jensen2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/binomial_model_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/newton2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/econ_micro_11.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Catalan_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Binomial_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/econ_micro_18.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/semiconductor2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/present_value_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory11-shortestpath-hard.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/p_value2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/dividend_discount_model_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/rate_distortion_function_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/jensen1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing14-Ztransform.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_11.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-imageprocessing8-fourier2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_abstact_algebra_7.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/signalprocessing2-DB.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/gravitational_force2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/Liouville\u2019s_theorem2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/Fundamental-Theorem-of-Calculus3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/convexity1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/maxplanar3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/series_convergen3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Binomial_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/forward_rate_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Binomial_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_algebra_4_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/fourier1-FS.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/forward_price_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/intermediate_value_theorem.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/Limit-of-sequence2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_abstact_algebra_7_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/maxplanar1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/optics3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_algebra_7_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_mingyin/Limit-of-sequence3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory6-shortestpath.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_elainewan/math_calculus_2_7.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_panlu/wave_length1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/Poisson_process3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/dag_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/geometric_brownian_motion.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/rate_distortion_function_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/distortion_rate_function_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/graphtheory2-vertexcover.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_maxku/cv-imageprocessing2-morphology.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_tonyxia/particle4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Binomial_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/series_convergen2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/channel_capacity_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_questions",
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xinyi/huffman_code_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_algebra_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/eigen_value1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/definite_matrix1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_algebra_1_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/L'H\u00f4pital_rule1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_calculus_2_11.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_algebra_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_panlu/similarity2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_xinyi/maximum_entropy_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_maxku/signalprocessing11-nyquist.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_first_kind_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_maxku/ipnetwork13-hammingdist.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_xinyi/linear_projection.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_mingyin/Lebesgue-measure1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_mingyin/series2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/ODE2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/Liouville\u2019s_theorem1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_panlu/rigid-body3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_algebra_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_xueguangma/taylors_approximation_theorem.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_mingyin/cauchy-integral-theorem1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/ODE3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/t_test1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/viterbi2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_algebra_3_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_calculus_12.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/econ_micro_7.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_xinyi/dag_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/t_test2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_second_kind_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/Rolle's_theorem.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Catalan_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/cauchy_integral1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/kepler's_law1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Stirling_number_second_kind_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_xinyi/dag_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Graph_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Cayley_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/trapezoidal_rule3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_calculus_3_8.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Binomial_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_panlu/similarity3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/t_test3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Binomial_4.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/kepler's_law3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Catalan_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Binomial_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/jensen1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_panlu/gravitational_force2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/Liouville\u2019s_theorem2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_mingyin/Fundamental-Theorem-of-Calculus3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_mingyin/convexity1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_tonyxia/maxplanar3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Binomial_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_algebra_4_3.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_xueguangma/intermediate_value_theorem.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_tonyxia/maxplanar1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Multinomial_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_algebra_7_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_elainewan/math_calculus_2_7.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_xinyi/dag_1.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_5.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Binomial_2.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/Ramsey_6.json",
+      "size": "BRIGHT"
+    },
+    {
+      "dataset": "theoremqa_theorems",
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/series_convergen2.json",
+      "size": "BRIGHT"
+    }
+  ],
+  "query_sha256": "513728fc6dd695fe5e92dd905d15ce4ba84671bbc64774a7b3678c07a7dfebfd",
+  "source_query_sha256": "513728fc6dd695fe5e92dd905d15ce4ba84671bbc64774a7b3678c07a7dfebfd",
+  "arms": [
+    "frozen",
+    "adapted"
+  ],
+  "query_profiles": {
+    "frozen": {
+      "model_inputs": 1384,
+      "forward_batches": 87,
+      "input_tokens": 260083,
+      "padded_tokens": 472080,
+      "generated_tokens": 0,
+      "seconds": 41.296073499994236,
+      "peak_allocated_mib": 924.947265625,
+      "peak_reserved_mib": 1114.0
+    },
+    "adapted": {
+      "model_inputs": 1384,
+      "forward_batches": 87,
+      "input_tokens": 260083,
+      "padded_tokens": 472080,
+      "generated_tokens": 0,
+      "seconds": 40.56623700000637,
+      "peak_allocated_mib": 924.947265625,
+      "peak_reserved_mib": 1114.0
+    }
+  },
+  "checkpoint_sha256": {
+    "adapted": "86f3ae1c556e5d74c83f27b3c16d0c4b8fbd76359fce6d210131aade9b9a09d9"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "query_dtype": "bfloat16",
+  "setup_seconds": 18.737743400008185
+}

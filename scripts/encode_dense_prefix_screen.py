@@ -31,9 +31,12 @@ def main():
     torch.cuda.synchronize()
     loading=perf_counter()-began
     ids,rows=[],[]
+    assert model.config.model_type=='bert'
+    assert tokenizer('',add_special_tokens=True)['input_ids']==[tokenizer.cls_token_id,tokenizer.sep_token_id]
     for d in p['documents']:
         for window in d['windows']:
-            encoded=tokenizer.prepare_for_model(window['content_ids'],add_special_tokens=True,return_attention_mask=True)
+            tokens=[tokenizer.cls_token_id,*window['content_ids'],tokenizer.sep_token_id]
+            encoded=dict(input_ids=tokens,attention_mask=[1]*len(tokens),token_type_ids=[0]*len(tokens))
             assert len(encoded['input_ids'])<=512
             ids.append(encoded)
             rows.append(dict(domain=d['domain'],docid=d['docid'],start=window['start']))
