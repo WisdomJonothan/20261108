@@ -1,0 +1,17 @@
+{
+  "experiment": "BRIGHT full-corpus core transfer",
+  "migrated_committed_rows": 122880,
+  "committed_prefix_bytes": 503316608,
+  "committed_prefix_sha256": "d4496260fcdfea0985beb422cc243f3804152e84dc65909e3c56a801d8fb1d0f",
+  "preserved_source_gpu": "NVIDIA GeForce RTX 3090",
+  "source_checkpoint_cost": {
+    "model_inputs": 122880,
+    "input_tokens": 28789986,
+    "padded_tokens": 62914560,
+    "forward_batches": 1920,
+    "scoring_seconds": 1362.0624094107188
+  },
+  "resume": "Local batch64, unchanged model/corpus/tokenizer identity; per-session provenance retained",
+  "retired_new_duplicate_files": 5,
+  "scope": "Only newly transferred verified duplicates and migrated temporary output were retired. Persistent originals and all historical experiment records remain. Uncommitted work after the checkpoint is recomputed."
+}
