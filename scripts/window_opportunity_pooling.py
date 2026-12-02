@@ -77,6 +77,13 @@ def predict(work,path):
         for method,values in stats.items():
             for arm,score in (('ce',values),('joint',z(dense)+z(values))):
                 ranks[method+'/'+arm]=[docs[i] for i in np.argsort(-score,kind='stable')]
+        values=z(dense)+2*z(stats['max'])
+        ranks['max_ce2/joint']=[docs[i] for i in np.argsort(-values,kind='stable')]
+        rrf=np.zeros(len(docs))
+        for values in (dense,stats['max']):
+            for rank,i in enumerate(np.argsort(-values,kind='stable'),1):
+                rrf[i]+=1/(60+rank)
+        ranks['rrf/joint']=[docs[i] for i in np.argsort(-rrf,kind='stable')]
         rows.append({k:r[k] for k in ('qid','domain','cohort')}|
                     dict(docs=docs,ranks=ranks,window_count=[len(s) for s in windows],
                          scores={k:v.tolist() for k,v in stats.items()}))
@@ -108,6 +115,8 @@ def grade(root,path,output,dataset='reteco'):
         for method in ('tail','opportunity','mean','logmeanexp'):
             measured[method+'_minus_max']=measured[method+'/joint/ndcg']-measured['max/joint/ndcg']
         measured['opportunity_minus_tail']=measured['opportunity/joint/ndcg']-measured['tail/joint/ndcg']
+        for control in ('max_ce2','rrf'):
+            measured['opportunity_minus_'+control]=measured['opportunity/joint/ndcg']-measured[control+'/joint/ndcg']
         for k,v in measured.items():
             groups[c][k].append((d,q,v))
     metrics={c:{k:bootstrap(v) for k,v in m.items()} for c,m in groups.items()}
