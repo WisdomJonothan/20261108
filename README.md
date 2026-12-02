@@ -5,6 +5,7 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
+[较强底座的内部提分与新题确认](docs/ADAPTED_TWO_PROBE_BGE_RESULTS_20261202.md) ·
 [十二组条件训练与后续选择](docs/CONDITIONAL_RESIDUAL_RESULTS_20261202.md) ·
 [窗口聚合的原生与独立数据检验](docs/MAX_WINDOW_OPPORTUNITY_EXTERNAL_RESULTS_20261202.md) ·
 [433 题原生任务迁移与完整成本](docs/EXTRACTIVE_NATIVE_RESULTS_20261202.md) ·
@@ -28,6 +29,7 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 | Result | Score / finding | Evidence |
 | --- | --- | --- |
 | Maintained competition system | **0.40674** on 519 official dev queries / 13 domains | [Official dev replay](results/analysis/evidence_consensus_head_official_dev_20261126.json) |
+| New canonical-BGE internal comparison | Fixed 1:1 fusion with adapted two-probe pools changes domain-macro nDCG@10 by **+0.005286 / +0.004545** on the historical 242 / 191 panels. The pre-reserved **192 MuSiQue + 42 temporal-news** questions are now undergoing fixed independent confirmation. | [Native effects, intervals and scope](docs/ADAPTED_TWO_PROBE_BGE_RESULTS_20261202.md) |
 | Native training panels, 242 / 191 questions | Three seeds recovered more relevant documents at a fixed 100-candidate budget, mean Recall@100 **+0.01799 / +0.02018**. The same frozen MiniLM with original dense-score fusion changed nDCG@10 by **+0.00120 / −0.00076** on seed 431. | [Candidate and scoring interventions](docs/TWO_PROBE_RESULTS_20261202.md) |
 | Independent evidence-chain study | On 192 new MuSiQue questions, 80.21% bridge recall versus 59.38% final-step recall in the fused top ten. Local exchanges missed their registered ranking gate across MuSiQue and 64 new temporal-news questions. | [Fresh transfers, intervals and inference costs](docs/ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) |
 | Frozen manuscript system | **0.3581**, versus matched zero-shot fusion **0.3249** | [Manuscript](docs/PAPER_4PAGE.md), [version note](docs/PAPER_VERSION_NOTE_20261130.md) |
@@ -38,7 +40,7 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 The competition score was verified on 2026-11-26. The training-coverage study,
 completed on 2026-11-30, adds no official-dev/test evaluation. It finishes
 18 new trajectories and 36 budget checkpoints; the recent research programme
-totals 90 fits. External transfer scores use their own fixed corpora and
+totals 90 fits for that programme; later lightweight fits are recorded separately. External transfer scores use their own fixed corpora and
 baselines. They are reported separately from competition results.
 
 The paper remains a **draft**. Its current source/PDF are a snapshot of the

@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 190 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 193 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -104,7 +104,9 @@
 | 20261202 | [Match the query text used by the two fixed retrieval backbones](QWEN_QUERY_SURFACE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [同一百篇候选上，更换向量检索模型有多大作用](QWEN_EMBEDDING_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does the multi-probe retrieval signal survive the final scorer?](PROBE_SCORE_TRANSFER_20261202.md) | 说明 / 分析 |
+| 20261202 | [只给新文档使用检索来源分数：结果与边界](PROBE_NEWCOMER_SCORING_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Score newcomers using the query that retrieved them, while preserving old scores](PROBE_NEWCOMER_SCORING_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [Open the reserved independent questions for the fixed two-probe BGE pipeline](PROBE_BGE_FRESH_CONFIRMATION_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [在 256 道新题上追踪前十换位与多步证据](ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) | 结果 |
 | 20261202 | [新候选是否值得继续投入](NEWCOMER_CONVERSION_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Diagnose candidate novelty versus rank conversion](NEWCOMER_CONVERSION_DIAGNOSTIC_PROTOCOL_20261202.md) | 协议 |
@@ -127,6 +129,7 @@
 | 20261202 | [候选内分数完全保持时，全库检索仍会变化](CANDIDATE_OBSERVABILITY_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does candidate-local preservation leave global retrieval unconstrained?](CANDIDATE_OBSERVABILITY_DIAGNOSTIC_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Does resolving the intermediate reference recover the final evidence?](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) | 说明 / 分析 |
+| 20261202 | [较强适配查询底座：通过内部推进门槛](ADAPTED_TWO_PROBE_BGE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Confirm the candidate-by-reranker interaction on the stronger adapted-query base](ADAPTED_TWO_PROBE_BGE_PROTOCOL_20261202.md) | 协议 |
 | 20261201 | [Can disagreement in the first five hits recover missing evidence?](TWO_PROBE_RECALL_20261201.md) | 说明 / 分析 |
 | 20261201 | [训练答案中有多少排序信号，学生能学到多少](TRAIN_ANSWER_SIGNAL_RESULTS_20261201.md) | 结果 |
