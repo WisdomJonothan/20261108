@@ -24,3 +24,17 @@ revision. They add no official-dev/test score and leave both the original
 paper snapshot and the maintained 0.40674178096988606 competition reference
 with their original identities. The earlier study's failed gate is preserved;
 the newly completed coverage study has its own protocol, model set and gate.
+
+### Where the released official-dev score came from (December 3)
+
+We replayed four archived runs on all 519 official dev queries with equal weight for each of the 13 domains. Each change in binary nDCG@10 has two terms. The membership term credits judged positives entering the top ten at their new positions and debits those leaving at their old positions. The second term measures position changes for judged positives present in both lists. The identity holds separately on every query.
+
+| Change in released system | Before | After | Net membership | Position of retained positives | Total change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dense to zero-shot CE fusion | .29428 | .32491 | +.01200 | +.01863 | +.03063 |
+| Zero-shot to paper fine-tuned fusion | .32491 | .35810 | +.01606 | +.01713 | +.03319 |
+| Paper fusion to maintained system | .35810 | .40674 | +.03167 | +.01697 | +.04864 |
+
+The maintained system gained in all 13 domain means. At the query level 213 scores rose, 165 tied and 141 fell. Newly admitted positives contributed +.04782 and departing positives cost .01615. Thus changes in top-ten membership accounted for 65.1% of the observed gain. The domain-macro head contained an additional 0.152 judged positives per query. Omitting any single domain gave gains from .04364 to .05213. A paired bootstrap grouping queries by shared positive documents or query family within domain gave a 95% interval of [.03001, .06839]. Development repeatedly used these data. The interval describes variation across the evaluated queries and leaves development selection effects unquantified.
+
+This comparison accounts for where score was earned, across the full difference between two systems. Testing which individual intervention earned it requires matched ablations. The [analysis script](../scripts/compare_released_dev_systems.py) and [per-query accounting and run hashes](../results/analysis/released_dev_score_attribution_20261203.json.gz) reproduce both decompositions, including a second decomposition by ideal ordering at fixed positive count.
