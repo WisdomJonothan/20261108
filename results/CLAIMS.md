@@ -4,6 +4,10 @@ Historical ledger created on 2026-11-20, with later registrations retained below
 `scripts/check_claims.py` checks registered values against their committed artifacts.
 The original rows map paper numbers to their sources (paths relative to `results/`).
 
+Registered on 2026-12-03. The 519 official dev query rankings independently reproduce the maintained **0.40674178097** macro score from the exported TREC files. The deployed LLM stages sum to **126,412,486** nonpadding input tokens across the 519 per-query records. In the archived-score replay, removing direct grades for **3,856** verified documents preserves all ordered rankings. [TREC validation](analysis/maintained_dev_run_validation_20261203.json) · [Query-level cost records](analysis/official_llm_path_cost_20261203.json)
+
+Official TRAIN and independent benchmark claims have separate populations. **584** native questions require at least two distinct labeled documents. Their dense head contains too few relevant slots in **214** cases, and **57** could recover complete evidence with unchanged binary nDCG. On the independent twelve full BRIGHT collections, the tuned CE adds **0.01520** macro nDCG@10 under frozen retrieval. The gate reaggregates the native query classes and BRIGHT collection-level differences. [Native inventory](analysis/native_minimum_evidence_inventory_20261203.json.gz) · [Bottleneck classes](analysis/native_step_bottlenecks_dense_20261203.json.gz) · [BRIGHT collection estimates](analysis/bright_full_pipeline_results_20261202.json.gz)
+
 Registered on 2026-12-02: fixed fresh two-probe confirmation gives MuSiQue
 nDCG@10 0.692736 (+0.004104) on 192 new questions and temporal-news change
 0 on 42 new questions. The predeclared joint advancement gate is false.
