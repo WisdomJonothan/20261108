@@ -103,7 +103,7 @@ def retrieve(work,model_path,lock):
           generated_tokens=0,prompt_tokens=0,api_calls=0,index_bytes=array.stat().st_size))
 
 
-def rerank(work,zero,tuned,lock):
+def rerank(work,zero,tuned,lock,device='cpu',gpu_fraction=.1):
     retrieval=load(work/'retrieval.json.gz')
     inputs=load(work/'ce-inputs.private.json.gz')
     assert retrieval['sha256']==digest(retrieval['rows']) and inputs['input_sha256']==digest(inputs['rows'])
@@ -116,15 +116,21 @@ def rerank(work,zero,tuned,lock):
         clock=work/(arm+'-clock.json')
         if not dest.exists():
             argv=[sys.executable,'-u',str(Path(__file__).with_name('score_query_fusion_ce.py')),
-                  '--device','cpu','--inputs',str(work/'ce-inputs.private.json.gz'),'--model',str(model),
+                  '--device',device,'--inputs',str(work/'ce-inputs.private.json.gz'),'--model',str(model),
                   '--data-root',str(work/'data'),'--retain-window-scores','--output',str(dest),
                   '--checkpoint',str(work/(arm+'-progress.json.gz'))]
+            if device=='cuda':
+                argv.extend(['--gpu-fraction',str(gpu_fraction)])
             fmt='{"wall_seconds":%e,"user_cpu_seconds":%U,"system_cpu_seconds":%S,"peak_rss_kib":%M,"exit_code":%x}'
             subprocess.run(['/usr/bin/time','-o',str(clock),'-f',fmt,*argv],check=True)
         bank=load(dest)
         assert json.loads(clock.read_text())['exit_code']==0
         assert bank['row_sha256']==digest(bank['rows']) and bank['model_sha256']==lock[arm+'_sha256']
-        assert bank['input_sha256']==inputs['input_sha256'] and bank['new_cost']['inference_dtype']=='float32'
+        assert bank['input_sha256']==inputs['input_sha256']
+        if device=='cpu':
+            assert bank['new_cost']['inference_dtype']=='float32' and bank['new_cost']['gpu'] is None
+        else:
+            assert device=='cuda' and bank['new_cost']['gpu']
         lengths=[]
         for row,retrieved,scored in zip(rows,retrieval['rows'],bank['rows'],strict=True):
             assert row['qid']==scored['qid'] and row['dense']==scored['docs']
@@ -141,7 +147,7 @@ def rerank(work,zero,tuned,lock):
     assert len(rows)==lock['queries'] and [r['qid'] for r in rows]==list(lock['query_text_hashes'])
     save(work/'rankings.json.gz',dict(rows=rows,sha256=digest(rows),retrieval_sha256=retrieval['sha256'],
          score_sha256={arm:file_sha(work/(arm+'-scores.json.gz')) for arm in ('zero','tuned')},
-         scope='FreshStack Godot4 only; no answer or nugget input'))
+         scope=lock.get('ranking_scope','FreshStack Godot4 only; no answer or nugget input')))
 
 
 if __name__=='__main__':

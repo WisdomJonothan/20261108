@@ -1,22 +1,27 @@
 """Compare projected external inputs with native training texts without external labels."""
 from collections import Counter,defaultdict
+import argparse
 import json
 from pathlib import Path
 
 from audit_bright_query_shingles import shingles,words
 from audit_train_temporal_guidance import norm
-from conditional_residual_retrieval import DOMAINS,file_sha,save
+from conditional_residual_retrieval import DOMAINS,file_sha,load,save
 from score_query_fusion_ce import digest
 
 
 def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--study',choices=('godot','crux'),default='godot')
+    study=cli.parse_args().study
     root=Path('D:/RETECO')
     repo=Path(__file__).resolve().parents[1]
     res=repo/'results'
-    work=root/'experiments/freshstack-godot-20261203'
+    stem='freshstack_godot' if study=='godot' else 'coveragebench_crux'
+    work=root/('experiments/'+stem.replace('_','-')+'-20261203')
     public=res/'analysis'
-    lock=json.loads((public/'freshstack_godot_lock_20261203.json').read_text())
-    source=work/'data/godot/documents.jsonl'
+    lock=json.loads((public/f'{stem}_lock_20261203.json').read_text())
+    source=work/f'data/{study}/documents.jsonl'
     assert file_sha(source)==lock['corpus_sha256']
     targets=defaultdict(list)
     for line in source.open(encoding='utf8'):
@@ -24,7 +29,12 @@ def main():
         s=norm(d['content'])
         if s:
             targets[digest(s)].append(d['id'])
-    external=json.loads((work/'queries.private.json').read_text(encoding='utf8'))
+    if study=='godot':
+        external=json.loads((work/'queries.private.json').read_text(encoding='utf8'))
+    else:
+        packet=load(work/'ce-inputs.private.json.gz')
+        assert digest(packet['rows'])==packet['input_sha256']==lock['input_sha256']
+        external=[dict(qid=r['qid'],query=r['query']) for r in packet['rows']]
     assert digest(external)==lock['query_rows_sha256']
     external_q=[(r['qid'],norm(r['query']),words(r['query'])) for r in external]
     external_q=[(qid,text,tokens,shingles(tokens)) for qid,text,tokens in external_q]
@@ -70,10 +80,10 @@ def main():
         assert found==inventory.keys()
         stats['compared_native_doc_ids']+=len(found)
         stats['fitted_queries']+=len(fitted)
-    assert stats['train_questions']==1211 and stats['fitted_queries']==942 and len(external)==99
-    save(public/'freshstack_godot_native_overlap_20261203.json.gz',
-         dict(scope='Native TRAIN and projected FreshStack inputs only, no external judgments; no dev input',
-              native=dict(stats),external_queries=len(external),external_documents=lock['documents'],
+    assert stats['train_questions']==1211 and stats['fitted_queries']==942 and len(external)==(99 if study=='godot' else 150)
+    save(public/f'{stem}_native_overlap_20261203.json.gz',
+         dict(scope='Native TRAIN and projected external inputs only, no external judgments; no dev input',
+              native=dict(stats),external_queries=len(external),external_documents=lock.get('documents',lock.get('candidate_documents')),
               normalized_document_matches=doc_matches,query_exact_or_shingle_matches=query_matches,
               external_corpus_sha256=lock['corpus_sha256'],query_sha256=lock['query_rows_sha256']))
     print('Native input counts',dict(stats),'external query matches',len(query_matches),'native matching documents',len(doc_matches))
