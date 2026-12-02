@@ -57,6 +57,15 @@ def main():
         metrics['old_pool_new_score_delta'] = metrics['2048/old_pool_fusion'] - metrics['old_original/fusion']
         metrics['candidate_change_fixed_reference_delta'] = metrics['2048/original_reference_fusion'] - metrics['2048/old_pool_fusion']
         metrics['new_pool_reference_change_delta'] = metrics['2048/fusion'] - metrics['2048/original_reference_fusion']
+        metrics['candidate_effect_new_space_symmetric'] = .5 * (
+            metrics['2048/original_reference_fusion'] - metrics['2048/old_pool_fusion']
+            + metrics['2048/fusion'] - metrics['2048/old_pool_new_reference_fusion'])
+        metrics['reference_effect_new_space_symmetric'] = .5 * (
+            metrics['2048/old_pool_new_reference_fusion'] - metrics['2048/old_pool_fusion']
+            + metrics['2048/fusion'] - metrics['2048/original_reference_fusion'])
+        assert abs(metrics['candidate_effect_new_space_symmetric']+metrics['reference_effect_new_space_symmetric']
+                   - (metrics['2048/fusion']-metrics['2048/old_pool_fusion'])) < 1e-12
+        metrics['dense_score_effect_on_new_pool'] = metrics['2048/fusion'] - metrics['2048/old_score_fusion']
         for arm, pool in source['pools'].items():
             hits = [doc for doc in pool if doc in relevant]
             metrics[arm+'/recall100'] = len(hits) / len(relevant) if relevant else 0.
