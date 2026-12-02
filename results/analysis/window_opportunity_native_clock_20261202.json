@@ -1,0 +1,9 @@
+{
+  "process_id": 24368,
+  "started_utc": "2026-12-02T07:55:56.9801530Z",
+  "scope": "Window-retaining BGE process, imports through final cache write",
+  "finish_definition": "Final window-ce.private.json.gz modification time",
+  "command": "\"D:\\anaconda\\python.exe\" scripts/score_query_fusion_ce.py --inputs D:/RETECO/experiments/native-entity-expansion-20261202/ce-inputs.private.json.gz --data-root D:/RETECO/data/track1_tempo --model D:/RETECO/results/ce_ft/v2m3_pool8_e2/best --output D:/RETECO/experiments/native-entity-expansion-20261202/window-ce.private.json.gz --checkpoint D:/RETECO/experiments/native-entity-expansion-20261202/window-ce-progress.private.json.gz --gpu-fraction .55 --retain-window-scores",
+  "finished_utc": "2026-12-02T08:27:12.986565+00:00",
+  "phase_seconds": 1876.006412
+}
