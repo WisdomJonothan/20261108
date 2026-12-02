@@ -35,7 +35,7 @@ def predict(root,work,out,arms=ARMS):
             item=mapping[r["qid"],a]
             assert item["domain"]==r["domain"] and item["cohort"]==r["cohort"]
             rows.append(dict(dataset="musique",domain=r["domain"],qid=r["qid"]+"::"+a,
-                             query=r["query"]+"\n"+item["followup"],size="external"))
+                             query=r["query"]+("\n"+item["followup"] if item["followup"] else ""),size="external"))
     path=work/"retrieval-inputs.private.json.gz"
     save(path,dict(rows=rows,query_sha256=digest(rows)))
     checkpoint=root/"experiments/query-data-coverage-20261130/seed431/large-transfer-e8.pt"
