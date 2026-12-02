@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 223 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 224 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -94,6 +94,7 @@
 | 20261203 | [A native reranker comparison on held-out positive evidence](NATIVE_SUPPORT_DISJOINT_CROSSFIT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [How many distinct documents do the released evidence steps require?](NATIVE_MINIMUM_EVIDENCE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [RETECO 里哪些题确实需要找齐多篇文档？](NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) | 说明 / 分析 |
+| 20261203 | [FreshStack Godot4 independent full-corpus transfer](FRESHSTACK_GODOT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [RETECO-trained retrieval components on BRIGHT](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) | 结果 |
 | 20261203 | [微调重排器在 BRIGHT 上找回了哪些文档](BRIGHT_BOUNDARY_TRANSFER_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Where does the transferred reranking gain occur?](BRIGHT_BOUNDARY_TRANSFER_PROTOCOL_20261203.md) | 协议 |
