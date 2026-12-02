@@ -1,6 +1,7 @@
 """Summarize paired resident-GPU timings and decision changes for the two 4B schedules."""
 import argparse
 from collections import defaultdict
+import json
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +15,7 @@ from predict_maintained_consensus import archived_dev, compute_reference, predic
 def compare(public, measurements):
     record = load(measurements)
     heads = {identity(r):r for r in archived_dev(public)}
-    model = load(public / 'maintained_reference_model_20261203.json')
+    model = json.loads((public / 'maintained_reference_model_20261203.json').read_text(encoding='utf8'))
     pairs = defaultdict(lambda: defaultdict(list))
     for run in record['measures']:
         pairs[identity(run)][run['policy']].append(run)

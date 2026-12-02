@@ -50,9 +50,7 @@ In the selected policy, the four-list vote contains a reasoned list and a verifi
 
 This schedule can omit **3,856 of 7,266 direct grades** and **2,134,819 input tokens**, averaging 7.43 prompts and 4,113 tokens saved per query. Logical deployment cost drops from **432 to 424.57** LLM prompt evaluations per query. LLM input falls **1.69%**, to **239,456 tokens per query**. The ranking check reuses archived logits. Measuring the revised GPU runtime requires a run with the smaller, differently padded batches. This is a compute result with identical archived predictions. [Replay implementation](../scripts/audit_official_llm_path.py)
 
-## Reproduce the accounting
-
-### Paired hardware test for the two 4B evidence views
+## Paired hardware test for the two 4B evidence views
 
 The two reference views use the same instruction and checkpoint. The dispersed view appends a passage only when it covers a previously missing query term. For the same candidate, reuse the single-excerpt logit when both views yield identical unpadded model input IDs, otherwise evaluate both. A separate replay on 519 archived queries measures tokens and exact downstream equality, including any numerical variation in historically separate batches.
 
@@ -61,6 +59,23 @@ For a live timing comparison, select the first query in each of the 13 domains b
 Across 519 archived queries, 7,436 of the 15,570 second-view prompts had identical input tokens to the first view for that document. Reuse would save 14.33 logical evaluations and 6,114 prompt tokens per question, or 23.9% of this stage's prompts and 19.8% of its input tokens. Of these 7,436 matches, 5,049 had different archived logits. The largest absolute difference was 0.4375. Historical batches and execution conditions differed. PyTorch describes how batched computations can produce different floating-point results for mathematically identical inputs. [PyTorch numerical accuracy](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html)
 
 Replacing those second-view logits by their first-view counterparts preserved the exact ordered ten-document intermediate reference on 384/519 questions. For 494 questions all the required follow-up grades existed in the archive. Replaying them preserved the final ten positions on 430 and changed at least one position on 64. The remaining 25 require new evidence grading for a changed candidate set. The released competition system continues using the original two scored views. The audit reproduced both historical input token totals exactly, and measured 107 seconds of CPU-side replay with zero new model calls. [Reproduction code](../scripts/audit_reference_view_reuse.py) · [Query-level counts and decisions](../results/analysis/reference_view_reuse_20261203.json.gz)
+
+The live RTX 3090 experiment completed all 52 timed runs. Both repeats of each individual schedule produced exactly the same logits. Changing schedules changed 219 of 780 scores across the two views, with a maximum difference of 0.25. The ordered intermediate reference matched on 9 of 13 questions. Final ten-document orders matched on 10 of the 12 questions for which both schedules' downstream grades were available. This directly isolates a deployment sensitivity under one checkpoint and device. Aggregate effectiveness awaits a separately evaluated policy. [Raw clock traces, weights and per-query comparison](../results/analysis/reference_view_clock_20261203.json.gz)
+
+| Resident 4B reference stage | Full paired views | Reuse on exact token match |
+| --- | ---: | ---: |
+| Logical prompts / query | 60.00 | 44.46 |
+| Batched model forwards / query | 8.00 | 6.31 |
+| Actual / padded input tokens per query | 26,684 / 32,259 | 20,793 / 23,565 |
+| Average query seconds | 6.546 | 4.794 |
+| Median / 95th percentile seconds | 5.769 / 9.971 | 4.138 / 8.206 |
+| Queries per GPU-second | 0.153 | 0.209 |
+| GPU-hours per 1,000 queries | 1.818 | 1.332 |
+| Peak allocated / reserved MiB | 8,399 / 12,664 | 8,399 / 12,664 |
+
+Every sampled domain's question was faster under reuse. The mean decrease was 26.8% for this stage. Model loading took 27.41 seconds separately. At a price of *p* per GPU-hour, the measured resident stage costs 1.818 × *p* or 1.332 × *p* per thousand questions, respectively. Both schedules used local weights with zero API requests. The paired timings came from a shared server, with both execution orders represented for each question. [Hardware benchmark](../scripts/benchmark_reference_view_reuse.py) · [Ranking replay](../scripts/compare_reference_view_clocks.py)
+
+## Reproduce the accounting
 
 Use the original 14-document manifest, unredacted evidence shards, four interrupted-shard domain checkpoints, rounded completion log and original local 4B tokenizer. The experiment workspace retains their private source archive, the original per-question anchor cost records, the pointwise-tokenizer directories, and hashed server output timestamps. Generated text and corpus content stay in the private workspace. The repository publishes source hashes and aggregate counts. The commands read inference records, official query text, and corpus documents. They compute no relevance scores from labels.
 
