@@ -87,11 +87,16 @@ def summarize(rows, draws):
         if attempts > draws * 100:
             raise RuntimeError('Too many component samples omit a collection')
     cluster_samples = np.asarray(cluster_samples)
+    standard_error = query_samples.std(axis=0, ddof=1)
+    scaled_error = np.divide(np.abs(query_samples-point), standard_error,
+                             out=np.zeros_like(query_samples), where=standard_error > 1e-15)
+    simultaneous_radius = float(np.quantile(scaled_error.max(axis=1), .95)) * standard_error
     contrasts = {}
     for j, name in enumerate(recipes):
         domain_changes = np.array([differences[g, j].mean() for g in groups])
         contrasts[name] = dict(delta=float(point[j]),
             paired_query_ci95=np.quantile(query_samples[:, j], [.025, .975]).tolist(),
+            simultaneous_six_contrast_query_ci95=[float(point[j]-simultaneous_radius[j]), float(point[j]+simultaneous_radius[j])],
             shared_support_component_sensitivity_ci95=np.quantile(cluster_samples[:, j], [.025, .975]).tolist(),
             per_domain=dict(zip(DOMAINS, domain_changes.tolist())),
             leave_one_domain_out={domain: float(np.delete(domain_changes, i).mean()) for i, domain in enumerate(DOMAINS)})
