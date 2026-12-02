@@ -126,15 +126,16 @@ def predict(work,out):
     print('Frozen BGE probe ranks',len(rows),digest(rows),flush=True)
 
 
-def grade(root,path,out):
+def grade(root,path,out,dataset='reteco'):
     from check_head_release import label_bank
     from coverage_cf_bound import read_steps
     from ir_metrics import ndcg_at_k
     from test_support_anchors import bootstrap
     p=load(path)
     assert digest(p['rows'])==p['sha256']
-    gold=label_bank(p['rows'],root/'data/track1_tempo',None,'reteco')
-    steps={d:read_steps(root/'data/track1_tempo'/d/'qrels_steps_train.txt') for d in {r['domain'] for r in p['rows']}}
+    gold=label_bank(p['rows'],root/'data/track1_tempo' if dataset=='reteco' else None,
+                    root/'data/external_evidence_20261129',dataset)
+    steps={d:read_steps(root/'data/track1_tempo'/d/'qrels_steps_train.txt') for d in {r['domain'] for r in p['rows']}} if dataset=='reteco' else {}
     groups=defaultdict(lambda:defaultdict(list))
     for r in p['rows']:
         d,q,c=r['domain'],r['qid'],r['cohort']
@@ -142,12 +143,22 @@ def grade(root,path,out):
         metrics={}
         for name,seq in r['ranks'].items():
             metrics[name+'/ndcg']=ndcg_at_k(seq,relevant,10)
-            required=list(steps[d].get(q,{}).values())
+            metrics[name+'/recall10']=len(set(seq[:10])&relevant)/len(relevant)
+            metrics[name+'/recall100']=len(set(seq)&relevant)/len(relevant)
+            metrics[name+'/all10']=int(relevant<=set(seq[:10]))
+            required=list(steps.get(d,{}).get(q,{}).values())
             if required:
                 metrics[name+'/steps']=sum(bool(set(seq[:10])&s) for s in required)/len(required)
         for arm in ARMS[1:]:
             for mode in ('local','fixed','ce2','ce'):
                 metrics[arm+'/'+mode+'_minus_original']=metrics[arm+'/'+mode+'/ndcg']-metrics['original/'+mode+'/ndcg']
+        metrics['two_probe/local_minus_one_centroid']=metrics['two_probe/local/ndcg']-metrics['one_centroid/local/ndcg']
+        if 'two_probe/calibration_only' in r['ranks']:
+            calibration=metrics['two_probe/calibration_only/ndcg']-metrics['original/local/ndcg']
+            candidate=metrics['two_probe/local/ndcg']-metrics['two_probe/calibration_only/ndcg']
+            assert abs(calibration+candidate-metrics['two_probe/local_minus_original'])<1e-12
+            metrics['two_probe/calibration_only_delta']=calibration
+            metrics['two_probe/candidate_effect_at_new_reference']=candidate
         for name,value in metrics.items():
             groups[c][name].append((d,q,value))
     panels={c:{k:bootstrap(v) for k,v in g.items()} for c,g in groups.items()}
@@ -167,8 +178,9 @@ if __name__=='__main__':
     cli.add_argument('--predictions',type=Path)
     cli.add_argument('--output',type=Path)
     cli.add_argument('--adapted',action='store_true',help='Use the previously frozen seed-431 adapted-query pools')
+    cli.add_argument('--dataset',choices=('reteco','musique','multihop_news'),default='reteco')
     args=cli.parse_args()
     with threadpool_limits(limits=2):
         if args.stage=='prepare':prepare(args.root,args.work,args.adapted)
         elif args.stage=='predict':predict(args.work,args.predictions)
-        else:grade(args.root,args.predictions,args.output)
+        else:grade(args.root,args.predictions,args.output,args.dataset)
