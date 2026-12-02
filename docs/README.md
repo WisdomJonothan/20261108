@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 164 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 165 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -90,6 +90,7 @@
 | 20261202 | [Does the direction help at equal amounts of candidate replacement?](TWO_PROBE_REPLICATION_20261202.md) | 说明 / 分析 |
 | 20261202 | [扩展前百候选能找回哪一步证据？](TWO_PROBE_EXTERNAL_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does two-direction retrieval recover the missing last step?](TWO_PROBE_EXTERNAL_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [独立稀疏匹配信号能否帮助新增文档进入前十](SPARSE_NOMINATION_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Can an independent lexical signal identify the useful disagreements?](SPARSE_NOMINATION_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [长问题拆出一段以后，哪一步改变了检索结果？](SOURCE_ROLE_POOLING_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does an author's question retrieve better when it is read in context?](SOURCE_ROLE_POOLING_PROTOCOL_20261202.md) | 协议 |
