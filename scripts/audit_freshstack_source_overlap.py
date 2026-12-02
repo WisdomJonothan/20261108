@@ -12,30 +12,47 @@ from score_query_fusion_ce import digest
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--study',choices=('godot','crux'),default='godot')
+    cli.add_argument('--study',choices=('godot','crux','longmemeval'),default='godot')
     study=cli.parse_args().study
     root=Path('D:/RETECO')
     repo=Path(__file__).resolve().parents[1]
     res=repo/'results'
-    stem='freshstack_godot' if study=='godot' else 'coveragebench_crux'
-    work=root/('experiments/'+stem.replace('_','-')+'-20261203')
+    stem={'godot':'freshstack_godot','crux':'coveragebench_crux','longmemeval':'longmemeval_date'}[study]
+    folder_name='longmemeval-temporal' if study=='longmemeval' else stem.replace('_','-')
+    work=root/('experiments/'+folder_name+'-20261203')
     public=res/'analysis'
     lock=json.loads((public/f'{stem}_lock_20261203.json').read_text())
-    source=work/f'data/{study}/documents.jsonl'
-    assert file_sha(source)==lock['corpus_sha256']
     targets=defaultdict(list)
-    for line in source.open(encoding='utf8'):
-        d=json.loads(line)
-        s=norm(d['content'])
-        if s:
-            targets[digest(s)].append(d['id'])
-    if study=='godot':
-        external=json.loads((work/'queries.private.json').read_text(encoding='utf8'))
+    if study=='longmemeval':
+        projected=work/'inference.private.json.gz'
+        assert file_sha(projected)==lock['inputs_sha256']
+        pack=load(projected)
+        for doc,body in pack['documents'].items():
+            s=norm(body)
+            if s:
+                targets[digest(s)].append(doc)
+        external=[dict(qid=r['qid'],query=r['question']) for r in pack['rows']]
+        corpus_hash=digest(pack['documents'])
+        query_hash=digest(external)
+        document_count=len(pack['documents'])
     else:
-        packet=load(work/'ce-inputs.private.json.gz')
-        assert digest(packet['rows'])==packet['input_sha256']==lock['input_sha256']
-        external=[dict(qid=r['qid'],query=r['query']) for r in packet['rows']]
-    assert digest(external)==lock['query_rows_sha256']
+        source=work/f'data/{study}/documents.jsonl'
+        corpus_hash=file_sha(source)
+        assert corpus_hash==lock['corpus_sha256']
+        for line in source.open(encoding='utf8'):
+            d=json.loads(line)
+            s=norm(d['content'])
+            if s:
+                targets[digest(s)].append(d['id'])
+        if study=='godot':
+            external=json.loads((work/'queries.private.json').read_text(encoding='utf8'))
+        else:
+            packet=load(work/'ce-inputs.private.json.gz')
+            assert digest(packet['rows'])==packet['input_sha256']==lock['input_sha256']
+            external=[dict(qid=r['qid'],query=r['query']) for r in packet['rows']]
+        query_hash=digest(external)
+        assert query_hash==lock['query_rows_sha256']
+        document_count=lock.get('documents',lock.get('candidate_documents'))
     external_q=[(r['qid'],norm(r['query']),words(r['query'])) for r in external]
     external_q=[(qid,text,tokens,shingles(tokens)) for qid,text,tokens in external_q]
     exposure=json.loads((public/'native_ce_exposure_20261203.json').read_text())
@@ -80,12 +97,12 @@ def main():
         assert found==inventory.keys()
         stats['compared_native_doc_ids']+=len(found)
         stats['fitted_queries']+=len(fitted)
-    assert stats['train_questions']==1211 and stats['fitted_queries']==942 and len(external)==(99 if study=='godot' else 150)
+    assert stats['train_questions']==1211 and stats['fitted_queries']==942 and len(external)=={'godot':99,'crux':150,'longmemeval':133}[study]
     save(public/f'{stem}_native_overlap_20261203.json.gz',
          dict(scope='Native TRAIN and projected external inputs only, no external judgments; no dev input',
-              native=dict(stats),external_queries=len(external),external_documents=lock.get('documents',lock.get('candidate_documents')),
+              native=dict(stats),external_queries=len(external),external_documents=document_count,
               normalized_document_matches=doc_matches,query_exact_or_shingle_matches=query_matches,
-              external_corpus_sha256=lock['corpus_sha256'],query_sha256=lock['query_rows_sha256']))
+              external_corpus_sha256=corpus_hash,query_sha256=query_hash))
     print('Native input counts',dict(stats),'external query matches',len(query_matches),'native matching documents',len(doc_matches))
 
 
