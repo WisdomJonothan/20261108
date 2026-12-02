@@ -1,0 +1,12 @@
+{
+  "process_id": 17120,
+  "started_utc": "2026-12-02T06:52:59.9177000Z",
+  "finish_definition": "Last write time of the final complete extraction checkpoint",
+  "scope": "Generation Python process, including imports, model loading, prompt construction, inference and checkpoint writes",
+  "finished_utc": "2026-12-02T07:06:14.057329+00:00",
+  "phase_seconds": 794.139629,
+  "n": 433,
+  "model_execution_seconds": 739.8153872000112,
+  "prompt_tokens": 349031,
+  "generated_tokens": 6241
+}
