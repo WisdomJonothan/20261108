@@ -1,0 +1,23 @@
+{
+  "source_lock_sha256": "55bca64ade93613de68de1c3e19b0db9de0ade5cbbbf11a0d1e0e39a77fad751",
+  "zero_ce_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+  "tuned_ce_sha256": "0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682",
+  "datasets": {
+    "musique": {
+      "questions": 192,
+      "inputs_sha256": "c43556709d695a0218cf397848968aad7bd0fdcb899ef6ff0065993bd6000312",
+      "corpus_sha256": "5ce6e983f12bf0de5842b1066e4e112eb681a02782356363cb5fc0001e435a7a",
+      "tuned_scores_sha256": "0baa1c6e08bc820c901f5fd40846b8551b25ab0f8e73d49dd9e97a199c63b844",
+      "tuned_rank_file_sha256": "0b3d8d30f438e8af9f3c5e17b9e3c0f5e4f8ebe42f89f776972b4d9307df451f",
+      "retrieval_file_sha256": "01d017887381aa084b0f548853c4518cb269568fd5d1ffb55947c7929e422739"
+    },
+    "multihop_news": {
+      "questions": 42,
+      "inputs_sha256": "9906b4a9f2a0bc8210d11e19e71580ac592e9685e60c165e781cdf0fe888e131",
+      "corpus_sha256": "5161fbca0691353ad5355dbcb870448350c0e1007c6a10b950f0b25249c4a6be",
+      "tuned_scores_sha256": "38803df79d8f19f497aa7dc51360c5f9f23321ca840d1fb253da37120465d9b2",
+      "tuned_rank_file_sha256": "41e7d0ea9610ce4bbf30e21e1bb248acc13df7537c641754ddc7fbc624e3d453",
+      "retrieval_file_sha256": "b48bd5d2712e9fffccfc3167d1b82bec475a0240cd2590825412f455dbd676a0"
+    }
+  }
+}
