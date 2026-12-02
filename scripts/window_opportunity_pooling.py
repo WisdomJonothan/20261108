@@ -86,12 +86,13 @@ def predict(work,path):
     print('Frozen pooling predictions',len(rows),'maximum replay drift',maximum_drift,flush=True)
 
 
-def grade(root,path,output):
+def grade(root,path,output,dataset='reteco'):
     packet=load(path)
     assert digest(packet['rows'])==packet['sha256']
-    gold=label_bank(packet['rows'],root/'data/track1_tempo',None,'reteco')
+    gold=label_bank(packet['rows'],root/'data/track1_tempo' if dataset=='reteco' else None,
+                    root/'data/external_evidence_20261129',dataset)
     steps={d:read_steps(root/'data/track1_tempo'/d/'qrels_steps_train.txt')
-           for d in {r['domain'] for r in packet['rows']}}
+           for d in {r['domain'] for r in packet['rows']}} if dataset=='reteco' else {}
     groups=defaultdict(lambda:defaultdict(list))
     for r in packet['rows']:
         d,q,c=r['domain'],r['qid'],r['cohort']
@@ -99,7 +100,9 @@ def grade(root,path,output):
         measured={}
         for name,seq in r['ranks'].items():
             measured[name+'/ndcg']=ndcg_at_k(seq,labels,10)
-            required=list(steps[d].get(q,{}).values())
+            measured[name+'/recall10']=len(set(seq[:10])&labels)/len(labels)
+            measured[name+'/all10']=int(labels<=set(seq[:10]))
+            required=list(steps.get(d,{}).get(q,{}).values())
             if required:
                 measured[name+'/steps']=sum(bool(set(seq[:10])&s) for s in required)/len(required)
         for method in ('tail','opportunity','mean','logmeanexp'):
@@ -121,10 +124,11 @@ if __name__=='__main__':
     cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--predictions',type=Path,required=True)
     cli.add_argument('--output',type=Path)
+    cli.add_argument('--dataset',choices=('reteco','musique','multihop_news'),default='reteco')
     args=cli.parse_args()
     if args.stage=='predict':
         predict(args.work,args.predictions)
     else:
         if args.output is None:
             cli.error('--output is required for grading')
-        grade(args.root,args.predictions,args.output)
+        grade(args.root,args.predictions,args.output,args.dataset)
