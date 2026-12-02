@@ -1,0 +1,67 @@
+{
+  "scope": "All fixed 1211 TRAIN candidate lists. Label-free work and rankings, separate from nDCG.",
+  "bank_sha256": {
+    "bitcoin": "07e8c5c2914c029115cb8423a64022390f25617f644c7e025fa45f83fe9b1168",
+    "cardano": "4ef83a2ef8baea4e1c4d3290cf012bd63edf934c8a42d440543beb8cbab89486",
+    "economics": "5077f73f5bb651e81131708ce715736dcbedf1e2f89d146d51d263fb2f0c4f19",
+    "genealogy": "a1b485d6180115316aa179cde3c5a9fc52c626daa20277a8b0970e9a619ac4ee",
+    "history": "d83e6c8b31740e6761709fe0054e91befb9ea3c0b547263f896edd492be8c1e9",
+    "hsm": "e620c5a0b92c8a4749abc5f451c626f0a87e73cbd65710ca046cedb19610c3e9",
+    "iota": "16a7807c0ac99a949dcdd98415a30475bea76474cc37831605c3d1f6f6685455",
+    "law": "8f19268b6f0478ce49fe270ab95f63227cc0e58ca2d75f793de1f15df4514961",
+    "monero": "69515a9210075cd1a56702a7ec3af2e52332dcedcd6f99480eab1202eceed9c4",
+    "politics": "13ae4f041fbfd38fb18207786436f3f3f07f2fae963d3507235611f9bb4a85ce",
+    "quant": "bdc26ccf5b06a1dc9f49274ed2f58637ad4ff40636a4e8fa72d9539548c6af65",
+    "travel": "17ffa94fed2dc07f9f2947be9d2568937b71988a33a8a8bcb8ca273269287f9b",
+    "workplace": "8983a20e92b448927728fdd4c8fd25bd3ee9c47561b377a8b2e5bc2f28b74cf2"
+  },
+  "queries": 1211,
+  "cost": {
+    "doc_cost": {
+      "inputs": 92869,
+      "forwards": 5810,
+      "input_tokens": 13563221,
+      "padded_tokens": 14656516,
+      "expansion_tokens": 0,
+      "seconds": 275.33834190201014
+    },
+    "query_cost": {
+      "inputs": 1211,
+      "forwards": 1211,
+      "input_tokens": 21991,
+      "padded_tokens": 38752,
+      "expansion_tokens": 16761,
+      "seconds": 11.792564903385937
+    },
+    "match_seconds": 0.8464511730708182,
+    "cache_bytes": 4279405184,
+    "peak_allocated_mib": 691.3193359375,
+    "peak_reserved_mib": 744.0,
+    "process_clock": {
+      "wall_seconds": 432.86,
+      "user_cpu_seconds": 322.55,
+      "system_cpu_seconds": 15.38,
+      "peak_rss_kib": 4587532,
+      "exit_code": 0
+    }
+  },
+  "per_query_amortized": {
+    "forward_batches": 5.797687861271676,
+    "nonpadding_input_tokens": 11218.17671345995,
+    "padded_input_tokens": 12134.820809248555,
+    "actual_wall_seconds": 0.35744013212221304,
+    "queries_per_second": 2.7976713024996536,
+    "allocated_gpu_hours_per_1000": 0.09928892558950361,
+    "timed_encoder_and_matching_hours_per_1000": 0.0660559129228523,
+    "prompt_tokens": 0,
+    "generated_tokens": 0,
+    "paid_api_requests": 0
+  },
+  "label_free_comparison": {
+    "common_at10_mean": 4.3113129644921555,
+    "common_at10_median": 4.0,
+    "same_first_rate": 0.18249380677126342,
+    "mean_defined_spearman": 0.6488615887083518,
+    "undefined_spearman": 0
+  }
+}
