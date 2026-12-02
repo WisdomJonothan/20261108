@@ -1,0 +1,112 @@
+{
+  "rows": [
+    {
+      "domain": "biology",
+      "qid": "81"
+    },
+    {
+      "domain": "biology",
+      "qid": "25"
+    },
+    {
+      "domain": "earth_science",
+      "qid": "111"
+    },
+    {
+      "domain": "earth_science",
+      "qid": "96"
+    },
+    {
+      "domain": "economics",
+      "qid": "41"
+    },
+    {
+      "domain": "economics",
+      "qid": "3"
+    },
+    {
+      "domain": "psychology",
+      "qid": "90"
+    },
+    {
+      "domain": "psychology",
+      "qid": "91"
+    },
+    {
+      "domain": "robotics",
+      "qid": "88"
+    },
+    {
+      "domain": "robotics",
+      "qid": "11"
+    },
+    {
+      "domain": "stackoverflow",
+      "qid": "23"
+    },
+    {
+      "domain": "stackoverflow",
+      "qid": "75"
+    },
+    {
+      "domain": "sustainable_living",
+      "qid": "79"
+    },
+    {
+      "domain": "sustainable_living",
+      "qid": "97"
+    },
+    {
+      "domain": "pony",
+      "qid": "108"
+    },
+    {
+      "domain": "pony",
+      "qid": "65"
+    },
+    {
+      "domain": "leetcode",
+      "qid": "0"
+    },
+    {
+      "domain": "leetcode",
+      "qid": "102"
+    },
+    {
+      "domain": "aops",
+      "qid": "math_train_geometry_747"
+    },
+    {
+      "domain": "aops",
+      "qid": "math_test_intermediate_algebra_1179"
+    },
+    {
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_wenhuchen/infinite_series_sum3.json"
+    },
+    {
+      "domain": "theoremqa_questions",
+      "qid": "TheoremQA_xueguangma/dividend_discount_model_4.json"
+    },
+    {
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_wenhuchen/Rolle's_theorem.json"
+    },
+    {
+      "domain": "theoremqa_theorems",
+      "qid": "TheoremQA_jianyu_xu/pigeonhole_4.json"
+    }
+  ],
+  "selection": "Two per collection by fixed hash, no gold or timing-based selection",
+  "cells": [
+    "frozen/zero",
+    "frozen/tuned",
+    "adapted/zero",
+    "adapted/tuned"
+  ],
+  "candidate_budget": 100,
+  "batch_windows": 32,
+  "query_encoder_batch": 1,
+  "generated_tokens": 0,
+  "scope": "Measured warm-model single-question stage benchmark; cold loading and one-time indexing separate"
+}
