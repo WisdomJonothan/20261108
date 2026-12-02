@@ -2,8 +2,8 @@
 
 The secondary owns a separate directory and only late alphabetical domains.
 Completed caches are atomically published while the primary is still earlier.
-When the primary creates its hsm directory, stop the secondary before the
-primary can reach any late domain. Checkpointed partials can then be resumed.
+A guard domain separates the primary from the assigned work. The initial sweep
+uses hsm. A separate law-only sweep can run during hsm, guarded by iota. Checkpointed partials can then be resumed.
 """
 import argparse
 import json
@@ -22,21 +22,29 @@ def main():
     cli.add_argument('--data-root',type=Path,required=True)
     cli.add_argument('--primary-pid',type=int,required=True)
     cli.add_argument('--gpu',type=int,default=0)
+    cli.add_argument('--law-during-hsm',action='store_true',
+                     help='Use a new workspace to encode only law before the primary starts iota')
     a=cli.parse_args()
     main_work=a.root/'work'
-    secondary=a.root/'parallel-work'
-    guard=main_work/'hsm'
+    prefix='parallel-law' if a.law_during_hsm else 'parallel'
+    secondary=a.root/f'{prefix}-work'
+    report_path=a.root/f'{prefix}-scheduling.json'
+    guard_domain='iota' if a.law_during_hsm else 'hsm'
+    guard=main_work/guard_domain
     cmdline=Path(f'/proc/{a.primary_pid}/cmdline').read_bytes().replace(b'\0',b' ').decode()
     assert str(a.root) in cmdline and 'encode.py' in cmdline
     packet=load(a.root/'queries.private.json.gz')
     ordered=sorted(packet['source_corpora'])
-    domains=[d for d in reversed(ordered) if ordered.index(d)>ordered.index('hsm')]
+    domains=['law'] if a.law_during_hsm else [d for d in reversed(ordered) if ordered.index(d)>ordered.index(guard_domain)]
+    if a.law_during_hsm and (not (main_work/'hsm').is_dir() or (main_work/'law').exists() or secondary.exists()):
+        raise RuntimeError('Law-only worker requires active hsm and untouched law/secondary paths')
+    assert all(ordered.index(d)>ordered.index(guard_domain) for d in domains)
     report=dict(domains=domains,gpu=a.gpu,primary_pid=a.primary_pid,
-                guard='Stop secondary as soon as primary creates hsm; never stop primary',
+                guard=f'Stop secondary as soon as primary creates {guard_domain}; never stop primary',
                 status='preflight',published_complete={},published_partial={})
     if guard.exists():
         report['status']='not_launched_primary_already_reached_guard'
-        write(a.root/'parallel-scheduling.json',report)
+        write(report_path,report)
         return
     samples=[]
     for _ in range(5):
@@ -47,7 +55,7 @@ def main():
     report['gpu_preflight']=samples
     if min(r['free_mib'] for r in samples)<7168 or sum(r['utilization_percent'] for r in samples)/len(samples)>60:
         report['status']='not_launched_insufficient_spare_capacity'
-        write(a.root/'parallel-scheduling.json',report)
+        write(report_path,report)
         return
     meminfo={line.split(':')[0]:int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')}
     assert meminfo['MemAvailable']>32*1024**3 and shutil.disk_usage('/dev/shm').free>18*1024**3
@@ -66,12 +74,12 @@ def main():
           '--verify-corpus',str(a.data_root/'bitcoin/documents.jsonl')]
     for domain in domains:
         argv+=['--domain',domain]
-    logfile=(a.root/'parallel-encoder.log').open('ab',buffering=0)
+    logfile=(a.root/f'{prefix}-encoder.log').open('ab',buffering=0)
     begun=time.perf_counter()
     child=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=logfile,stderr=logfile,
                            env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(a.gpu)))
     report.update(status='running_secondary',secondary_pid=child.pid,argv=argv,reused_query_vectors=True,new_query_model_inputs=0)
-    write(a.root/'parallel-scheduling.json',report)
+    write(report_path,report)
 
     def publish(include_partial=False):
         if (guard/'documents.fp16.npy').exists():
@@ -97,16 +105,15 @@ def main():
             assert all(state['signature'][k]==v for k,v in expected.items())
             assert state['signature']['corpus_sha256']==packet['source_corpora'][domain]['corpus_sha256']
             assert state['signature']['batch']==16 and state['signature']['index_dtype']=='float16'
-            # Before hsm starts, the primary cannot have reached these domains.
-            # After the stop guard, hsm still separates it from every late domain.
-            assert ordered.index(domain)>ordered.index('hsm')
+            # The guard domain is processed before every secondary-owned domain.
+            assert ordered.index(domain)>ordered.index(guard_domain)
             if partial and not complete:
                 write(folder/'parallel-resume-lineage.json',state)
             folder.rename(target)
             key='published_complete' if complete else 'published_partial'
             report[key][domain]=dict(completed=state['completed'],cost=state['cost'],vector_sha256=state.get('vector_sha256'))
             print('Parallel native cache published',domain,'complete' if complete else 'checkpoint',flush=True)
-        write(a.root/'parallel-scheduling.json',report)
+        write(report_path,report)
 
     while child.poll() is None:
         if guard.exists() or not Path(f'/proc/{a.primary_pid}').exists():
@@ -126,7 +133,7 @@ def main():
         publish()
     report.update(secondary_returncode=child.returncode,secondary_driver_seconds=time.perf_counter()-begun,
                   unmeasured_overhead='Any post-checkpoint interrupted work is retained in logs but not asserted zero')
-    write(a.root/'parallel-scheduling.json',report)
+    write(report_path,report)
     logfile.close()
     print('Parallel scheduling finished',report['status'],flush=True)
 
