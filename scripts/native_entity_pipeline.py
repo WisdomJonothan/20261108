@@ -176,23 +176,32 @@ def grade(root,path,out):
            for d in {r["domain"] for r in packet["rows"]}}
     groups=defaultdict(lambda:defaultdict(list))
     audits=defaultdict(lambda:defaultdict(float))
+    references={}
+    repo=Path(__file__).resolve().parents[1]
+    for panel in (242,191):
+        bank=load(repo/f"results/analysis/fifth_ranker_{panel}_20261127.json.gz")
+        for r in bank["per_query"]:
+            references[r["domain"],r["qid"]]=r["current"]
+    assert set(references)=={(r["domain"],r["qid"]) for r in packet["rows"]}
     for r in packet["rows"]:
         d,q,c=r["domain"],r["qid"],r["cohort"]
         g=gold[d,q]
         assert g
         values={}
-        for a,seq in r["ranks"].items():
+        rankings=dict(r["ranks"],maintained=references[d,q])
+        for a,seq in rankings.items():
             top=set(seq[:10])
             values[a+"/ndcg"]=ndcg_at_k(seq,g,10)
             values[a+"/recall10"]=len(top&g)/len(g)
-            values[a+"/recall100"]=len(set(seq)&g)/len(g)
+            if a!="maintained":
+                values[a+"/recall100"]=len(set(seq)&g)/len(g)
             required=list(steps[d].get(q,{}).values())
             if required:
                 covered=sum(bool(top&s) for s in required)
                 values[a+"/steps10"]=covered/len(required)
                 values[a+"/all_steps10"]=int(covered==len(required))
         for a in ("expanded","restored"):
-            for control in ("original","old_ce2","new_ce2","rrf"):
+            for control in ("original","old_ce2","new_ce2","rrf","maintained"):
                 values[a+"_minus_"+control]=values[a+"/ndcg"]-values[control+"/ndcg"]
             delta=values[a+"_minus_original"]
             values[a+"/help"]=int(delta>0)
