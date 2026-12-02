@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("MuSiQue crossed explicit supports, both questions correct, tuned minus zero", -0.0348,
+     lambda: jload("analysis/musique_reciprocal_support_results_20261203.json.gz")["effects"]["both_correct"]["delta"],
+     "analysis/musique_reciprocal_support_results_20261203.json.gz", False),
     ("BRIGHT net gain from deep dense candidates", 0.0102,
      lambda: jload("analysis/bright_boundary_transfer_20261203.json.gz")["full"]["cells"]["frozen/fusion"]["group_totals"]["dense_11_to_100"],
      "analysis/bright_boundary_transfer_20261203.json.gz", False),

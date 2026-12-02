@@ -5,6 +5,7 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
+[同两篇文档换题后的证据选择和成本](docs/RECIPROCAL_SUPPORT_RESULTS_20261203.md) ·
 [三套独立数据上的迁移差异与证据位置](docs/TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) ·
 [微调在 BRIGHT 找回哪些文档](docs/BRIGHT_BOUNDARY_TRANSFER_RESULTS_20261203.md) ·
 [多跳问答和时间新闻的匹配复验](docs/BOUNDARY_MULTIHOP_REPLICATION_RESULTS_20261203.md) ·
