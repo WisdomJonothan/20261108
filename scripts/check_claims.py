@@ -43,6 +43,21 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native support-disjoint fine-tuned fusion, re-averaged across domains", 0.2716945,
+     lambda: sum(d["mean_scores"]["tuned/fusion"] for d in jload("analysis/native_crossfit_results_20261203.json.gz")["per_domain"].values()) / 13,
+     "analysis/native_crossfit_results_20261203.json.gz", False),
+    ("Native cross-fit gain from dense ranks 11 through 100", 0.0042681,
+     lambda: sum(d["effects"]["dense_11_to_100"] for d in jload("analysis/native_crossfit_results_20261203.json.gz")["per_domain"].values()) / 13,
+     "analysis/native_crossfit_results_20261203.json.gz", False),
+    ("Native multi-document questions with enough positive slots but the wrong identities", 50,
+     lambda: jload("analysis/native_step_bottlenecks_crossfit_20261203.json.gz")["summaries"]["tuned/fusion"]["multiple"]["counts"]["positive_identity"],
+     "analysis/native_step_bottlenecks_crossfit_20261203.json.gz", False),
+    ("Independent temporal questions with all user-flagged sessions in actual-date fusion top five", 116,
+     lambda: sum(r["scores"]["actual/fusion"]["recall_all5"] for r in jload("analysis/longmemeval_date_results_20261203.json.gz")["per_query"]),
+     "analysis/longmemeval_date_results_20261203.json.gz", False),
+    ("Live paired 4B reference schedules with equal final top ten on jointly replayable questions", 10,
+     lambda: sum(r["final_agrees"] is True for r in jload("analysis/reference_view_clock_20261203.json.gz")["per_query"]),
+     "analysis/reference_view_clock_20261203.json.gz", False),
     ("Maintained dev TREC replay, unrounded 13-domain macro", 0.40674178097,
      lambda: sum(d["pytrec_eval_ndcg10"] for d in jload("analysis/maintained_dev_run_validation_20261203.json")["per_domain"].values()) / 13,
      "analysis/maintained_dev_run_validation_20261203.json", False),
