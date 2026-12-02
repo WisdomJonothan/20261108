@@ -1,0 +1,24 @@
+{
+  "n": 192,
+  "additional_searches": 325,
+  "base_cpu_seconds": 1.1834105999951134,
+  "selection_cpu_seconds": 0.5150203999219229,
+  "selection_and_probes_cpu_seconds": 2.2859571000008145,
+  "encoder": {
+    "model_inputs": 192,
+    "forward_batches": 12,
+    "input_tokens": 5797,
+    "padded_tokens": 7632,
+    "generated_tokens": 0,
+    "seconds": 1.1352769999939483,
+    "peak_allocated_mib": 675.38330078125,
+    "peak_reserved_mib": 708.0
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "query_batches_from_profile": true,
+  "additional_model_calls": 0,
+  "additional_prompt_tokens": 0,
+  "corpus": 21100,
+  "threads": 3,
+  "all_rankings_reproduced": true
+}

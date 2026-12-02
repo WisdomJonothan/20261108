@@ -112,6 +112,7 @@ def predict(root,work,out,batch, model_dir):
                 use_safetensors=False,torch_dtype=torch.float16,attn_implementation="sdpa",
                 output_loading_info=True)
     assert not loading.get("missing_keys") and not loading.get("mismatched_keys"), loading
+    loading = {k: sorted(v) if isinstance(v, set) else v for k, v in loading.items()}
     net=net.to("cuda").eval()
     torch.cuda.synchronize()
     setup=perf_counter()-t
