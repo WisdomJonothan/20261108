@@ -43,14 +43,15 @@ def filter_phrases(values,question,excerpts,verify):
     return selected
 
 
-def prepare(root,work):
+def prepare(root,work,own_only=False):
     start=perf_counter()
     raw=load(work/"inputs.private.json.gz")
     gen=load(work/"extractions.private.json.gz")
     assert digest(raw["rows"])==raw["sha256"]==gen["input_sha256"]
-    assert gen["extractive"] and digest(gen["rows"])==gen["sha256"] and len(gen["rows"])==630
+    expected=len(raw["rows"])*(1 if own_only else 2)
+    assert gen["extractive"] and digest(gen["rows"])==gen["sha256"] and len(gen["rows"])==expected
     generated={(r["qid"],r["arm"]):r for r in gen["rows"]}
-    assert len(generated)==630
+    assert len(generated)==expected
     df_start=perf_counter()
     _,documents=load_corpus(root/"experiments/query-data-coverage-20261130/confirmation/musique/data/track1_tempo/musique")
     df=Counter(t for text in documents for t in set(words(text)))
@@ -60,7 +61,8 @@ def prepare(root,work):
     stats,results=Counter(),[]
     pattern=re.compile(r"\b[A-Z][a-zA-Z'-]*(?:\s+[A-Z][a-zA-Z'-]*)+\b")
     for r in raw["rows"]:
-        for arm,excerpts in (("evidence",r["excerpts"]),("placebo",r["placebo"])):
+        variants=(("evidence",r["excerpts"]),) if own_only else (("evidence",r["excerpts"]),("placebo",r["placebo"]))
+        for arm,excerpts in variants:
             g=generated[r["qid"],arm]
             try:
                 parsed=json.loads(g["followup"])
@@ -88,6 +90,8 @@ def prepare(root,work):
     output=work/"extractive-retrieval"
     output.mkdir(exist_ok=True)
     save(output/"inputs.private.json.gz",raw)
+    if (work/"original-pools.json.gz").exists():
+        save(output/"original-pools.json.gz",load(work/"original-pools.json.gz"))
     save(output/"generations.private.json.gz",dict(rows=results,sha256=digest(results),
              input_sha256=raw["sha256"],source_generation_sha256=gen["sha256"],
              gpu=gen["gpu"],model=gen["model"],stats=stats,
@@ -101,5 +105,6 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root",type=Path,required=True)
     cli.add_argument("--work",type=Path,required=True)
+    cli.add_argument("--own-only",action="store_true")
     a=cli.parse_args()
-    prepare(a.root,a.work)
+    prepare(a.root,a.work,a.own_only)

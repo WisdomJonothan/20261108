@@ -17,21 +17,21 @@ from trace_external_evidence_chain import support_roles
 import json
 
 
-def predict(root,work,out):
+def predict(root,work,out,expanded_work=None,original_encoders=None):
     started=perf_counter()
     bank=load(work/"predictions.json.gz")
     ce=load(work/"ce.private.json.gz")
     assert digest(bank["rows"])==bank["sha256"]
     assert digest(ce["rows"])==ce["row_sha256"]==bank["ce_sha256"]
     original={}
-    for folder in (root/"experiments/ordinary-nomination-confirmation-20261201/musique/encoder",
-                   root/"experiments/two-probe-external-20261202/encoder"):
+    for folder in (original_encoders or (root/"experiments/ordinary-nomination-confirmation-20261201/musique/encoder",
+                   root/"experiments/two-probe-external-20261202/encoder")):
         meta=load(folder/"summary.json")["queries"]
         mat=np.load(folder/"vectors-adapted.npy")
         for r,v in zip(meta,mat,strict=True):
             assert r["qid"] not in original
             original[r["qid"]]=v
-    folder=root/"experiments/evidence-followups-20261202/extractive-exact-input/encoder"
+    folder=(expanded_work or root/"experiments/evidence-followups-20261202/extractive-exact-input")/"encoder"
     meta=load(folder/"summary.json")["queries"]
     ix={r["qid"]:i for i,r in enumerate(meta)}
     expanded=np.load(folder/"vectors-adapted.npy")
@@ -79,7 +79,7 @@ def predict(root,work,out):
                 scores[index[d]]+=1/(60+j)
         ranks["rrf"]=rank(new,scores)
         rows.append({k:r[k] for k in ("qid","domain","cohort","pools")}|dict(ranks=ranks))
-    assert len(rows)==315
+    assert len(rows)==len(bank["rows"])
     save(out,dict(rows=rows,sha256=digest(rows),source_sha256=bank["sha256"],
                   upstream_ce=bank["cost"],cpu_seconds=perf_counter()-started,
                   ordering_seconds=perf_counter()-loop_start))
@@ -135,11 +135,13 @@ def grade(root,path,out):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("stage",choices=("predict","grade"))
+    cli.add_argument("--expanded-work",type=Path)
+    cli.add_argument("--original-encoder",type=Path,action="append")
     for k in ("root","work","frozen","output"):
         cli.add_argument("--"+k,type=Path,required=k in ("root","frozen"))
     a=cli.parse_args()
     with threadpool_limits(limits=1):
         if a.stage=="predict":
-            predict(a.root,a.work,a.frozen)
+            predict(a.root,a.work,a.frozen,a.expanded_work,a.original_encoder)
         else:
             grade(a.root,a.frozen,a.output)

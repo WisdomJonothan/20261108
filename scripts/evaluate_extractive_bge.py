@@ -19,20 +19,21 @@ from trace_external_evidence_chain import support_roles
 import json
 
 
-def predict(root,work,frozen):
+def predict(root,work,frozen,source_work=None,expanded_work=None,original_encoders=None):
     work.mkdir(exist_ok=True)
-    parent=root/"experiments/evidence-followups-20261202"
-    source=load(parent/"extractive-exact-input/predictions.json.gz")
+    parent=source_work or root/"experiments/evidence-followups-20261202"
+    expanded_work=expanded_work or parent/"extractive-exact-input"
+    source=load(expanded_work/"predictions.json.gz")
     assert source["sha256"]==digest(source["rows"])
     inputs=load(parent/"inputs.private.json.gz")
     assert inputs["sha256"]==digest(inputs["rows"])
     questions={r["qid"]:r["query"] for r in inputs["rows"]}
-    vecfolder=parent/"extractive-exact-input/encoder"
+    vecfolder=expanded_work/"encoder"
     index={r["qid"]:i for i,r in enumerate(load(vecfolder/"summary.json")["queries"])}
     expanded=np.load(vecfolder/"vectors-adapted.npy")
     original={}
-    for folder in (root/"experiments/ordinary-nomination-confirmation-20261201/musique/encoder",
-                   root/"experiments/two-probe-external-20261202/encoder"):
+    for folder in (original_encoders or (root/"experiments/ordinary-nomination-confirmation-20261201/musique/encoder",
+                   root/"experiments/two-probe-external-20261202/encoder")):
         meta=load(folder/"summary.json")["queries"]
         mat=np.load(folder/"vectors-adapted.npy")
         for r,v in zip(meta,mat,strict=True):
@@ -142,11 +143,14 @@ def grade(root,path,out):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage",choices=("predict","grade"))
+    parser.add_argument("--source-work",type=Path)
+    parser.add_argument("--expanded-work",type=Path)
+    parser.add_argument("--original-encoder",type=Path,action="append")
     for key in ("root","work","frozen","output"):
         parser.add_argument("--"+key,type=Path,required=key in ("root","frozen"))
     a=parser.parse_args()
     with threadpool_limits(limits=1):
         if a.stage=="predict":
-            predict(a.root,a.work,a.frozen)
+            predict(a.root,a.work,a.frozen,a.source_work,a.expanded_work,a.original_encoder)
         else:
             grade(a.root,a.frozen,a.output)

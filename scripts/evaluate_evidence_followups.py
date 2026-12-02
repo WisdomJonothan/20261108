@@ -26,9 +26,10 @@ def predict(root,work,out,arms=ARMS):
     inputs=load(work/"inputs.private.json.gz")
     gen=load(work/"generations.private.json.gz")
     assert digest(inputs["rows"])==inputs["sha256"]==gen["input_sha256"]
-    assert digest(gen["rows"])==gen["sha256"] and len(gen["rows"])==315*len(arms)
+    expected=len(inputs["rows"])
+    assert digest(gen["rows"])==gen["sha256"] and len(gen["rows"])==expected*len(arms)
     mapping={(r["qid"],r["arm"]):r for r in gen["rows"]}
-    assert len(mapping)==315*len(arms)
+    assert len(mapping)==expected*len(arms)
     rows=[]
     for r in inputs["rows"]:
         for a in arms:
@@ -50,7 +51,9 @@ def predict(root,work,out,arms=ARMS):
     study=root/"experiments/query-data-coverage-20261130/confirmation/musique"
     ids,_=load_corpus(study/"data/track1_tempo/musique")
     corpus=np.load(study/f"emb/doc_emb_mxbai_{len(ids)}.npy",mmap_mode="r")
-    source=load(Path(__file__).resolve().parents[1]/"results/analysis/two_probe_external_pools_20261202.json.gz")
+    pool_path=work/"original-pools.json.gz"
+    source=load(pool_path if pool_path.exists() else
+                Path(__file__).resolve().parents[1]/"results/analysis/two_probe_external_pools_20261202.json.gz")
     assert digest(source["rows"])==source["sha256"]
     original={r["qid"]:r["pools"]["base"] for r in source["rows"] if r["dataset"]=="musique"}
     results={r["qid"]:dict(qid=r["qid"],domain=r["domain"],cohort=r["cohort"],
@@ -69,7 +72,7 @@ def predict(root,work,out,arms=ARMS):
             fused=sorted(scores,key=lambda d:-scores[d])[:100]
             results[q]["ranks"].update({a:new,a+"/rrf":fused})
     saved=list(results.values())
-    assert len(saved)==315
+    assert len(saved)==expected
     save(out,dict(rows=saved,sha256=digest(saved),generation_sha256=gen["sha256"],
                   search_seconds=perf_counter()-start,encoding=profile))
 
