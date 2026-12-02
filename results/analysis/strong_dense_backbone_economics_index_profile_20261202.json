@@ -1,0 +1,36 @@
+{
+  "signature": {
+    "model_manifest_sha256": "4ba78ab95b1dffdc67994d4766810059404764e02553675da2583f2ce7e58808",
+    "model_revision": "6b3242ce3928c447b66525b4f2240b6df375321b",
+    "hidden_size": 2048,
+    "pooling": "last_token_float32_l2",
+    "model_dtype": "bfloat16",
+    "padding_side": "left",
+    "document_cap": 512,
+    "character_cap": 51200,
+    "corpus_sha256": "8c419b3de6ee54897b46f747f66e6291f308592acb14df410ca5008011cb8391",
+    "batch": 16,
+    "index_dtype": "float16"
+  },
+  "completed": 74692,
+  "total_documents": 74692,
+  "cost": {
+    "model_inputs": 74692,
+    "forward_batches": 4669,
+    "input_tokens": 18535705,
+    "padded_tokens": 37535904,
+    "generated_tokens": 0,
+    "scoring_seconds": 3494.616571262013,
+    "empty_inputs": 0,
+    "token_cap_reached": 9526,
+    "character_cap_binds": 235
+  },
+  "max_quantization_norm_error": 0.00024509429931640625,
+  "session_start_offset": 0,
+  "session_wall_seconds": 3581.253036583774,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "peak_allocated_mib": 3714.97314453125,
+  "peak_reserved_mib": 4464.0,
+  "vector_sha256": "a94e6d9384000b24df8ae48fa4caa559b337f42067f979a464868ba34d3c98bb",
+  "ordered_ids_sha256": "815d8bdf4b8530856b5c5965cc820ea2a848ccd95e78ca7e89b5e7421f4d42e1"
+}
