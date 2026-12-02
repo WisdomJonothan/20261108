@@ -50,7 +50,7 @@ def generate(root,work):
     from transformers import AutoModelForCausalLM,AutoTokenizer
     source=load(work/"inputs.private.json.gz")
     assert source["sha256"]==digest(source["rows"])
-    model=root/"models/Qwen2.5-1.5B-Instruct"
+    model=root/"models/qwen"
     torch.set_num_threads(3)
     torch.cuda.set_per_process_memory_fraction(.7)
     tok=AutoTokenizer.from_pretrained(model,local_files_only=True)
