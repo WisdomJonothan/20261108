@@ -45,7 +45,7 @@ def prepare(root,work):
     save(work/"inputs.private.json.gz",dict(rows=rows,sha256=digest(rows)))
 
 
-def generate(root,work,extractive=False):
+def generate(root,work,extractive=False,own_only=False):
     import torch
     from transformers import AutoModelForCausalLM,AutoTokenizer
     source=load(work/"inputs.private.json.gz")
@@ -65,6 +65,8 @@ def generate(root,work,extractive=False):
     done={(r["qid"],r["arm"]) for r in records}
     for r in source["rows"]:
         arms=(("evidence",r["excerpts"]),("placebo",r["placebo"]))
+        if own_only:
+            arms=arms[:1]
         if not extractive:
             arms=(("query_only",[]),*arms)
         for arm,excerpts in arms:
@@ -92,7 +94,7 @@ def generate(root,work,extractive=False):
             save(dest,dict(rows=records,sha256=digest(records),input_sha256=source["sha256"],
                            gpu=torch.cuda.get_device_name(),model=str(model),extractive=extractive))
             if len(records)%15==0:
-                print(len(records),"/",630 if extractive else 945,flush=True)
+                print(len(records),"/",len(source["rows"])*(1 if own_only else 2 if extractive else 3),flush=True)
 
 
 if __name__=="__main__":
@@ -100,8 +102,9 @@ if __name__=="__main__":
     p.add_argument("stage",choices=("prepare","generate","extract"))
     p.add_argument("--root",type=Path,required=True)
     p.add_argument("--work",type=Path,required=True)
+    p.add_argument("--own-only",action="store_true")
     a=p.parse_args()
     if a.stage=="prepare":
         prepare(a.root,a.work)
     else:
-        generate(a.root,a.work,a.stage=="extract")
+        generate(a.root,a.work,a.stage=="extract",a.own_only)
