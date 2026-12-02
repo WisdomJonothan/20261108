@@ -1,0 +1,18 @@
+{
+  "zero": {
+    "wall_seconds": 547.55,
+    "user_cpu_seconds": 1883.97,
+    "system_cpu_seconds": 228.87,
+    "peak_rss_kib": 3000376,
+    "exit_code": 0
+  },
+  "tuned": {
+    "wall_seconds": 536.46,
+    "user_cpu_seconds": 1822.38,
+    "system_cpu_seconds": 247.54,
+    "peak_rss_kib": 4389156,
+    "exit_code": 0
+  },
+  "hardware": "Intel(R) Xeon(R) Gold 5218R CPU @ 2.10GHz",
+  "scope": "Four CPU threads, Linux nice 10, FP32, CPU RSS includes complete model and runtime, GPU unused."
+}
