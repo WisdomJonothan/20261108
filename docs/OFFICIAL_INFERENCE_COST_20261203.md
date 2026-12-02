@@ -23,6 +23,12 @@ The full historical LLM score banks consumed at least **71.13 device-seconds per
 
 Four historical 4B shards performed 929 batched calls to each of direct scoring, generation, and scoring after generation. Generation itself takes multiple decoder steps. The 7,266 generated replies have 463,646 tokens when the decoded text is retokenized. Original token IDs including stop markers were not saved. Prompt accounting reconstructs the input actually passed on **each** of the three branches, including the decoded reply in the final grade prompt. All raw ratings and verification flags match the released score archive. [Stage clocks and per-domain tokens](../results/analysis/official_consensus_compute_20261203.json)
 
+## Variation across questions
+
+The [question-level ledger](../results/analysis/official_llm_path_cost_20261203.json) reports each of the 519 query IDs, prompt counts, nonpadding tokens by stage and the measured anchor-stage batch count and time. With 432 LLM prompts on every question, the workload ranges from **122,310 to 1,118,040 input tokens**. The median is **218,966**, and the 95th percentile is **403,608**. The corresponding anchor-stage timing distribution has a median of **27.77 s**, a 95th percentile of **51.18 s**, and a maximum of **146.95 s**. Other archived LLM stages timed groups of questions, so the ledger retains their original shard-level clocks.
+
+The public 8B and original 4B rerankers have matching tokenizer files at the recorded revisions. Yuanbao supplies a different tokenizer configuration. Independent tokenization with its pinned files reproduces the same per-query token counts on the shared 60-document prompts, including all 31,140 pairs in the recorded aggregate. The sum across all 519 questions matches each stage's archival tally. [Qwen3-Reranker-8B files](https://huggingface.co/Qwen/Qwen3-Reranker-8B/tree/77d193c791ed757ca307ee72715aa132723da912) · [Yuanbao checkpoint files](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-0.6B/tree/0101299a7937a016848d8d55b092f6e31cfa312d)
+
 ## Query encoders and cross-encoders
 
 We reconstructed every online encoder input from the official dev query and corpus text, the archived top-100 lists and the original tokenizers. The two query encoders processed 519 questions each in 37 batch forwards each. Both cross-encoders processed 51,900 query–document pairs each. All 13 title-CE window counts match the original execution logs.
@@ -46,7 +52,7 @@ This schedule can omit **3,856 of 7,266 direct grades** and **2,134,819 input to
 
 ## Reproduce the accounting
 
-Use the original 14-document manifest, unredacted evidence shards, four interrupted-shard domain checkpoints, rounded completion log and original local 4B tokenizer. The experiment workspace retains their private source archive. Generated text and corpus content stay in the private workspace. The repository publishes source hashes and aggregate counts. The commands read inference records, official query text, and corpus documents. They compute no relevance scores from labels.
+Use the original 14-document manifest, unredacted evidence shards, four interrupted-shard domain checkpoints, rounded completion log and original local 4B tokenizer. The experiment workspace retains their private source archive, the original per-question anchor cost records, the pointwise-tokenizer directories, and hashed server output timestamps. Generated text and corpus content stay in the private workspace. The repository publishes source hashes and aggregate counts. The commands read inference records, official query text, and corpus documents. They compute no relevance scores from labels.
 
 ```bash
 python scripts/audit_official_encoder_cost.py --base "$reteco_root" --work "$private_work" --output "$encoder_json"

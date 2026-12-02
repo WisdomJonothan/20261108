@@ -15,17 +15,22 @@ from eval_evidence_reasoner import INSTRUCTION, verified
 from replay_anchor_edit_scope import z
 from replay_consensus_head import head
 from replay_evidence_ranking_consensus import reciprocal
-from score_specialist_shortlists import evidence
+from score_specialist_shortlists import PREFIX, SUFFIX, TEMPORAL_INSTRUCT, evidence
 
 
 def reference_cost(root, expected):
-    result = {}
+    result, pools = {}, {}
     for view in ("temporal", "dispersed"):
         path = root / f"rerank_headroom_{view}_scores_20261125.tar.gz"
         parts = archived(path).values()
         rows = [r for p in parts for r in p["per_query"]]
         assert len(rows) == 519 and {identity(r) for r in rows} == expected
         assert all(len(r["scores"]) == 30 for r in rows)
+        for row in rows:
+            key = identity(row)
+            docs = set(row["scores"])
+            assert key not in pools or pools[key] == docs
+            pools[key] = docs
         traces = [p["inference"] for p in parts]
         result[view] = {
             "prompts": sum(t["prompts"] for t in traces),
@@ -35,7 +40,7 @@ def reference_cost(root, expected):
             "archive_sha256": sha(path),
         }
         assert result[view]["prompts"] == 519 * 30 and all(t["resumed_domains"] == 0 for t in traces)
-    return result
+    return result, pools
 
 
 def audit(args):
@@ -62,7 +67,24 @@ def audit(args):
         len(keys) == 519
         and keys == route_rows.keys() == points.keys() == ranks.keys() == reasoners.keys()
     )
-    previous = reference_cost(root, keys)
+    previous, narrow = reference_cost(root, keys)
+    wide_archive = archived(root / "reasoner_candidate_official_scores_20261126.tar.gz")
+    wide = {
+        identity(r): set(r["scores"]) for r in wide_archive["reasoner-dev-yuanbao.json"]["per_query"]
+    }
+    point_dir = work / "pointwise-tokenizer"
+    anchor_by_query = {identity(r): r["inference"] for r in load(point_dir / "anchor-cost-519.json")}
+    assert keys == anchor_by_query.keys() == wide.keys()
+    point_tokenizer = AutoTokenizer.from_pretrained(point_dir, local_files_only=True)
+    yuanbao_dir = work / "yuanbao-tokenizer"
+    yuanbao_tokenizer = AutoTokenizer.from_pretrained(yuanbao_dir, local_files_only=True)
+    yuanbao_wrapper = sum(
+        len(yuanbao_tokenizer.encode(x, add_special_tokens=False)) for x in (PREFIX, SUFFIX)
+    )
+    wrapper_size = sum(
+        len(point_tokenizer.encode(x, add_special_tokens=False)) for x in (PREFIX, SUFFIX)
+    )
+    costs_by_query = []
     anchor = load(root / "anchor_reranker_qwen8b_dev100_20261125.json")
     assert keys == {identity(r) for r in anchor["per_query"]}
     assert anchor["inference"]["prompts"] == 198 * 519
@@ -72,7 +94,7 @@ def audit(args):
     for r in manifests:
         by_domain[r["domain"]].append(r)
     for domain, rows in sorted(by_domain.items()):
-        wanted = {doc for r in rows for doc in r["docs"]}
+        wanted = {doc for r in rows for doc in wide[identity(r)] | set(r["docs"])}
         for r in rows:
             for action in route_rows[identity(r)]:
                 wanted.update((action["incumbent"], action["challenger"]))
@@ -115,30 +137,80 @@ def audit(args):
             observations, available, omitted = reasoners[key], {}, []
             full_query = r["query"]
             vocab = terms(full_query)
+            views = {"direct": [], "generation_prefill": [], "rating_with_reply": []}
             for doc in docs:
                 item = observations[doc]
                 passage = evidence(corpus[doc], vocab, "dispersed")
                 keep_direct = not verified(item["response"], passage)
                 assert keep_direct == (not item["verified"])
                 available[doc] = {k: item[k] for k in ("verified", "reasoned")}
+                content = f"{INSTRUCTION}\n\nQuestion\n{full_query}\n\nDocument\n{passage}"
+                prefix = tokenizer.apply_chat_template(
+                    [{"role": "user", "content": content}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
+                direct = prefix + "Rating: "
+                views["direct"].append(direct)
+                views["generation_prefill"].append(prefix)
+                views["rating_with_reply"].append(prefix + item["response"] + "\nRating: ")
                 if keep_direct:
                     available[doc]["direct"] = item["direct"]
                 else:
-                    content = f"{INSTRUCTION}\n\nQuestion\n{full_query}\n\nDocument\n{passage}"
-                    omitted.append(
-                        tokenizer.apply_chat_template(
-                            [{"role": "user", "content": content}],
-                            tokenize=False,
-                            add_generation_prompt=True,
-                            enable_thinking=False,
-                        )
-                        + "Rating: "
-                    )
+                    omitted.append(direct)
+            saved = (
+                sum(map(len, tokenizer(omitted, add_special_tokens=False)["input_ids"]))
+                if omitted
+                else 0
+            )
             counts["skipped_direct_calls"] += len(omitted)
-            if omitted:
-                counts["skipped_direct_input_tokens"] += sum(
-                    map(len, tokenizer(omitted, add_special_tokens=False)["input_ids"])
-                )
+            counts["skipped_direct_input_tokens"] += saved
+            tokens = {
+                name: sum(map(len, tokenizer(texts, add_special_tokens=False)["input_ids"]))
+                for name, texts in views.items()
+            }
+            for mode, candidates in (("temporal", narrow[key]), ("dispersed", wide[key])):
+                ids = sorted(candidates)
+                texts = [
+                    f"<Instruct>: {TEMPORAL_INSTRUCT}\n<Query>: {full_query}\n<Document>: "
+                    + evidence(corpus[d], vocab, mode)
+                    for d in ids
+                ]
+                lengths = [
+                    wrapper_size + len(v)
+                    for v in point_tokenizer(texts, add_special_tokens=False)["input_ids"]
+                ]
+                assert max(lengths) <= 4096 and narrow[key] <= wide[key]
+                if mode == "temporal":
+                    tokens["reference_single_excerpt"] = sum(lengths)
+                else:
+                    tokens["reference_two_excerpt"] = sum(
+                        v for d, v in zip(ids, lengths, strict=True) if d in narrow[key]
+                    )
+                    tokens["pointwise_8b"] = sum(lengths)
+                    yuanbao_lengths = [
+                        yuanbao_wrapper + len(v)
+                        for v in yuanbao_tokenizer(texts, add_special_tokens=False)["input_ids"]
+                    ]
+                    assert max(yuanbao_lengths) <= 4096
+                    tokens["pointwise_yuanbao"] = sum(yuanbao_lengths)
+            anchor_time = anchor_by_query[key]
+            assert anchor_time["prompts"] == 198
+            tokens.update(anchor=anchor_time["prompt_tokens"], six_pairs=sum(lens[:12]))
+            costs_by_query.append(
+                {
+                    "domain": key[0],
+                    "qid": key[1],
+                    "logical_calls": 432,
+                    "conditional_logical_calls": 432 - len(omitted),
+                    "input_tokens": sum(tokens.values()),
+                    "conditional_input_tokens": sum(tokens.values()) - saved,
+                    "tokens_by_stage": tokens,
+                    "anchor_seconds": anchor_time["seconds"],
+                    "anchor_batches": anchor_time["batches"],
+                }
+            )
             prior = z(1 / np.log2(2 + np.arange(len(docs))))
 
             def vote(grades):
@@ -169,8 +241,34 @@ def audit(args):
     archived_seconds = (
         extra["device_seconds_lower_bound"] + previous_seconds + a["seconds"] + route["seconds"]
     )
+    assert sum(r["input_tokens"] for r in costs_by_query) == deployed_tokens
+    expected_tokens = {
+        **{
+            k: v
+            for k, v in stage["generation_4b"]["token_counts"].items()
+            if k != "decoded_reply_retokenized"
+        },
+        "pointwise_8b": stage["pointwise_8b"]["input_tokens"],
+        "pointwise_yuanbao": stage["pointwise_yuanbao"]["tokens"],
+        "reference_single_excerpt": previous["temporal"]["tokens"],
+        "reference_two_excerpt": previous["dispersed"]["tokens"],
+        "six_pairs": route_tokens,
+        "anchor": a["prompt_tokens"],
+    }
+    assert all(
+        sum(r["tokens_by_stage"][k] for r in costs_by_query) == v for k, v in expected_tokens.items()
+    )
+    assert abs(sum(r["anchor_seconds"] for r in costs_by_query) - a["seconds"]) < 1e-7
     return {
         "queries": len(keys),
+        "pointwise_tokenizer_sha256": sha(point_dir / "tokenizer.json"),
+        "yuanbao_tokenizer_sha256": sha(yuanbao_dir / "tokenizer.json"),
+        "pointwise_model_revisions": {
+            "8b": "77d193c791ed757ca307ee72715aa132723da912",
+            "yuanbao": "0101299a7937a016848d8d55b092f6e31cfa312d",
+        },
+        "anchor_per_query_cost_sha256": sha(point_dir / "anchor-cost-519.json"),
+        "per_query": costs_by_query,
         "scope": "LLM stages of released official dev rankings, conditioned on dense indices and frozen CE scores",
         "matched_4b_reference_repair": previous,
         "anchor_8b": a,
