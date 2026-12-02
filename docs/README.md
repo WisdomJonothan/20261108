@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 165 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 167 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -102,6 +102,8 @@
 | 20261202 | [Does the multi-probe retrieval signal survive the final scorer?](PROBE_SCORE_TRANSFER_20261202.md) | 说明 / 分析 |
 | 20261202 | [在 256 道新题上追踪前十换位与多步证据](ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) | 结果 |
 | 20261202 | [328 道 History 训练题的来源、重复与模型暴露审计](HISTORY_PROBE_PANEL_20261202.md) | 说明 / 分析 |
+| 20261202 | [从初检证据生成续问的可运行先导](EVIDENCE_FOLLOWUP_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Generate a follow-up query from the first retrieval](EVIDENCE_FOLLOWUP_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Does resolving the intermediate reference recover the final evidence?](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) | 说明 / 分析 |
 | 20261201 | [Can disagreement in the first five hits recover missing evidence?](TWO_PROBE_RECALL_20261201.md) | 说明 / 分析 |
 | 20261201 | [训练答案中有多少排序信号，学生能学到多少](TRAIN_ANSWER_SIGNAL_RESULTS_20261201.md) | 结果 |
