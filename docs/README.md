@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 163 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 164 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -93,6 +93,7 @@
 | 20261202 | [Can an independent lexical signal identify the useful disagreements?](SPARSE_NOMINATION_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [长问题拆出一段以后，哪一步改变了检索结果？](SOURCE_ROLE_POOLING_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Does an author's question retrieve better when it is read in context?](SOURCE_ROLE_POOLING_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [从首轮文档选择反馈方向的结果](SELECTIVE_PROBE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Can the first retrieval predict which feedback direction helps?](SELECTIVE_PROBE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Does naming time in the retrieval instruction change the ranking?](QWEN_TIME_WORD_CONTROL_20261202.md) | 说明 / 分析 |
 | 20261202 | [Match the query text used by the two fixed retrieval backbones](QWEN_QUERY_SURFACE_PROTOCOL_20261202.md) | 协议 |
