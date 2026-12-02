@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("BRIGHT 12-collection unadapted core", 0.15212,
+     lambda: jload("analysis/bright_full_pipeline_results_20261202.json.gz")["full"]["collection_macro_ndcg10"]["frozen/zero_fusion"],
+     "analysis/bright_full_pipeline_results_20261202.json.gz", False),
+    ("BRIGHT 12-collection native-tuned CE with frozen retrieval", 0.16732,
+     lambda: jload("analysis/bright_full_pipeline_results_20261202.json.gz")["full"]["collection_macro_ndcg10"]["frozen/tuned_fusion"],
+     "analysis/bright_full_pipeline_results_20261202.json.gz", False),
+    ("BRIGHT 12-collection both native-adapted components", 0.16211,
+     lambda: jload("analysis/bright_full_pipeline_results_20261202.json.gz")["full"]["collection_macro_ndcg10"]["adapted/tuned_fusion"],
+     "analysis/bright_full_pipeline_results_20261202.json.gz", False),
     ("Text-only multi-BBCode-link corpus inventory", 104719.,
      lambda: sum(x['flagged_documents'] for x in jload('analysis/corpus_markup_preparation_20261202.json.gz')['inventory'].values()),
      'analysis/corpus_markup_preparation_20261202.json.gz', False),

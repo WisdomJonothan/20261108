@@ -5,6 +5,7 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
+[BRIGHT 全库实测：12 个集合、1,384 道题与推理成本](docs/BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) ·
 [当前两条全库实验与进度](docs/RESEARCH_STATUS_20261202_NIGHT.md) ·
 [新检索底座与严格对照](docs/STRONG_DENSE_BACKBONE_PROTOCOL_20261202.md) ·
 [234 道独立新题确认与实测成本](docs/PROBE_BGE_FRESH_CONFIRMATION_RESULTS_20261202.md) ·

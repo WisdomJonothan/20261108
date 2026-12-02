@@ -1,0 +1,3059 @@
+{
+  "scope": "Independent BRIGHT four-cell core pipeline; not the maintained RETECO multi-judge system",
+  "questions": 1384,
+  "collection_count": 12,
+  "document_rows": 1333166,
+  "logical_embedding_cache_bytes": 5460649472,
+  "distinct_embedding_content_bytes": 4690593152,
+  "index_logged_cost_by_gpu": {
+    "NVIDIA GeForce RTX 4060 Laptop GPU": {
+      "model_inputs": 1022284.0,
+      "input_tokens": 181453978.0,
+      "padded_tokens": 393865165.0,
+      "forward_batches": 40325.0,
+      "scoring_seconds": 16895.87621979887,
+      "logged_neural_gpu_stage_hours": 4.69329894994413
+    },
+    "NVIDIA GeForce RTX 3090": {
+      "model_inputs": 122880.0,
+      "input_tokens": 28789986.0,
+      "padded_tokens": 62914560.0,
+      "forward_batches": 1920.0,
+      "scoring_seconds": 1362.0624094107188,
+      "logged_neural_gpu_stage_hours": 0.3783506692807552
+    }
+  },
+  "shared_ce_logged_cost_by_gpu": {
+    "NVIDIA GeForce RTX 3090": {
+      "model_inputs": 668698.0,
+      "input_tokens": 234009008.0,
+      "padded_tokens": 276819954.0,
+      "forward_batches": 22220.0,
+      "scoring_seconds": 4873.156974716112,
+      "total_seconds": 5250.547094119247,
+      "peak_allocated_mib": 1460.4091796875,
+      "logged_neural_gpu_stage_hours": 1.35365471519892
+    }
+  },
+  "query_encoding_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "query_profiles": {
+    "frozen": {
+      "model_inputs": 1384,
+      "forward_batches": 87,
+      "input_tokens": 260083,
+      "padded_tokens": 472080,
+      "generated_tokens": 0,
+      "seconds": 41.296073499994236,
+      "peak_allocated_mib": 924.947265625,
+      "peak_reserved_mib": 1114.0
+    },
+    "adapted": {
+      "model_inputs": 1384,
+      "forward_batches": 87,
+      "input_tokens": 260083,
+      "padded_tokens": 472080,
+      "generated_tokens": 0,
+      "seconds": 40.56623700000637,
+      "peak_allocated_mib": 924.947265625,
+      "peak_reserved_mib": 1114.0
+    }
+  },
+  "query_setup_seconds": 18.737743400008185,
+  "actual_shared_scorer_process_seconds": 5505.955438590143,
+  "logical_single_cell_counts": {
+    "frozen/zero": {
+      "questions": 1384.0,
+      "ce_model_inputs": 264997.0,
+      "ce_input_tokens": 93069354.0,
+      "single_question_ce_forward_batches_at32": 9010.0,
+      "mean_ce_model_inputs": 191.47182080924856,
+      "mean_model_input_sequences_including_query": 192.47182080924856,
+      "mean_model_forward_batches_single_question_recipe": 7.5101156069364166,
+      "mean_input_tokens_including_query": 67434.56430635838
+    },
+    "frozen/tuned": {
+      "questions": 1384.0,
+      "ce_model_inputs": 264997.0,
+      "ce_input_tokens": 93069354.0,
+      "single_question_ce_forward_batches_at32": 9010.0,
+      "mean_ce_model_inputs": 191.47182080924856,
+      "mean_model_input_sequences_including_query": 192.47182080924856,
+      "mean_model_forward_batches_single_question_recipe": 7.5101156069364166,
+      "mean_input_tokens_including_query": 67434.56430635838
+    },
+    "adapted/zero": {
+      "questions": 1384.0,
+      "ce_model_inputs": 249542.0,
+      "ce_input_tokens": 86200590.0,
+      "single_question_ce_forward_batches_at32": 8504.0,
+      "mean_ce_model_inputs": 180.3049132947977,
+      "mean_model_input_sequences_including_query": 181.3049132947977,
+      "mean_model_forward_batches_single_question_recipe": 7.144508670520231,
+      "mean_input_tokens_including_query": 62471.58453757226
+    },
+    "adapted/tuned": {
+      "questions": 1384.0,
+      "ce_model_inputs": 249542.0,
+      "ce_input_tokens": 86200590.0,
+      "single_question_ce_forward_batches_at32": 8504.0,
+      "mean_ce_model_inputs": 180.3049132947977,
+      "mean_model_input_sequences_including_query": 181.3049132947977,
+      "mean_model_forward_batches_single_question_recipe": 7.144508670520231,
+      "mean_input_tokens_including_query": 62471.58453757226
+    }
+  },
+  "per_collection": {
+    "biology": {
+      "questions": 103,
+      "document_rows": 57359,
+      "index_logged_cost": {
+        "model_inputs": 57359,
+        "input_tokens": 4647454,
+        "padded_tokens": 8594161,
+        "forward_batches": 3585,
+        "scoring_seconds": 269.9434195997892
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 14249,
+          "forward_batches": 492,
+          "input_tokens": 3551611,
+          "padded_tokens": 4635448,
+          "generated_tokens": 0,
+          "scoring_seconds": 85.68329694960266,
+          "loading_seconds": 3.5107405609451234,
+          "preparation_seconds": 4.586351905949414,
+          "total_seconds": 97.09706794191152,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 2048.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 14249,
+          "forward_batches": 492,
+          "input_tokens": 3551611,
+          "padded_tokens": 4635448,
+          "generated_tokens": 0,
+          "scoring_seconds": 100.90357483923435,
+          "loading_seconds": 3.17955205636099,
+          "preparation_seconds": 5.398303199093789,
+          "total_seconds": 112.76470162440091,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 2048.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 1.6394086999935098,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 106.8606838141568
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 120.63133429177105
+        }
+      ]
+    },
+    "earth_science": {
+      "questions": 116,
+      "document_rows": 121249,
+      "index_logged_cost": {
+        "model_inputs": 121249,
+        "input_tokens": 14845388,
+        "padded_tokens": 22810945,
+        "forward_batches": 7579,
+        "scoring_seconds": 744.6977029998088
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 23154,
+          "forward_batches": 780,
+          "input_tokens": 6661695,
+          "padded_tokens": 8128724,
+          "generated_tokens": 0,
+          "scoring_seconds": 144.74741072161123,
+          "loading_seconds": 3.679121149238199,
+          "preparation_seconds": 7.532642136793584,
+          "total_seconds": 160.4351531029679,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 2284.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 23154,
+          "forward_batches": 780,
+          "input_tokens": 6661695,
+          "padded_tokens": 8128724,
+          "generated_tokens": 0,
+          "scoring_seconds": 143.0941725880839,
+          "loading_seconds": 3.1745586432516575,
+          "preparation_seconds": 8.511072106193751,
+          "total_seconds": 159.05159093718976,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 2284.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 3.529944900001283,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 190.08878526696935
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 168.3074531890452
+        }
+      ]
+    },
+    "economics": {
+      "questions": 103,
+      "document_rows": 50220,
+      "index_logged_cost": {
+        "model_inputs": 50220,
+        "input_tokens": 4477083,
+        "padded_tokens": 18559152,
+        "forward_batches": 3139,
+        "scoring_seconds": 570.2085636999545
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 24236,
+          "forward_batches": 809,
+          "input_tokens": 8079090,
+          "padded_tokens": 10116831,
+          "generated_tokens": 0,
+          "scoring_seconds": 178.2460016971454,
+          "loading_seconds": 2.6803726912476122,
+          "preparation_seconds": 7.698084931820631,
+          "total_seconds": 192.3655111901462,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1894.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 24236,
+          "forward_batches": 809,
+          "input_tokens": 8079090,
+          "padded_tokens": 10116831,
+          "generated_tokens": 0,
+          "scoring_seconds": 177.5290446127765,
+          "loading_seconds": 3.178522252012044,
+          "preparation_seconds": 8.729269926436245,
+          "total_seconds": 193.39543779892847,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1894.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 1.3241041999863228,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 202.67227978724986
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 201.4163549700752
+        }
+      ]
+    },
+    "psychology": {
+      "questions": 101,
+      "document_rows": 52835,
+      "index_logged_cost": {
+        "model_inputs": 52835,
+        "input_tokens": 4422800,
+        "padded_tokens": 18485884,
+        "forward_batches": 3303,
+        "scoring_seconds": 620.6103418999701
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 23244,
+          "forward_batches": 773,
+          "input_tokens": 7440928,
+          "padded_tokens": 9392693,
+          "generated_tokens": 0,
+          "scoring_seconds": 164.48983301920816,
+          "loading_seconds": 2.610925167798996,
+          "preparation_seconds": 7.573423601221293,
+          "total_seconds": 178.26373641286045,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1772.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 23244,
+          "forward_batches": 773,
+          "input_tokens": 7440928,
+          "padded_tokens": 9392693,
+          "generated_tokens": 0,
+          "scoring_seconds": 163.72193261049688,
+          "loading_seconds": 3.1264575449749827,
+          "preparation_seconds": 7.923127639573067,
+          "total_seconds": 178.4942470220849,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1772.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 1.3950502999941818,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 188.8742903182283
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 186.40801278036088
+        }
+      ]
+    },
+    "robotics": {
+      "questions": 101,
+      "document_rows": 61961,
+      "index_logged_cost": {
+        "model_inputs": 61961,
+        "input_tokens": 5030902,
+        "padded_tokens": 20213489,
+        "forward_batches": 3873,
+        "scoring_seconds": 634.2020546000422
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 20078,
+          "forward_batches": 675,
+          "input_tokens": 6941731,
+          "padded_tokens": 9017752,
+          "generated_tokens": 0,
+          "scoring_seconds": 194.02006238652393,
+          "loading_seconds": 2.856657985597849,
+          "preparation_seconds": 3.8630926203913987,
+          "total_seconds": 204.27091499464586,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1862.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 20078,
+          "forward_batches": 675,
+          "input_tokens": 6941731,
+          "padded_tokens": 9017752,
+          "generated_tokens": 0,
+          "scoring_seconds": 151.57489503454417,
+          "loading_seconds": 3.321670382283628,
+          "preparation_seconds": 4.05042694369331,
+          "total_seconds": 162.54724896140397,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1862.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 1.9996221000037622,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 232.68062046635896
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 169.98557764384896
+        }
+      ]
+    },
+    "stackoverflow": {
+      "questions": 117,
+      "document_rows": 107081,
+      "index_logged_cost": {
+        "model_inputs": 107081,
+        "input_tokens": 26645903,
+        "padded_tokens": 48595008,
+        "forward_batches": 6693,
+        "scoring_seconds": 3374.62098949925
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [
+        {
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "completed": 20480,
+          "cumulative_cost_at_checkpoint": {
+            "model_inputs": 20480,
+            "input_tokens": 3780118,
+            "padded_tokens": 8671760,
+            "forward_batches": 1280,
+            "scoring_seconds": 275.1713298000104
+          },
+          "session_wall_seconds": 313.54381560000184,
+          "peak_allocated_mib": 844.033203125,
+          "peak_reserved_mib": 994.0
+        }
+      ],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 51126,
+          "forward_batches": 1652,
+          "input_tokens": 22054902,
+          "padded_tokens": 24114104,
+          "generated_tokens": 0,
+          "scoring_seconds": 402.79432396544144,
+          "loading_seconds": 2.533507772255689,
+          "preparation_seconds": 16.54789966996759,
+          "total_seconds": 427.2457568952814,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 2096.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 51126,
+          "forward_batches": 1652,
+          "input_tokens": 22054902,
+          "padded_tokens": 24114104,
+          "generated_tokens": 0,
+          "scoring_seconds": 396.5106353457086,
+          "loading_seconds": 2.8954292219132185,
+          "preparation_seconds": 18.56106398580596,
+          "total_seconds": 423.48672766797245,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 2096.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 3.1125889999966603,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 437.6696196747944
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 431.298798058182
+        }
+      ]
+    },
+    "sustainable_living": {
+      "questions": 108,
+      "document_rows": 60792,
+      "index_logged_cost": {
+        "model_inputs": 60792,
+        "input_tokens": 5090191,
+        "padded_tokens": 18967816,
+        "forward_batches": 3800,
+        "scoring_seconds": 1023.0814994006505
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 17412,
+          "forward_batches": 597,
+          "input_tokens": 4728555,
+          "padded_tokens": 6864801,
+          "generated_tokens": 0,
+          "scoring_seconds": 111.92205622280017,
+          "loading_seconds": 2.467721945140511,
+          "preparation_seconds": 4.994937538634986,
+          "total_seconds": 123.12250775424764,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1832.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 17412,
+          "forward_batches": 597,
+          "input_tokens": 4728555,
+          "padded_tokens": 6864801,
+          "generated_tokens": 0,
+          "scoring_seconds": 111.4242594926618,
+          "loading_seconds": 2.863468375056982,
+          "preparation_seconds": 5.173661091830581,
+          "total_seconds": 123.00307511677966,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1832.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 1.5207271999970544,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 133.8347740196623
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 130.30002291081473
+        }
+      ]
+    },
+    "pony": {
+      "questions": 112,
+      "document_rows": 7894,
+      "index_logged_cost": {
+        "model_inputs": 7894,
+        "input_tokens": 694550,
+        "padded_tokens": 2212918,
+        "forward_batches": 494,
+        "scoring_seconds": 72.97682029986754
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 15009,
+          "forward_batches": 526,
+          "input_tokens": 3616640,
+          "padded_tokens": 5271830,
+          "generated_tokens": 0,
+          "scoring_seconds": 100.84701878996566,
+          "loading_seconds": 2.571003152988851,
+          "preparation_seconds": 0.8920154916122556,
+          "total_seconds": 107.90397766977549,
+          "peak_allocated_mib": 1453.66259765625,
+          "peak_reserved_mib": 2398.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 15009,
+          "forward_batches": 526,
+          "input_tokens": 3616640,
+          "padded_tokens": 5271830,
+          "generated_tokens": 0,
+          "scoring_seconds": 109.01775337662548,
+          "loading_seconds": 2.9186234236694872,
+          "preparation_seconds": 0.9042975255288184,
+          "total_seconds": 116.56572045385838,
+          "peak_allocated_mib": 1453.66259765625,
+          "peak_reserved_mib": 2398.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 0.29635370000323746,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 118.52502667997032
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 124.49679901869968
+        }
+      ]
+    },
+    "leetcode": {
+      "questions": 142,
+      "document_rows": 413932,
+      "index_logged_cost": {
+        "model_inputs": 413932,
+        "input_tokens": 97290265,
+        "padded_tokens": 211931072,
+        "forward_batches": 6468,
+        "scoring_seconds": 5983.026700210408
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [
+        {
+          "gpu": "NVIDIA GeForce RTX 3090",
+          "completed": 122880,
+          "cumulative_cost_at_checkpoint": {
+            "model_inputs": 122880,
+            "input_tokens": 28789986,
+            "padded_tokens": 62914560,
+            "forward_batches": 1920,
+            "scoring_seconds": 1362.0624094107188
+          },
+          "session_wall_seconds": 1440.7019029092044,
+          "peak_allocated_mib": 1449.876953125,
+          "peak_reserved_mib": 1798.0
+        }
+      ],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 52590,
+          "forward_batches": 1709,
+          "input_tokens": 24640305,
+          "padded_tokens": 26584539,
+          "generated_tokens": 0,
+          "scoring_seconds": 431.85820419853553,
+          "loading_seconds": 2.4922759821638465,
+          "preparation_seconds": 12.667503527365625,
+          "total_seconds": 455.18236462119967,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1906.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 52590,
+          "forward_batches": 1709,
+          "input_tokens": 24640305,
+          "padded_tokens": 26584539,
+          "generated_tokens": 0,
+          "scoring_seconds": 432.70679967990145,
+          "loading_seconds": 2.8935380508191884,
+          "preparation_seconds": 13.562933573964983,
+          "total_seconds": 457.32187624881044,
+          "peak_allocated_mib": 1459.9091796875,
+          "peak_reserved_mib": 1906.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 18.148121599995648,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 465.4624588377774
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 465.13358385907486
+        }
+      ]
+    },
+    "aops": {
+      "questions": 111,
+      "document_rows": 188002,
+      "index_logged_cost": {
+        "model_inputs": 188002,
+        "input_tokens": 40776108,
+        "padded_tokens": 74945152,
+        "forward_batches": 2938,
+        "scoring_seconds": 4090.6227041998354
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 26029,
+          "forward_batches": 862,
+          "input_tokens": 8650686,
+          "padded_tokens": 10062684,
+          "generated_tokens": 0,
+          "scoring_seconds": 164.68187890853733,
+          "loading_seconds": 2.5143542108125985,
+          "preparation_seconds": 7.613853628281504,
+          "total_seconds": 178.95909165870398,
+          "peak_allocated_mib": 1460.2841796875,
+          "peak_reserved_mib": 1912.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 26029,
+          "forward_batches": 862,
+          "input_tokens": 8650686,
+          "padded_tokens": 10062684,
+          "generated_tokens": 0,
+          "scoring_seconds": 162.04202771745622,
+          "loading_seconds": 2.8663793951272964,
+          "preparation_seconds": 7.70356020797044,
+          "total_seconds": 176.80681513808668,
+          "peak_allocated_mib": 1460.2841796875,
+          "peak_reserved_mib": 1912.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 5.4158080000052,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 189.39386579208076
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 184.32834231527522
+        }
+      ]
+    },
+    "theoremqa_questions": {
+      "questions": 194,
+      "document_rows": 188002,
+      "index_logged_cost": {
+        "model_inputs": 0,
+        "input_tokens": 0,
+        "padded_tokens": 0,
+        "forward_batches": 0,
+        "scoring_seconds": 0.0
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": "aops",
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 44961,
+          "forward_batches": 1502,
+          "input_tokens": 13811375,
+          "padded_tokens": 16223357,
+          "generated_tokens": 0,
+          "scoring_seconds": 318.3303877338767,
+          "loading_seconds": 2.5154599719680846,
+          "preparation_seconds": 13.738107549957931,
+          "total_seconds": 346.3490220736712,
+          "peak_allocated_mib": 1460.4091796875,
+          "peak_reserved_mib": 2352.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 44961,
+          "forward_batches": 1502,
+          "input_tokens": 13811375,
+          "padded_tokens": 16223357,
+          "generated_tokens": 0,
+          "scoring_seconds": 319.1618009842932,
+          "loading_seconds": 3.172488016076386,
+          "preparation_seconds": 15.55660401796922,
+          "total_seconds": 349.9349494683556,
+          "peak_allocated_mib": 1460.4091796875,
+          "peak_reserved_mib": 2352.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 9.821491299997433,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 356.35233950801194
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 357.59064199309796
+        }
+      ]
+    },
+    "theoremqa_theorems": {
+      "questions": 76,
+      "document_rows": 23839,
+      "index_logged_cost": {
+        "model_inputs": 23839,
+        "input_tokens": 6323320,
+        "padded_tokens": 11464128,
+        "forward_batches": 373,
+        "scoring_seconds": 873.9478328000114
+      },
+      "index_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "index_prior_sessions": [],
+      "index_reused_from": null,
+      "shared_ce_cost": {
+        "zero": {
+          "model_inputs": 22261,
+          "forward_batches": 733,
+          "input_tokens": 6826986,
+          "padded_tokens": 7997214,
+          "generated_tokens": 0,
+          "scoring_seconds": 140.5432467488572,
+          "loading_seconds": 2.552825463935733,
+          "preparation_seconds": 4.339616301935166,
+          "total_seconds": 149.3952668090351,
+          "peak_allocated_mib": 1441.9384765625,
+          "peak_reserved_mib": 2402.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        },
+        "tuned": {
+          "model_inputs": 22261,
+          "forward_batches": 733,
+          "input_tokens": 6826986,
+          "padded_tokens": 7997214,
+          "generated_tokens": 0,
+          "scoring_seconds": 167.30635709222406,
+          "loading_seconds": 2.9057201058603823,
+          "preparation_seconds": 4.423275552224368,
+          "total_seconds": 176.58433255692944,
+          "peak_allocated_mib": 1441.9384765625,
+          "peak_reserved_mib": 2402.0,
+          "gpu": "NVIDIA GeForce RTX 3090"
+        }
+      },
+      "both_query_encoders_search_seconds": 0.4589778999943519,
+      "scorer_process_phases": [
+        {
+          "arm": "zero",
+          "scorer_process_seconds": 159.57776591088623
+        },
+        {
+          "arm": "tuned",
+          "scorer_process_seconds": 184.06600748375058
+        }
+      ]
+    }
+  },
+  "calls": "One query input plus the reported CE window inputs per cell. GPU forward batches differ from model-input sequences. No API requests or generation.",
+  "accounting": "One-time document encoding is separate from online query/search/CE. Cumulative checkpoint counters are split across actual GPU sessions. Byte-identical corpus reuse costs zero new model inputs. Failed/uncommitted work and transport/setup not present in counters are disclosed, not asserted zero.",
+  "known_unmeasured_overhead": [
+    "Initial server encoder startup failure before the first committed batch",
+    "Uncommitted work after the last server checkpoint before migration",
+    "Uncommitted work in the local stackoverflow CUDA illegal-memory-access failure"
+  ],
+  "latency": "Shared union-bank time is actual research computation, not latency of a single100-candidate arm. See the separately locked24-question single-query benchmark.",
+  "paid_api_requests": 0,
+  "generated_tokens": 0,
+  "monetary_cost": "API charge0. GPU money = measured GPU-stage hours * explicitly supplied device tariff; no tariff has been invented.",
+  "single_query_stage_benchmark": {
+    "rows": [
+      {
+        "domain": "biology",
+        "qid": "81",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 77,
+            "padded_tokens": 77,
+            "generated_tokens": 0,
+            "seconds": 1.3297524000081467,
+            "peak_allocated_mib": 651.1591796875,
+            "peak_reserved_mib": 668.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 77,
+            "padded_tokens": 77,
+            "generated_tokens": 0,
+            "seconds": 0.051923000006354414,
+            "peak_allocated_mib": 651.1591796875,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.197152399996412,
+            "index_page_in_seconds": 0.41953169999760576,
+            "production_pool_overlap": 100,
+            "documents": 57359,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.043908800013014115,
+            "index_page_in_seconds": 0.41953169999760576,
+            "production_pool_overlap": 100,
+            "documents": 57359,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 100,
+            "forward_batches": 4,
+            "input_tokens": 18939,
+            "padded_tokens": 23072,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.11871219999738969,
+            "inference_seconds": 1.528759299995727,
+            "peak_allocated_mib": 1897.55517578125,
+            "peak_reserved_mib": 2014.0
+          },
+          "adapted/zero": {
+            "model_inputs": 101,
+            "forward_batches": 4,
+            "input_tokens": 19513,
+            "padded_tokens": 27095,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.09349689999362454,
+            "inference_seconds": 0.8584880999987945,
+            "peak_allocated_mib": 1965.89599609375,
+            "peak_reserved_mib": 2182.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 100,
+            "forward_batches": 4,
+            "input_tokens": 18939,
+            "padded_tokens": 23072,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.11677700000291225,
+            "inference_seconds": 0.7738486000016565,
+            "peak_allocated_mib": 1897.55517578125,
+            "peak_reserved_mib": 2014.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 101,
+            "forward_batches": 4,
+            "input_tokens": 19513,
+            "padded_tokens": 27095,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.12626359998830594,
+            "inference_seconds": 0.89324150000175,
+            "peak_allocated_mib": 1965.89599609375,
+            "peak_reserved_mib": 2182.0
+          }
+        }
+      },
+      {
+        "domain": "biology",
+        "qid": "25",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 96,
+            "padded_tokens": 96,
+            "generated_tokens": 0,
+            "seconds": 0.07042370000272058,
+            "peak_allocated_mib": 651.5673828125,
+            "peak_reserved_mib": 668.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 96,
+            "padded_tokens": 96,
+            "generated_tokens": 0,
+            "seconds": 0.05125050000788178,
+            "peak_allocated_mib": 651.5673828125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.044068800008972175,
+            "index_page_in_seconds": 0.41953169999760576,
+            "production_pool_overlap": 100,
+            "documents": 57359,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.04101179999997839,
+            "index_page_in_seconds": 0.41953169999760576,
+            "production_pool_overlap": 100,
+            "documents": 57359,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 115,
+            "forward_batches": 4,
+            "input_tokens": 25581,
+            "padded_tokens": 35145,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.13488630000210833,
+            "inference_seconds": 1.1053041999984998,
+            "peak_allocated_mib": 1977.9501953125,
+            "peak_reserved_mib": 2362.0
+          },
+          "adapted/zero": {
+            "model_inputs": 115,
+            "forward_batches": 4,
+            "input_tokens": 26645,
+            "padded_tokens": 35113,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.1453275000094436,
+            "inference_seconds": 1.1145022999990033,
+            "peak_allocated_mib": 1977.9501953125,
+            "peak_reserved_mib": 2362.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 115,
+            "forward_batches": 4,
+            "input_tokens": 25581,
+            "padded_tokens": 35145,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.12938469999062363,
+            "inference_seconds": 1.1309849000099348,
+            "peak_allocated_mib": 1977.9501953125,
+            "peak_reserved_mib": 2362.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 115,
+            "forward_batches": 4,
+            "input_tokens": 26645,
+            "padded_tokens": 35113,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.12951149999571498,
+            "inference_seconds": 1.1433472000062466,
+            "peak_allocated_mib": 1977.9501953125,
+            "peak_reserved_mib": 2362.0
+          }
+        }
+      },
+      {
+        "domain": "earth_science",
+        "qid": "111",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 120,
+            "padded_tokens": 120,
+            "generated_tokens": 0,
+            "seconds": 0.06202620000112802,
+            "peak_allocated_mib": 652.0830078125,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 120,
+            "padded_tokens": 120,
+            "generated_tokens": 0,
+            "seconds": 0.052337000000989065,
+            "peak_allocated_mib": 652.0830078125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.07050750000053085,
+            "index_page_in_seconds": 0.8542025000060676,
+            "production_pool_overlap": 100,
+            "documents": 121249,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.06220689999463502,
+            "index_page_in_seconds": 0.8542025000060676,
+            "production_pool_overlap": 100,
+            "documents": 121249,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 110,
+            "forward_batches": 4,
+            "input_tokens": 29044,
+            "padded_tokens": 35978,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.14004739999654703,
+            "inference_seconds": 1.1411713999987114,
+            "peak_allocated_mib": 1999.3408203125,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/zero": {
+            "model_inputs": 116,
+            "forward_batches": 4,
+            "input_tokens": 31610,
+            "padded_tokens": 40156,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.11782929999753833,
+            "inference_seconds": 1.2725456000043778,
+            "peak_allocated_mib": 1999.3408203125,
+            "peak_reserved_mib": 2554.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 110,
+            "forward_batches": 4,
+            "input_tokens": 29044,
+            "padded_tokens": 35978,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.14306679999572225,
+            "inference_seconds": 1.1592920000111917,
+            "peak_allocated_mib": 1999.3408203125,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 116,
+            "forward_batches": 4,
+            "input_tokens": 31610,
+            "padded_tokens": 40156,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.12100600000121631,
+            "inference_seconds": 1.2922702000068966,
+            "peak_allocated_mib": 1999.3408203125,
+            "peak_reserved_mib": 2554.0
+          }
+        }
+      },
+      {
+        "domain": "earth_science",
+        "qid": "96",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 84,
+            "padded_tokens": 84,
+            "generated_tokens": 0,
+            "seconds": 0.07490279999910854,
+            "peak_allocated_mib": 651.3095703125,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 84,
+            "padded_tokens": 84,
+            "generated_tokens": 0,
+            "seconds": 0.05744889999914449,
+            "peak_allocated_mib": 651.3095703125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.06599160000041593,
+            "index_page_in_seconds": 0.8542025000060676,
+            "production_pool_overlap": 100,
+            "documents": 121249,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.054756300000008196,
+            "index_page_in_seconds": 0.8542025000060676,
+            "production_pool_overlap": 100,
+            "documents": 121249,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 137,
+            "forward_batches": 5,
+            "input_tokens": 31857,
+            "padded_tokens": 36929,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.1667569999990519,
+            "inference_seconds": 1.172391100000823,
+            "peak_allocated_mib": 1960.22998046875,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/zero": {
+            "model_inputs": 137,
+            "forward_batches": 5,
+            "input_tokens": 32289,
+            "padded_tokens": 43895,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.14473200000065845,
+            "inference_seconds": 1.4161856999999145,
+            "peak_allocated_mib": 1960.22998046875,
+            "peak_reserved_mib": 2554.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 137,
+            "forward_batches": 5,
+            "input_tokens": 31857,
+            "padded_tokens": 36929,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.16359409999859054,
+            "inference_seconds": 1.2034736000059638,
+            "peak_allocated_mib": 1960.22998046875,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 137,
+            "forward_batches": 5,
+            "input_tokens": 32289,
+            "padded_tokens": 43895,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.15747739998914767,
+            "inference_seconds": 1.4641587999940384,
+            "peak_allocated_mib": 1960.22998046875,
+            "peak_reserved_mib": 2554.0
+          }
+        }
+      },
+      {
+        "domain": "economics",
+        "qid": "41",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 100,
+            "padded_tokens": 100,
+            "generated_tokens": 0,
+            "seconds": 0.065712399999029,
+            "peak_allocated_mib": 651.6533203125,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 100,
+            "padded_tokens": 100,
+            "generated_tokens": 0,
+            "seconds": 0.061387900001136586,
+            "peak_allocated_mib": 651.6533203125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.044619299995247275,
+            "index_page_in_seconds": 0.3473882000107551,
+            "production_pool_overlap": 100,
+            "documents": 50220,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.04322680000041146,
+            "index_page_in_seconds": 0.3473882000107551,
+            "production_pool_overlap": 100,
+            "documents": 50220,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 140,
+            "forward_batches": 5,
+            "input_tokens": 32051,
+            "padded_tokens": 48504,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.16371739999158308,
+            "inference_seconds": 1.549671100001433,
+            "peak_allocated_mib": 1973.69384765625,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/zero": {
+            "model_inputs": 117,
+            "forward_batches": 4,
+            "input_tokens": 26439,
+            "padded_tokens": 40482,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.1587495999992825,
+            "inference_seconds": 1.2977156999986619,
+            "peak_allocated_mib": 1972.984375,
+            "peak_reserved_mib": 2554.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 140,
+            "forward_batches": 5,
+            "input_tokens": 32051,
+            "padded_tokens": 48504,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.17860929999733344,
+            "inference_seconds": 1.5635537000052864,
+            "peak_allocated_mib": 1973.69384765625,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 117,
+            "forward_batches": 4,
+            "input_tokens": 26439,
+            "padded_tokens": 40482,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.14660290000028908,
+            "inference_seconds": 1.3108080999954836,
+            "peak_allocated_mib": 1972.984375,
+            "peak_reserved_mib": 2554.0
+          }
+        }
+      },
+      {
+        "domain": "economics",
+        "qid": "3",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 118,
+            "padded_tokens": 118,
+            "generated_tokens": 0,
+            "seconds": 0.04994260000239592,
+            "peak_allocated_mib": 652.0400390625,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 118,
+            "padded_tokens": 118,
+            "generated_tokens": 0,
+            "seconds": 0.05487680000078399,
+            "peak_allocated_mib": 652.0400390625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.045025300001725554,
+            "index_page_in_seconds": 0.3473882000107551,
+            "production_pool_overlap": 100,
+            "documents": 50220,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.04373100001248531,
+            "index_page_in_seconds": 0.3473882000107551,
+            "production_pool_overlap": 100,
+            "documents": 50220,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 270,
+            "forward_batches": 9,
+            "input_tokens": 89182,
+            "padded_tokens": 102522,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.46615700000256766,
+            "inference_seconds": 3.3290140999888536,
+            "peak_allocated_mib": 1999.12890625,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/zero": {
+            "model_inputs": 197,
+            "forward_batches": 7,
+            "input_tokens": 59595,
+            "padded_tokens": 74791,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.2944897999987006,
+            "inference_seconds": 2.421866000004229,
+            "peak_allocated_mib": 1999.12890625,
+            "peak_reserved_mib": 2554.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 270,
+            "forward_batches": 9,
+            "input_tokens": 89182,
+            "padded_tokens": 102522,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.48207290000573266,
+            "inference_seconds": 3.3983264999988023,
+            "peak_allocated_mib": 1999.12890625,
+            "peak_reserved_mib": 2554.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 197,
+            "forward_batches": 7,
+            "input_tokens": 59595,
+            "padded_tokens": 74791,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.33139500000106636,
+            "inference_seconds": 2.477140999995754,
+            "peak_allocated_mib": 1999.12890625,
+            "peak_reserved_mib": 2554.0
+          }
+        }
+      },
+      {
+        "domain": "psychology",
+        "qid": "90",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 260,
+            "padded_tokens": 260,
+            "generated_tokens": 0,
+            "seconds": 0.05586599999514874,
+            "peak_allocated_mib": 657.12158203125,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 260,
+            "padded_tokens": 260,
+            "generated_tokens": 0,
+            "seconds": 0.04808049999701325,
+            "peak_allocated_mib": 657.12158203125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.04122510000888724,
+            "index_page_in_seconds": 0.3646904000052018,
+            "production_pool_overlap": 100,
+            "documents": 52835,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.04391849999956321,
+            "index_page_in_seconds": 0.3646904000052018,
+            "production_pool_overlap": 100,
+            "documents": 52835,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 228,
+            "forward_batches": 8,
+            "input_tokens": 103552,
+            "padded_tokens": 116280,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3650595999934012,
+            "inference_seconds": 3.8878799000085564,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 196,
+            "forward_batches": 7,
+            "input_tokens": 86698,
+            "padded_tokens": 99576,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.32378830001107417,
+            "inference_seconds": 3.3151156999956584,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 228,
+            "forward_batches": 8,
+            "input_tokens": 103552,
+            "padded_tokens": 116280,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.43143749999580905,
+            "inference_seconds": 3.9534806000010576,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 196,
+            "forward_batches": 7,
+            "input_tokens": 86698,
+            "padded_tokens": 99576,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.32792199999676086,
+            "inference_seconds": 3.361787900008494,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "psychology",
+        "qid": "91",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 172,
+            "padded_tokens": 172,
+            "generated_tokens": 0,
+            "seconds": 0.04941189999226481,
+            "peak_allocated_mib": 653.86572265625,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 172,
+            "padded_tokens": 172,
+            "generated_tokens": 0,
+            "seconds": 0.0562324000056833,
+            "peak_allocated_mib": 653.86572265625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.042241900009685196,
+            "index_page_in_seconds": 0.3646904000052018,
+            "production_pool_overlap": 100,
+            "documents": 52835,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.03997749999689404,
+            "index_page_in_seconds": 0.3646904000052018,
+            "production_pool_overlap": 100,
+            "documents": 52835,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 183,
+            "forward_batches": 6,
+            "input_tokens": 64115,
+            "padded_tokens": 80337,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.2258471999957692,
+            "inference_seconds": 2.6164366000011796,
+            "peak_allocated_mib": 2039.90966796875,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 189,
+            "forward_batches": 6,
+            "input_tokens": 66425,
+            "padded_tokens": 83003,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.2393508999957703,
+            "inference_seconds": 2.7297170999954687,
+            "peak_allocated_mib": 2039.90966796875,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 183,
+            "forward_batches": 6,
+            "input_tokens": 64115,
+            "padded_tokens": 80337,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.21443020000879187,
+            "inference_seconds": 2.6491158999997424,
+            "peak_allocated_mib": 2039.90966796875,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 189,
+            "forward_batches": 6,
+            "input_tokens": 66425,
+            "padded_tokens": 83003,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.2473580999940168,
+            "inference_seconds": 2.7670515999925556,
+            "peak_allocated_mib": 2039.90966796875,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "robotics",
+        "qid": "88",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 240,
+            "padded_tokens": 240,
+            "generated_tokens": 0,
+            "seconds": 0.05392029999347869,
+            "peak_allocated_mib": 655.548828125,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 240,
+            "padded_tokens": 240,
+            "generated_tokens": 0,
+            "seconds": 0.05453529999067541,
+            "peak_allocated_mib": 655.548828125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.04277630000433419,
+            "index_page_in_seconds": 0.43637029999808874,
+            "production_pool_overlap": 100,
+            "documents": 61961,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.06603390000236686,
+            "index_page_in_seconds": 0.43637029999808874,
+            "production_pool_overlap": 100,
+            "documents": 61961,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 156,
+            "forward_batches": 5,
+            "input_tokens": 52595,
+            "padded_tokens": 69296,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.16538069999660365,
+            "inference_seconds": 2.2734811999980593,
+            "peak_allocated_mib": 2043.4853515625,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 144,
+            "forward_batches": 5,
+            "input_tokens": 47801,
+            "padded_tokens": 63984,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.170850700000301,
+            "inference_seconds": 2.1007929999905173,
+            "peak_allocated_mib": 2043.4853515625,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 156,
+            "forward_batches": 5,
+            "input_tokens": 52595,
+            "padded_tokens": 69296,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.172042699996382,
+            "inference_seconds": 2.2925345999974525,
+            "peak_allocated_mib": 2043.4853515625,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 144,
+            "forward_batches": 5,
+            "input_tokens": 47801,
+            "padded_tokens": 63984,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.1657172000122955,
+            "inference_seconds": 2.100620199998957,
+            "peak_allocated_mib": 2043.4853515625,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "robotics",
+        "qid": "11",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 289,
+            "padded_tokens": 289,
+            "generated_tokens": 0,
+            "seconds": 0.06628320000891108,
+            "peak_allocated_mib": 657.85791015625,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 289,
+            "padded_tokens": 289,
+            "generated_tokens": 0,
+            "seconds": 0.051091499990434386,
+            "peak_allocated_mib": 657.85791015625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.04098449999582954,
+            "index_page_in_seconds": 0.43637029999808874,
+            "production_pool_overlap": 100,
+            "documents": 61961,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.08515379999880679,
+            "index_page_in_seconds": 0.43637029999808874,
+            "production_pool_overlap": 100,
+            "documents": 61961,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 152,
+            "forward_batches": 5,
+            "input_tokens": 61115,
+            "padded_tokens": 77520,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.15373789999284782,
+            "inference_seconds": 2.57095580000896,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 152,
+            "forward_batches": 5,
+            "input_tokens": 61052,
+            "padded_tokens": 77520,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.15862950000155251,
+            "inference_seconds": 2.5851828000013484,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 152,
+            "forward_batches": 5,
+            "input_tokens": 61115,
+            "padded_tokens": 77520,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.16390440000395756,
+            "inference_seconds": 2.6223329000058584,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 152,
+            "forward_batches": 5,
+            "input_tokens": 61052,
+            "padded_tokens": 77520,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.18164059999980964,
+            "inference_seconds": 2.613223199994536,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "stackoverflow",
+        "qid": "23",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 220,
+            "padded_tokens": 220,
+            "generated_tokens": 0,
+            "seconds": 0.06566049999673851,
+            "peak_allocated_mib": 654.962890625,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 220,
+            "padded_tokens": 220,
+            "generated_tokens": 0,
+            "seconds": 0.05035849999694619,
+            "peak_allocated_mib": 654.962890625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.051082600009976886,
+            "index_page_in_seconds": 0.8078730999986874,
+            "production_pool_overlap": 100,
+            "documents": 107081,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.05279240000527352,
+            "index_page_in_seconds": 0.8078730999986874,
+            "production_pool_overlap": 100,
+            "documents": 107081,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 509,
+            "forward_batches": 16,
+            "input_tokens": 232685,
+            "padded_tokens": 247310,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.6754612999939127,
+            "inference_seconds": 8.303988600004232,
+            "peak_allocated_mib": 2072.857421875,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 480,
+            "forward_batches": 15,
+            "input_tokens": 219065,
+            "padded_tokens": 233216,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.647670600010315,
+            "inference_seconds": 7.833067699990352,
+            "peak_allocated_mib": 2072.857421875,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 509,
+            "forward_batches": 16,
+            "input_tokens": 232685,
+            "padded_tokens": 247310,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.7441995999979554,
+            "inference_seconds": 8.404292599996552,
+            "peak_allocated_mib": 2072.857421875,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 480,
+            "forward_batches": 15,
+            "input_tokens": 219065,
+            "padded_tokens": 233216,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.6999011000007158,
+            "inference_seconds": 7.960407299993676,
+            "peak_allocated_mib": 2072.857421875,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "stackoverflow",
+        "qid": "75",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 221,
+            "padded_tokens": 221,
+            "generated_tokens": 0,
+            "seconds": 0.05842090000805911,
+            "peak_allocated_mib": 654.9921875,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 221,
+            "padded_tokens": 221,
+            "generated_tokens": 0,
+            "seconds": 0.060257400007685646,
+            "peak_allocated_mib": 654.9921875,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.050398799998220056,
+            "index_page_in_seconds": 0.8078730999986874,
+            "production_pool_overlap": 100,
+            "documents": 107081,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.051572399999713525,
+            "index_page_in_seconds": 0.8078730999986874,
+            "production_pool_overlap": 100,
+            "documents": 107081,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 291,
+            "forward_batches": 10,
+            "input_tokens": 114449,
+            "padded_tokens": 128135,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.47526490000018384,
+            "inference_seconds": 4.258405299988226,
+            "peak_allocated_mib": 2041.33984375,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 282,
+            "forward_batches": 9,
+            "input_tokens": 110136,
+            "padded_tokens": 124522,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.40107380000699777,
+            "inference_seconds": 4.1242590000038035,
+            "peak_allocated_mib": 2041.33984375,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 291,
+            "forward_batches": 10,
+            "input_tokens": 114449,
+            "padded_tokens": 128135,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.4199059000093257,
+            "inference_seconds": 4.304003099998226,
+            "peak_allocated_mib": 2041.33984375,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 282,
+            "forward_batches": 9,
+            "input_tokens": 110136,
+            "padded_tokens": 124522,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.4232305999903474,
+            "inference_seconds": 4.174089299995103,
+            "peak_allocated_mib": 2041.33984375,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "sustainable_living",
+        "qid": "79",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 164,
+            "padded_tokens": 164,
+            "generated_tokens": 0,
+            "seconds": 0.05259759999171365,
+            "peak_allocated_mib": 653.74853515625,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 164,
+            "padded_tokens": 164,
+            "generated_tokens": 0,
+            "seconds": 0.06048259999079164,
+            "peak_allocated_mib": 653.74853515625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.04468639999686275,
+            "index_page_in_seconds": 0.40450060000875965,
+            "production_pool_overlap": 100,
+            "documents": 60792,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.046223299999837764,
+            "index_page_in_seconds": 0.40450060000875965,
+            "production_pool_overlap": 100,
+            "documents": 60792,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 125,
+            "forward_batches": 4,
+            "input_tokens": 35705,
+            "padded_tokens": 52782,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.1502539000066463,
+            "inference_seconds": 1.7356992999993963,
+            "peak_allocated_mib": 2027.76708984375,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 123,
+            "forward_batches": 4,
+            "input_tokens": 34694,
+            "padded_tokens": 51938,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.14118809999490622,
+            "inference_seconds": 1.7268624999996973,
+            "peak_allocated_mib": 2027.76708984375,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 125,
+            "forward_batches": 4,
+            "input_tokens": 35705,
+            "padded_tokens": 52782,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.1448658000008436,
+            "inference_seconds": 1.7833498999971198,
+            "peak_allocated_mib": 2027.76708984375,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 123,
+            "forward_batches": 4,
+            "input_tokens": 34694,
+            "padded_tokens": 51938,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.17293559999961872,
+            "inference_seconds": 1.7366072000004351,
+            "peak_allocated_mib": 2027.76708984375,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "sustainable_living",
+        "qid": "97",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 149,
+            "padded_tokens": 149,
+            "generated_tokens": 0,
+            "seconds": 0.058886899991193786,
+            "peak_allocated_mib": 653.54345703125,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 149,
+            "padded_tokens": 149,
+            "generated_tokens": 0,
+            "seconds": 0.06281940000189934,
+            "peak_allocated_mib": 653.54345703125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.045700000002398156,
+            "index_page_in_seconds": 0.40450060000875965,
+            "production_pool_overlap": 100,
+            "documents": 60792,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.04538049999973737,
+            "index_page_in_seconds": 0.40450060000875965,
+            "production_pool_overlap": 100,
+            "documents": 60792,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 106,
+            "forward_batches": 4,
+            "input_tokens": 26464,
+            "padded_tokens": 42654,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.09790940000675619,
+            "inference_seconds": 1.390986200000043,
+            "peak_allocated_mib": 2024.912109375,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 101,
+            "forward_batches": 4,
+            "input_tokens": 24413,
+            "padded_tokens": 38794,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.0973121999995783,
+            "inference_seconds": 1.262372700002743,
+            "peak_allocated_mib": 2017.06591796875,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 106,
+            "forward_batches": 4,
+            "input_tokens": 26464,
+            "padded_tokens": 42654,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.10238969999772962,
+            "inference_seconds": 1.399447500007227,
+            "peak_allocated_mib": 2024.912109375,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 101,
+            "forward_batches": 4,
+            "input_tokens": 24413,
+            "padded_tokens": 38794,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.09646259999135509,
+            "inference_seconds": 1.2790508999896701,
+            "peak_allocated_mib": 2017.06591796875,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "pony",
+        "qid": "108",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 136,
+            "padded_tokens": 136,
+            "generated_tokens": 0,
+            "seconds": 0.0626775999990059,
+            "peak_allocated_mib": 653.36572265625,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 136,
+            "padded_tokens": 136,
+            "generated_tokens": 0,
+            "seconds": 0.06823209999129176,
+            "peak_allocated_mib": 653.36572265625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.0315275000029942,
+            "index_page_in_seconds": 0.051402900004177354,
+            "production_pool_overlap": 100,
+            "documents": 7894,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.03203180000127759,
+            "index_page_in_seconds": 0.051402900004177354,
+            "production_pool_overlap": 100,
+            "documents": 7894,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 106,
+            "forward_batches": 4,
+            "input_tokens": 22383,
+            "padded_tokens": 36464,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.10431100000278093,
+            "inference_seconds": 1.1810485000023618,
+            "peak_allocated_mib": 1971.56591796875,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 104,
+            "forward_batches": 4,
+            "input_tokens": 20756,
+            "padded_tokens": 34144,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.09125280000444036,
+            "inference_seconds": 1.1007016000075964,
+            "peak_allocated_mib": 1971.56591796875,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 106,
+            "forward_batches": 4,
+            "input_tokens": 22383,
+            "padded_tokens": 36464,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.10578430000168737,
+            "inference_seconds": 1.1924520000029588,
+            "peak_allocated_mib": 1971.56591796875,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 104,
+            "forward_batches": 4,
+            "input_tokens": 20756,
+            "padded_tokens": 34144,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.10274550000031013,
+            "inference_seconds": 1.1196486999979243,
+            "peak_allocated_mib": 1971.56591796875,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "pony",
+        "qid": "65",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 154,
+            "padded_tokens": 154,
+            "generated_tokens": 0,
+            "seconds": 0.053219900000840425,
+            "peak_allocated_mib": 653.61181640625,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 154,
+            "padded_tokens": 154,
+            "generated_tokens": 0,
+            "seconds": 0.04885780000768136,
+            "peak_allocated_mib": 653.61181640625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.036876500002108514,
+            "index_page_in_seconds": 0.051402900004177354,
+            "production_pool_overlap": 100,
+            "documents": 7894,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.031405600006110035,
+            "index_page_in_seconds": 0.051402900004177354,
+            "production_pool_overlap": 100,
+            "documents": 7894,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 105,
+            "forward_batches": 4,
+            "input_tokens": 30416,
+            "padded_tokens": 43362,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.10799869999755174,
+            "inference_seconds": 1.4342068000114523,
+            "peak_allocated_mib": 2021.3447265625,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/zero": {
+            "model_inputs": 104,
+            "forward_batches": 4,
+            "input_tokens": 30048,
+            "padded_tokens": 42400,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.11173540000163484,
+            "inference_seconds": 1.3987200999981724,
+            "peak_allocated_mib": 2021.3447265625,
+            "peak_reserved_mib": 2810.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 105,
+            "forward_batches": 4,
+            "input_tokens": 30416,
+            "padded_tokens": 43362,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.12003019999247044,
+            "inference_seconds": 1.458842599997297,
+            "peak_allocated_mib": 2021.3447265625,
+            "peak_reserved_mib": 2810.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 104,
+            "forward_batches": 4,
+            "input_tokens": 30048,
+            "padded_tokens": 42400,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.12510640000982676,
+            "inference_seconds": 1.4271440000011353,
+            "peak_allocated_mib": 2021.3447265625,
+            "peak_reserved_mib": 2810.0
+          }
+        }
+      },
+      {
+        "domain": "leetcode",
+        "qid": "0",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 232,
+            "padded_tokens": 232,
+            "generated_tokens": 0,
+            "seconds": 0.062143699993612245,
+            "peak_allocated_mib": 655.314453125,
+            "peak_reserved_mib": 670.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 232,
+            "padded_tokens": 232,
+            "generated_tokens": 0,
+            "seconds": 0.05707260000053793,
+            "peak_allocated_mib": 655.314453125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.12881150000612251,
+            "index_page_in_seconds": 3.035698300009244,
+            "production_pool_overlap": 100,
+            "documents": 413932,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.16961589999846183,
+            "index_page_in_seconds": 3.035698300009244,
+            "production_pool_overlap": 100,
+            "documents": 413932,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 321,
+            "forward_batches": 11,
+            "input_tokens": 142021,
+            "padded_tokens": 151704,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.4182803000003332,
+            "inference_seconds": 5.253625399986049,
+            "peak_allocated_mib": 2065.28369140625,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 307,
+            "forward_batches": 10,
+            "input_tokens": 134553,
+            "padded_tokens": 145179,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.4083253999997396,
+            "inference_seconds": 4.961064199989778,
+            "peak_allocated_mib": 2065.75,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 321,
+            "forward_batches": 11,
+            "input_tokens": 142021,
+            "padded_tokens": 151704,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.45080749999033287,
+            "inference_seconds": 5.259093399989069,
+            "peak_allocated_mib": 2065.28369140625,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 307,
+            "forward_batches": 10,
+            "input_tokens": 134553,
+            "padded_tokens": 145179,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.424107400001958,
+            "inference_seconds": 5.025796999994782,
+            "peak_allocated_mib": 2065.75,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      },
+      {
+        "domain": "leetcode",
+        "qid": "102",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 512,
+            "padded_tokens": 512,
+            "generated_tokens": 0,
+            "seconds": 0.05818219999491703,
+            "peak_allocated_mib": 663.525390625,
+            "peak_reserved_mib": 690.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 512,
+            "padded_tokens": 512,
+            "generated_tokens": 0,
+            "seconds": 0.055094900002586655,
+            "peak_allocated_mib": 663.525390625,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.1466502999974182,
+            "index_page_in_seconds": 3.035698300009244,
+            "production_pool_overlap": 100,
+            "documents": 413932,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.2508906000002753,
+            "index_page_in_seconds": 3.035698300009244,
+            "production_pool_overlap": 100,
+            "documents": 413932,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 245,
+            "forward_batches": 8,
+            "input_tokens": 114934,
+            "padded_tokens": 124950,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3292425999970874,
+            "inference_seconds": 4.240053400004399,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 177,
+            "forward_batches": 6,
+            "input_tokens": 79738,
+            "padded_tokens": 90270,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.28878430000622757,
+            "inference_seconds": 3.091266399991582,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 245,
+            "forward_batches": 8,
+            "input_tokens": 114934,
+            "padded_tokens": 124950,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3823755999910645,
+            "inference_seconds": 4.268534499991802,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 177,
+            "forward_batches": 6,
+            "input_tokens": 79738,
+            "padded_tokens": 90270,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.2777575999934925,
+            "inference_seconds": 3.093731500004651,
+            "peak_allocated_mib": 2091.0986328125,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      },
+      {
+        "domain": "aops",
+        "qid": "math_train_geometry_747",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 115,
+            "padded_tokens": 115,
+            "generated_tokens": 0,
+            "seconds": 0.0719496999954572,
+            "peak_allocated_mib": 651.9755859375,
+            "peak_reserved_mib": 690.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 115,
+            "padded_tokens": 115,
+            "generated_tokens": 0,
+            "seconds": 0.05293140000139829,
+            "peak_allocated_mib": 651.9755859375,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.07389089999196585,
+            "index_page_in_seconds": 1.2747710999974515,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.09470409998903051,
+            "index_page_in_seconds": 1.2747710999974515,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 130,
+            "forward_batches": 5,
+            "input_tokens": 36802,
+            "padded_tokens": 47450,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.18519639999431092,
+            "inference_seconds": 1.5829453999904217,
+            "peak_allocated_mib": 1986.46875,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 138,
+            "forward_batches": 5,
+            "input_tokens": 39431,
+            "padded_tokens": 50370,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.18033040000591427,
+            "inference_seconds": 1.6451747000101022,
+            "peak_allocated_mib": 1986.46875,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 130,
+            "forward_batches": 5,
+            "input_tokens": 36802,
+            "padded_tokens": 47450,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.18791249999776483,
+            "inference_seconds": 1.5998005000001285,
+            "peak_allocated_mib": 1986.46875,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 138,
+            "forward_batches": 5,
+            "input_tokens": 39431,
+            "padded_tokens": 50370,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.1959625000017695,
+            "inference_seconds": 1.6796597999928053,
+            "peak_allocated_mib": 1986.46875,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      },
+      {
+        "domain": "aops",
+        "qid": "math_test_intermediate_algebra_1179",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 155,
+            "padded_tokens": 155,
+            "generated_tokens": 0,
+            "seconds": 0.0947606999980053,
+            "peak_allocated_mib": 653.62548828125,
+            "peak_reserved_mib": 690.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 155,
+            "padded_tokens": 155,
+            "generated_tokens": 0,
+            "seconds": 0.05081489999429323,
+            "peak_allocated_mib": 653.62548828125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.09437040000921115,
+            "index_page_in_seconds": 1.2747710999974515,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.08369949999905657,
+            "index_page_in_seconds": 1.2747710999974515,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 235,
+            "forward_batches": 8,
+            "input_tokens": 85796,
+            "padded_tokens": 94705,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3210003999993205,
+            "inference_seconds": 3.205240200011758,
+            "peak_allocated_mib": 2013.5029296875,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 237,
+            "forward_batches": 8,
+            "input_tokens": 85982,
+            "padded_tokens": 95415,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.2991225999867311,
+            "inference_seconds": 3.2213475000025937,
+            "peak_allocated_mib": 2013.5029296875,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 235,
+            "forward_batches": 8,
+            "input_tokens": 85796,
+            "padded_tokens": 94705,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.29680920000828337,
+            "inference_seconds": 3.243946999995387,
+            "peak_allocated_mib": 2013.5029296875,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 237,
+            "forward_batches": 8,
+            "input_tokens": 85982,
+            "padded_tokens": 95415,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.34781500000099186,
+            "inference_seconds": 3.2984551999979885,
+            "peak_allocated_mib": 2013.5029296875,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      },
+      {
+        "domain": "theoremqa_questions",
+        "qid": "TheoremQA_wenhuchen/infinite_series_sum3.json",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 123,
+            "padded_tokens": 123,
+            "generated_tokens": 0,
+            "seconds": 0.06764579999435227,
+            "peak_allocated_mib": 652.1474609375,
+            "peak_reserved_mib": 690.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 123,
+            "padded_tokens": 123,
+            "generated_tokens": 0,
+            "seconds": 0.05226159999438096,
+            "peak_allocated_mib": 652.1474609375,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.07449430000269786,
+            "index_page_in_seconds": 1.1820536000013817,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.09640549999312498,
+            "index_page_in_seconds": 1.1820536000013817,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 234,
+            "forward_batches": 8,
+            "input_tokens": 77548,
+            "padded_tokens": 87378,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3446095000108471,
+            "inference_seconds": 2.9175929999910295,
+            "peak_allocated_mib": 1992.86328125,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 203,
+            "forward_batches": 7,
+            "input_tokens": 65453,
+            "padded_tokens": 75815,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.30314060000819154,
+            "inference_seconds": 2.5317070000019157,
+            "peak_allocated_mib": 1992.86328125,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 234,
+            "forward_batches": 8,
+            "input_tokens": 77548,
+            "padded_tokens": 87378,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3873139000061201,
+            "inference_seconds": 2.9733623000065563,
+            "peak_allocated_mib": 1992.86328125,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 203,
+            "forward_batches": 7,
+            "input_tokens": 65453,
+            "padded_tokens": 75815,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3136920000106329,
+            "inference_seconds": 2.5702473999990616,
+            "peak_allocated_mib": 1992.86328125,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      },
+      {
+        "domain": "theoremqa_questions",
+        "qid": "TheoremQA_xueguangma/dividend_discount_model_4.json",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 80,
+            "padded_tokens": 80,
+            "generated_tokens": 0,
+            "seconds": 0.0774163000023691,
+            "peak_allocated_mib": 651.2236328125,
+            "peak_reserved_mib": 690.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 80,
+            "padded_tokens": 80,
+            "generated_tokens": 0,
+            "seconds": 0.06604020000668243,
+            "peak_allocated_mib": 651.2236328125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.0768132999946829,
+            "index_page_in_seconds": 1.1820536000013817,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.08041409999714233,
+            "index_page_in_seconds": 1.1820536000013817,
+            "production_pool_overlap": 100,
+            "documents": 188002,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 110,
+            "forward_batches": 4,
+            "input_tokens": 25379,
+            "padded_tokens": 34396,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.15430579999519978,
+            "inference_seconds": 1.1255621999880532,
+            "peak_allocated_mib": 1955.9833984375,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 110,
+            "forward_batches": 4,
+            "input_tokens": 25415,
+            "padded_tokens": 33884,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.15379599999869242,
+            "inference_seconds": 1.1010848000005353,
+            "peak_allocated_mib": 1955.9833984375,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 110,
+            "forward_batches": 4,
+            "input_tokens": 25379,
+            "padded_tokens": 34396,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.14897280000150204,
+            "inference_seconds": 1.15174929999921,
+            "peak_allocated_mib": 1955.9833984375,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 110,
+            "forward_batches": 4,
+            "input_tokens": 25415,
+            "padded_tokens": 33884,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.16435910000291187,
+            "inference_seconds": 1.123830900003668,
+            "peak_allocated_mib": 1955.9833984375,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      },
+      {
+        "domain": "theoremqa_theorems",
+        "qid": "TheoremQA_wenhuchen/Rolle's_theorem.json",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 135,
+            "padded_tokens": 135,
+            "generated_tokens": 0,
+            "seconds": 0.06843060000392143,
+            "peak_allocated_mib": 653.35205078125,
+            "peak_reserved_mib": 690.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 135,
+            "padded_tokens": 135,
+            "generated_tokens": 0,
+            "seconds": 0.057598800005507655,
+            "peak_allocated_mib": 653.35205078125,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.03454039999633096,
+            "index_page_in_seconds": 0.14554250000219326,
+            "production_pool_overlap": 100,
+            "documents": 23839,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.03470259999448899,
+            "index_page_in_seconds": 0.14554250000219326,
+            "production_pool_overlap": 100,
+            "documents": 23839,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 310,
+            "forward_batches": 10,
+            "input_tokens": 112979,
+            "padded_tokens": 122760,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.46006920000945684,
+            "inference_seconds": 4.136287000001175,
+            "peak_allocated_mib": 2008.515625,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 279,
+            "forward_batches": 9,
+            "input_tokens": 99880,
+            "padded_tokens": 110484,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.33755029999883845,
+            "inference_seconds": 3.701843500006362,
+            "peak_allocated_mib": 2008.515625,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 310,
+            "forward_batches": 10,
+            "input_tokens": 112979,
+            "padded_tokens": 122760,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.46414190001087263,
+            "inference_seconds": 4.189824000000954,
+            "peak_allocated_mib": 2008.515625,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 279,
+            "forward_batches": 9,
+            "input_tokens": 99880,
+            "padded_tokens": 110484,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.3741860000009183,
+            "inference_seconds": 3.784053600000334,
+            "peak_allocated_mib": 2008.515625,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      },
+      {
+        "domain": "theoremqa_theorems",
+        "qid": "TheoremQA_jianyu_xu/pigeonhole_4.json",
+        "query": {
+          "frozen": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 57,
+            "padded_tokens": 57,
+            "generated_tokens": 0,
+            "seconds": 0.057644600005005486,
+            "peak_allocated_mib": 650.72802734375,
+            "peak_reserved_mib": 690.0
+          },
+          "adapted": {
+            "model_inputs": 1,
+            "forward_batches": 1,
+            "input_tokens": 57,
+            "padded_tokens": 57,
+            "generated_tokens": 0,
+            "seconds": 0.05483759999333415,
+            "peak_allocated_mib": 650.72802734375,
+            "peak_reserved_mib": 690.0
+          }
+        },
+        "search": {
+          "frozen": {
+            "seconds": 0.03462779999244958,
+            "index_page_in_seconds": 0.14554250000219326,
+            "production_pool_overlap": 100,
+            "documents": 23839,
+            "cpu_threads": 4
+          },
+          "adapted": {
+            "seconds": 0.03461570000217762,
+            "index_page_in_seconds": 0.14554250000219326,
+            "production_pool_overlap": 100,
+            "documents": 23839,
+            "cpu_threads": 4
+          }
+        },
+        "ce": {
+          "frozen/zero": {
+            "model_inputs": 195,
+            "forward_batches": 7,
+            "input_tokens": 47897,
+            "padded_tokens": 59408,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.22203479999734554,
+            "inference_seconds": 1.9803110999928322,
+            "peak_allocated_mib": 1943.962890625,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/zero": {
+            "model_inputs": 134,
+            "forward_batches": 5,
+            "input_tokens": 27343,
+            "padded_tokens": 40588,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.13870129999122582,
+            "inference_seconds": 1.3208085999940522,
+            "peak_allocated_mib": 1943.962890625,
+            "peak_reserved_mib": 2814.0
+          },
+          "frozen/tuned": {
+            "model_inputs": 195,
+            "forward_batches": 7,
+            "input_tokens": 47897,
+            "padded_tokens": 59408,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.23726120000355877,
+            "inference_seconds": 1.9985835999978008,
+            "peak_allocated_mib": 1943.962890625,
+            "peak_reserved_mib": 2814.0
+          },
+          "adapted/tuned": {
+            "model_inputs": 134,
+            "forward_batches": 5,
+            "input_tokens": 27343,
+            "padded_tokens": 40588,
+            "generated_tokens": 0,
+            "preparation_seconds": 0.15591180000046734,
+            "inference_seconds": 1.3467454999918118,
+            "peak_allocated_mib": 1943.962890625,
+            "peak_reserved_mib": 2814.0
+          }
+        }
+      }
+    ],
+    "summary": {
+      "frozen/zero": {
+        "questions": 24,
+        "mean_stage_sum_seconds": 3.1005916624981182,
+        "median_stage_sum_seconds": 2.683759949999512,
+        "p95_stage_sum_seconds": 5.709805249987401,
+        "amortized_questions_per_second": 0.32251908953219244,
+        "resource_hours_per1000": 0.8612754618050329,
+        "gpu_stage_hours_per1000": 0.7720936990734926,
+        "mean_model_input_sequences": 193.20833333333334,
+        "mean_model_forward_batches": 7.583333333333333,
+        "mean_input_tokens": 67395.75,
+        "mean_padded_tokens": 79293.75,
+        "peak_allocated_mib": 2091.0986328125,
+        "per_collection_mean_stage_sum_seconds": {
+          "biology": 2.264529650004988,
+          "earth_science": 1.4468974999981583,
+          "economics": 2.8569295999914175,
+          "psychology": 3.641984100002446,
+          "robotics": 2.683759949999512,
+          "stackoverflow": 6.969341449999774,
+          "sustainable_living": 1.788359849997505,
+          "pony": 1.505933250009548,
+          "leetcode": 5.318494699989969,
+          "aops": 2.8146770499952254,
+          "theoremqa_questions": 2.419220099989616,
+          "theoremqa_theorems": 3.4969727499992587
+        },
+        "collection_query_count_weighted_mean_estimate_seconds": 3.1172145430609555,
+        "sample_scope": "Two queries per collection: raw sample means equally weight collections; the separate weighted mean estimates pinned-release question mix"
+      },
+      "frozen/tuned": {
+        "questions": 24,
+        "mean_stage_sum_seconds": 3.1128857166677335,
+        "median_stage_sum_seconds": 2.4894021500003873,
+        "p95_stage_sum_seconds": 5.744089074978545,
+        "amortized_questions_per_second": 0.3212453302238397,
+        "resource_hours_per1000": 0.8646904768521482,
+        "gpu_stage_hours_per1000": 0.7727095381943838,
+        "mean_model_input_sequences": 193.20833333333334,
+        "mean_model_forward_batches": 7.583333333333333,
+        "mean_input_tokens": 67395.75,
+        "mean_padded_tokens": 79293.75,
+        "peak_allocated_mib": 2091.0986328125,
+        "per_collection_mean_stage_sum_seconds": {
+          "biology": 1.8961962500106893,
+          "earth_science": 1.4714273000063258,
+          "economics": 2.9139310000027763,
+          "psychology": 3.7186045500056935,
+          "robotics": 2.727389450003102,
+          "stackoverflow": 7.048982000007527,
+          "sustainable_living": 1.8159618999925442,
+          "pony": 1.5307052999996813,
+          "leetcode": 5.378299349977169,
+          "aops": 2.8317204499981017,
+          "theoremqa_questions": 2.4788840000037453,
+          "theoremqa_theorems": 3.5425270500054467
+        },
+        "collection_query_count_weighted_mean_estimate_seconds": 3.134135021532324,
+        "sample_scope": "Two queries per collection: raw sample means equally weight collections; the separate weighted mean estimates pinned-release question mix"
+      },
+      "adapted/zero": {
+        "questions": 24,
+        "mean_stage_sum_seconds": 2.7727009791669843,
+        "median_stage_sum_seconds": 2.1834846999845468,
+        "p95_stage_sum_seconds": 5.452240774992967,
+        "amortized_questions_per_second": 0.3606591578080788,
+        "resource_hours_per1000": 0.7701947164352734,
+        "gpu_stage_hours_per1000": 0.6883011099534997,
+        "mean_model_input_sequences": 177.79166666666666,
+        "mean_model_forward_batches": 7.041666666666667,
+        "mean_input_tokens": 60790.958333333336,
+        "mean_padded_tokens": 73193.45833333333,
+        "peak_allocated_mib": 2091.0986328125,
+        "per_collection_mean_stage_sum_seconds": {
+          "biology": 1.1999544500140473,
+          "earth_science": 1.589020849998633,
+          "economics": 2.1880218000078457,
+          "psychology": 3.3980904499985627,
+          "robotics": 2.6361352499880013,
+          "stackoverflow": 6.610525900010543,
+          "sustainable_living": 1.7213206499945954,
+          "pony": 1.4414686000091024,
+          "leetcode": 4.6410571499945945,
+          "aops": 2.81406254999456,
+          "theoremqa_questions": 2.192424900000333,
+          "theoremqa_theorems": 2.8403291999929934
+        },
+        "collection_query_count_weighted_mean_estimate_seconds": 2.8006574565755558,
+        "sample_scope": "Two queries per collection: raw sample means equally weight collections; the separate weighted mean estimates pinned-release question mix"
+      },
+      "adapted/tuned": {
+        "questions": 24,
+        "mean_stage_sum_seconds": 2.825724516664195,
+        "median_stage_sum_seconds": 2.2050821999946493,
+        "p95_stage_sum_seconds": 5.531476419995304,
+        "amortized_questions_per_second": 0.35389153971049986,
+        "resource_hours_per1000": 0.7849234768511653,
+        "gpu_stage_hours_per1000": 0.6988419166661212,
+        "mean_model_input_sequences": 177.79166666666666,
+        "mean_model_forward_batches": 7.041666666666667,
+        "mean_input_tokens": 60790.958333333336,
+        "mean_padded_tokens": 73193.45833333333,
+        "peak_allocated_mib": 2091.0986328125,
+        "per_collection_mean_stage_sum_seconds": {
+          "biology": 1.240228950009623,
+          "earth_science": 1.630830749993038,
+          "economics": 2.2345847500037053,
+          "psychology": 3.4461642499954905,
+          "robotics": 2.659007849993941,
+          "stackoverflow": 6.736304499994731,
+          "sustainable_living": 1.7499810499866726,
+          "pony": 1.4775859500077786,
+          "leetcode": 4.6770337499983725,
+          "aops": 2.902021199988667,
+          "theoremqa_questions": 2.2336254000038025,
+          "theoremqa_theorems": 2.92132579999452
+        },
+        "collection_query_count_weighted_mean_estimate_seconds": 2.8525628617031398,
+        "sample_scope": "Two queries per collection: raw sample means equally weight collections; the separate weighted mean estimates pinned-release question mix"
+      }
+    },
+    "manifest_sha256": "15d42af2165c9308c25546453b330f3b1ae370b009724f6a96801bd26fa4be2b",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch_version": "2.7.0+cu126",
+    "encoder_loading_seconds": 14.679286200000206,
+    "ce_loading_seconds": {
+      "zero": 10.499080499997945,
+      "tuned": 8.471770000003744
+    },
+    "driver_seconds": 356.9862749000022,
+    "paid_api_requests": 0,
+    "generated_tokens": 0,
+    "latency_scope": "Measured single-question stage sums, resident models/index; query encoder remains resident during CE memory measurement. Cached production query vectors drive search and production candidates drive CE. Separate encoder forward timing; no new effectiveness predictions or direct end-to-end wall-clock claim.",
+    "tariff": "Monetary GPU cost requires an explicit rate; API charge is zero. One-time corpus indexing and cold loads are excluded from online stage sums."
+  }
+}

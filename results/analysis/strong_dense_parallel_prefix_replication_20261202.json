@@ -1,0 +1,22 @@
+{
+  "rows": 16,
+  "cost": {
+    "model_inputs": 16,
+    "forward_batches": 1,
+    "input_tokens": 5062,
+    "padded_tokens": 8192,
+    "generated_tokens": 0,
+    "scoring_seconds": 1.2997293090447783,
+    "empty_inputs": 0,
+    "token_cap_reached": 4,
+    "character_cap_binds": 0
+  },
+  "reference_cache_sha256": "12b8575f3a17f953d721a37b7fd37aa16d0dc205a8eb1e8fbd3d69159b000495",
+  "ordered_ids_sha256": "55338b82a0d68aebc75656ecaaf141ac5c43e2c2e955faeb773ef57012c4b900",
+  "minimum_normalized_cosine": 0.9999998807907104,
+  "mean_normalized_cosine": 1.0,
+  "maximum_cached_value_difference": 0.0,
+  "passed": true,
+  "criterion": "Minimum normalized cache cosine >=0.99999; no quality labels",
+  "scope": "Execution-only secondary-GPU prefix replication, not a ranking improvement"
+}
