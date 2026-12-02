@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 169 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 171 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -104,6 +104,8 @@
 | 20261202 | [328 道 History 训练题的来源、重复与模型暴露审计](HISTORY_PROBE_PANEL_20261202.md) | 说明 / 分析 |
 | 20261202 | [提取连接实体后的证据链覆盖](EXTRACTIVE_BRIDGE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Copying connecting phrases before a second retrieval](EXTRACTIVE_BRIDGE_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [新证据进入 BGE 流水线后，收益被哪部分抵消](EXTRACTIVE_BGE_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Does entity expansion help the complete dense-plus-BGE system?](EXTRACTIVE_BGE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [从初检证据生成续问的可运行先导](EVIDENCE_FOLLOWUP_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Generate a follow-up query from the first retrieval](EVIDENCE_FOLLOWUP_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Does resolving the intermediate reference recover the final evidence?](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) | 说明 / 分析 |
