@@ -1,0 +1,1448 @@
+{
+  "datasets": {
+    "musique": {
+      "qids": [
+        "2hop__43283_86694",
+        "2hop__32441_178460",
+        "2hop__16844_20510",
+        "2hop__10017_18974",
+        "2hop__13592_49388",
+        "2hop__359312_18803",
+        "2hop__147171_27537",
+        "2hop__475808_71302",
+        "2hop__532383_768138",
+        "2hop__36747_18974",
+        "2hop__463884_807572",
+        "2hop__673655_316668",
+        "2hop__61714_89309",
+        "2hop__217011_80026",
+        "2hop__607517_161450",
+        "2hop__231890_595414",
+        "2hop__700093_455653",
+        "2hop__731584_700117",
+        "2hop__71016_75184",
+        "2hop__310112_88165",
+        "2hop__781079_9237",
+        "2hop__51261_87295",
+        "2hop__452580_70131",
+        "2hop__43579_289940",
+        "2hop__207597_63853",
+        "2hop__466700_214359",
+        "2hop__21103_16254",
+        "2hop__73069_88165",
+        "2hop__46065_417697",
+        "2hop__25396_593388",
+        "2hop__286093_361551",
+        "2hop__67956_463572",
+        "2hop__435184_67370",
+        "2hop__68158_189357",
+        "2hop__61714_64633",
+        "2hop__460091_405771",
+        "2hop__505860_650613",
+        "2hop__632161_643449",
+        "2hop__24697_578772",
+        "2hop__703767_37168",
+        "2hop__119423_779396",
+        "2hop__68590_27628",
+        "2hop__861047_110949",
+        "2hop__809096_491515",
+        "2hop__326404_120065",
+        "2hop__82858_654855",
+        "2hop__691639_154896",
+        "2hop__135336_461854",
+        "2hop__23459_35123",
+        "2hop__29873_679424",
+        "2hop__569582_304416",
+        "2hop__54651_169233",
+        "2hop__748182_78303",
+        "2hop__82270_177869",
+        "2hop__807257_590611",
+        "2hop__82713_84616",
+        "2hop__33288_157788",
+        "2hop__153532_72380",
+        "2hop__17192_77606",
+        "2hop__861157_135481",
+        "2hop__517145_367341",
+        "2hop__84847_21969",
+        "2hop__157285_556157",
+        "2hop__63982_768138",
+        "2hop__77233_33207",
+        "2hop__73760_712629",
+        "2hop__25788_990",
+        "2hop__34495_49388",
+        "2hop__752214_639679",
+        "2hop__631024_18974",
+        "2hop__104095_40501",
+        "2hop__16632_110014",
+        "2hop__72487_510545",
+        "2hop__106864_80460",
+        "2hop__169443_83769",
+        "2hop__137061_45752",
+        "2hop__635185_141338",
+        "2hop__109131_343058",
+        "2hop__29893_29898",
+        "2hop__713299_55227",
+        "2hop__864101_135373",
+        "2hop__846415_88165",
+        "2hop__754753_57816",
+        "2hop__35566_17873",
+        "2hop__304852_758385",
+        "2hop__157602_21567",
+        "2hop__25344_88628",
+        "2hop__646573_83769",
+        "2hop__60686_229757",
+        "2hop__1667_40502",
+        "2hop__785711_73244",
+        "2hop__82669_768138",
+        "2hop__92590_43786",
+        "2hop__70490_21567",
+        "2hop__203955_25719",
+        "2hop__245835_762148",
+        "3hop2__132957_593597_40768",
+        "3hop1__17192_78396_54865",
+        "3hop1__128554_39743_24526",
+        "3hop1__491648_339990_54675",
+        "3hop1__222497_309482_80702",
+        "3hop1__132967_40769_64047",
+        "3hop2__92991_38326_76291",
+        "3hop2__90098_60649_10557",
+        "3hop2__132957_800948_40768",
+        "3hop2__90327_89854_76291",
+        "3hop1__106845_5188_86687",
+        "3hop1__90327_78276_68042",
+        "3hop1__506062_792411_51423",
+        "3hop2__573858_613770_7713",
+        "3hop1__347858_503371_21711",
+        "3hop1__707569_228453_10972",
+        "3hop2__92991_38242_76291",
+        "3hop1__536452_15840_36014",
+        "3hop1__820301_720914_41132",
+        "3hop1__465684_160545_34754",
+        "3hop2__49541_140875_51068",
+        "3hop1__791757_15840_36014",
+        "3hop2__132957_433432_40768",
+        "3hop1__103890_10659_83548",
+        "3hop2__573858_326964_7713",
+        "3hop1__326941_366209_84283",
+        "3hop1__136083_87694_64412",
+        "3hop1__504362_443779_52195",
+        "3hop1__145194_160545_62931",
+        "3hop1__232315_831637_91775",
+        "3hop1__622497_160088_73916",
+        "3hop2__809962_89048_66294",
+        "3hop1__639955_834494_33939",
+        "3hop2__127483_19639_10557",
+        "3hop1__604991_339990_15538",
+        "3hop1__559908_42197_18397",
+        "3hop2__25177_19506_23299",
+        "3hop1__45612_502967_84283",
+        "3hop2__89854_90327_76291",
+        "3hop1__800948_40769_64047",
+        "3hop1__764280_834494_34053",
+        "3hop1__106094_443779_52195",
+        "3hop2__87184_38738_76291",
+        "3hop1__84887_538202_84283",
+        "3hop1__584774_131926_87157",
+        "3hop1__131783_131926_13165",
+        "3hop2__304722_667199_63959",
+        "3hop1__582007_160713_77246",
+        "3hop1__423001_503371_21711",
+        "3hop1__136129_87694_124169",
+        "3hop1__573244_339990_15538",
+        "3hop1__268450_503371_21711",
+        "3hop1__133264_40769_64047",
+        "3hop1__33845_42197_18397",
+        "3hop1__210639_147339_51423",
+        "3hop2__132957_483843_40768",
+        "3hop1__140554_2053_5289",
+        "3hop2__304722_203717_63959",
+        "3hop1__836699_15840_36002",
+        "3hop1__275261_443779_52195",
+        "3hop1__273571_834494_34053",
+        "3hop2__84553_90098_10557",
+        "3hop1__844109_720914_27537",
+        "3hop2__89854_38738_76291",
+        "3hop1__511157_709625_84283",
+        "3hop2__209741_89048_66294",
+        "3hop2__57233_11282_56883",
+        "3hop1__139787_88110_77129",
+        "3hop2__326964_7707_7713",
+        "3hop1__694534_160088_73916",
+        "3hop1__857_846_7887",
+        "3hop1__131102_39743_24526",
+        "3hop1__813285_774554_124169",
+        "3hop1__135392_87694_124169",
+        "3hop1__64957_87694_64412",
+        "3hop1__320697_547811_80702",
+        "3hop1__103180_214799_259594",
+        "3hop1__841091_339990_54675",
+        "3hop1__462960_160545_34751",
+        "3hop1__139773_88110_21193",
+        "3hop1__438364_443779_52195",
+        "3hop1__145194_160545_60577",
+        "3hop2__87184_36497_76291",
+        "3hop1__865037_214799_259594",
+        "3hop1__637555_339990_15538",
+        "3hop1__831162_831637_91775",
+        "3hop1__390673_228453_10972",
+        "3hop1__312146_720914_27537",
+        "3hop2__92991_27069_76291",
+        "3hop1__635099_131926_13165",
+        "3hop1__131783_131926_90707",
+        "3hop1__144678_443779_52195",
+        "3hop2__90098_76623_10557",
+        "3hop1__309596_160713_77246",
+        "3hop1__516535_834494_34109",
+        "3hop1__106239_650651_7262"
+      ],
+      "groups": {
+        "2-hop": 96,
+        "3-hop": 96
+      },
+      "previous_explicit_qids": 1470,
+      "overlap": 0,
+      "skip": 500,
+      "request_per_group": 96,
+      "reservation_sha256": "d76252b3d3eb6ae6c29b50d14cb7e47bdaa268829b82d3d06d64d07ca6c1abf0",
+      "fixed_corpus_sha256": "5ce6e983f12bf0de5842b1066e4e112eb681a02782356363cb5fc0001e435a7a",
+      "source_sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+    },
+    "multihop_news": {
+      "qids": [
+        "1838",
+        "1629",
+        "1378",
+        "1701",
+        "446",
+        "558",
+        "1010",
+        "1766",
+        "2451",
+        "1645",
+        "2244",
+        "1987",
+        "2506",
+        "2208",
+        "795",
+        "606",
+        "257",
+        "1621",
+        "287",
+        "1324",
+        "220",
+        "1165",
+        "1541",
+        "2367",
+        "567",
+        "1760",
+        "556",
+        "1789",
+        "2171",
+        "572",
+        "2351",
+        "500",
+        "377",
+        "1588",
+        "162",
+        "2341",
+        "453",
+        "1726",
+        "983",
+        "1986",
+        "1557",
+        "2393"
+      ],
+      "groups": {
+        "temporal_query": 42
+      },
+      "previous_explicit_qids": 1548,
+      "overlap": 0,
+      "skip": 450,
+      "request_per_group": 64,
+      "reservation_sha256": "a35972fe6a57bfcc331777411f8bcdeec0b3ab3f0152372c6d62a5a8c550059d",
+      "fixed_corpus_sha256": "5161fbca0691353ad5355dbcb870448350c0e1007c6a10b950f0b25249c4a6be",
+      "source_sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff"
+    }
+  },
+  "scanned_files": 2132,
+  "query_sha256": "52483681a84b896c0c9a4ff13d257946f7d455eacbcd0fde3ee629cdc8c965b3",
+  "reserved_queries": [
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__43283_86694"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__32441_178460"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__16844_20510"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__10017_18974"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__13592_49388"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__359312_18803"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__147171_27537"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__475808_71302"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__532383_768138"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__36747_18974"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__463884_807572"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__673655_316668"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__61714_89309"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__217011_80026"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__607517_161450"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__231890_595414"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__700093_455653"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__731584_700117"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__71016_75184"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__310112_88165"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__781079_9237"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__51261_87295"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__452580_70131"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__43579_289940"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__207597_63853"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__466700_214359"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__21103_16254"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__73069_88165"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__46065_417697"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__25396_593388"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__286093_361551"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__67956_463572"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__435184_67370"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__68158_189357"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__61714_64633"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__460091_405771"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__505860_650613"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__632161_643449"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__24697_578772"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__703767_37168"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__119423_779396"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__68590_27628"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__861047_110949"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__809096_491515"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__326404_120065"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82858_654855"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__691639_154896"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__135336_461854"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__23459_35123"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__29873_679424"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__569582_304416"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__54651_169233"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__748182_78303"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82270_177869"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__807257_590611"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82713_84616"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__33288_157788"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__153532_72380"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__17192_77606"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__861157_135481"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__517145_367341"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__84847_21969"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__157285_556157"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__63982_768138"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__77233_33207"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__73760_712629"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__25788_990"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__34495_49388"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__752214_639679"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__631024_18974"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__104095_40501"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__16632_110014"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__72487_510545"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__106864_80460"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__169443_83769"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__137061_45752"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__635185_141338"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__109131_343058"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__29893_29898"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__713299_55227"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__864101_135373"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__846415_88165"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__754753_57816"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__35566_17873"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__304852_758385"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__157602_21567"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__25344_88628"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__646573_83769"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__60686_229757"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__1667_40502"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__785711_73244"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82669_768138"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__92590_43786"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__70490_21567"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__203955_25719"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__245835_762148"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_593597_40768"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__17192_78396_54865"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__128554_39743_24526"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__491648_339990_54675"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__222497_309482_80702"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__132967_40769_64047"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__92991_38326_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__90098_60649_10557"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_800948_40768"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__90327_89854_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106845_5188_86687"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__90327_78276_68042"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__506062_792411_51423"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__573858_613770_7713"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__347858_503371_21711"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__707569_228453_10972"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__92991_38242_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__536452_15840_36014"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__820301_720914_41132"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__465684_160545_34754"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__49541_140875_51068"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__791757_15840_36014"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_433432_40768"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__103890_10659_83548"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__573858_326964_7713"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__326941_366209_84283"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__136083_87694_64412"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__504362_443779_52195"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__145194_160545_62931"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__232315_831637_91775"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__622497_160088_73916"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__809962_89048_66294"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__639955_834494_33939"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__127483_19639_10557"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__604991_339990_15538"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__559908_42197_18397"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__25177_19506_23299"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__45612_502967_84283"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__89854_90327_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__800948_40769_64047"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__764280_834494_34053"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106094_443779_52195"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__87184_38738_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__84887_538202_84283"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__584774_131926_87157"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__131783_131926_13165"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__304722_667199_63959"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__582007_160713_77246"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__423001_503371_21711"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__136129_87694_124169"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__573244_339990_15538"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__268450_503371_21711"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__133264_40769_64047"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__33845_42197_18397"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__210639_147339_51423"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_483843_40768"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__140554_2053_5289"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__304722_203717_63959"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__836699_15840_36002"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__275261_443779_52195"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__273571_834494_34053"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__84553_90098_10557"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__844109_720914_27537"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__89854_38738_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__511157_709625_84283"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__209741_89048_66294"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__57233_11282_56883"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__139787_88110_77129"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__326964_7707_7713"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__694534_160088_73916"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__857_846_7887"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__131102_39743_24526"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__813285_774554_124169"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__135392_87694_124169"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__64957_87694_64412"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__320697_547811_80702"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__103180_214799_259594"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__841091_339990_54675"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__462960_160545_34751"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__139773_88110_21193"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__438364_443779_52195"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__145194_160545_60577"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__87184_36497_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__865037_214799_259594"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__637555_339990_15538"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__831162_831637_91775"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__390673_228453_10972"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__312146_720914_27537"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__92991_27069_76291"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__635099_131926_13165"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__131783_131926_90707"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__144678_443779_52195"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__90098_76623_10557"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__309596_160713_77246"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__516535_834494_34109"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106239_650651_7262"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1838"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1629"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1378"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1701"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "446"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "558"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1010"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1766"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2451"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1645"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2244"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1987"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2506"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2208"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "795"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "606"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "257"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1621"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "287"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1324"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "220"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1165"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1541"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2367"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "567"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1760"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "556"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1789"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2171"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "572"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2351"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "500"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "377"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1588"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "162"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2341"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "453"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1726"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "983"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1986"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1557"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2393"
+    }
+  ],
+  "status": "Reservation only; no predictions or label-based scores produced",
+  "selection": "Existing deterministic prior-ID and normalized-query exclusion; at most 96 per MuSiQue hop group and at most 64 temporal-news questions after the frozen prefix exclusion",
+  "actual_counts": {
+    "musique": 192,
+    "multihop_news": 42
+  },
+  "news_shortfall": "42 eligible questions remain under the unchanged selection; retain all 42 without relaxing exclusions"
+}

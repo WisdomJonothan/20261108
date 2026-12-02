@@ -83,7 +83,7 @@ def predict(work,path,identities=None):
             assert len(doc['window_scores'])==doc['model_inputs']
             maximum_drift=max(maximum_drift,abs(doc['score']-prior['score']))
         stats=aggregations(windows)
-        duplicate_windows=0
+        duplicate_windows=0 if window_ids else None
         if window_ids:
             deduplicated=[]
             for doc,values in zip(docs,windows,strict=True):
