@@ -55,8 +55,8 @@ def account(item, ranking, gold):
                 reachable_steps=reachable,gaps=gaps,example_replacement_by_rank=replacement)
 
 
-def describe(rows):
-    bins={d:[r for r in rows if r['domain']==d] for d in DOMAINS}
+def describe(rows, domains=DOMAINS):
+    bins={d:[r for r in rows if r['domain']==d] for d in domains}
     bins={d:rs for d,rs in bins.items() if rs}
     by_domain={}
     for d,group in bins.items():
