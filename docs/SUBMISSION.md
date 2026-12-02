@@ -131,3 +131,15 @@ sha1, fusion weights, CE q-mode/cap/window/pool, dense and CE fingerprints).
   with the locale codec and dies on UTF-8 corpora on a Chinese Windows.
 * Exit code is non-zero if any domain fails either check; a failed domain is
   reported and the rest still build.
+
+## Maintained consensus reference on a new query
+
+The 0.40674 dev system uses a trained one-document repair when forming the ten-document reference consumed by the consensus head. The deployed parameters are ten coefficients and an intercept, fitted using the original 186 official TRAIN queries. For a new question, supply the ordered 30-document repair pool plus its two original 4B evidence scores under `reference_inputs.docs` and `reference_inputs.scores`. The latter has `temporal` and `dispersed` maps keyed by document ID. Supply the normal `domain`, `qid`, ordered 60 `docs`, `pointwise_8b`, `yuanbao` and 14-document `observations` fields for the final head. The cached-ten `reference` field remains available for the archived-input path. Use one reference representation per record.
+
+```bash
+python scripts/predict_maintained_consensus.py --inputs query-records.jsonl \
+  --reference-model results/analysis/maintained_reference_model_20261203.json \
+  --out path/to/fresh-maintained-runs
+```
+
+The reference parameters reproduce all 5,190 reference positions and all 5,190 final TREC positions on the released dev examples, using original upstream scores. To regenerate the parameters, use `python scripts/freeze_maintained_reference.py --root /path/to/RETECO --output reference-model.json` from the repository. Fitting accesses TRAIN qrels. Verification reads the cached dev predictions and exported rankings. Inference accepts unseen query IDs and requires the upstream candidate pools and model scores for those queries. [Frozen parameters and training provenance](../results/analysis/maintained_reference_model_20261203.json) · [Measured upstream costs](OFFICIAL_INFERENCE_COST_20261203.md)

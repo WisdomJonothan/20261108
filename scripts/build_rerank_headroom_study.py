@@ -20,7 +20,7 @@ def query_key(row):
     return row['domain'], row['qid']
 
 
-def build(root, runs, data, extra_per_domain):
+def build(root, runs, data, extra_per_domain, include_audit=True):
     results = root / 'results' / 'analysis'
     protected = load(results / 'accepted_weight_full_dev_audit_20261125.json')
     new = load(results / 'directional_passage_containment_20261125.json')['per_query']
@@ -66,7 +66,8 @@ def build(root, runs, data, extra_per_domain):
         domains = sorted({d for d, _ in selected})
         for domain in domains:
             ranked = read_trec_run(runs / f'dense_mxbai_{domain}_{split}.trec')
-            labels[domain] = read_qrels(data / domain / f'qrels_{split}.txt')
+            if include_audit:
+                labels[domain] = read_qrels(data / domain / f'qrels_{split}.txt')
             for key in sorted(k for k in selected if k[0] == domain):
                 _, qid = key
                 fold = 'dev' if split == 'dev' else oof_split[key][0]
@@ -99,6 +100,8 @@ def build(root, runs, data, extra_per_domain):
                 output.append({'domain': domain, 'qid': qid, 'split': split, 'cohort': fold,
                                'actual_reference': key in scoped[scope], 'docs': docs,
                                'query': queries[key]})
+                if not include_audit:
+                    continue
                 gold = labels[domain][qid]
                 ideal = lambda pool: ndcg10(sorted(set(pool) & gold), gold)
                 head_fixed = [start[0]] + sorted(set(start[1:]) & gold)

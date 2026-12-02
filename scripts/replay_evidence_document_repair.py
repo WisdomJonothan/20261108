@@ -23,21 +23,27 @@ for source in ('restore', 'union'):
         POLICIES[f'{source}_{threshold:g}'] = (source, threshold)
 
 
+def reference_features(docs, scores):
+    if len(docs)!=30 or len(set(docs))!=30 or set(scores)!={'temporal','dispersed'}:
+        raise ValueError('Expected 30 distinct ordered documents and both evidence views')
+    if any(set(mapping)!=set(docs) for mapping in scores.values()):
+        raise ValueError('Both evidence views must cover exactly those 30 documents')
+    values = {name: np.array([mapping[d] for d in docs],dtype=float) for name,mapping in scores.items()}
+    if not all(np.isfinite(v).all() for v in values.values()):
+        raise ValueError('Both evidence score arrays must be finite')
+    temporal, dispersed = (rank(docs, scores[k], ARMS[k]) for k in ('temporal', 'dispersed'))
+    near, extra = (z(values[k]) for k in ('temporal', 'dispersed'))
+    ref = np.array([DISCOUNT[i] if i < 10 else 0. for i in range(30)])
+    x = np.column_stack((1 / np.log2(2 + np.arange(30)), ref, near, extra, np.minimum(near, extra),
+                         np.abs(near - extra), np.tanh(values['temporal']/5),
+                         np.tanh(values['dispersed']/5),
+                         [doc in temporal for doc in docs], [doc in dispersed for doc in docs]))
+    return dict(docs=docs, original=docs[:10], dispersed=dispersed, temporal=temporal, features=x)
+
+
 def prepare(manifest, paths):
-    out = []
-    for row, scores in cached_queries(manifest, paths):
-        docs = row['docs']
-        temporal, dispersed = (rank(docs, scores[k], ARMS[k]) for k in ('temporal', 'dispersed'))
-        values = {name: np.array([mapping[d] for d in docs]) for name, mapping in scores.items()}
-        near, extra = (z(values[k]) for k in ('temporal', 'dispersed'))
-        ref = np.array([DISCOUNT[i] if i < 10 else 0. for i in range(30)])
-        x = np.column_stack((1 / np.log2(2 + np.arange(30)), ref, near, extra, np.minimum(near, extra),
-                             np.abs(near - extra), np.tanh(values['temporal']/5),
-                             np.tanh(values['dispersed']/5),
-                             [doc in temporal for doc in docs], [doc in dispersed for doc in docs]))
-        out.append({k: row[k] for k in ('domain', 'qid', 'split', 'cohort', 'actual_reference', 'docs')} |
-                   {'original': docs[:10], 'dispersed': dispersed, 'temporal': temporal, 'features': x})
-    return out
+    return [{k:row[k] for k in ('domain','qid','split','cohort','actual_reference')} |
+            reference_features(row['docs'], scores) for row,scores in cached_queries(manifest,paths)]
 
 
 def label(rows, split, data):

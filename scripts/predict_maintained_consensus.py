@@ -57,8 +57,31 @@ def archived_dev(root):
     ]
 
 
-def predict(row):
-    docs, current = row["docs"], row["reference"]
+def compute_reference(documents, scores, model):
+    import numpy as np
+    from scipy.special import expit
+    from replay_evidence_document_repair import reference_features, repair
+
+    if model.get("schema") != "reteco-restore-0-v1":
+        raise ValueError("Unexpected reference model schema")
+    coef = np.asarray(model["coefficients"], dtype=float)
+    intercept = float(model["intercept"])
+    if coef.shape != (10,) or not np.isfinite(coef).all() or not math.isfinite(intercept):
+        raise ValueError("Invalid frozen reference parameters")
+    item = reference_features(documents, scores)
+    probabilities = expit(item["features"] @ coef + intercept)
+    return repair(item, dict(zip(documents, probabilities, strict=True)), "restore", 0.)
+
+
+def predict(row, reference_model=None):
+    docs = row["docs"]
+    if "reference_inputs" in row:
+        if reference_model is None or "reference" in row:
+            raise ValueError("Provide raw reference views and their frozen model, or a cached reference")
+        obs = row["reference_inputs"]
+        current = compute_reference(obs["docs"], obs["scores"], reference_model)
+    else:
+        current = row["reference"]
     large, small, obs = row["pointwise_8b"], row["yuanbao"], row["observations"]
     if (
         len(docs) != 60
@@ -88,7 +111,7 @@ def predict(row):
     return result
 
 
-def export(rows, destination):
+def export(rows, destination, reference_model=None):
     runs = defaultdict(dict)
     for row in rows:
         d, q = identity(row)
@@ -96,7 +119,7 @@ def export(rows, destination):
             raise ValueError("Invalid TREC domain or query identifier")
         if q in runs[d] or any(not s or any(c.isspace() for c in s) for s in row["docs"]):
             raise ValueError("Duplicate query or invalid document identifier")
-        top = predict(row)
+        top = predict(row, reference_model)
         runs[d][q] = [(doc, 10 - rank) for rank, doc in enumerate(top)]
     if not runs or destination.exists():
         raise ValueError("Use nonempty inputs and a fresh output directory")
@@ -114,10 +137,12 @@ if __name__ == "__main__":
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--archived-dev", type=Path, metavar="ANALYSIS_DIRECTORY")
     source.add_argument("--inputs", type=Path, help="JSONL, one inference record per query")
+    parser.add_argument("--reference-model", type=Path, help="Frozen JSON parameters for records containing reference_inputs")
     parser.add_argument("--out", type=Path, required=True)
     a = parser.parse_args()
     if a.inputs:
         with a.inputs.open(encoding="utf-8") as f:
-            export((json.loads(line) for line in f if line.strip()), a.out)
+            model=json.loads(a.reference_model.read_text()) if a.reference_model else None
+            export((json.loads(line) for line in f if line.strip()), a.out, model)
     else:
         export(archived_dev(a.archived_dev), a.out)
