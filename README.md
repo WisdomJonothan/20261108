@@ -5,6 +5,8 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
+[十二组条件训练与后续选择](docs/CONDITIONAL_RESIDUAL_RESULTS_20261202.md) ·
+[窗口聚合的原生与独立数据检验](docs/MAX_WINDOW_OPPORTUNITY_EXTERNAL_RESULTS_20261202.md) ·
 [433 题原生任务迁移与完整成本](docs/EXTRACTIVE_NATIVE_RESULTS_20261202.md) ·
 [未使用新题上的完整流水线确认](docs/SURVIVOR_FRESH_RESULTS_20261202.md) ·
 [全库补回遗漏文档](docs/TWO_PROBE_RESULTS_20261202.md) ·

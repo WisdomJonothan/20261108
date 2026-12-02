@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 182 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 186 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -109,7 +109,9 @@
 | 20261202 | [Diagnose candidate novelty versus rank conversion](NEWCOMER_CONVERSION_DIAGNOSTIC_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Does the number of scored passages distort final fusion?](MAX_WINDOW_OPPORTUNITY_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [文档窗口机会校正：原生面板结果](MAX_WINDOW_OPPORTUNITY_NATIVE_RESULTS_20261202.md) | 结果 |
+| 20261202 | [窗口机会校正的独立数据检验](MAX_WINDOW_OPPORTUNITY_EXTERNAL_RESULTS_20261202.md) | 结果 |
 | 20261202 | [328 道 History 训练题的来源、重复与模型暴露审计](HISTORY_PROBE_PANEL_20261202.md) | 说明 / 分析 |
+| 20261202 | [Test the successful frozen-query control with the canonical BGE reranker](FROZEN_TWO_PROBE_BGE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Frozen evidence expansion on the native RETECO panels](EXTRACTIVE_NATIVE_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Transfer the frozen evidence expansion and survivor policies to RETECO domains](EXTRACTIVE_NATIVE_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [提取连接实体后的证据链覆盖](EXTRACTIVE_BRIDGE_RESULTS_20261202.md) | 结果 |
@@ -119,6 +121,8 @@
 | 20261202 | [从初检证据生成续问的可运行先导](EVIDENCE_FOLLOWUP_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Generate a follow-up query from the first retrieval](EVIDENCE_FOLLOWUP_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Learn additional retrieval utility conditional on a protected candidate set](CONDITIONAL_RESIDUAL_RETRIEVAL_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [条件残差检索：十二组训练与全库检验](CONDITIONAL_RESIDUAL_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Does candidate-local preservation leave global retrieval unconstrained?](CANDIDATE_OBSERVABILITY_DIAGNOSTIC_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [Does resolving the intermediate reference recover the final evidence?](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) | 说明 / 分析 |
 | 20261201 | [Can disagreement in the first five hits recover missing evidence?](TWO_PROBE_RECALL_20261201.md) | 说明 / 分析 |
 | 20261201 | [训练答案中有多少排序信号，学生能学到多少](TRAIN_ANSWER_SIGNAL_RESULTS_20261201.md) | 结果 |

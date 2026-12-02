@@ -1,0 +1,13 @@
+# Does candidate-local preservation leave global retrieval unconstrained?
+
+The completed conditional-retrieval pilot moves query vectors far from their frozen references despite a candidate-local KL term. Diagnose this measured mismatch on fitting data before designing another regularizer. This is a mechanism experiment, not a deployable query rule or unseen-test performance claim.
+
+Select four of the original 450 fitting queries per domain, ordered by SHA-256 of `candidate-observability-20261202/domain/qid`, yielding 52 queries. The 242/191 panels, external labels and reserved independent questions are not used. Use the already fitted all-450 contextual residual model to measure actual drift.
+
+For each query construct two document matrices: its released 128-item fitting bank, which contains all fitting gold positives, and its original top-100 retrieved bank, which uses no labels. Compute a float64 thin SVD and keep singular values above 1e-9 of the maximum. Decompose q into row-space and null-space components. Reflect the null component, q'=q_row-q_null. This preserves the query norm and all anchor inner products up to numerical precision. Freeze both reflected queries' full-index top-100 ranks, original replay ranks, and the existing learned query's ranks before grading.
+
+Record maximum local logit error, local KL, query cosine and null-energy fraction of the learned displacement. Separately evaluate full-index Recall@100, overlap and nDCG on these fitting queries. The training-bank reflection preserves every gold document's score by construction; any full-index loss comes from competition outside the bank. Report that use of fitting gold in construction explicitly, alongside the label-blind retrieved-bank control.
+
+Require maximum anchor-logit error below 1e-5 and absolute local KL below 1e-8 to call the preservation check passed. A global-retrieval gap merits further investigation if the training-bank reflection changes macro Recall@100 by at least 0.05 in absolute value while local preservation passes. Actual learned displacement is an additional association check, not proof that this constructed reflection caused the pilot failure. No method coefficient is selected using this diagnostic.
+
+Document-span observability is prior knowledge. [Document Space Projection, SIGIR 2019](https://arxiv.org/abs/1906.03766) analyzes it for online linear learning to rank. The question here is its practical manifestation in fixed-index neural query adaptation and candidate-normalized preservation losses. Do not claim the linear-algebra fact as a new theorem. Any later guard requires matched KL, whole-embedding and random-subspace controls plus independent confirmation.

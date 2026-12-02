@@ -140,6 +140,9 @@ def grade(root,path,out):
             metrics[name+'/all']=int(relevant<=set(pool))
         for control in ('original','query_residual','context_all','one_centroid','two_probe','context_residual_donor'):
             metrics['context_residual_minus_'+control]=metrics['context_residual/recall100']-metrics[control+'/recall100']
+        for arm in r['pools']:
+            if arm!='original':
+                metrics[arm+'_minus_original']=metrics[arm+'/recall100']-metrics['original/recall100']
         for name,value in metrics.items():
             groups[c][name].append((d,q,value))
     panels={c:{k:bootstrap(v) for k,v in g.items()} for c,g in groups.items()}
