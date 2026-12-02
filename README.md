@@ -5,6 +5,13 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
+[本轮研究进度](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [官方训练集上的提分空间](docs/NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) · [独立数据集的系统对照](docs/TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) · [复现与文档索引](docs/README.md)
+
+<details>
+<summary>展开历次实验、机制分析与协议</summary>
+
+[同预算的词级匹配对照](docs/NATIVE_TOKEN_MATCH_PROTOCOL_20261203.md) ·
+[独立 FreshStack 全库实验](docs/FRESHSTACK_GODOT_PROTOCOL_20261203.md) ·
 [官方训练题最少需要几篇不同文档](docs/NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) ·
 [同两篇文档换题后的证据选择和成本](docs/RECIPROCAL_SUPPORT_RESULTS_20261203.md) ·
 [三套独立数据上的迁移差异与证据位置](docs/TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) ·
@@ -36,11 +43,16 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 [全部研究文档](docs/README.md) ·
 [完整历史首页](README_HISTORY.md)
 
+</details>
+
 ## Current results and their scope
 
 | Result | Score / finding | Evidence |
 | --- | --- | --- |
 | Maintained competition system | **0.40674** on 519 official dev queries / 13 domains | [Official dev replay](results/analysis/evidence_consensus_head_official_dev_20261126.json) |
+| Native minimum evidence, official TRAIN only | 584 annotated queries require multiple documents. For 214 the full evidence is in the dense top 100 and additional positives must enter the top ten. For another 57 a different choice of positives achieves complete evidence at exactly the original nDCG. | [Optimal witnesses, explicit replacement rankings and metric headroom](docs/NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) |
+| Independent full-corpus BRIGHT transfer | On 1,384 queries / 12 collections, tuned BGE increased frozen-retrieval fusion from 0.15212 to 0.16732. Documents originally at dense ranks 11–100 contributed 0.01019 of the 0.01520 gain. | [Full factorial and costs](docs/BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) · [Boundary analysis](docs/BRIGHT_BOUNDARY_TRANSFER_RESULTS_20261203.md) |
+| Independent multi-hop transfer | On 192 MuSiQue and 42 temporal-news queries, tuning the same BGE reduced nDCG@10 by 0.02969 and 0.01795 with adapted dense retrieval. Separate source-role comparisons characterize sensitivity to changing the question. | [Matched systems and evidence annotations](docs/BOUNDARY_MULTIHOP_REPLICATION_RESULTS_20261203.md) · [Crossed support decisions](docs/RECIPROCAL_SUPPORT_RESULTS_20261203.md) |
 | New canonical-BGE internal comparison and fresh confirmation | Fixed 1:1 fusion with adapted two-probe pools changes domain-macro nDCG@10 by **+0.005286 / +0.004545** on historical native 242 / 191 panels. Frozen independent confirmation on **192 MuSiQue + 42 temporal-news** questions gives **+0.004104 / 0**: the registered joint gate fails. Official dev is unchanged. | [Fresh results, mechanism and full cost](docs/PROBE_BGE_FRESH_CONFIRMATION_RESULTS_20261202.md) · [Native scope](docs/ADAPTED_TWO_PROBE_BGE_RESULTS_20261202.md) |
 | Native training panels, 242 / 191 questions | Three seeds recovered more relevant documents at a fixed 100-candidate budget, mean Recall@100 **+0.01799 / +0.02018**. The same frozen MiniLM with original dense-score fusion changed nDCG@10 by **+0.00120 / −0.00076** on seed 431. | [Candidate and scoring interventions](docs/TWO_PROBE_RESULTS_20261202.md) |
 | Independent evidence-chain study | On 192 new MuSiQue questions, 80.21% bridge recall versus 59.38% final-step recall in the fused top ten. Local exchanges missed their registered ranking gate across MuSiQue and 64 new temporal-news questions. | [Fresh transfers, intervals and inference costs](docs/ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md) |
