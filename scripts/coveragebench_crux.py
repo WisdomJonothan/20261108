@@ -28,7 +28,9 @@ def download(work,source,paths):
     manifest={entry['rfilename']:entry for entry in meta['siblings']}
     def fetch(name):
         spec=manifest[name]
-        dest=work/'raw'/name
+        # The released MultiNews nugget filename has a final period. Keep the
+        # original name in source receipts and use a portable local basename.
+        dest=work/'raw'/name.rstrip('.')
         dest.parent.mkdir(exist_ok=True,parents=True)
         temp=dest.with_name(dest.name+'.partial')
         candidate=dest if dest.is_file() else temp

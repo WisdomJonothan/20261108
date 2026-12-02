@@ -10,6 +10,8 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
 
+[两套独立新闻任务的覆盖、得分与成本](docs/COVERAGEBENCH_CRUX_RESULTS_20261203.md) ·
+[固定相关位置和单篇证据广度后的选择](docs/EVIDENCE_CHOICE_PROTOCOL_20261203.md) ·
 [同预算的词级匹配对照](docs/NATIVE_TOKEN_MATCH_PROTOCOL_20261203.md) ·
 [独立 FreshStack 全库实验](docs/FRESHSTACK_GODOT_PROTOCOL_20261203.md) ·
 [官方训练题最少需要几篇不同文档](docs/NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) ·
