@@ -133,9 +133,12 @@ def grade(root,work,frozen,out,arms=ARMS,controls=("query_only","placebo")):
     for arm in arms:
         r=[x for x in gen["rows"] if x["arm"]==arm]
         costs[arm]={k:sum(x[k] for x in r) for k in ("prompt_tokens","generated_tokens","seconds")}
-        costs[arm].update(calls=len(r),peak_allocated_mib=max(x["peak_allocated_mib"] for x in r),
+        costs[arm].update(calls=sum(x.get("model_calls",1) for x in r),
+                          cpu_seconds=sum(x.get("cpu_seconds",0.) for x in r),
+                          peak_allocated_mib=max(x["peak_allocated_mib"] for x in r),
                           peak_reserved_mib=max(x["peak_reserved_mib"] for x in r))
     save(out,dict(prediction_sha256=p["sha256"],metrics=summary,costs=costs,gates=gates,
+                  preparation=gen.get("preparation"),cost_note=gen.get("cost_note"),
                   search_seconds=p["search_seconds"],encoding=p["encoding"]))
     for c,m in summary.items():
         print(c,{a:round(m[a+"/final10"]["point"],5) for a in ("original",*arms,"evidence/rrf")})

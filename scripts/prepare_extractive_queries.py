@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import re
+from time import perf_counter
 
 from confirm_reference_scale import load
 from lib_reteco import load_corpus
@@ -43,14 +44,18 @@ def filter_phrases(values,question,excerpts,verify):
 
 
 def prepare(root,work):
+    start=perf_counter()
     raw=load(work/"inputs.private.json.gz")
     gen=load(work/"extractions.private.json.gz")
     assert digest(raw["rows"])==raw["sha256"]==gen["input_sha256"]
     assert gen["extractive"] and digest(gen["rows"])==gen["sha256"] and len(gen["rows"])==630
     generated={(r["qid"],r["arm"]):r for r in gen["rows"]}
     assert len(generated)==630
+    df_start=perf_counter()
     _,documents=load_corpus(root/"experiments/query-data-coverage-20261130/confirmation/musique/data/track1_tempo/musique")
     df=Counter(t for text in documents for t in set(words(text)))
+    df_seconds=perf_counter()-df_start
+    heuristic_seconds=0.
     idf=lambda t:math.log((len(documents)+1)/(df[t]+1))
     stats,results=Counter(),[]
     pattern=re.compile(r"\b[A-Z][a-zA-Z'-]*(?:\s+[A-Z][a-zA-Z'-]*)+\b")
@@ -69,20 +74,25 @@ def prepare(root,work):
                 stats[name+"/phrases"]+=len(selected)
                 results.append(dict(g,arm=name,followup=" | ".join(selected),phrases=selected,
                                     cost_origin=r["qid"]+"/"+arm))
+        tick=perf_counter()
         phrases=list(dict.fromkeys(m.group() for s in r["excerpts"] for m in pattern.finditer(s)))
         original=set(words(r["query"]))
         phrases.sort(key=lambda value:-sum(idf(t) for t in words(value) if t not in original))
         selected=filter_phrases(phrases,r["query"],r["excerpts"],True)
+        elapsed=perf_counter()-tick
+        heuristic_seconds+=elapsed
         results.append(dict(qid=r["qid"],domain=r["domain"],cohort=r["cohort"],arm="heuristic",
                             followup=" | ".join(selected),phrases=selected,prompt_tokens=0,
                             generated_tokens=0,seconds=0.,peak_allocated_mib=0.,peak_reserved_mib=0.,
-                            cost_origin="cpu"))
+                            model_calls=0,cpu_seconds=elapsed,cost_origin="cpu"))
     output=work/"extractive-retrieval"
     output.mkdir(exist_ok=True)
     save(output/"inputs.private.json.gz",raw)
     save(output/"generations.private.json.gz",dict(rows=results,sha256=digest(results),
              input_sha256=raw["sha256"],source_generation_sha256=gen["sha256"],
              gpu=gen["gpu"],model=gen["model"],stats=stats,
+             preparation=dict(df_seconds=df_seconds,heuristic_seconds=heuristic_seconds,
+                              total_cpu_stage_seconds=perf_counter()-start),
              cost_note="verified/unverified arms reuse a single generation; heuristic CPU preparation excluded from zero neural time"))
     print(dict(stats))
 
