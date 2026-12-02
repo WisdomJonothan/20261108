@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Optimistic positive-tail Recall100 gain, historical 242", 0.0105,
+     lambda: jload("analysis/dense_prefix_screen_20261202.json.gz")["panels"]["242"]["tail_minus_old/recall100"]["point"],
+     "analysis/dense_prefix_screen_20261202.json.gz", False),
+    ("Optimistic positive-tail Recall100 gain, historical 191", 0.0306,
+     lambda: jload("analysis/dense_prefix_screen_20261202.json.gz")["panels"]["191"]["tail_minus_old/recall100"]["point"],
+     "analysis/dense_prefix_screen_20261202.json.gz", False),
+    ("Optimistic positive-tail expansion advancement gate", 0.,
+     lambda: jload("analysis/dense_prefix_screen_20261202.json.gz")["advance_to_full_index"],
+     "analysis/dense_prefix_screen_20261202.json.gz", False),
     ("Full-window 4B teacher capacity gate", 0.,
      lambda: jload("analysis/full_window_teacher_results_20261202.json.gz")["screening_gate"],
      "analysis/full_window_teacher_results_20261202.json.gz", False),

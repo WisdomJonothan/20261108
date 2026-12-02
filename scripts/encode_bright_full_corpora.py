@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
+import shutil
 from pathlib import Path
 from time import perf_counter
 import numpy as np
@@ -55,6 +57,28 @@ def main():
             assert stored['signature']==signature
             profiles[domain]=stored
             continue
+        shared=None
+        for peer in a.work.glob('*/document-profile.json'):
+            candidate=json.loads(peer.read_text(encoding='utf8'))
+            source=peer.parent/'documents.npy'
+            if candidate['signature']==signature and source.exists():
+                assert sha(source)==candidate['embedding_sha256']
+                shared=(source,candidate)
+                break
+        if shared is not None:
+            source,candidate=shared
+            try:
+                os.link(source,final)
+            except OSError:
+                shutil.copyfile(source,final)
+            reused=dict(candidate,reused_embedding_from=source.parent.name,
+                        logical_source_cost=candidate['cost'],
+                        cost=dict(model_inputs=0,input_tokens=0,padded_tokens=0,forward_batches=0,scoring_seconds=0.),
+                        prior_sessions=[],session_wall_seconds=0.)
+            write(profile,reused)
+            profiles[domain]=reused
+            print('Reuse identical verified corpus encoding',domain,'from',source.parent.name,flush=True)
+            continue
         with corpus.open(encoding='utf8') as stream:
             rows=[json.loads(line) for line in stream if line.strip()]
         shape=(len(rows),int(model.config.hidden_size))
@@ -62,10 +86,15 @@ def main():
             stored=json.loads(progress.read_text(encoding='utf8'))
             assert stored['signature']==signature
             offset,cost=stored['completed'],stored['cost']
+            prior_sessions=list(stored.get('prior_sessions',[]))
+            prior_sessions.append(dict(gpu=stored['gpu'],completed=offset,cumulative_cost_at_checkpoint=dict(cost),
+                         session_wall_seconds=stored['session_wall_seconds'],
+                         peak_allocated_mib=stored['peak_allocated_mib'],peak_reserved_mib=stored['peak_reserved_mib']))
             matrix=np.lib.format.open_memmap(partial,mode='r+')
             assert matrix.shape==shape
         else:
             offset=0
+            prior_sessions=[]
             cost=dict(model_inputs=0,input_tokens=0,padded_tokens=0,forward_batches=0,scoring_seconds=0.)
             matrix=np.lib.format.open_memmap(partial,mode='w+',dtype='float32',shape=shape)
         begun=perf_counter()
@@ -90,6 +119,7 @@ def main():
             if cost['forward_batches']%128==0 or completed==len(rows):
                 matrix.flush()
                 state=dict(signature=signature,completed=completed,cost=cost,
+                           prior_sessions=prior_sessions,session_start_offset=offset,
                            peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,
                            peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,
                            gpu=torch.cuda.get_device_name(),session_wall_seconds=perf_counter()-begun)
