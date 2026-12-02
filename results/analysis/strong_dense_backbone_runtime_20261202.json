@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "model_manifest_sha256": "4ba78ab95b1dffdc67994d4766810059404764e02553675da2583f2ce7e58808",
+    "model_revision": "6b3242ce3928c447b66525b4f2240b6df375321b",
+    "hidden_size": 2048,
+    "pooling": "last_token_float32_l2",
+    "model_dtype": "bfloat16",
+    "padding_side": "left",
+    "document_cap": 512,
+    "character_cap": 51200,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "torch_version": "2.9.0+cu126",
+    "transformers_version": "4.52.0"
+  },
+  "loading_seconds": 6.327422803267837,
+  "loading_info": {
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mismatched_keys": [],
+    "error_msgs": []
+  },
+  "pooling_metadata_dimension": 2560,
+  "scope": "Actual model config/output is 2048-dimensional; metadata pooling dimension is retained verbatim for provenance"
+}

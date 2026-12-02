@@ -1,0 +1,8 @@
+{
+  "queries": 433,
+  "identical_token_inputs": 375,
+  "changed_token_inputs": 58,
+  "same_input_cosine_min": 0.9993588924407959,
+  "changed_input_cosine_mean": 0.8399917483329773,
+  "scope": "Separate actual extra question context from padding/kernel numerical differences; no fitting or labels"
+}

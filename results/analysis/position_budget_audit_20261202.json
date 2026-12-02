@@ -1,0 +1,499 @@
+{
+  "input_sha256": "52fc3f5601787cddaa32037c8969a540ad31c3ad62cfc6fde0cf6ec485c62e8d",
+  "rows": [
+    {
+      "dataset": "bitcoin",
+      "domain": "bitcoin",
+      "qid": "114177_62",
+      "cohort": "191",
+      "token_ids_sha256": "95b39e7cfd6bdb20eff3bb4485793ae7a49af9ceab88ae66de7649610cf350a4"
+    },
+    {
+      "dataset": "bitcoin",
+      "domain": "bitcoin",
+      "qid": "113855_65",
+      "cohort": "191",
+      "token_ids_sha256": "e810b0efdc74e11869512c061a8f9353b5549e38ca521fda12f27259295f646b"
+    },
+    {
+      "dataset": "bitcoin",
+      "domain": "bitcoin",
+      "qid": "110995_78",
+      "cohort": "242",
+      "token_ids_sha256": "05a67ed0baa187533964c1692cdfd8d6182a88a3d666c56736dec1b830ed6fb4"
+    },
+    {
+      "dataset": "bitcoin",
+      "domain": "bitcoin",
+      "qid": "120047_45",
+      "cohort": "242",
+      "token_ids_sha256": "40a91fb645aa95108612ccd08fc8a199919202f8d315bc97d057dd0dadd161a5"
+    },
+    {
+      "dataset": "cardano",
+      "domain": "cardano",
+      "qid": "1975_136",
+      "cohort": "242",
+      "token_ids_sha256": "0f8fc46277dd3b5e4d62e0a952a14468f6cb9d0e4f6a742dbd8bba765cccb43c"
+    },
+    {
+      "dataset": "cardano",
+      "domain": "cardano",
+      "qid": "2364_130",
+      "cohort": "242",
+      "token_ids_sha256": "1e66166b2b6f26cd97925ef3dabbdad9cfe3eb591041db87a2cc05449b7b5d57"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "47165_217",
+      "cohort": "191",
+      "token_ids_sha256": "b246b8d6faf2d0b83f5be0c6c7b8cd4c95e2faeae0fb2e29eb3a470737ec4b72"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "48501_207",
+      "cohort": "191",
+      "token_ids_sha256": "a3cacaa20ed31ebbeb9832c63208ac939564b3691d968bc6ff8b534bcbe82f15"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "50712_201",
+      "cohort": "242",
+      "token_ids_sha256": "797fe0196d933b2438a32a78d4e4e5d76b7aae7048d0a2a4389bff5fe5270719"
+    },
+    {
+      "dataset": "economics",
+      "domain": "economics",
+      "qid": "60203_159",
+      "cohort": "242",
+      "token_ids_sha256": "97c2388ae25577d586751fd5043e598d380c0e5d353e87717583aaddb9aae61f"
+    },
+    {
+      "dataset": "genealogy",
+      "domain": "genealogy",
+      "qid": "12120_295",
+      "cohort": "191",
+      "token_ids_sha256": "5a64be01015e78df5e33034a0e9911b1c965ee6b4b49ad25e0ac9e1c5507a588"
+    },
+    {
+      "dataset": "genealogy",
+      "domain": "genealogy",
+      "qid": "2021_341",
+      "cohort": "191",
+      "token_ids_sha256": "6e6bd9b5b835d6de138745be82823b37b14c358cdc92267fc1b7aecb4d50e961"
+    },
+    {
+      "dataset": "genealogy",
+      "domain": "genealogy",
+      "qid": "15918_252",
+      "cohort": "242",
+      "token_ids_sha256": "2d91dc03068a061487ac316c5f879d902e830def9d8f157bc9d85b5273683bc5"
+    },
+    {
+      "dataset": "genealogy",
+      "domain": "genealogy",
+      "qid": "12161_294",
+      "cohort": "242",
+      "token_ids_sha256": "11a684df00287b8246bff5b71e8514b65b7d502844453c9cb6c286e147f65a58"
+    },
+    {
+      "dataset": "history",
+      "domain": "history",
+      "qid": "65783_506",
+      "cohort": "191",
+      "token_ids_sha256": "e79a06c1abf010983cfec252b960548e0f7c6a33545b451da6c8aa3575264df4"
+    },
+    {
+      "dataset": "history",
+      "domain": "history",
+      "qid": "65653_514",
+      "cohort": "191",
+      "token_ids_sha256": "590f2090744bb35a6ddb0f40c2f6447c47d06d17da65ef778cbff329d12275d0"
+    },
+    {
+      "dataset": "history",
+      "domain": "history",
+      "qid": "74408_131",
+      "cohort": "242",
+      "token_ids_sha256": "9d818a5855dc889ddfa49ba55046e365a3eda56846c282f633e7d7599643da45"
+    },
+    {
+      "dataset": "history",
+      "domain": "history",
+      "qid": "76830_77",
+      "cohort": "242",
+      "token_ids_sha256": "a0a24273ef9352f2df8559588b14019ea5a9db44d9c2a7f6fb80d4ad8c3cab3d"
+    },
+    {
+      "dataset": "hsm",
+      "domain": "hsm",
+      "qid": "5706_751",
+      "cohort": "191",
+      "token_ids_sha256": "7499c01b58dc849a9ed954527254b16adcf17b998493c242cddbdaba41b3acdc"
+    },
+    {
+      "dataset": "hsm",
+      "domain": "hsm",
+      "qid": "18465_664",
+      "cohort": "191",
+      "token_ids_sha256": "3427c2aa889ef216a6529139d226cbe75df4df6f70ad5f197cdd0fecb0c3a1f4"
+    },
+    {
+      "dataset": "hsm",
+      "domain": "hsm",
+      "qid": "5712_749",
+      "cohort": "242",
+      "token_ids_sha256": "9f88009d0123061cabed755885fd248f8603323bc06a097565ad794f4b8af963"
+    },
+    {
+      "dataset": "hsm",
+      "domain": "hsm",
+      "qid": "18926_653",
+      "cohort": "242",
+      "token_ids_sha256": "ef1b86d943329e120f71291302984b168930932f0c314ffde9c145753113d75c"
+    },
+    {
+      "dataset": "iota",
+      "domain": "iota",
+      "qid": "2049_801",
+      "cohort": "242",
+      "token_ids_sha256": "2e3d03ed4ac962a22c6fc55a3a6e7fbc781d31407096c2cd3ed41ef4e3fa6f8d"
+    },
+    {
+      "dataset": "law",
+      "domain": "law",
+      "qid": "103412_835",
+      "cohort": "242",
+      "token_ids_sha256": "8b23aaccb597c094e4175229b8f1ba274cea08f6df55f233a1e101c91634237c"
+    },
+    {
+      "dataset": "law",
+      "domain": "law",
+      "qid": "111149_809",
+      "cohort": "242",
+      "token_ids_sha256": "4ba7f1dbfcf0ef5285bdb83f755cfc29722b0a672b6881698d7b7057b52fbdf2"
+    },
+    {
+      "dataset": "monero",
+      "domain": "monero",
+      "qid": "12780_851",
+      "cohort": "191",
+      "token_ids_sha256": "9ff46b62d57f3109892a7d2d51f586b9b16a49d044b4d87a5ec666593edefaec"
+    },
+    {
+      "dataset": "monero",
+      "domain": "monero",
+      "qid": "10954_866",
+      "cohort": "191",
+      "token_ids_sha256": "979d29440218cba5d50d5250a1e4486dfcbf72fa67f1d376062a95b52b326c78"
+    },
+    {
+      "dataset": "monero",
+      "domain": "monero",
+      "qid": "3442_905",
+      "cohort": "242",
+      "token_ids_sha256": "55db107ee27a102a1f170ea9584ca10347ad03e4e3472ca352be8f187266e9a9"
+    },
+    {
+      "dataset": "monero",
+      "domain": "monero",
+      "qid": "11771_858",
+      "cohort": "242",
+      "token_ids_sha256": "f05dad47c9d132000f3a0082c68ac51c418ca495afec92f5762c03eb0f05b894"
+    },
+    {
+      "dataset": "politics",
+      "domain": "politics",
+      "qid": "82104_1007",
+      "cohort": "191",
+      "token_ids_sha256": "e41bd7c6470a672e5d0ed52bb85d3eee1a4df1573e59d28f03b05f2c088b19dc"
+    },
+    {
+      "dataset": "politics",
+      "domain": "politics",
+      "qid": "87757_973",
+      "cohort": "191",
+      "token_ids_sha256": "e9f494dd0fe61fba85be676abc3c248bacceecb94828eb9ad97a9e6bab9defb2"
+    },
+    {
+      "dataset": "politics",
+      "domain": "politics",
+      "qid": "83617_995",
+      "cohort": "242",
+      "token_ids_sha256": "2deafd46080be784ee7d6fd226fc9d69fad746e897c06bcab197ce183df0c90c"
+    },
+    {
+      "dataset": "politics",
+      "domain": "politics",
+      "qid": "78021_1023",
+      "cohort": "242",
+      "token_ids_sha256": "cb337bce7287e52ed0ab120c51a38940aba8673349346aefda7808e268f32756"
+    },
+    {
+      "dataset": "quant",
+      "domain": "quant",
+      "qid": "72044_1085",
+      "cohort": "242",
+      "token_ids_sha256": "bb165dcbb5a64936f7e6b4f72ae3e6c2dc0215b960690b8938d67cd4cb764fbe"
+    },
+    {
+      "dataset": "quant",
+      "domain": "quant",
+      "qid": "75154_1078",
+      "cohort": "242",
+      "token_ids_sha256": "c6bde8bde7d8dbe83575ea035e36a93bdaad595ca6a0b20534deb5e828d33c16"
+    },
+    {
+      "dataset": "travel",
+      "domain": "travel",
+      "qid": "190046_1139",
+      "cohort": "191",
+      "token_ids_sha256": "2bd2fe848b7db641f232657ed8c5a90866435fc86ff965c9c7d85b42bb16d7b7"
+    },
+    {
+      "dataset": "travel",
+      "domain": "travel",
+      "qid": "191685_1128",
+      "cohort": "191",
+      "token_ids_sha256": "d95e3b9c24fbefce6b3dc86d5c4a378cca5dbf366358eee6a64c0468f3b5c4c4"
+    },
+    {
+      "dataset": "travel",
+      "domain": "travel",
+      "qid": "193056_1114",
+      "cohort": "242",
+      "token_ids_sha256": "1e4d8f6afb901e5b3b0119e445d2056e4acb88437c3e62ea7467dbc3a49c3485"
+    },
+    {
+      "dataset": "travel",
+      "domain": "travel",
+      "qid": "191928_1125",
+      "cohort": "242",
+      "token_ids_sha256": "fdf90db6035ba107172b646c19ab8d52dd7256a418a951e8214ea1e99a7a5ab9"
+    },
+    {
+      "dataset": "workplace",
+      "domain": "workplace",
+      "qid": "200292_1193",
+      "cohort": "242",
+      "token_ids_sha256": "676d9e854b9746cc40c12f55738b0bcf07e5b759db95cbc3b427b5d742f71ea0"
+    },
+    {
+      "dataset": "workplace",
+      "domain": "workplace",
+      "qid": "168199_1226",
+      "cohort": "242",
+      "token_ids_sha256": "3161f28bba68abf0f30a35b6faf3581c97c97cc250c8a43c3905e6c23e42c1fd"
+    }
+  ],
+  "comparisons": {
+    "default_width": {
+      "mean_cosine": 0.9996203184127808,
+      "minimum_cosine": 0.9987481832504272,
+      "mean_cosine_gap": 0.0003796714008785784,
+      "per_query_cosine": [
+        0.9996646642684937,
+        0.9993180632591248,
+        0.9987481832504272,
+        0.9997668862342834,
+        0.9995664954185486,
+        0.9996189475059509,
+        0.9995585083961487,
+        0.9995177388191223,
+        0.9996629953384399,
+        0.9996602535247803,
+        0.9994978308677673,
+        0.9997498989105225,
+        0.999746561050415,
+        0.9996515512466431,
+        0.9996153116226196,
+        0.9997324347496033,
+        0.9996767044067383,
+        0.9997482299804688,
+        0.9997039437294006,
+        0.9995312690734863,
+        0.9996122121810913,
+        0.9997580051422119,
+        0.9996100664138794,
+        0.9996576309204102,
+        0.9997080564498901,
+        0.999487578868866,
+        0.9995902180671692,
+        0.9997065663337708,
+        0.9996820688247681,
+        0.9995359182357788,
+        0.9996156692504883,
+        0.9997287392616272,
+        0.9997308254241943,
+        0.9997224807739258,
+        0.9997941255569458,
+        0.9996842741966248,
+        0.9995887279510498,
+        0.9996317028999329,
+        0.9996595978736877,
+        0.9996928572654724,
+        0.9994996786117554
+      ],
+      "max_absolute_vector_difference": 0.0071076154708862305
+    },
+    "canonical_width": {
+      "mean_cosine": 0.9997006058692932,
+      "minimum_cosine": 0.9993817806243896,
+      "mean_cosine_gap": 0.00029938830994069576,
+      "per_query_cosine": [
+        0.9997186064720154,
+        0.9994727969169617,
+        0.9993817806243896,
+        0.9997836947441101,
+        0.9997442364692688,
+        0.9997096061706543,
+        0.9996674060821533,
+        0.9994058609008789,
+        0.9996815919876099,
+        0.9997838139533997,
+        0.999596357345581,
+        0.9997754096984863,
+        0.9997513294219971,
+        0.9996509552001953,
+        0.9997033476829529,
+        0.9997234344482422,
+        0.9997845888137817,
+        0.9997462630271912,
+        0.9996763467788696,
+        0.9997369050979614,
+        0.9997117519378662,
+        0.9997804164886475,
+        0.9996322989463806,
+        0.999716579914093,
+        0.9997909069061279,
+        0.9996297359466553,
+        0.999661386013031,
+        0.9998173117637634,
+        0.9997204542160034,
+        0.9996843338012695,
+        0.9997014999389648,
+        0.9997584819793701,
+        0.9997290968894958,
+        0.9997979402542114,
+        0.9997909069061279,
+        0.9997613430023193,
+        0.9997179508209229,
+        0.9996799826622009,
+        0.9997658729553223,
+        0.9997861385345459,
+        0.999596357345581
+      ],
+      "max_absolute_vector_difference": 0.007659852504730225
+    },
+    "fixed_width_position_shift": {
+      "mean_cosine": 0.9996500015258789,
+      "minimum_cosine": 0.999220609664917,
+      "mean_cosine_gap": 0.00035005371319130063,
+      "per_query_cosine": [
+        0.999728262424469,
+        0.9992818832397461,
+        0.999220609664917,
+        0.9997127056121826,
+        0.9996684789657593,
+        0.9996542930603027,
+        0.99969482421875,
+        0.9996042251586914,
+        0.9996944665908813,
+        0.9997140765190125,
+        0.9995967745780945,
+        0.9997144937515259,
+        0.9997506141662598,
+        0.9996537566184998,
+        0.9996161460876465,
+        0.9996775388717651,
+        0.9997513294219971,
+        0.9996663331985474,
+        0.9996541738510132,
+        0.9997013211250305,
+        0.9996411800384521,
+        0.9997758865356445,
+        0.999524712562561,
+        0.9997002482414246,
+        0.9997259378433228,
+        0.9995766878128052,
+        0.9994677305221558,
+        0.9997218251228333,
+        0.999666154384613,
+        0.9996669292449951,
+        0.9996458888053894,
+        0.9997016787528992,
+        0.9997162818908691,
+        0.9997373819351196,
+        0.999791145324707,
+        0.9996952414512634,
+        0.9995579719543457,
+        0.9996256828308105,
+        0.9996930360794067,
+        0.9997326731681824,
+        0.9995272159576416
+      ],
+      "max_absolute_vector_difference": 0.007165729999542236
+    }
+  },
+  "mean_gap_reduction": 0.21145414364132675,
+  "registered_explanatory_criterion": false,
+  "costs": {
+    "default512": {
+      "model_inputs": 41,
+      "forward_batches": 11,
+      "input_tokens": 8064,
+      "padded_tokens": 20992,
+      "generated_tokens": 0,
+      "scoring_seconds": 2.335231574252248,
+      "peak_allocated_mib": 3396.69189453125,
+      "peak_reserved_mib": 3458.0
+    },
+    "default2048": {
+      "model_inputs": 41,
+      "forward_batches": 11,
+      "input_tokens": 8064,
+      "padded_tokens": 83968,
+      "generated_tokens": 0,
+      "scoring_seconds": 7.260277695022523,
+      "peak_allocated_mib": 3739.54736328125,
+      "peak_reserved_mib": 4034.0
+    },
+    "canonical512": {
+      "model_inputs": 41,
+      "forward_batches": 11,
+      "input_tokens": 8064,
+      "padded_tokens": 20992,
+      "generated_tokens": 0,
+      "scoring_seconds": 1.712332363706082,
+      "peak_allocated_mib": 3397.45751953125,
+      "peak_reserved_mib": 4034.0
+    },
+    "canonical2048": {
+      "model_inputs": 41,
+      "forward_batches": 11,
+      "input_tokens": 8064,
+      "padded_tokens": 83968,
+      "generated_tokens": 0,
+      "scoring_seconds": 7.396550104022026,
+      "peak_allocated_mib": 3742.60986328125,
+      "peak_reserved_mib": 4034.0
+    },
+    "shift1536": {
+      "model_inputs": 41,
+      "forward_batches": 11,
+      "input_tokens": 8064,
+      "padded_tokens": 20992,
+      "generated_tokens": 0,
+      "scoring_seconds": 1.7163593494333327,
+      "peak_allocated_mib": 3397.45751953125,
+      "peak_reserved_mib": 4034.0
+    }
+  },
+  "loading_seconds": 3.835246598813683,
+  "driver_seconds": 24.478658417705446,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "scope": "Label-free numerical quality check, not ranking effectiveness, fitting, or a changed primary system"
+}
