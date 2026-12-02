@@ -17,6 +17,36 @@ from trace_external_evidence_chain import support_roles
 import json
 
 
+def build_orders(docs,old,new,old_dense,new_dense,logits):
+    index={d:i for i,d in enumerate(docs)}
+    def z(x,ref):
+        sd=x[ref].std()
+        return (x-x[ref].mean())/sd if sd>1e-12 else np.zeros(len(x))
+    def rank(pool,values):
+        return [docs[i] for i in pool[np.argsort(-values[pool],kind="stable")]]
+    old_order=rank(old,z(old_dense,old)+z(logits,old))
+    new_order=rank(new,z(new_dense,new)+z(logits,new))
+    oldset=set(old_order)
+    def restore(reference):
+        existing=iter(d for d in reference if d in set(new_order))
+        seq=[next(existing) if d in oldset else d for d in new_order]
+        assert len(seq)==len(set(seq))==100
+        assert [(i,d) for i,d in enumerate(seq) if d not in oldset]==[
+            (i,d) for i,d in enumerate(new_order) if d not in oldset]
+        assert [d for d in seq if d in oldset]==[d for d in reference if d in set(new_order)]
+        return seq
+    ranks={"original":old_order,"expanded":new_order,"restored":restore(old_order),
+           "ce_restore":restore(rank(old,logits)),
+           "old_ce2":rank(new,z(old_dense,new)+2*z(logits,new)),
+           "new_ce2":rank(new,z(new_dense,new)+2*z(logits,new))}
+    scores=np.zeros(len(docs))
+    for seq in (rank(new,old_dense),rank(new,logits)):
+        for j,d in enumerate(seq,1):
+            scores[index[d]]+=1/(60+j)
+    ranks["rrf"]=rank(new,scores)
+    return ranks
+
+
 def predict(root,work,out,expanded_work=None,original_encoders=None):
     started=perf_counter()
     bank=load(work/"predictions.json.gz")
@@ -51,33 +81,9 @@ def predict(root,work,out,expanded_work=None,original_encoders=None):
         old_dense=(mat@original[q]).astype(float)
         new_dense=(mat@expanded[ix[q+"::evidence"]]).astype(float)
         logits=np.array([v["score"] for v in b["documents"]])
-        def z(x,ref):
-            sd=x[ref].std()
-            return (x-x[ref].mean())/sd if sd>1e-12 else np.zeros(len(x))
-        def rank(pool,values):
-            return [docs[i] for i in pool[np.argsort(-values[pool],kind="stable")]]
-        old_order=rank(old,z(old_dense,old)+z(logits,old))
-        new_order=rank(new,z(new_dense,new)+z(logits,new))
-        assert old_order[:10]==r["ranks"]["original/original/joint"]
-        assert new_order[:10]==r["ranks"]["expanded/expanded/joint"]
-        oldset=set(old_order)
-        def restore(reference):
-            existing=iter(d for d in reference if d in set(new_order))
-            seq=[next(existing) if d in oldset else d for d in new_order]
-            assert len(seq)==len(set(seq))==100
-            assert [(i,d) for i,d in enumerate(seq) if d not in oldset]==[
-                (i,d) for i,d in enumerate(new_order) if d not in oldset]
-            assert [d for d in seq if d in oldset]==[d for d in reference if d in set(new_order)]
-            return seq
-        ranks={"original":old_order,"expanded":new_order,"restored":restore(old_order),
-               "ce_restore":restore(rank(old,logits)),
-               "old_ce2":rank(new,z(old_dense,new)+2*z(logits,new)),
-               "new_ce2":rank(new,z(new_dense,new)+2*z(logits,new))}
-        scores=np.zeros(len(docs))
-        for seq in (rank(new,old_dense),rank(new,logits)):
-            for j,d in enumerate(seq,1):
-                scores[index[d]]+=1/(60+j)
-        ranks["rrf"]=rank(new,scores)
+        ranks=build_orders(docs,old,new,old_dense,new_dense,logits)
+        assert ranks["original"][:10]==r["ranks"]["original/original/joint"]
+        assert ranks["expanded"][:10]==r["ranks"]["expanded/expanded/joint"]
         rows.append({k:r[k] for k in ("qid","domain","cohort","pools")}|dict(ranks=ranks))
     assert len(rows)==len(bank["rows"])
     save(out,dict(rows=rows,sha256=digest(rows),source_sha256=bank["sha256"],
