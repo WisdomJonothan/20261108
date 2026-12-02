@@ -1,0 +1,588 @@
+{
+  "original_run_file_clocks": [
+    {
+      "mtime_ns": 1794811746477722099,
+      "name": "fusion100_title_fusion_s17_20261115_workplace_dev_fused.trec",
+      "sha256": "5c1f6f84b3eb1a0fda70441f1fe944231fae2aa2edfd83f31be1af6da278b223"
+    },
+    {
+      "mtime_ns": 1794811805245823268,
+      "name": "fusion100_full_ce_s17_20261115_bitcoin_dev_fused.trec",
+      "sha256": "a7990c78b81ca940e65beae78826995b060db12b33294cf745e229cd70f897c0"
+    },
+    {
+      "mtime_ns": 1794811830685867063,
+      "name": "fusion100_full_ce_s17_20261115_cardano_dev_fused.trec",
+      "sha256": "2a972ba16837d7bcce321858d74cc99bf061474a8596037f324ad42ed78c1ed8"
+    },
+    {
+      "mtime_ns": 1794811908202000508,
+      "name": "fusion100_full_ce_s17_20261115_economics_dev_fused.trec",
+      "sha256": "8cd870324fb4ba4df6fedb15ef5a31d42645a159e46e26befacd940bd4eb81fb"
+    },
+    {
+      "mtime_ns": 1794812129918382193,
+      "name": "fusion100_full_ce_s17_20261115_genealogy_dev_fused.trec",
+      "sha256": "d41bdd979631030cf93b06201cf6ffa638851ca2f56f3a07abe4436647dd8e13"
+    },
+    {
+      "mtime_ns": 1794813571072863145,
+      "name": "fusion100_full_ce_s17_20261115_history_dev_fused.trec",
+      "sha256": "f13b1b6aca315fe1239ace0b71abf2a0e05b22ffcbac6133b02a0489b67eec8f"
+    },
+    {
+      "mtime_ns": 1794813908373443810,
+      "name": "fusion100_full_ce_s17_20261115_hsm_dev_fused.trec",
+      "sha256": "714970977d457d47610fde65f56180c3fb5e8f8e0a9a01682f628713d7bae523"
+    },
+    {
+      "mtime_ns": 1794813916765458257,
+      "name": "fusion100_full_ce_s17_20261115_iota_dev_fused.trec",
+      "sha256": "507c008738b92bcc1234149f6515d4bce9a06bdc2d789cb1dba85e08e4a8ea86"
+    },
+    {
+      "mtime_ns": 1794813952461519708,
+      "name": "fusion100_full_ce_s17_20261115_law_dev_fused.trec",
+      "sha256": "8cada941185cbe50e7c57a79f8628122f5153a929fd510290f93d13b89427790"
+    },
+    {
+      "mtime_ns": 1794813983457573068,
+      "name": "fusion100_full_ce_s17_20261115_monero_dev_fused.trec",
+      "sha256": "429ca3d3b77ea15663e0fbba261598b6e990c089613e9e94bd897490a70a6bab"
+    },
+    {
+      "mtime_ns": 1794814166997889033,
+      "name": "fusion100_full_ce_s17_20261115_politics_dev_fused.trec",
+      "sha256": "16f54f370515d050298fe7cd6532b3dc0a41226ff34bcae6739c5e9046d39f5e"
+    },
+    {
+      "mtime_ns": 1794814194149935775,
+      "name": "fusion100_full_ce_s17_20261115_quant_dev_fused.trec",
+      "sha256": "f7f7df621c397e3835d04af434023ffd245470e22b9793dd99c08a896b75d1ce"
+    },
+    {
+      "mtime_ns": 1794814251238034053,
+      "name": "fusion100_full_ce_s17_20261115_travel_dev_fused.trec",
+      "sha256": "6a4fe5efce760fa720f7bce3f16f0b7af220310898a9b2ae3c9619671313d9d6"
+    },
+    {
+      "mtime_ns": 1794814272910071361,
+      "name": "fusion100_full_ce_s17_20261115_workplace_dev_fused.trec",
+      "sha256": "02f346ce6a4a64d48324de646fb7db6650f5a63c5a68d101b421aeb450a00720"
+    }
+  ],
+  "per_domain": {
+    "bitcoin": {
+      "bge": {
+        "forwards": 2,
+        "input_tokens": 7322,
+        "peak_mib": 826.77490234375,
+        "queries": 30,
+        "query_encode_seconds": 0.1609337999834679,
+        "search_seconds": 0.13634120003553107
+      },
+      "full_ce": {
+        "documents_scored": 3000,
+        "forwards": 1504,
+        "input_tokens": 2082601,
+        "padded_tokens": 2367641,
+        "queries": 30,
+        "sequential_run_file_interval_seconds": 58.768101169,
+        "windows": 5974
+      },
+      "mxbai": {
+        "forwards": 2,
+        "input_tokens": 7322,
+        "peak_mib": 1432.876953125,
+        "queries": 30,
+        "search_seconds": 0.7465305999794509
+      },
+      "title_ce": {
+        "documents_scored": 3000,
+        "forwards": 202,
+        "input_tokens": 1263229,
+        "padded_tokens": 1620759,
+        "peak_mib": 1308.0,
+        "queries": 30,
+        "seconds": 150.5,
+        "windows": 5974
+      }
+    },
+    "cardano": {
+      "bge": {
+        "forwards": 1,
+        "input_tokens": 2647,
+        "peak_mib": 826.77490234375,
+        "queries": 15,
+        "query_encode_seconds": 0.08502619998762384,
+        "search_seconds": 0.12387760003912264
+      },
+      "full_ce": {
+        "documents_scored": 1500,
+        "forwards": 719,
+        "input_tokens": 918285,
+        "padded_tokens": 1072366,
+        "queries": 15,
+        "sequential_run_file_interval_seconds": 25.440043795,
+        "windows": 2853
+      },
+      "mxbai": {
+        "forwards": 1,
+        "input_tokens": 2647,
+        "peak_mib": 1432.876953125,
+        "queries": 15,
+        "search_seconds": 0.13057269997079857
+      },
+      "title_ce": {
+        "documents_scored": 1500,
+        "forwards": 96,
+        "input_tokens": 584258,
+        "padded_tokens": 762607,
+        "peak_mib": 1287.6,
+        "queries": 15,
+        "seconds": 76.8,
+        "windows": 2853
+      }
+    },
+    "economics": {
+      "bge": {
+        "forwards": 2,
+        "input_tokens": 6536,
+        "peak_mib": 826.77490234375,
+        "queries": 25,
+        "query_encode_seconds": 0.15786349997506477,
+        "search_seconds": 0.8588124999369029
+      },
+      "full_ce": {
+        "documents_scored": 2500,
+        "forwards": 1882,
+        "input_tokens": 2915699,
+        "padded_tokens": 3146466,
+        "queries": 25,
+        "sequential_run_file_interval_seconds": 77.516133445,
+        "windows": 7495
+      },
+      "mxbai": {
+        "forwards": 2,
+        "input_tokens": 6536,
+        "peak_mib": 1432.876953125,
+        "queries": 25,
+        "search_seconds": 0.8308821998653002
+      },
+      "title_ce": {
+        "documents_scored": 2500,
+        "forwards": 246,
+        "input_tokens": 1781686,
+        "padded_tokens": 2039041,
+        "peak_mib": 1288.2,
+        "queries": 25,
+        "seconds": 180.0,
+        "windows": 7495
+      }
+    },
+    "genealogy": {
+      "bge": {
+        "forwards": 3,
+        "input_tokens": 10607,
+        "peak_mib": 826.77490234375,
+        "queries": 35,
+        "query_encode_seconds": 0.5828757999988738,
+        "search_seconds": 0.5811855001084041
+      },
+      "full_ce": {
+        "documents_scored": 3500,
+        "forwards": 5311,
+        "input_tokens": 9143175,
+        "padded_tokens": 9469556,
+        "queries": 35,
+        "sequential_run_file_interval_seconds": 221.716381685,
+        "windows": 21186
+      },
+      "mxbai": {
+        "forwards": 3,
+        "input_tokens": 10607,
+        "peak_mib": 1432.876953125,
+        "queries": 35,
+        "search_seconds": 0.18164950015489012
+      },
+      "title_ce": {
+        "documents_scored": 3500,
+        "forwards": 680,
+        "input_tokens": 5464986,
+        "padded_tokens": 5830271,
+        "peak_mib": 1293.2,
+        "queries": 35,
+        "seconds": 475.3,
+        "windows": 21186
+      }
+    },
+    "history": {
+      "bge": {
+        "forwards": 15,
+        "input_tokens": 81803,
+        "peak_mib": 826.77490234375,
+        "queries": 240,
+        "query_encode_seconds": 1.751523899991298,
+        "search_seconds": 0.7675361001456622
+      },
+      "full_ce": {
+        "documents_scored": 24000,
+        "forwards": 34282,
+        "input_tokens": 59037086,
+        "padded_tokens": 61403891,
+        "queries": 240,
+        "sequential_run_file_interval_seconds": 1441.154480952,
+        "windows": 136760
+      },
+      "mxbai": {
+        "forwards": 15,
+        "input_tokens": 81803,
+        "peak_mib": 1432.876953125,
+        "queries": 240,
+        "search_seconds": 0.2398558997665532
+      },
+      "title_ce": {
+        "documents_scored": 24000,
+        "forwards": 4394,
+        "input_tokens": 34453507,
+        "padded_tokens": 37404125,
+        "peak_mib": 1302.3,
+        "queries": 240,
+        "seconds": 3357.8,
+        "windows": 136760
+      }
+    },
+    "hsm": {
+      "bge": {
+        "forwards": 3,
+        "input_tokens": 9884,
+        "peak_mib": 826.77490234375,
+        "queries": 45,
+        "query_encode_seconds": 0.3145620000141207,
+        "search_seconds": 0.6411876999191009
+      },
+      "full_ce": {
+        "documents_scored": 4500,
+        "forwards": 7708,
+        "input_tokens": 11957671,
+        "padded_tokens": 12375220,
+        "queries": 45,
+        "sequential_run_file_interval_seconds": 337.300580665,
+        "windows": 30771
+      },
+      "mxbai": {
+        "forwards": 3,
+        "input_tokens": 9884,
+        "peak_mib": 1432.876953125,
+        "queries": 45,
+        "search_seconds": 0.7923434999829624
+      },
+      "title_ce": {
+        "documents_scored": 4500,
+        "forwards": 983,
+        "input_tokens": 7968486,
+        "padded_tokens": 8411544,
+        "peak_mib": 1293.9,
+        "queries": 45,
+        "seconds": 1024.6,
+        "windows": 30771
+      }
+    },
+    "iota": {
+      "bge": {
+        "forwards": 1,
+        "input_tokens": 491,
+        "peak_mib": 463.439453125,
+        "queries": 3,
+        "query_encode_seconds": 0.6087140000017826,
+        "search_seconds": 0.13463109996519051
+      },
+      "full_ce": {
+        "documents_scored": 300,
+        "forwards": 206,
+        "input_tokens": 287287,
+        "padded_tokens": 317255,
+        "queries": 3,
+        "sequential_run_file_interval_seconds": 8.392014447,
+        "windows": 823
+      },
+      "mxbai": {
+        "forwards": 1,
+        "input_tokens": 491,
+        "peak_mib": 1432.876953125,
+        "queries": 3,
+        "search_seconds": 0.16728369996417314
+      },
+      "title_ce": {
+        "documents_scored": 300,
+        "forwards": 26,
+        "input_tokens": 188310,
+        "padded_tokens": 220262,
+        "peak_mib": 1283.6,
+        "queries": 3,
+        "seconds": 50.7,
+        "windows": 823
+      }
+    },
+    "law": {
+      "bge": {
+        "forwards": 1,
+        "input_tokens": 2637,
+        "peak_mib": 826.77490234375,
+        "queries": 11,
+        "query_encode_seconds": 0.071801999991294,
+        "search_seconds": 0.12190569998347199
+      },
+      "full_ce": {
+        "documents_scored": 1100,
+        "forwards": 885,
+        "input_tokens": 1385769,
+        "padded_tokens": 1484466,
+        "queries": 11,
+        "sequential_run_file_interval_seconds": 35.696061451,
+        "windows": 3520
+      },
+      "mxbai": {
+        "forwards": 1,
+        "input_tokens": 2637,
+        "peak_mib": 1432.876953125,
+        "queries": 11,
+        "search_seconds": 0.13029910004115663
+      },
+      "title_ce": {
+        "documents_scored": 1100,
+        "forwards": 115,
+        "input_tokens": 836549,
+        "padded_tokens": 955445,
+        "peak_mib": 1291.8,
+        "queries": 11,
+        "seconds": 124.9,
+        "windows": 3520
+      }
+    },
+    "monero": {
+      "bge": {
+        "forwards": 2,
+        "input_tokens": 3744,
+        "peak_mib": 826.77490234375,
+        "queries": 19,
+        "query_encode_seconds": 0.12790050002513453,
+        "search_seconds": 0.1233978999662213
+      },
+      "full_ce": {
+        "documents_scored": 1900,
+        "forwards": 889,
+        "input_tokens": 1095815,
+        "padded_tokens": 1277895,
+        "queries": 19,
+        "sequential_run_file_interval_seconds": 30.99605336,
+        "windows": 3529
+      },
+      "mxbai": {
+        "forwards": 2,
+        "input_tokens": 3744,
+        "peak_mib": 1432.876953125,
+        "queries": 19,
+        "search_seconds": 0.20440750001580452
+      },
+      "title_ce": {
+        "documents_scored": 1900,
+        "forwards": 118,
+        "input_tokens": 705123,
+        "padded_tokens": 946050,
+        "peak_mib": 1287.7,
+        "queries": 19,
+        "seconds": 117.9,
+        "windows": 3529
+      }
+    },
+    "politics": {
+      "bge": {
+        "forwards": 3,
+        "input_tokens": 14362,
+        "peak_mib": 630.90478515625,
+        "queries": 45,
+        "query_encode_seconds": 0.9714124999882188,
+        "search_seconds": 0.19719329991494305
+      },
+      "full_ce": {
+        "documents_scored": 4500,
+        "forwards": 4341,
+        "input_tokens": 7220868,
+        "padded_tokens": 7613420,
+        "queries": 45,
+        "sequential_run_file_interval_seconds": 183.540315965,
+        "windows": 17286
+      },
+      "mxbai": {
+        "forwards": 3,
+        "input_tokens": 14362,
+        "peak_mib": 1432.876953125,
+        "queries": 45,
+        "search_seconds": 0.1858497999201063
+      },
+      "title_ce": {
+        "documents_scored": 4500,
+        "forwards": 560,
+        "input_tokens": 4306800,
+        "padded_tokens": 4739817,
+        "peak_mib": 1292.5,
+        "queries": 45,
+        "seconds": 449.8,
+        "windows": 17286
+      }
+    },
+    "quant": {
+      "bge": {
+        "forwards": 1,
+        "input_tokens": 3079,
+        "peak_mib": 826.77490234375,
+        "queries": 10,
+        "query_encode_seconds": 0.06430130000808276,
+        "search_seconds": 0.1433079000271391
+      },
+      "full_ce": {
+        "documents_scored": 1000,
+        "forwards": 647,
+        "input_tokens": 1051830,
+        "padded_tokens": 1141684,
+        "queries": 10,
+        "sequential_run_file_interval_seconds": 27.152046742,
+        "windows": 2572
+      },
+      "mxbai": {
+        "forwards": 1,
+        "input_tokens": 3079,
+        "peak_mib": 1432.876953125,
+        "queries": 10,
+        "search_seconds": 0.16102450000471435
+      },
+      "title_ce": {
+        "documents_scored": 1000,
+        "forwards": 84,
+        "input_tokens": 592240,
+        "padded_tokens": 696146,
+        "peak_mib": 1287.6,
+        "queries": 10,
+        "seconds": 78.3,
+        "windows": 2572
+      }
+    },
+    "travel": {
+      "bge": {
+        "forwards": 2,
+        "input_tokens": 6479,
+        "peak_mib": 826.77490234375,
+        "queries": 30,
+        "query_encode_seconds": 0.21086449999711476,
+        "search_seconds": 0.1742202999885194
+      },
+      "full_ce": {
+        "documents_scored": 3000,
+        "forwards": 1441,
+        "input_tokens": 1978505,
+        "padded_tokens": 2238398,
+        "queries": 30,
+        "sequential_run_file_interval_seconds": 57.088098278,
+        "windows": 5715
+      },
+      "mxbai": {
+        "forwards": 2,
+        "input_tokens": 6479,
+        "peak_mib": 1269.1787109375,
+        "queries": 30,
+        "search_seconds": 0.7383106001361739
+      },
+      "title_ce": {
+        "documents_scored": 3000,
+        "forwards": 194,
+        "input_tokens": 1198674,
+        "padded_tokens": 1563828,
+        "peak_mib": 1297.1,
+        "queries": 30,
+        "seconds": 171.5,
+        "windows": 5715
+      }
+    },
+    "workplace": {
+      "bge": {
+        "forwards": 1,
+        "input_tokens": 2667,
+        "peak_mib": 463.439453125,
+        "queries": 11,
+        "query_encode_seconds": 1.5803588000126183,
+        "search_seconds": 0.5911161000258289
+      },
+      "full_ce": {
+        "documents_scored": 1100,
+        "forwards": 524,
+        "input_tokens": 808145,
+        "padded_tokens": 915830,
+        "queries": 11,
+        "sequential_run_file_interval_seconds": 21.672037308,
+        "windows": 2070
+      },
+      "mxbai": {
+        "forwards": 1,
+        "input_tokens": 2667,
+        "peak_mib": 1432.876953125,
+        "queries": 11,
+        "search_seconds": 0.12813999998616055
+      },
+      "title_ce": {
+        "documents_scored": 1100,
+        "forwards": 71,
+        "input_tokens": 431525,
+        "padded_tokens": 560490,
+        "peak_mib": 1292.5,
+        "queries": 11,
+        "seconds": 68.8,
+        "windows": 2070
+      }
+    }
+  },
+  "queries": 519,
+  "scope": "Online query inputs with prebuilt indices. Dense fetch and CE passes use the released candidate artifacts. For full CE the interval between successive server output files covers model transition, text loading, inference and writing. The original full CE evaluator did not record GPU high-water memory or forward-only timing. mxbai query encoding time was not separately logged. Dense search_seconds sums the original host-side launch intervals before CUDA result transfer, without a completion barrier.",
+  "tokenizer_sha256": {
+    "bge": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "full_ce": "b95911b9da44f58bad6a27a56a2fff6f59a952a47efa2dfa98713eb128459ae1",
+    "mxbai": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "title_ce": "1beec8a56e32e8117bf92cfdb326d8a1ce19c10b8bf72f89404ae30a33805af7"
+  },
+  "totals": {
+    "bge": {
+      "forwards": 37,
+      "input_tokens": 152258,
+      "peak_mib": 826.77490234375,
+      "queries": 519,
+      "query_encode_seconds": 6.688138799974695,
+      "search_seconds": 4.594712900056038
+    },
+    "full_ce": {
+      "documents_scored": 51900,
+      "forwards": 60339,
+      "input_tokens": 99882736,
+      "padded_tokens": 104824088,
+      "queries": 519,
+      "sequential_run_file_interval_seconds": 2526.432349262,
+      "windows": 240554
+    },
+    "mxbai": {
+      "forwards": 37,
+      "input_tokens": 152258,
+      "peak_mib": 1432.876953125,
+      "queries": 519,
+      "search_seconds": 4.637149599788245
+    },
+    "title_ce": {
+      "documents_scored": 51900,
+      "forwards": 7769,
+      "input_tokens": 59775373,
+      "padded_tokens": 65750385,
+      "peak_mib": 1308.0,
+      "queries": 519,
+      "seconds": 6326.900000000001,
+      "windows": 240554
+    }
+  }
+}

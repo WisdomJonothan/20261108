@@ -4,6 +4,8 @@ The published 0.40674 ranking on 519 released dev queries uses **432 logical LLM
 
 ## Where the computation goes
 
+Cost averages divide total work by the 519 questions. Ranking scores average the query scores within each domain, then weight the 13 domains equally.
+
 | LLM stage, all 519 queries | Logical prompts per query | Total input tokens | Original allocated device-seconds | Recorded peak MiB on a single device |
 | --- | ---: | ---: | ---: | ---: |
 | Two display orders, six selected actions | 12 | 3,558,256 | Six selected from the timed 18-action cache | See next row |
@@ -21,6 +23,21 @@ The full historical LLM score banks consumed at least **71.13 device-seconds per
 
 Four historical 4B shards performed 929 batched calls to each of direct scoring, generation, and scoring after generation. Generation itself takes multiple decoder steps. The 7,266 generated replies have 463,646 tokens when the decoded text is retokenized. Original token IDs including stop markers were not saved. Prompt accounting reconstructs the input actually passed on **each** of the three branches, including the decoded reply in the final grade prompt. All raw ratings and verification flags match the released score archive. [Stage clocks and per-domain tokens](../results/analysis/official_consensus_compute_20261203.json)
 
+## Query encoders and cross-encoders
+
+We reconstructed every online encoder input from the official dev query and corpus text, the archived top-100 lists and the original tokenizers. The two query encoders processed 519 questions each in 37 batch forwards each. Both cross-encoders processed 51,900 query–document pairs each. All 13 title-CE window counts match the original execution logs.
+
+| Source | Forward calls across 519 questions | Nonpadding input tokens | Historical time | Peak allocation |
+| --- | ---: | ---: | --- | --- |
+| mxbai dense query encoder | 37 | 152,258 | Query encoding timer unavailable | 1,433 MiB in the retrieval job |
+| BGE dense query encoder | 37 | 152,258 | 6.69 s query encoding | 827 MiB in the retrieval job |
+| Fine-tuned title CE, batch 32 | 7,769 | 59,775,373 | 6,326.90 s across 13 domain jobs | 1,308 MiB |
+| Full-question CE feature for action selection, batch 4 | 60,339 | 99,882,736 | 2,526.43 s between archived run-file writes | Full-CE peak unrecorded |
+
+Both CEs read **240,554 document windows**. Actual batching gives **131.23 CE forward calls per question** across the two streams. The full-question CE rereads the longer query for each window, which adds **40,107,363** model input tokens over the title CE on identical candidate windows. Together, the online encoders and released LLM rules consume **286,375,111 input tokens**, or **551,782 per query**. This is a sum across different tokenizers, appropriate for workload accounting. The LLM prompt subtotal is **243,569 per query**. [Source counts, original run hashes and clocks](../results/analysis/official_source_encoder_cost_20261203.json)
+
+For resource planning, summing the archived LLM device times, title-CE clocks, full-CE interval and measured BGE query encoding gives approximately **88.20 device-seconds per query**, or **24.50 device-hours per 1,000 queries** under the historical full-cache schedule. The full-CE interval includes model transition, corpus reads and writing. These clocks span different machines and batch sizes. Dense search timers end at host dispatch, before copying CUDA results back, so they do not measure completed search latency. One-time corpus indexing, failed runs and request-level service latency have separate accounting boundaries. At a uniform device rate *p* per hour, **24.50 × p** is the corresponding historical allocation estimate.
+
 ## A cheaper execution with the same archived rankings
 
 In the selected policy, the four-list vote contains a reasoned list and a verified list. A direct grade enters the verified list only when the quotation check fails. We replayed the decision after physically withholding the direct score for every verified document. The replay recomputes both evidence rankings, rank fusion and the final head swap. It reproduced the **ordered top ten on 519 of 519 queries**.
@@ -32,6 +49,7 @@ This schedule can omit **3,856 of 7,266 direct grades** and **2,134,819 input to
 Use the original 14-document manifest, unredacted evidence shards, four interrupted-shard domain checkpoints, rounded completion log and original local 4B tokenizer. The experiment workspace retains their private source archive. Generated text and corpus content stay in the private workspace. The repository publishes source hashes and aggregate counts. The commands read inference records, official query text, and corpus documents. They compute no relevance scores from labels.
 
 ```bash
+python scripts/audit_official_encoder_cost.py --base "$reteco_root" --work "$private_work" --output "$encoder_json"
 python scripts/audit_official_consensus_compute.py --work "$private_work" --data data/track1_tempo --output "$stage_json"
 python scripts/audit_official_llm_path.py --work "$private_work" --data data/track1_tempo --stage "$stage_json" --output "$path_json"
 ```

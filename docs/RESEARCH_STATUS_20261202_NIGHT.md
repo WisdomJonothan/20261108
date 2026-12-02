@@ -1,6 +1,6 @@
 # Active research, 2026-12-02 night
 
-The standing instruction is to continue research until the user stops it. Preserve earlier runs and negative results. The maintained official RETECO dev score is **0.40674178096988606**; official dev/test remain closed during this stage.
+The standing instruction is to continue research until the user stops it. Preserve earlier runs and negative results. The maintained official RETECO dev score is **0.40674178096988606**; new method choices use internal TRAIN evidence. The December 3 format and scoring replay uses the released dev judgments to verify the existing ranking. Hidden test predictions are pending the organizer release.
 
 ## December 3 update
 
