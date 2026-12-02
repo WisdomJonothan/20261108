@@ -36,6 +36,7 @@ def grade(work, public):
     data=json.loads(source.read_bytes())
     rows,clusters=[],[]
     skips=Counter()
+    duplicates=Counter()
     annotation_disagreements=0
     for r in data:
         q=r['question_id']
@@ -52,15 +53,17 @@ def grade(work, public):
              for s,turns in zip(r['haystack_session_ids'],users,strict=True)]
         gold_ids={s for s in ids if 'answer' in s}
         gold={i for i,s in enumerate(ids) if s in gold_ids}
-        assert gold and len(ids)==len(set(ids))
+        assert gold
+        duplicates['queries_with_repeated_session_ids']+=int(len(ids)!=len(set(ids)))
+        duplicates['queries_with_repeated_positive_ids']+=int(len(gold)!=len(gold_ids))
         annotation_disagreements+=int(gold_ids!=set(r['answer_session_ids']))
         measured={}
         for arm,ranking in by_id[q]['ranks'].items():
             any5,all5,_=module.evaluate_retrieval(ranking,gold_ids,ids,k=5)
             _,_,n10=module.evaluate_retrieval(ranking,gold_ids,ids,k=10)
-            hits=len(set(ranking[:5])&gold)
-            assert int(hits>0)==any5 and int(hits==len(gold))==all5
-            measured[arm]=dict(recall_all5=all5,recall_any5=any5,document_recall5=hits/len(gold),
+            hits=len({ids[i] for i in ranking[:5]}&gold_ids)
+            assert int(hits>0)==any5 and int(hits==len(gold_ids))==all5
+            measured[arm]=dict(recall_all5=all5,recall_any5=any5,document_recall5=hits/len(gold_ids),
                                publisher_ndcg10=float(n10),conventional_ndcg10=ndcg10(ranking,gold))
         clusters.append(dict(corpus_sha256='longmemeval_s',positive_ids=[hashed(' '.join(t['content'] for t in users[i])) for i in gold]))
         rows.append(dict(qid=q,domain='longmemeval_s',positive_sessions=len(gold),all_in_dense=gold<=set(by_id[q]['ranks']['dense']),scores=measured))
@@ -86,7 +89,7 @@ def grade(work, public):
         cost[arm]=dict(queries=len(times),ce_per_query={k:v/len(times) for k,v in total.items()},
                        mean_query_seconds=float(np.mean(times)),p95_query_seconds=float(np.quantile(times,.95)),
                        queries_per_second=float(len(times)/sum(times)),gpu_hours_per_1000=sum(times)/len(times)/3.6)
-    return dict(rank_file_sha256=file_hash(path),eligible=len(rows),excluded=dict(skips),all_in_pool=sum(r['all_in_dense'] for r in rows),
+    return dict(rank_file_sha256=file_hash(path),eligible=len(rows),excluded=dict(skips),source_duplicates=dict(duplicates),all_in_pool=sum(r['all_in_dense'] for r in rows),
                 differing_answer_session_field=annotation_disagreements,disagreements_actual_reassigned=dict(table),
                 registered_primary='actual/fusion minus reassigned/fusion on publisher Recall-all@5',
                 reports=reports,cost=cost,cost_includes='Device-resident serial online path with CPU preparation; index and startup in rank packet',
