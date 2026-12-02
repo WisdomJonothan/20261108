@@ -81,6 +81,13 @@ def grade(root,work,frozen,out,arms=ARMS,controls=("query_only","placebo")):
     assert digest(gen["rows"])==gen["sha256"]==p["generation_sha256"]
     gold=label_bank(p["rows"],None,root/"data/external_evidence_20261129","musique")
     selected={r["qid"] for r in p["rows"]}
+    freeform={}
+    if "evidence_unverified" in arms:
+        previous=load(root/"experiments/evidence-followups-20261202/predictions.json.gz")
+        assert digest(previous["rows"])==previous["sha256"]
+        freeform={r["qid"]:r for r in previous["rows"]}
+        assert set(freeform)==selected
+        controls=tuple(controls)+("freeform",)
     roles={}
     with (root/"data/external_evidence_20261129/musique-dev.jsonl").open(encoding="utf-8") as f:
         for line in f:
@@ -94,7 +101,13 @@ def grade(root,work,frozen,out,arms=ARMS,controls=("query_only","placebo")):
         bridge,final=roles[q]
         assert bridge|final==g
         m={}
-        for a,rank in r["ranks"].items():
+        ranks=dict(r["ranks"])
+        if freeform:
+            old=freeform[q]
+            assert old["cohort"]==c and old["domain"]==d
+            ranks.update(freeform=old["ranks"]["evidence"],
+                         **{"freeform/rrf":old["ranks"]["evidence/rrf"]})
+        for a,rank in ranks.items():
             assert len(rank)==len(set(rank))==100
             m[a+"/ndcg"]=ndcg_at_k(rank,g,10)
             m[a+"/recall100"]=len(set(rank)&g)/len(g)
