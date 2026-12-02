@@ -1,0 +1,126 @@
+{
+  "queries": 519,
+  "domains": 13,
+  "total_rank_rows": 5190,
+  "domain_macro_ndcg10": 0.40674178096988606,
+  "per_domain": {
+    "bitcoin": {
+      "queries": 30,
+      "lines": 300,
+      "sha256": "8a7d177377dacbd43e9777469820ad6527e32c64a88aeb115216cea4dee72146",
+      "official_scorer_ndcg10_rounded": 0.2398,
+      "pytrec_eval_ndcg10": 0.23979524034691532,
+      "format_check": "lines: 300  topics: 30  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 30 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "cardano": {
+      "queries": 15,
+      "lines": 150,
+      "sha256": "6382d806454784e78372bb833fcb89d63c9b4a72325a73b5d33dbd9d8b774b31",
+      "official_scorer_ndcg10_rounded": 0.3181,
+      "pytrec_eval_ndcg10": 0.318127908863226,
+      "format_check": "lines: 150  topics: 15  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 15 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "economics": {
+      "queries": 25,
+      "lines": 250,
+      "sha256": "6c273a0721f9757ac8bdb5bd283452fb551021445028067e0cbb8d8f058afeb5",
+      "official_scorer_ndcg10_rounded": 0.3153,
+      "pytrec_eval_ndcg10": 0.31526733050418243,
+      "format_check": "lines: 250  topics: 25  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 25 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "genealogy": {
+      "queries": 35,
+      "lines": 350,
+      "sha256": "740b50dfdc174ce7293a5cbd1a5329207075f9883fb9fa29ebcb65b717d330cd",
+      "official_scorer_ndcg10_rounded": 0.438,
+      "pytrec_eval_ndcg10": 0.4380083342839119,
+      "format_check": "lines: 350  topics: 35  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 35 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "history": {
+      "queries": 240,
+      "lines": 2400,
+      "sha256": "a2843ecd77dc169d97418dc2cc5816ae55ead10779fb79ce6882bae085080bdb",
+      "official_scorer_ndcg10_rounded": 0.4119,
+      "pytrec_eval_ndcg10": 0.4119460237673455,
+      "format_check": "lines: 2400  topics: 240  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 240 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "hsm": {
+      "queries": 45,
+      "lines": 450,
+      "sha256": "6cb98fc166b7d90ca010ac05fce4809827eba4fce42ea0eac24e0f6379da1631",
+      "official_scorer_ndcg10_rounded": 0.4896,
+      "pytrec_eval_ndcg10": 0.4896142799468915,
+      "format_check": "lines: 450  topics: 45  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 45 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "iota": {
+      "queries": 3,
+      "lines": 30,
+      "sha256": "b5b0c1bb012ec3698343428b76d54d9cc5be0e5288155072a832911b12b42a6e",
+      "official_scorer_ndcg10_rounded": 0.8452,
+      "pytrec_eval_ndcg10": 0.8451503890863332,
+      "format_check": "lines: 30  topics: 3  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 3 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "law": {
+      "queries": 11,
+      "lines": 110,
+      "sha256": "503f4433ac2d6f03d307e366b38b9b443fcacf6c708adb5c1cc2ea355c6ba850",
+      "official_scorer_ndcg10_rounded": 0.4961,
+      "pytrec_eval_ndcg10": 0.49609863634584744,
+      "format_check": "lines: 110  topics: 11  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 11 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "monero": {
+      "queries": 19,
+      "lines": 190,
+      "sha256": "29a0e6a7581c10f009807830def586a18a6b5836dcebe9c586c8467ccdd51747",
+      "official_scorer_ndcg10_rounded": 0.3156,
+      "pytrec_eval_ndcg10": 0.3155776729985461,
+      "format_check": "lines: 190  topics: 19  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 19 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "politics": {
+      "queries": 45,
+      "lines": 450,
+      "sha256": "b254f093f40f175774ec49f49eae1432a327fa48b4658ac67fcba3431e4b46e4",
+      "official_scorer_ndcg10_rounded": 0.4496,
+      "pytrec_eval_ndcg10": 0.4496162213386729,
+      "format_check": "lines: 450  topics: 45  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 45 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "quant": {
+      "queries": 10,
+      "lines": 100,
+      "sha256": "64ac90ae7753c2179c20b5d38521aa4a0dabbc4e0d4182d39fbc35f186a1ea8a",
+      "official_scorer_ndcg10_rounded": 0.2229,
+      "pytrec_eval_ndcg10": 0.2228852001080221,
+      "format_check": "lines: 100  topics: 10  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 10 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "travel": {
+      "queries": 30,
+      "lines": 300,
+      "sha256": "a9e8be29acfc17114b3fd16b92f5ea5cc7eacfa03ae560e3a911bf918037945f",
+      "official_scorer_ndcg10_rounded": 0.3224,
+      "pytrec_eval_ndcg10": 0.3224478400844506,
+      "format_check": "lines: 300  topics: 30  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 30 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    },
+    "workplace": {
+      "queries": 11,
+      "lines": 110,
+      "sha256": "df6d4b58a70ab4fa2cc31471bb6d45a16bb0bd0ea262a6c1964ff320d871db10",
+      "official_scorer_ndcg10_rounded": 0.4231,
+      "pytrec_eval_ndcg10": 0.4231080749341734,
+      "format_check": "lines: 110  topics: 11  errors: 0  warnings: 0\nRESULT: VALID",
+      "strict_check": "OK: 11 topics x 10 docs, contiguous ranks, strictly decreasing scores"
+    }
+  },
+  "scope": "From archived pointwise and evidence observations above the restored reference, on public dev only. All ordered top tens match previous release, no reselection."
+}

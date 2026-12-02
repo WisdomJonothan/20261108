@@ -113,3 +113,17 @@ Use `prepare --per-tier 6` to build the 22-document pools. The first fourteen ID
 Run `replay_evidence_ranking_consensus.py` on the evidence-reasoner and 8B reports for each split. Supply the Jina report as `--listwise` to reproduce the offset and added-voter controls. For the first-position experiment, pass the resulting consensus report to `replay_consensus_head.py --reference` and the evidence-score JSON shards as `--evidence`. Both scripts take the original qrels directory as `--data-root`. Use the corresponding training output as `--selection` on official dev.
 
 Use `rescore_evidence_ratings.py` and `grade_evidence_independently.py` with fresh unredacted local reasoner output for the two grading controls. Use `eval_evidence_reasoner.py score --evidence-mode clause` for the clause-targeted evidence control. The published grades can be evaluated directly with the same held-out manifest.
+
+## Rebuild the maintained public-dev TREC files
+
+`predict_maintained_consensus.py` consumes the restored reference ten, the ordered 60-candidate pool, both pointwise score maps and the evidence observations. It reconstructs the fourteen candidates, computes both evidence lists, combines four rankings and applies the fixed first-position rule. The released dev adapter checks the order of all 519 candidate lists against a hash of the original manifest. Neither the gold judgments nor the previously published final rankings enter this export.
+
+```bash
+python scripts/predict_maintained_consensus.py --archived-dev results/analysis --out /tmp/reteco-consensus-dev
+python scripts/official/format_checker.py /tmp/reteco-consensus-dev/bitcoin.trec --corpus data/track1_tempo/bitcoin/documents.jsonl
+python scripts/check_submission_strict.py /tmp/reteco-consensus-dev/bitcoin.trec data/track1_tempo/bitcoin/examples_dev.jsonl
+```
+
+For new inference inputs, use `--inputs predictions.jsonl` in place of `--archived-dev`. Each row supplies `domain`, `qid`, the ordered sixty `docs`, ten ordered `reference` IDs and the `pointwise_8b` and `yuanbao` numeric maps keyed by document ID. `observations` contains the fourteen evidence records keyed by document ID. Each record supplies `reasoned`, boolean `verified`, and a `direct` score when verification fails. New topics require the corresponding upstream recall, repair, and neural scoring stages. The original `ops/submit_all.sh` builds the earlier dense–CE system.
+
+The 13 released TREC files reproduce all 5,190 final positions. The corpus-aware official checker and query-coverage checker pass in every domain. The official scorer’s rounded domain values agree with a second calculation using `pytrec_eval`. Equal-weight averaging of the unrounded domain values gives **0.40674178097**. This package is for the released development queries. The organizers schedule the evaluation opening for 10 January 2027. [Run files](../runs/maintained_consensus_dev) · [Checks and unrounded scores](../results/analysis/maintained_dev_run_validation_20261203.json) · [Organizer schedule](https://datascienceuibk.github.io/RETECO/)

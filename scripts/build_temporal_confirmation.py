@@ -24,6 +24,17 @@ def repair(args):
             'oof_per_query': estimates}
 
 
+def locked_consensus(documents, scores, current, shortlist, obs):
+    """Apply the fixed four-voter rank rule and verified first-position exchange."""
+    point = blend(documents, scores, scores, POLICIES['adaptive30_free'])
+    reasoned = ranking(shortlist, [obs[d]['reasoned'] for d in shortlist])
+    verified = ranking(shortlist, [obs[d]['reasoned'] if obs[d]['verified'] else obs[d]['direct']
+                                  for d in shortlist])
+    combined = reciprocal((current, reasoned, verified, point), 60)
+    latest = head(combined, point, obs, True, .5)
+    return point, reasoned, verified, combined, latest
+
+
 def consensus(args):
     wide = index({'per_query': load(args.wide)['queries']})
     grades = index({'per_query': [r for f in args.reasoner for r in load(f)['per_query']]})
@@ -40,12 +51,7 @@ def consensus(args):
         shortlist = list(obs)
         if len(shortlist) != 14 or shortlist[:10] != current or set(documents) != scores.keys():
             raise ValueError(f'Invalid original evidence pool for {key}')
-        point = blend(documents, scores, scores, POLICIES['adaptive30_free'])
-        reasoned = ranking(shortlist, [obs[d]['reasoned'] for d in shortlist])
-        verified = ranking(shortlist, [obs[d]['reasoned'] if obs[d]['verified'] else obs[d]['direct']
-                                      for d in shortlist])
-        combined = reciprocal((current, reasoned, verified, point), 60)
-        latest = head(combined, point, obs, True, .5)
+        point, reasoned, verified, combined, latest = locked_consensus(documents, scores, current, shortlist, obs)
         metadata = {k: query[k] for k in ('domain', 'qid', 'cohort', 'split', 'actual_reference')}
         rows.append(metadata | {'rankings': dict(current=current, reasoned=reasoned, verified=verified,
                                                  pointwise=point, agreement_offset60=combined)})

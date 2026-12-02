@@ -32,6 +32,18 @@ INSTRUCTION = (
 )
 
 
+def select_evidence_pool(all_docs, current, judges, per_tier):
+    """Retain the reference ten, then choose matched-score outsiders from the two tiers."""
+    proposed = []
+    for tier in (all_docs[:30], all_docs[30:]):
+        allowed = [d for d in tier if d not in current]
+        score = np.mean([z([judge[d] for d in allowed]) for judge in judges], axis=0)
+        proposed.append([allowed[i] for i in np.argsort(-score, kind='stable')[:per_tier]])
+    near, deep = proposed
+    docs = current + near[:2] + deep[:2] + near[2:] + deep[2:]
+    return docs
+
+
 def prepare(args):
     source = load(args.manifest)['queries']
     report = load(args.repair)
@@ -48,13 +60,7 @@ def prepare(args):
             raise ValueError(f'Expected the two matched score sources for {key}')
         policy = report['choices'][row['cohort']] if split == 'train' else report['selected']
         current = refs[key]['rankings'][policy]
-        proposed = []
-        for tier in (all_docs[:30], all_docs[30:]):
-            allowed = [d for d in tier if d not in current]
-            score = np.mean([z([judge[key]['scores'][d] for d in allowed]) for judge in judges], axis=0)
-            proposed.append([allowed[i] for i in np.argsort(-score, kind='stable')[:args.per_tier]])
-        near, deep = proposed
-        docs = current + near[:2] + deep[:2] + near[2:] + deep[2:]
+        docs = select_evidence_pool(all_docs, current, [j[key]['scores'] for j in judges], args.per_tier)
         if len(docs) != len(set(docs)) or len(docs) != 10+2*args.per_tier:
             raise ValueError(f'Unexpected candidate pool for {key}')
         groups.append(row | {'docs': docs})
