@@ -1,0 +1,15 @@
+{
+  "repo": "AQ-MedAI/Diver-Retriever-1.7B",
+  "revision": "6b3242ce3928c447b66525b4f2240b6df375321b",
+  "readme_sha256": "ff7ebb7546e4f204eb6312fd15b90d212d0cee321b1e7d925290bdfd20c9c0d2",
+  "declared_base": "Qwen/Qwen3-1.7B-Base",
+  "declared_license": "apache-2.0",
+  "declared_datasets": [
+    "Raderspace/MATH_qCoT_LLMquery_questionasquery_lexicalquery",
+    "reasonir/reasonir-data",
+    "truehealth/medqa",
+    "AQ-MedAI/PRGB-ZH"
+  ],
+  "source": "https://huggingface.co/AQ-MedAI/Diver-Retriever-1.7B/blob/6b3242ce3928c447b66525b4f2240b6df375321b/README.md",
+  "scope": "Public-card provenance disclosure, not an exhaustive training-data audit. Frozen public weights, no new external-example fitting by this project; do not transplant model-card BRIGHT scores into RETECO."
+}

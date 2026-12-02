@@ -1972,3 +1972,10 @@ query-only and mismatched-excerpt controls. Its 315 questions and three
 arms were fixed before generation, and prompts are independently audited.
 See [diagnostic](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) and
 [pilot protocol](EVIDENCE_FOLLOWUP_PROTOCOL_20261202.md).
+
+
+## 2026-12-02 night: complete-corpus backbone and independent core transfer
+
+The maintained official dev stays0.40674178096988606; no official dev/test scoring occurred in this stage. The public1.7B backbone is encoding all13 native corpora. Bitcoin76706 documents are checksum-verified, persistently backed up, and scored on39 locked TRAIN questions; both budget arms and matched controls are frozen, with exact replay of the39 archived stronger-baseline rankings. The all433-query grader stays closed until all domains are ready. The bounded41-question position/padding audit failed its explanatory gate (21.15% mean-gap reduction); it changes no primary inference settings.
+
+The actual four-cell BRIGHT core pipeline has six collections/666 queries frozen, with full-corpus searches and matched zero-shot/tuned BGE inputs. The other six are queued behind their document encoders. No partial quality metrics are read. Shared-support uncertainty scopes document IDs by corpus SHA, including the byte-identical aops/theoremqa_questions support corpus. The all1384/no-overlap1381 report and24-question single-query stage-cost benchmark are prepared behind completion guards. See RESEARCH_STATUS_20261202_NIGHT.md and the linked fixed protocols for exact scope and live-versus-complete distinctions. Earlier log entries remain historical records.
