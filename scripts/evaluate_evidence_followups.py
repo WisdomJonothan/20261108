@@ -22,16 +22,16 @@ import json
 ARMS=("query_only","evidence","placebo")
 
 
-def predict(root,work,out):
+def predict(root,work,out,arms=ARMS):
     inputs=load(work/"inputs.private.json.gz")
     gen=load(work/"generations.private.json.gz")
     assert digest(inputs["rows"])==inputs["sha256"]==gen["input_sha256"]
-    assert digest(gen["rows"])==gen["sha256"] and len(gen["rows"])==945
+    assert digest(gen["rows"])==gen["sha256"] and len(gen["rows"])==315*len(arms)
     mapping={(r["qid"],r["arm"]):r for r in gen["rows"]}
-    assert len(mapping)==945
+    assert len(mapping)==315*len(arms)
     rows=[]
     for r in inputs["rows"]:
-        for a in ARMS:
+        for a in arms:
             item=mapping[r["qid"],a]
             assert item["domain"]==r["domain"] and item["cohort"]==r["cohort"]
             rows.append(dict(dataset="musique",domain=r["domain"],qid=r["qid"]+"::"+a,
@@ -74,7 +74,7 @@ def predict(root,work,out):
                   search_seconds=perf_counter()-start,encoding=profile))
 
 
-def grade(root,work,frozen,out):
+def grade(root,work,frozen,out,arms=ARMS,controls=("query_only","placebo")):
     p=load(frozen)
     assert digest(p["rows"])==p["sha256"]
     gen=load(work/"generations.private.json.gz")
@@ -102,7 +102,7 @@ def grade(root,work,frozen,out):
             m[a+"/bridge10"]=len(set(rank[:10])&bridge)/len(bridge)
             m[a+"/all10"]=int(g<=set(rank[:10]))
         for mode in ("","/rrf"):
-            for control in ("original","query_only"+mode,"placebo"+mode):
+            for control in ("original",*(a+mode for a in controls)):
                 for metric in ("ndcg","recall100","final10","all10"):
                     m["evidence"+mode+"_minus_"+control+"/"+metric]=m["evidence"+mode+"/"+metric]-m[control+"/"+metric]
         for k,v in m.items():
@@ -111,13 +111,13 @@ def grade(root,work,frozen,out):
     gates={}
     for mode in ("","/rrf"):
         positive=all(summary[c]["evidence"+mode+"_minus_"+control+mode+"/"+metric]["point"]>0
-                     for c in summary for control in ("query_only","placebo")
+                     for c in summary for control in controls
                      for metric in ("final10","recall100"))
         retained=all(summary[c]["evidence"+mode+"_minus_original/all10"]["point"]>=0
                      for c in summary)
         gates["appended" if not mode else "rrf"]=positive and retained
     costs={}
-    for arm in ARMS:
+    for arm in arms:
         r=[x for x in gen["rows"] if x["arm"]==arm]
         costs[arm]={k:sum(x[k] for x in r) for k in ("prompt_tokens","generated_tokens","seconds")}
         costs[arm].update(calls=len(r),peak_allocated_mib=max(x["peak_allocated_mib"] for x in r),
@@ -125,17 +125,19 @@ def grade(root,work,frozen,out):
     save(out,dict(prediction_sha256=p["sha256"],metrics=summary,costs=costs,gates=gates,
                   search_seconds=p["search_seconds"],encoding=p["encoding"]))
     for c,m in summary.items():
-        print(c,{a:round(m[a+"/final10"]["point"],5) for a in ("original",*ARMS,"evidence/rrf")})
+        print(c,{a:round(m[a+"/final10"]["point"],5) for a in ("original",*arms,"evidence/rrf")})
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=("predict","grade"))
+    p.add_argument("--arms",default=",".join(ARMS))
+    p.add_argument("--controls",default="query_only,placebo")
     for name in ("root","work","frozen","output"):
         p.add_argument("--"+name,type=Path,required=name!="output")
     a=p.parse_args()
     with threadpool_limits(limits=1):
         if a.stage=="predict":
-            predict(a.root,a.work,a.frozen)
+            predict(a.root,a.work,a.frozen,tuple(a.arms.split(",")))
         else:
-            grade(a.root,a.work,a.frozen,a.output)
+            grade(a.root,a.work,a.frozen,a.output,tuple(a.arms.split(",")),tuple(a.controls.split(",")))
