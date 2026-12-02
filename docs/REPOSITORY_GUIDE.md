@@ -4,7 +4,7 @@
 
 ## 推荐阅读顺序
 
-1. [中文研究汇报](RESEARCH_STATUS_20261130.md)：先了解当前成果和研究思路。
+1. [全库候选与前十排名](TWO_PROBE_RESULTS_20261202.md)、[独立证据链验证](ORDINARY_NOMINATION_FRESH_RESULTS_20261202.md)：了解最新机制结果和各阶段的收益损失。[早期中文研究汇报](RESEARCH_STATUS_20261130.md)保留当时的实验背景。
 2. [稿件版本说明](PAPER_VERSION_NOTE_20261130.md)：区分论文快照、参赛系统与独立验证。
 3. [训练覆盖实验](QUERY_DATA_COVERAGE_RESULTS_20261130.md)：看三种子、四组设置、置信区间和成本。
 4. [全部文档目录](README.md)：按研究主题寻找此前的协议与结果。

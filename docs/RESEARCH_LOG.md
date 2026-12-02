@@ -1934,3 +1934,41 @@ stays 0.40674178096988606. Expanded training is a stronger baseline and a
 budget/coverage interaction finding, separate from any method novelty claim.
 The complete report is `QUERY_DATA_COVERAGE_RESULTS_20261130.md`, with
 public results under `results/analysis/query_coverage_*_20261130.json`.
+
+### 2026-12-02 — Candidate acquisition, final-evidence access and follow-up pilot
+
+The three-seed candidate intervention improved domain-macro Recall@100 on
+both native panels, with means +0.01799 and +0.02018. Holding the exact
+displaced documents and entrant counts fixed attributed the 242-panel
+effect to the incoming documents. Native confidence intervals against
+the original pool span zero. The fixed MiniLM and original dense fusion
+did not promote the newly recovered positives into the final ten under
+fixed-reference normalization. Passing the probe scores through to
+fusion promoted some incoming positives but reduced total ranking scores.
+See [all comparisons](TWO_PROBE_RESULTS_20261202.md).
+
+On 192 independent MuSiQue questions the fused head recalled 80.21% of
+bridge evidence and 59.38% of terminal evidence. The final-evidence gap
+was present in the first hundred and increased during top-ten selection.
+Ordinary one-sided centroid feedback improved support recall on the
+subsequent 123-question block; the disagreement direction did not.
+See [transfer](TWO_PROBE_EXTERNAL_RESULTS_20261202.md).
+
+A training-only selector, an independent SPLADE scorer and a matched-input
+Qwen embedding comparison each completed their registered decision.
+All three missed their respective expansion criteria. Results, controls,
+costs and frozen per-question ranks remain available in
+[selector](SELECTIVE_PROBE_RESULTS_20261202.md),
+[sparse scorer](SPARSE_NOMINATION_RESULTS_20261202.md) and
+[embedding comparison](QWEN_EMBEDDING_RESULTS_20261202.md).
+
+The privileged bridge-reference intervention localized a large terminal
+retrieval response to resolving the antecedent. Giving only the resolved
+terminal question lost other evidence; appending the same antecedent to
+the original question improved complete-chain coverage. Its labeled
+inputs make this a diagnostic. A running Qwen2.5-1.5B pilot now generates
+one follow-up from original questions and initial retrieval alone, with
+query-only and mismatched-excerpt controls. Its 315 questions and three
+arms were fixed before generation, and prompts are independently audited.
+See [diagnostic](BRIDGE_REFERENCE_DIAGNOSTIC_20261202.md) and
+[pilot protocol](EVIDENCE_FOLLOWUP_PROTOCOL_20261202.md).
