@@ -108,13 +108,21 @@ def grade(root,work,frozen,out):
         for k,v in m.items():
             groups[c][k].append((d,q+"_single",v))
     summary={c:{k:bootstrap(v) for k,v in m.items()} for c,m in groups.items()}
+    gates={}
+    for mode in ("","/rrf"):
+        positive=all(summary[c]["evidence"+mode+"_minus_"+control+mode+"/"+metric]["point"]>0
+                     for c in summary for control in ("query_only","placebo")
+                     for metric in ("final10","recall100"))
+        retained=all(summary[c]["evidence"+mode+"_minus_original/all10"]["point"]>=0
+                     for c in summary)
+        gates["appended" if not mode else "rrf"]=positive and retained
     costs={}
     for arm in ARMS:
         r=[x for x in gen["rows"] if x["arm"]==arm]
         costs[arm]={k:sum(x[k] for x in r) for k in ("prompt_tokens","generated_tokens","seconds")}
         costs[arm].update(calls=len(r),peak_allocated_mib=max(x["peak_allocated_mib"] for x in r),
                           peak_reserved_mib=max(x["peak_reserved_mib"] for x in r))
-    save(out,dict(prediction_sha256=p["sha256"],metrics=summary,costs=costs,
+    save(out,dict(prediction_sha256=p["sha256"],metrics=summary,costs=costs,gates=gates,
                   search_seconds=p["search_seconds"],encoding=p["encoding"]))
     for c,m in summary.items():
         print(c,{a:round(m[a+"/final10"]["point"],5) for a in ("original",*ARMS,"evidence/rrf")})
