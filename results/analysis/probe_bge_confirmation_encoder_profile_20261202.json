@@ -1,0 +1,1442 @@
+{
+  "queries": [
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__43283_86694",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__32441_178460",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__16844_20510",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__10017_18974",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__13592_49388",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__359312_18803",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__147171_27537",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__475808_71302",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__532383_768138",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__36747_18974",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__463884_807572",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__673655_316668",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__61714_89309",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__217011_80026",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__607517_161450",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__231890_595414",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__700093_455653",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__731584_700117",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__71016_75184",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__310112_88165",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__781079_9237",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__51261_87295",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__452580_70131",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__43579_289940",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__207597_63853",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__466700_214359",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__21103_16254",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__73069_88165",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__46065_417697",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__25396_593388",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__286093_361551",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__67956_463572",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__435184_67370",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__68158_189357",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__61714_64633",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__460091_405771",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__505860_650613",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__632161_643449",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__24697_578772",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__703767_37168",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__119423_779396",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__68590_27628",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__861047_110949",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__809096_491515",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__326404_120065",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82858_654855",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__691639_154896",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__135336_461854",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__23459_35123",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__29873_679424",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__569582_304416",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__54651_169233",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__748182_78303",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82270_177869",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__807257_590611",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82713_84616",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__33288_157788",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__153532_72380",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__17192_77606",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__861157_135481",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__517145_367341",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__84847_21969",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__157285_556157",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__63982_768138",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__77233_33207",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__73760_712629",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__25788_990",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__34495_49388",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__752214_639679",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__631024_18974",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__104095_40501",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__16632_110014",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__72487_510545",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__106864_80460",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__169443_83769",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__137061_45752",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__635185_141338",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__109131_343058",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__29893_29898",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__713299_55227",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__864101_135373",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__846415_88165",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__754753_57816",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__35566_17873",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__304852_758385",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__157602_21567",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__25344_88628",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__646573_83769",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__60686_229757",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__1667_40502",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__785711_73244",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__82669_768138",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__92590_43786",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__70490_21567",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__203955_25719",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "2-hop",
+      "qid": "2hop__245835_762148",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_593597_40768",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__17192_78396_54865",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__128554_39743_24526",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__491648_339990_54675",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__222497_309482_80702",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__132967_40769_64047",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__92991_38326_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__90098_60649_10557",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_800948_40768",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__90327_89854_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106845_5188_86687",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__90327_78276_68042",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__506062_792411_51423",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__573858_613770_7713",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__347858_503371_21711",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__707569_228453_10972",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__92991_38242_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__536452_15840_36014",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__820301_720914_41132",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__465684_160545_34754",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__49541_140875_51068",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__791757_15840_36014",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_433432_40768",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__103890_10659_83548",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__573858_326964_7713",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__326941_366209_84283",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__136083_87694_64412",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__504362_443779_52195",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__145194_160545_62931",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__232315_831637_91775",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__622497_160088_73916",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__809962_89048_66294",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__639955_834494_33939",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__127483_19639_10557",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__604991_339990_15538",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__559908_42197_18397",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__25177_19506_23299",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__45612_502967_84283",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__89854_90327_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__800948_40769_64047",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__764280_834494_34053",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106094_443779_52195",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__87184_38738_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__84887_538202_84283",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__584774_131926_87157",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__131783_131926_13165",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__304722_667199_63959",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__582007_160713_77246",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__423001_503371_21711",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__136129_87694_124169",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__573244_339990_15538",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__268450_503371_21711",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__133264_40769_64047",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__33845_42197_18397",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__210639_147339_51423",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__132957_483843_40768",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__140554_2053_5289",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__304722_203717_63959",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__836699_15840_36002",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__275261_443779_52195",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__273571_834494_34053",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__84553_90098_10557",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__844109_720914_27537",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__89854_38738_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__511157_709625_84283",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__209741_89048_66294",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__57233_11282_56883",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__139787_88110_77129",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__326964_7707_7713",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__694534_160088_73916",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__857_846_7887",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__131102_39743_24526",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__813285_774554_124169",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__135392_87694_124169",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__64957_87694_64412",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__320697_547811_80702",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__103180_214799_259594",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__841091_339990_54675",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__462960_160545_34751",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__139773_88110_21193",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__438364_443779_52195",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__145194_160545_60577",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__87184_36497_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__865037_214799_259594",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__637555_339990_15538",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__831162_831637_91775",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__390673_228453_10972",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__312146_720914_27537",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__92991_27069_76291",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__635099_131926_13165",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__131783_131926_90707",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__144678_443779_52195",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop2__90098_76623_10557",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__309596_160713_77246",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__516535_834494_34109",
+      "size": "external"
+    },
+    {
+      "dataset": "musique",
+      "domain": "3-hop",
+      "qid": "3hop1__106239_650651_7262",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1838",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1629",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1378",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1701",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "446",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "558",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1010",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1766",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2451",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1645",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2244",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1987",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2506",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2208",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "795",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "606",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "257",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1621",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "287",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1324",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "220",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1165",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1541",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2367",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "567",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1760",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "556",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1789",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2171",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "572",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2351",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "500",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "377",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1588",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "162",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2341",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "453",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1726",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "983",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1986",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "1557",
+      "size": "external"
+    },
+    {
+      "dataset": "multihop_news",
+      "domain": "temporal_query",
+      "qid": "2393",
+      "size": "external"
+    }
+  ],
+  "query_sha256": "52483681a84b896c0c9a4ff13d257946f7d455eacbcd0fde3ee629cdc8c965b3",
+  "source_query_sha256": "52483681a84b896c0c9a4ff13d257946f7d455eacbcd0fde3ee629cdc8c965b3",
+  "arms": [
+    "frozen",
+    "adapted"
+  ],
+  "query_profiles": {
+    "frozen": {
+      "model_inputs": 234,
+      "forward_batches": 15,
+      "input_tokens": 9090,
+      "padded_tokens": 12420,
+      "generated_tokens": 0,
+      "seconds": 2.495739899997716,
+      "peak_allocated_mib": 711.84228515625,
+      "peak_reserved_mib": 756.0
+    },
+    "adapted": {
+      "model_inputs": 234,
+      "forward_batches": 15,
+      "input_tokens": 9090,
+      "padded_tokens": 12420,
+      "generated_tokens": 0,
+      "seconds": 1.0266690999997081,
+      "peak_allocated_mib": 711.43603515625,
+      "peak_reserved_mib": 756.0
+    }
+  },
+  "checkpoint_sha256": {
+    "adapted": "86f3ae1c556e5d74c83f27b3c16d0c4b8fbd76359fce6d210131aade9b9a09d9"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "query_dtype": "bfloat16",
+  "setup_seconds": 14.944606400000339
+}

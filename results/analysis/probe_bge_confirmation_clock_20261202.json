@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-12-02T10:24:33.3406788Z",
+  "finished_utc": "2026-12-02T10:43:15.6486019Z",
+  "phase_seconds": 1122.3079231,
+  "scope": "Complete fresh retrieval, shared CE scoring and prediction pipeline; query encoding measured separately"
+}

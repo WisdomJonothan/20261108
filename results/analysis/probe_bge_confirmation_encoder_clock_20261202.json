@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-12-02T10:17:46.0886279Z",
+  "finished_utc": "2026-12-02T10:18:29.2949067Z",
+  "phase_seconds": 43.2062788,
+  "scope": "Synchronous encoder process including startup, frozen control and adapted query views"
+}
