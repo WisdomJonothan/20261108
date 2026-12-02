@@ -1,0 +1,83 @@
+{
+  "assignment_sha256": "c764cb78184b49191c46df1f41594b56659ad881e15cb7ceb548794f8eb7ccb6",
+  "input_sha256": "ca2b8de5c1627ff875598fa1c138baa97880b502e5777e7f80ba913525074378",
+  "model_sha256": {
+    "artifact.metadata": "0ddc5a54234cff6d13bc9411250a5479d9d96f3ffbace76d8a1884144377e434",
+    "config.json": "cbdcc01dc7772fd0e5e1d85d5de695faf8c4935ae3c7ea3fdb6c24397b284f3c",
+    "model.safetensors": "3f58890b1dfdfec066ef12ba431fa9d56992da9e30a53489242c4156e37e9017",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "tokenizer.json": "5fd1c882abbd30517dced455a2c9768945ec726b96727927e4959348d9de550b",
+    "tokenizer_config.json": "a16a31c8d474339d7a46afe7eb8583b24f8b74806af6e25294506523f9d0acfb",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "revision": "c1e84128e85ef755c096a95bdb06b47793b13acf",
+  "source_corpora": {
+    "bitcoin": "8e04403571083f1fbb92a27ca42641cff5d343782b9c1b40be86e92591952795",
+    "cardano": "2f4e2cf2716a5ddd25944e205b0c4b225ba019fb009ad5cccc0bcc608022c3b6",
+    "economics": "8c419b3de6ee54897b46f747f66e6291f308592acb14df410ca5008011cb8391",
+    "genealogy": "3710ec69141b6bdc7c9d85b1b669e02b24d59f6ee72236509c62c1c8106974aa",
+    "history": "86b00e0b47e71398dd7f0a01dfe6bf356e5cb5b624dad8ac11612e8f1df0b416",
+    "hsm": "bf2df4fd504a91dea1e638c784cdb47fbbfc653416e05f6171ffeae92d1150b1",
+    "iota": "967062da495b2690df4518f8a444c3b7e6175ab83674c104904b4ec3041ce57f",
+    "law": "be28b0505b87dc219ca88f4af520e59f2a74f98274e71f62795067a56a833a35",
+    "monero": "d7a5ddf0d8362ae60ce64ba9cee4f8541724d4cf80549ff798938cedfc49ec82",
+    "politics": "775f2e9f02d87261fe53fb39ed233df8ed9ce8c3841a374099b7b448fcaba225",
+    "quant": "5a5738f73d62af6d69c81ce1626f475b11d78884c72d37b3930ddd2796f3fe59",
+    "travel": "33c3bb945cf768aeeb52acd837fe62d4c9e2f9a8960b23e23fb9fc1adcda36e8",
+    "workplace": "257128b495412b0fa89a2d9e3ce31741aae96f1f05d5a3dafc3858123eed1ec4"
+  },
+  "populations": {
+    "bitcoin": {
+      "queries": 70,
+      "unique_documents": 4220
+    },
+    "cardano": {
+      "queries": 36,
+      "unique_documents": 1992
+    },
+    "economics": {
+      "queries": 58,
+      "unique_documents": 5015
+    },
+    "genealogy": {
+      "queries": 80,
+      "unique_documents": 5077
+    },
+    "history": {
+      "queries": 561,
+      "unique_documents": 44795
+    },
+    "hsm": {
+      "queries": 105,
+      "unique_documents": 8628
+    },
+    "iota": {
+      "queries": 7,
+      "unique_documents": 419
+    },
+    "law": {
+      "queries": 24,
+      "unique_documents": 2192
+    },
+    "monero": {
+      "queries": 46,
+      "unique_documents": 2107
+    },
+    "politics": {
+      "queries": 105,
+      "unique_documents": 9312
+    },
+    "quant": {
+      "queries": 24,
+      "unique_documents": 1864
+    },
+    "travel": {
+      "queries": 70,
+      "unique_documents": 5361
+    },
+    "workplace": {
+      "queries": 25,
+      "unique_documents": 1887
+    }
+  }
+}

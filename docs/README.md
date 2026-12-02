@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 224 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 225 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -91,6 +91,7 @@
 | 20261203 | [同两篇文档换一道问题，重排器会换对证据吗？](RECIPROCAL_SUPPORT_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Can the same reranker reverse its document preference when the supporting question changes?](RECIPROCAL_SUPPORT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Can scores from unrelated questions identify a reusable document preference?](RECIPROCAL_REFERENCE_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [Does token-level matching admit relevant documents beyond the fitted cross-encoder?](NATIVE_TOKEN_MATCH_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [A native reranker comparison on held-out positive evidence](NATIVE_SUPPORT_DISJOINT_CROSSFIT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [How many distinct documents do the released evidence steps require?](NATIVE_MINIMUM_EVIDENCE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [RETECO 里哪些题确实需要找齐多篇文档？](NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) | 说明 / 分析 |
