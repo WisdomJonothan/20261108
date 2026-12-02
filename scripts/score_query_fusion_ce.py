@@ -37,6 +37,8 @@ def main():
     cli.add_argument('--cache', type=Path)
     cli.add_argument('--checkpoint', type=Path)
     cli.add_argument('--gpu-fraction', type=float, default=.35)
+    cli.add_argument('--retain-window-scores', action='store_true',
+                     help='Retain individual logits for aggregation research; existing default caches are unchanged')
     args = cli.parse_args()
     if args.output.exists():
         cli.error('Use a fresh output')
@@ -51,6 +53,8 @@ def main():
         raise ValueError('The CE cache model, questions or content changed')
     expected = {'q_mode': 'title', 'q_cap_words': 256, 'q_tokens': 256,
                 'window': 250, 'stride': 192, 'max_length': 510, 'pool': 'max', 'batch': 32}
+    if args.retain_window_scores:
+        expected = expected | {'retain_window_scores': True}
     if previous and previous['recipe'] != expected:
         raise ValueError('The cached CE uses different query/window settings')
     cached = {key(r): r for r in previous['rows']} if previous else {}
@@ -147,6 +151,8 @@ def main():
             book[doc] = {'score': float(max(values[start:end])), 'model_inputs': end-start,
                          'input_tokens': sum(real[start:end]), 'shared_batch_padded_tokens': sum(padded[start:end]),
                          'window_input_lengths': real[start:end]}
+            if args.retain_window_scores:
+                book[doc]['window_scores'] = values[start:end]
         output.append({k: row[k] for k in ('dataset', 'domain', 'qid')} |
                       {'query_sha256': query_hash, 'docs': row['docs'],
                        'documents': [book[d] for d in row['docs']], 'new_documents': len(missing),
@@ -164,8 +170,7 @@ def main():
             print('CE union', index+1, '/', len(packet['rows']), 'new windows', total_sequences, flush=True)
     payload = {'rows': output, 'row_sha256': digest(output), 'query_sha256': packet['query_sha256'],
                'input_sha256': packet['input_sha256'], 'model_sha256': model_hash,
-               'recipe': {'q_mode': 'title', 'q_cap_words': 256, 'q_tokens': 256,
-                          'window': 250, 'stride': 192, 'max_length': 510, 'pool': 'max', 'batch': 32},
+               'recipe': expected,
                'new_cost': {'model_inputs': total_sequences, 'forward_batches': forwards,
                             'input_tokens': total_tokens, 'padded_tokens': total_padded, 'generated_tokens': 0,
                             'scoring_seconds': scoring_seconds, 'loading_seconds': loading,
