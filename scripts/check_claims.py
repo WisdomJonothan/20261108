@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native multi-document queries requiring more positive slots for full coverage, dense", 214.,
+     lambda: jload("analysis/native_step_bottlenecks_dense_20261203.json.gz")["summaries"]["dense"]["multiple"]["counts"]["too_few_positives"],
+     "analysis/native_step_bottlenecks_dense_20261203.json.gz", False),
     ("Native TRAIN distinct multi-document queries, complete at 100 but incomplete at 10", 271.,
      lambda: jload("analysis/native_minimum_evidence_inventory_20261203.json.gz")["strata"]["multiple"]["complete_only_in_pool"],
      "analysis/native_minimum_evidence_inventory_20261203.json.gz", False),
