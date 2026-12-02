@@ -65,7 +65,8 @@ def main():
         for i, r in enumerate(lock['rows']):
             _, profile = query_vectors(encoder,tok,encoded,[i])
             records[r['domain'],r['qid']]['query'][arm] = profile
-    del encoder, paths
+    # Keep the query encoder resident while measuring CE so its weights are
+    # included in the deployed core's GPU-memory peaks.
     torch.cuda.empty_cache()
     retrieval, texts = {}, {}
     for domain in domains:
@@ -155,10 +156,14 @@ def main():
             mean_padded_tokens=float(np.mean([v['query'][arm]['padded_tokens']+v['ce'][cell]['padded_tokens'] for v in records.values()])),
             peak_allocated_mib=max(v['ce'][cell]['peak_allocated_mib'] for v in records.values()),
             per_collection_mean_stage_sum_seconds={domain: float(np.mean([s for s,v in zip(latency,records.values(),strict=True) if v['domain']==domain])) for domain in domains})
+        counts = {domain:sum(r['domain']==domain for r in legal['rows']) for domain in domains}
+        weighted = sum(summary[cell]['per_collection_mean_stage_sum_seconds'][domain]*counts[domain] for domain in domains)/len(legal['rows'])
+        summary[cell]['collection_query_count_weighted_mean_estimate_seconds'] = weighted
+        summary[cell]['sample_scope'] = 'Two queries per collection: raw sample means equally weight collections; the separate weighted mean estimates pinned-release question mix'
     result = dict(rows=list(records.values()),summary=summary,manifest_sha256=file_sha(public/'bright_cost_benchmark_lock_20261202.json'),
         gpu=torch.cuda.get_device_name(),torch_version=torch.__version__,encoder_loading_seconds=encoder_loading_seconds,ce_loading_seconds=loadings,
         driver_seconds=perf_counter()-begun,paid_api_requests=0,generated_tokens=0,
-        latency_scope='Measured sequential single-question stage sums, resident models/index; cached production query vectors used for search. Separate encoder forward timing; no new effectiveness predictions.',
+        latency_scope='Measured single-question stage sums, resident models/index; query encoder remains resident during CE memory measurement. Cached production query vectors drive search and production candidates drive CE. Separate encoder forward timing; no new effectiveness predictions or direct end-to-end wall-clock claim.',
         tariff='Monetary GPU cost requires an explicit rate; API charge is zero. One-time corpus indexing and cold loads are excluded from online stage sums.')
     a.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
     print(json.dumps(summary,indent=2))
