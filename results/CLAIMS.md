@@ -4,6 +4,16 @@ Historical ledger created on 2026-11-20, with later registrations retained below
 `scripts/check_claims.py` checks registered values against their committed artifacts.
 The original rows map paper numbers to their sources (paths relative to `results/`).
 
+Registered on 2026-12-02: fixed fresh two-probe confirmation gives MuSiQue
+nDCG@10 0.692736 (+0.004104) on 192 new questions and temporal-news change
+0 on 42 new questions. The predeclared joint advancement gate is false.
+Source: `analysis/probe_bge_confirmation_summary_20261202.json`, with complete
+pre-grading ranks frozen in commit `8c32c5a`. These are independent benchmark
+scores, separate from official dev 0.40674178. Train temporal preparation has
+4,354 distinct positive query-document pairs and 4,381 annotation rows;
+source: `analysis/grounded_time_pairs_manifest_20261202.json.gz`. Neither
+preparation nor this confirmation introduces a new promoted system.
+
 The historical ledger is retained below. Additional component claims registered
 on 2026-11-30 use `analysis/query_adapter_budget_20261130.json`: eight-epoch
 pooled nDCG@10 is 0.237070 on 242 queries (thirteen domains) and 0.231526 on

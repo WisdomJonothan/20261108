@@ -43,6 +43,21 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Fresh 192 MuSiQue two-probe fusion", 0.6927,
+     lambda: jload("analysis/probe_bge_confirmation_summary_20261202.json")["datasets"]["musique"]["metrics"]["two_probe/local/ndcg"]["point"],
+     "analysis/probe_bge_confirmation_summary_20261202.json", False),
+    ("Fresh 192 MuSiQue two-probe improvement", 0.0041,
+     lambda: jload("analysis/probe_bge_confirmation_summary_20261202.json")["datasets"]["musique"]["metrics"]["two_probe/local_minus_original"]["point"],
+     "analysis/probe_bge_confirmation_summary_20261202.json", False),
+    ("Fresh 42 temporal-news two-probe improvement", 0.,
+     lambda: jload("analysis/probe_bge_confirmation_summary_20261202.json")["datasets"]["multihop_news"]["metrics"]["two_probe/local_minus_original"]["point"],
+     "analysis/probe_bge_confirmation_summary_20261202.json", False),
+    ("Fresh two-probe joint advancement gate", 0.,
+     lambda: jload("analysis/probe_bge_confirmation_summary_20261202.json")["joint_primary_gate"],
+     "analysis/probe_bge_confirmation_summary_20261202.json", False),
+    ("Grounded train annotations, distinct positive query-document pairs", 4354.,
+     lambda: jload("analysis/grounded_time_pairs_manifest_20261202.json.gz")["counts"]["unique_query_document_pairs"],
+     "analysis/grounded_time_pairs_manifest_20261202.json.gz", False),
     ("Native relevance nomination, 242-query final ranking", 0.2843,
      lambda: jload("analysis/ordinary_nomination_native_20261201.json.gz")["panels"]["242"]["relevance/median"]["point"],
      "analysis/ordinary_nomination_native_20261201.json.gz", False),
