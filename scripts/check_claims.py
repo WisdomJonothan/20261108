@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("TRAIN dense, oracle one in-place positive admission per query", 0.5359,
+     lambda: jload("analysis/native_ndcg_headroom_dense_20261203.json.gz")["summaries"]["dense"]["domain_macro"]["in_place_1"],
+     "analysis/native_ndcg_headroom_dense_20261203.json.gz", False),
     ("Native multi-document queries requiring more positive slots for full coverage, dense", 214.,
      lambda: jload("analysis/native_step_bottlenecks_dense_20261203.json.gz")["summaries"]["dense"]["multiple"]["counts"]["too_few_positives"],
      "analysis/native_step_bottlenecks_dense_20261203.json.gz", False),

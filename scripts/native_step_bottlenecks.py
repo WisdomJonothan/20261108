@@ -11,6 +11,49 @@ from coverage_cf_bound import best_union, ndcg10, read_qrels
 from score_query_fusion_ce import digest
 
 
+def score_headroom(domain,qid,rank,gold):
+    assert len(rank)==len(set(rank))==100 and gold
+    slots=[d for d in rank[:10] if d in gold]
+    negatives=[d for d in rank[:10] if d not in gold]
+    available=[d for d in rank[10:] if d in gold]
+    discount=np.cumsum([0.]+[1/np.log2(i+2) for i in range(10)])
+    ideal=discount[min(10,len(gold))]
+    actual=ndcg10(rank,gold)
+    curve,in_place={},{}
+    negative_positions=[i for i,d in enumerate(rank[:10]) if d not in gold]
+    for budget in (0,1,2,3,10):
+        extra=available[:min(budget,len(negatives))]
+        selected=slots+extra+negatives[:len(negatives)-len(extra)]
+        upper=float(discount[len(slots)+len(extra)]/ideal)
+        assert len(selected)==len(set(selected))==10 and len(set(selected)-set(rank[:10]))<=budget
+        assert np.isclose(upper,ndcg10(selected,gold),atol=1e-12,rtol=0)
+        curve[str(budget)]=upper
+        # At fixed positions the earliest negative slots have the largest discounts.
+        unchanged_order=rank[:10].copy()
+        for i,doc in zip(negative_positions[:len(extra)],extra,strict=True):
+            unchanged_order[i]=doc
+        same_position=actual+sum(1/np.log2(i+2) for i in negative_positions[:len(extra)])/ideal
+        assert np.isclose(same_position,ndcg10(unchanged_order,gold),atol=1e-12,rtol=0)
+        assert same_position<=upper+1e-12
+        in_place[str(budget)]=float(same_position)
+    gaps=dict(order=curve['0']-actual,admissions=curve['10']-curve['0'],candidates=1-curve['10'])
+    assert min(gaps.values())>=-1e-12 and abs(sum(gaps.values())-(1-actual))<1e-12
+    return dict(domain=domain,qid=qid,actual=actual,curve=curve,in_place=in_place,gaps=gaps,
+                relevant_all=len(gold),relevant_pool=len(slots)+len(available),relevant_head=len(slots))
+
+
+def summarize_headroom(rows):
+    def average(group):
+        return dict(observed=float(np.mean([r['actual'] for r in group])),
+                    **{f'oracle_{m}':float(np.mean([r['curve'][str(m)] for r in group])) for m in (0,1,2,3,10)},
+                    **{f'in_place_{m}':float(np.mean([r['in_place'][str(m)] for r in group])) for m in (0,1,2,3,10)},
+                    **{k:float(np.mean([r['gaps'][k] for r in group])) for k in ('candidates','admissions','order')})
+    per_domain={d:average([r for r in rows if r['domain']==d]) for d in DOMAINS}
+    macro={k:float(np.mean([a[k] for a in per_domain.values()])) for k in per_domain[DOMAINS[0]]}
+    return dict(domain_macro=macro,domains=per_domain,queries=len(rows),
+                first_examined_oracle_budget_at_060=next((m for m in (0,1,2,3,10) if macro[f'oracle_{m}']>=.6),None))
+
+
 def account(item, ranking, gold):
     assert len(set(ranking))==len(ranking)==100
     pool,head=set(ranking),ranking[:10]
@@ -72,6 +115,7 @@ def describe(rows, domains=DOMAINS):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('stage',choices=('dense','crossfit'))
+    cli.add_argument('--metric',choices=('steps','ndcg'),default='steps')
     cli.add_argument('--root',type=Path,default=Path('D:/RETECO'))
     cli.add_argument('--public',type=Path,default=Path(__file__).resolve().parents[1]/'results/analysis')
     a=cli.parse_args()
@@ -105,13 +149,27 @@ def main():
         hashes[str(fold)]=bank['sha256']
         for r in bank['rows']:
             key=(r['domain'],r['qid'])
-            if key not in design:
+            if a.metric=='steps' and key not in design:
                 continue
-            item=design[key]
-            assert item['fold']==fold
             ranks={'dense':r['docs']} if a.stage=='dense' else {k:r['ranks'][k] for k in ('zero/fusion','tuned/fusion')}
             for name,ranking in ranks.items():
-                arms[name].append(account(item,ranking,qrels[key[0]][key[1]]))
+                gold=qrels[key[0]][key[1]]
+                if a.metric=='ndcg':
+                    arms[name].append(score_headroom(*key,ranking,gold))
+                else:
+                    item=design[key]
+                    assert item['fold']==fold
+                    arms[name].append(account(item,ranking,gold))
+    if a.metric=='ndcg':
+        expected={(d,q) for d,gold in qrels.items() for q in gold}
+        for rows in arms.values():
+            assert len(rows)==len(expected)==1211 and {(r['domain'],r['qid']) for r in rows}==expected
+        summaries={arm:summarize_headroom(rows) for arm,rows in arms.items()}
+        save(public/f'native_ndcg_headroom_{a.stage}_20261203.json.gz',
+             dict(rank_sha256=hashes,source_sha256=inv['source_sha256'],summaries=summaries,rows=arms))
+        for arm,summary in summaries.items():
+            print(arm,'1,211 native TRAIN queries',summary['domain_macro'])
+        return
     summaries={}
     for arm,rows in arms.items():
         assert len(rows)==len(design)==1121 and {(r['domain'],r['qid']) for r in rows}==design.keys()
