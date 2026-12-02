@@ -39,6 +39,8 @@ def main():
     cli.add_argument('--trainable-snapshot', type=Path,
                      help='Restore a lossless cross-fit BF16 snapshot over the original base before FP16 inference')
     cli.add_argument('--gpu-fraction', type=float, default=.35)
+    cli.add_argument('--device', choices=('cuda','cpu'), default='cuda',
+                     help='CPU uses FP32 for bounded diagnostic runs')
     cli.add_argument('--retain-window-scores', action='store_true',
                      help='Retain individual logits for aggregation research; existing default caches are unchanged')
     cli.add_argument('--stream-domains', action='store_true',
@@ -57,6 +59,8 @@ def main():
         assert snapshot_info['base_sha256'] == base_hash
         model_hash = snapshot_info['full_state_sha256']
     previous = load(args.cache) if args.cache else None
+    if previous and previous['new_cost'].get('inference_dtype','float16') != ('float32' if args.device=='cpu' else 'float16'):
+        raise ValueError('The cached and requested scoring precision differ')
     if previous and (previous['model_sha256'] != model_hash or
                      previous['query_sha256'] != packet['query_sha256'] or
                      digest(previous['rows']) != previous['row_sha256']):
@@ -75,25 +79,33 @@ def main():
     from train_ce import clean_query, compose_query, split_raw_query
 
     torch.set_num_threads(4)
-    torch.cuda.set_per_process_memory_fraction(args.gpu_fraction)
+    use_gpu = args.device == 'cuda'
+    device_identity = torch.cuda.get_device_name() if use_gpu else 'CPU FP32, four threads'
+    if use_gpu:
+        torch.cuda.set_per_process_memory_fraction(args.gpu_fraction)
+    def peak_memory():
+        return (torch.cuda.max_memory_allocated()/2**20,torch.cuda.max_memory_reserved()/2**20) if use_gpu else (0.,0.)
     begun = perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
-    load_dtype = torch.bfloat16 if args.trainable_snapshot else torch.float16
+    inference_dtype = torch.float16 if use_gpu else torch.float32
+    load_dtype = torch.bfloat16 if args.trainable_snapshot else inference_dtype
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model, torch_dtype=load_dtype, local_files_only=True).eval()
     if args.trainable_snapshot:
         from crossfit_snapshot import restore_snapshot
         assert restore_snapshot(model,base_hash,args.trainable_snapshot) == snapshot_info
-        model.to(dtype=torch.float16)
-    model.to('cuda')
-    torch.cuda.synchronize()
+        model.to(dtype=inference_dtype)
+    model.to(args.device)
+    if use_gpu:
+        torch.cuda.synchronize()
     loading = perf_counter()-begun
-    torch.cuda.reset_peak_memory_stats()
+    if use_gpu:
+        torch.cuda.reset_peak_memory_stats()
     corpora, window_cache, output = {}, {}, []
     total_sequences, total_tokens, total_padded, forwards, scoring_seconds, preparation_seconds = 0, 0, 0, 0, 0., 0.
     prior_wall = prior_allocated = prior_reserved = 0.
     signature = digest([packet['input_sha256'], packet['query_sha256'], model_hash, expected,
-                        previous['row_sha256'] if previous else None, torch.cuda.get_device_name()])
+                        previous['row_sha256'] if previous else None, device_identity])
     if args.checkpoint and args.checkpoint.exists():
         saved = load(args.checkpoint)
         assert saved['signature'] == signature and saved['rows_sha256'] == digest(saved['rows'])
@@ -149,7 +161,8 @@ def main():
             flat.extend(chunks)
         preparation_seconds += perf_counter()-started
         values, real, padded = [], [], []
-        torch.cuda.synchronize()
+        if use_gpu:
+            torch.cuda.synchronize()
         started = perf_counter()
         with torch.inference_mode():
             for start in range(0, len(flat), 32):
@@ -158,13 +171,14 @@ def main():
                                    max_length=510, return_tensors='pt')
                 real.extend(inputs['attention_mask'].sum(axis=1).tolist())
                 padded.extend([inputs['attention_mask'].shape[1]]*len(batch))
-                inputs = {k: v.to('cuda') for k, v in inputs.items()}
+                inputs = {k: v.to(args.device) for k, v in inputs.items()}
                 scores = model(**inputs).logits.view(-1).float().cpu().tolist()
                 if len(scores) != len(batch):
                     raise ValueError('Expected one CE logit per query/window input')
                 values.extend(scores)
                 forwards += 1
-        torch.cuda.synchronize()
+        if use_gpu:
+            torch.cuda.synchronize()
         elapsed = perf_counter()-started
         scoring_seconds += elapsed
         for doc, start, end in spans:
@@ -181,13 +195,14 @@ def main():
         total_tokens += sum(real)
         total_padded += sum(padded)
         if args.checkpoint and ((index + 1) % 4 == 0 or index + 1 == len(packet['rows'])):
+            allocated,reserved = peak_memory()
             atomic_packet(args.checkpoint, dict(signature=signature, rows=output, rows_sha256=digest(output),
                           totals=[total_sequences, total_tokens, total_padded, forwards, scoring_seconds, preparation_seconds],
                           session_cost=[prior_wall + perf_counter()-begun, loading,
-                                        max(prior_allocated, torch.cuda.max_memory_allocated()/2**20),
-                                        max(prior_reserved, torch.cuda.max_memory_reserved()/2**20)]))
+                                        max(prior_allocated, allocated),max(prior_reserved, reserved)]))
         if (index+1) % 8 == 0 or index+1 == len(packet['rows']):
             print('CE union', index+1, '/', len(packet['rows']), 'new windows', total_sequences, flush=True)
+    allocated,reserved = peak_memory()
     payload = {'rows': output, 'row_sha256': digest(output), 'query_sha256': packet['query_sha256'],
                'input_sha256': packet['input_sha256'], 'model_sha256': model_hash,
                'recipe': expected,
@@ -195,10 +210,12 @@ def main():
                             'input_tokens': total_tokens, 'padded_tokens': total_padded, 'generated_tokens': 0,
                             'scoring_seconds': scoring_seconds, 'loading_seconds': loading,
                             'preparation_seconds': preparation_seconds, 'total_seconds': prior_wall + perf_counter()-begun,
-                            'peak_allocated_mib': max(prior_allocated, torch.cuda.max_memory_allocated()/2**20),
-                            'peak_reserved_mib': max(prior_reserved, torch.cuda.max_memory_reserved()/2**20),
-                            'gpu': torch.cuda.get_device_name()},
+                            'peak_allocated_mib': max(prior_allocated,allocated),
+                            'peak_reserved_mib': max(prior_reserved,reserved),
+                            'gpu': device_identity if use_gpu else None},
                'inherited_cache': {'row_sha256': previous['row_sha256'], 'new_cost': previous['new_cost']} if previous else None}
+    if not use_gpu:
+        payload['new_cost'].update(device=device_identity,inference_dtype='float32',cpu_threads=torch.get_num_threads())
     if snapshot_info is not None:
         payload['crossfit_snapshot'] = {k:snapshot_info[k] for k in ('base_sha256','snapshot_sha256','full_state_sha256','dtype')}
     args.output.parent.mkdir(exist_ok=True, parents=True)

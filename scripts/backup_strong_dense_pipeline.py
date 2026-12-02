@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 import time
@@ -17,6 +18,7 @@ def main():
     cli.add_argument('--host', required=True)
     cli.add_argument('--username', required=True)
     cli.add_argument('--remote', required=True)
+    cli.add_argument('--persistent-mirror', help='Verified persistent server archive to use for new vectors when workstation space is low')
     cli.add_argument('--work', type=Path, default=Path('D:/RETECO/experiments/strong-dense-backbone-20261202'))
     a = cli.parse_args()
     scripts = Path(__file__).resolve().parent
@@ -53,12 +55,29 @@ def main():
                 profile = json.loads(profile_path.read_text())
                 if not vector.exists():
                     size = sftp.stat(remote+'/documents.fp16.npy').st_size
-                    assert shutil.disk_usage(a.work).free > size+5*1024**3
-                    partial = vector.with_suffix('.download')
-                    sftp.get(remote+'/documents.fp16.npy',str(partial))
-                    assert file_sha(partial) == profile['vector_sha256']
-                    partial.replace(vector)
-                assert file_sha(vector) == profile['vector_sha256']
+                    if shutil.disk_usage(a.work).free > size+5*1024**3:
+                        partial = vector.with_suffix('.download')
+                        sftp.get(remote+'/documents.fp16.npy',str(partial))
+                        assert file_sha(partial) == profile['vector_sha256']
+                        partial.replace(vector)
+                    elif a.persistent_mirror:
+                        archive = a.persistent_mirror.rstrip('/')+'/'+domain
+                        if not exists(archive+'/document-profile.json'):
+                            continue
+                        archived = archive+'/documents.fp16.npy'
+                        with sftp.open(archive+'/document-profile.json') as fh:
+                            archive_profile=json.loads(fh.read())
+                        assert archive_profile==profile and sftp.stat(archived).st_size==size
+                        _,stdout,_=client.exec_command('sha256sum -- '+shlex.quote(archived))
+                        archived_sha=stdout.read().decode().split()[0]
+                        assert stdout.channel.recv_exit_status()==0 and archived_sha==profile['vector_sha256']
+                        (cache/'persistent-vector-location.json').write_text(json.dumps(dict(
+                            host=a.host,path=archived,bytes=size,sha256=archived_sha),indent=2)+'\n')
+                        print('Native vector persisted on server data volume',domain,flush=True)
+                    else:
+                        raise RuntimeError('Insufficient workstation archive capacity for '+domain)
+                if vector.exists():
+                    assert file_sha(vector) == profile['vector_sha256']
                 assert profile['signature']['corpus_sha256'] == packet['source_corpora'][domain]['corpus_sha256']
                 shutil.copyfile(profile_path,public/f'strong_dense_backbone_{domain}_index_profile_20261202.json')
                 verified.add(domain)

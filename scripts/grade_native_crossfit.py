@@ -76,6 +76,13 @@ def main():
             all_gold10={arm:float(np.mean([r['all_gold_'+arm] for r in chosen])) for arm in ('zero','tuned')},
             effects=dict(zip(names,np.mean([r['values'] for r in chosen],axis=0).tolist(),strict=True)))
     per_domain = {d:group_summary([rows[i] for i in selected]) for d,selected in zip(DOMAINS,by_domain,strict=True)}
+    exposure = {}
+    for seen in (False,True):
+        subset = [r for r in rows if r['gold_as_fit_negative']==seen]
+        groups_with_rows = {d:group_summary([r for r in subset if r['domain']==d]) for d in sorted({r['domain'] for r in subset})}
+        exposure['in_fit_negative_inventory' if seen else 'absent_from_fit_negative_inventory'] = dict(
+            questions=len(subset),per_domain=groups_with_rows,
+            domain_macro_delta_over_observed_domains=float(np.mean([v['effects']['delta'] for v in groups_with_rows.values()])) if groups_with_rows else None)
     macro = {k:float(np.mean([v['mean_scores'][k] for v in per_domain.values()])) for k in rows[0]['scores']}
     assert abs(macro['tuned/fusion']-macro['zero/fusion']-inference['estimates']['delta']['point'])<1e-12
     historical = load(a.root/'experiments/strong-dense-backbone-20261202/queries.private.json.gz')
@@ -91,6 +98,7 @@ def main():
         assignment_sha256=plan['sha256'],per_domain=per_domain,domain_macro=macro,paired_inference=inference,
         no_positive_pools=sum(r['no_positive_pool'] for r in rows),historical_cohorts=cohorts,fold_costs=costs,
         per_query=rows,source_cluster='Components share released positive ID, normalized positive text or normalized query text',
+        fit_negative_inventory_sensitivity=exposure,
         all_gold10_macro={arm:float(np.mean([v['all_gold10'][arm] for v in per_domain.values()])) for arm in ('zero','tuned')})
     save(a.output,result)
     print('Native 1,211-question out-of-fold macro scores',macro)
