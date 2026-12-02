@@ -1,0 +1,139 @@
+{
+  "references": [
+    {
+      "qid": "2hop__71294_494136",
+      "hop": 2,
+      "half": 0
+    },
+    {
+      "qid": "2hop__605207_135019",
+      "hop": 2,
+      "half": 1
+    },
+    {
+      "qid": "2hop__719184_55227",
+      "hop": 2,
+      "half": 0
+    },
+    {
+      "qid": "2hop__35418_22458",
+      "hop": 2,
+      "half": 1
+    },
+    {
+      "qid": "3hop2__28476_14777_9331",
+      "hop": 3,
+      "half": 0
+    },
+    {
+      "qid": "3hop1__178435_547811_41132",
+      "hop": 3,
+      "half": 1
+    },
+    {
+      "qid": "3hop2__93066_88342_47738",
+      "hop": 3,
+      "half": 0
+    },
+    {
+      "qid": "3hop1__351696_42197_18397",
+      "hop": 3,
+      "half": 1
+    },
+    {
+      "qid": "4hop1__39871_314549_131976_44528",
+      "hop": 4,
+      "half": 0
+    },
+    {
+      "qid": "4hop2__9988_158985_70784_79935",
+      "hop": 4,
+      "half": 1
+    },
+    {
+      "qid": "4hop2__161602_426860_88460_63559",
+      "hop": 4,
+      "half": 0
+    },
+    {
+      "qid": "4hop1__443274_17130_70784_79935",
+      "hop": 4,
+      "half": 1
+    }
+  ],
+  "documents": [
+    "wiki-039c2e821e879ab7e3fa9816",
+    "wiki-051c09f32befcce060728f5e",
+    "wiki-081c487c8bdcb775d22b082a",
+    "wiki-0bfa1dd4e01c9642447cb83a",
+    "wiki-0ca187530056df60355381cf",
+    "wiki-1058b7c93da31ad1a89fc616",
+    "wiki-12aa466f49e1b19a1a464274",
+    "wiki-12de5441f846d2304175aa8b",
+    "wiki-13800906e4b477870ac9699b",
+    "wiki-1cc24669539b1e54d4396ac2",
+    "wiki-259108518d2fedf9c4ebeaf7",
+    "wiki-2af1b8b0f21078a9c82f0992",
+    "wiki-2e0546c93222143522c9a7c8",
+    "wiki-2f3ca2616e12fbefa04b2946",
+    "wiki-3266e05f986a950f61360751",
+    "wiki-3bf54cd783513867c23df46b",
+    "wiki-3e531d4bab7744f7679c9d2e",
+    "wiki-3f34e14430643b7978d75c07",
+    "wiki-41e21b5f1a7c679f9df1ec60",
+    "wiki-46473ffe2ee35a630cfa5d0f",
+    "wiki-46d6805be04cfb4ba34fbccf",
+    "wiki-4ae06832dcd04ff86440c3ff",
+    "wiki-4b68aee0704fb8c2118c4915",
+    "wiki-52404ff228adf6b652b04fe6",
+    "wiki-56009ac5f370f0376f436c62",
+    "wiki-5d38897a249ac6aaf6f467d1",
+    "wiki-609a7dbe9747489865a70912",
+    "wiki-615d8393925487baed97874e",
+    "wiki-6a51ba56db5e0a8ce18675ef",
+    "wiki-6e7f5c63f628b2fe81af64d5",
+    "wiki-6e824bf2a8bfa411234bad72",
+    "wiki-7039c796e220785f69e684f3",
+    "wiki-7114b2a45ea8ece9715afba8",
+    "wiki-780daade1e0e8c76462e9f53",
+    "wiki-8156f85f18d3ead512dfe67c",
+    "wiki-850394a783e24f98bd38232c",
+    "wiki-85808bc46697f1fc90d219ac",
+    "wiki-8ec3a6fe2fe128d157930208",
+    "wiki-8f9f26a7b21e119166421fa3",
+    "wiki-a0fa90d9dc29f18311bfbece",
+    "wiki-a8d54a8cc50e586cc5af6f8b",
+    "wiki-ad17f495114d8653af8de4b3",
+    "wiki-addfdffde9f76cdce964ca4b",
+    "wiki-bc0cdcb14340c7138f8eb3ac",
+    "wiki-bfb05d2c3268b4101d8150c3",
+    "wiki-c0a23c3dac85f6c93bb079c7",
+    "wiki-c619aaca39a96d8974d27b92",
+    "wiki-cdd60a751e89b8b5dafbdf56",
+    "wiki-ce64cd211b8023866ccf1042",
+    "wiki-d0aa25650b28c6b71844e0d4",
+    "wiki-d3528fa4f7bf3da4786f23b4",
+    "wiki-d6eea0b588d8d0c4dfcbb1f5",
+    "wiki-d7120ff04cd0a5d4ec97eaea",
+    "wiki-dbb64f5eb891ee1cd1362755",
+    "wiki-dd745fbc638c1748e9f19084",
+    "wiki-de3774fb6083383e6f151eb4",
+    "wiki-e08b3b2eb089c064b15f2b58",
+    "wiki-e19d052db294f91d7f914b14",
+    "wiki-e2220e56fa59d4d255855037",
+    "wiki-e4ba8b232fe33c2f0e017494",
+    "wiki-f1218f172e2c1da1ea750cbe",
+    "wiki-f6e175e67865bd22fc53fac0",
+    "wiki-f9fbad7ca0bb433850babc37",
+    "wiki-ffcbd0a7ff99cdca6bf7f52e"
+  ],
+  "input_sha256": "05598705315d35adb8883a960b1c63b8cb221a0d5095915120f4699c280efacf",
+  "query_sha256": "51f2e0c27c3e2881b49a81ecd235fdbd99b23809f5d76d16ce6862843e323826",
+  "eligible_before_text_dedup": {
+    "2": 1161,
+    "3": 661,
+    "4": 362
+  },
+  "crossed_cases_sha256": "144e644192cfb89d3143ece7c99bbbca7c41aec4d941ef33b543f47ba0c25932",
+  "source_file_sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+}
