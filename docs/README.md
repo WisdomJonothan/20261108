@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 173 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 175 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -92,6 +92,8 @@
 | 20261202 | [Does two-direction retrieval recover the missing last step?](TWO_PROBE_EXTERNAL_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [保留原有文档顺序后，新增证据产生了多少收益](SURVIVOR_ORDER_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Preserve the old relative order while inserting newly retrieved evidence](SURVIVOR_ORDER_PROTOCOL_20261202.md) | 协议 |
+| 20261202 | [128 道未使用新题上的确认结果](SURVIVOR_FRESH_RESULTS_20261202.md) | 结果 |
+| 20261202 | [Confirm the frozen evidence insertion rule on unused questions](SURVIVOR_FRESH_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [独立稀疏匹配信号能否帮助新增文档进入前十](SPARSE_NOMINATION_RESULTS_20261202.md) | 结果 |
 | 20261202 | [Can an independent lexical signal identify the useful disagreements?](SPARSE_NOMINATION_PROTOCOL_20261202.md) | 协议 |
 | 20261202 | [长问题拆出一段以后，哪一步改变了检索结果？](SOURCE_ROLE_POOLING_RESULTS_20261202.md) | 结果 |

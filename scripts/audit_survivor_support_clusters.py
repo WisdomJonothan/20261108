@@ -44,8 +44,10 @@ def audit(root,path,out):
         metrics={}
         rng=np.random.default_rng(431)
         draws=rng.integers(len(groups),size=(5000,len(groups))) if len(groups)>1 else None
-        for control in ("original","expanded","old_ce2","new_ce2","rrf"):
-            delta=np.array([ndcg_at_k(r["ranks"]["restored"],gold[r["domain"],r["qid"]],10)-
+        pairs=[("restored",c,c) for c in ("original","expanded","old_ce2","new_ce2","rrf")]
+        pairs.append(("expanded","original","expanded_minus_original"))
+        for policy,control,name in pairs:
+            delta=np.array([ndcg_at_k(r["ranks"][policy],gold[r["domain"],r["qid"]],10)-
                             ndcg_at_k(r["ranks"][control],gold[r["domain"],r["qid"]],10) for r in rows])
             sums=np.array([[sum(delta[i] for i in group if rows[i]["domain"]==d) for d in domains] for group in groups])
             point=float(np.mean(sums.sum(0)/counts.sum(0)))
@@ -58,7 +60,7 @@ def audit(root,path,out):
                 valid=len(values)
                 if valid:
                     interval=np.quantile(values,[.025,.975]).tolist()
-            metrics[control]=dict(point=point,ci95=interval,valid_draws=valid)
+            metrics[name]=dict(point=point,ci95=interval,valid_draws=valid)
         results[cohort]=dict(n=len(rows),components=len(groups),
                             largest_component=max(map(len,groups)),component_sizes=sorted(map(len,groups),reverse=True),
                             contrasts=metrics)
