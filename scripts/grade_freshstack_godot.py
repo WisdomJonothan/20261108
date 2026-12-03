@@ -30,8 +30,11 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--work',type=Path,default=Path('D:/RETECO/experiments/freshstack-godot-20261203'))
     cli.add_argument('--public',type=Path,default=Path(__file__).resolve().parents[1]/'results/analysis')
+    cli.add_argument('--fp16',action='store_true',help='Grade the registered GPU precision replication')
     a=cli.parse_args()
-    path=lambda suffix,ext: a.public/f'freshstack_godot_{suffix}_20261203.{ext}'
+    def path(suffix,ext):
+        label='fp16_' if a.fp16 and suffix!='evaluator' else ''
+        return a.public/f'freshstack_godot_{label}{suffix}_20261203.{ext}'
     required={'rankings':'json.gz','retrieval':'json.gz','dense_cost':'json','zero_scores':'json.gz',
               'zero_clock':'json','tuned_scores':'json.gz','tuned_clock':'json'}
     if not all(path(s,e).exists() for s,e in required.items()):
@@ -52,7 +55,10 @@ def main():
         assert file_sha(score_path)==bank['score_sha256'][arm]
         scores=load(score_path)
         assert scores['model_sha256']==lock[arm+'_sha256'] and scores['row_sha256']==digest(scores['rows'])
-        assert scores['new_cost']['inference_dtype']=='float32' and scores['new_cost']['gpu'] is None
+        if a.fp16:
+            assert scores['new_cost'].get('inference_dtype','float16')=='float16' and scores['new_cost']['gpu']
+        else:
+            assert scores['new_cost']['inference_dtype']=='float32' and scores['new_cost']['gpu'] is None
         clock=json.loads(path(arm+'_clock','json').read_text())
         assert clock['exit_code']==0
         ce_cost[arm]=dict(actual=scores['new_cost'],process=clock,per_query_neural_seconds={
@@ -121,7 +127,8 @@ def main():
                 nuggets=len(nugget_rels),nuggets_with_no_positive=sum(not any(r.values()) for r in nugget_rels.values()),
                 arms=reports,primary_contrast=dict(point=difference.mean(axis=0).tolist(),query_ci95=query_ci,
                 shared_positive_ci95=cluster_ci,component_sizes=sorted(sizes.tolist(),reverse=True)),
-                dense_cost=json.loads(path('dense_cost','json').read_text()),ce_cost=ce_cost)
+                dense_cost=json.loads(path('dense_cost','json').read_text()),ce_cost=ce_cost,
+                reranker_precision='GPU FP16' if a.fp16 else 'CPU FP32')
     save(path('results','json.gz'),result)
     print('Godot4 eligible',len(qids),'primary delta',difference[:,0].mean(),'components',Counter(labels).most_common(5))
 
