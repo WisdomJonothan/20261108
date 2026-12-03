@@ -1,0 +1,51 @@
+{
+  "study": "two_sided_dense",
+  "source_sha256": "2593a997bac2b89a3fc60788afc1280e4231b03397aca59cb35747f6dba1ef23",
+  "checked_query_metrics": 12110,
+  "maximum_absolute_error": 2.220446049250313e-16,
+  "equal_domain_macro": {
+    "both_gold": {
+      "ndcg_cut_10": 0.07105772343850648,
+      "recall_100": 0.22740833212668213
+    },
+    "both_taught": {
+      "ndcg_cut_10": 0.13197085778213355,
+      "recall_100": 0.37566773466019227
+    },
+    "frozen": {
+      "ndcg_cut_10": 0.23489136616168363,
+      "recall_100": 0.6613556142777698
+    },
+    "query_gold": {
+      "ndcg_cut_10": 0.1297685251338744,
+      "recall_100": 0.36202391424905817
+    },
+    "query_taught": {
+      "ndcg_cut_10": 0.18960845103236723,
+      "recall_100": 0.5043561755175182
+    }
+  },
+  "windows_replay_macro": {
+    "both_gold": {
+      "ndcg_cut_10": 0.07105772343850648,
+      "recall_100": 0.22740833212668213
+    },
+    "both_taught": {
+      "ndcg_cut_10": 0.13197085778213355,
+      "recall_100": 0.37566773466019227
+    },
+    "frozen": {
+      "ndcg_cut_10": 0.23489136616168363,
+      "recall_100": 0.6613556142777698
+    },
+    "query_gold": {
+      "ndcg_cut_10": 0.1297685251338744,
+      "recall_100": 0.36202391424905817
+    },
+    "query_taught": {
+      "ndcg_cut_10": 0.18960845103236723,
+      "recall_100": 0.5043561755175182
+    }
+  },
+  "windows_row_sha256": "5882533a9dd5fc68c1fd299e7232c99ac5ea7099235cf5e88f5618df7a1ad7f1"
+}
