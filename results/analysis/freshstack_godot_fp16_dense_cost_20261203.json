@@ -1,0 +1,29 @@
+{
+  "index": {
+    "sequences": 25477,
+    "forwards": 1593,
+    "input_tokens": 10958863,
+    "padded_tokens": 11518256,
+    "wall_seconds": 15642.000304005109,
+    "cpu_seconds": 122115.74557352214
+  },
+  "query": {
+    "sequences": 99,
+    "forwards": 7,
+    "input_tokens": 32506,
+    "padded_tokens": 50688,
+    "wall_seconds": 69.81477349530905,
+    "cpu_seconds": 543.724467218999
+  },
+  "loading_seconds": 6.235583160072565,
+  "search_seconds": 0.7520244000479579,
+  "peak_rss_kib": 3821684,
+  "process_wall_seconds": 15750.366127124056,
+  "threads": 8,
+  "device": "CPU FP32",
+  "gpu_seconds": 0,
+  "generated_tokens": 0,
+  "prompt_tokens": 0,
+  "api_calls": 0,
+  "index_bytes": 104353920
+}
