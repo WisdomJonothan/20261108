@@ -2,9 +2,9 @@
 
 由 `python scripts/build_repository_index.py` 生成。原文档路径保持不变；日期是文件名中的阶段标识，当前状态从中文汇报进入。
 
-[仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
+[仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 247 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 249 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -13,6 +13,7 @@
 | — | [Reproducing the frozen system from nothing](REPRODUCE.md) | 说明 / 分析 |
 | — | [仓库导航与维护约定](REPOSITORY_GUIDE.md) | 说明 / 分析 |
 | — | [Team Name at SemEval-2027 Task 1: Multi-evidence re-ranking with a frozen first stage (4-page system description draft)](PAPER_4PAGE.md) | 说明 / 分析 |
+| 20261203 | [RETECO 研究进度（2026 年 12 月 3 日）](RESEARCH_PROGRESS_20261203.md) | 说明 / 分析 |
 | 20261203 | [Compute used by the maintained RETECO dev system](OFFICIAL_INFERENCE_COST_20261203.md) | 说明 / 分析 |
 | 20261202 | [Active research, 2026-12-02 night](RESEARCH_STATUS_20261202_NIGHT.md) | 说明 / 分析 |
 | 20261201 | [仓库文件核查与整理记录：2026-12-01](FILE_AUDIT_20261201.md) | 说明 / 分析 |
@@ -70,6 +71,7 @@
 | --- | --- | --- |
 | 20261203 | [独立时间检索中，第二路名次的价值](LONGMEMEVAL_SECOND_RETRIEVER_ORDER_20261203.md) | 说明 / 分析 |
 | 20261203 | [Does binding a timestamp to its own passage help a frozen retrieval system?](LONGMEMEVAL_DATE_BINDING_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [Independent temporal transfer on ChronoQA](CHRONOQA_YEAR_GROUNDING_20261203.md) | 说明 / 分析 |
 | 20261202 | [Train-only temporal supervision audit and next decisions](TRAIN_TEMPORAL_SIGNAL_AUDIT_20261202.md) | 说明 / 分析 |
 | 20261129 | [Separate event identity, support, and explicit contradiction on TimeQA facts](TIMEQA_PROOF_PROTOCOL_20261129.md) | 协议 |
 | 20261129 | [Locate the event interval before checking the requested year](TIMEQA_INTERVAL_SELECTION_PROTOCOL_20261129.md) | 协议 |
@@ -101,6 +103,7 @@
 | 20261203 | [Can the same reranker reverse its document preference when the supporting question changes?](RECIPROCAL_SUPPORT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Can scores from unrelated questions identify a reusable document preference?](RECIPROCAL_REFERENCE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [在独立科研问答中，检索器能否找齐证据段落？](QASPER_INDEPENDENT_TRANSFER_20261203.md) | 说明 / 分析 |
+| 20261203 | [用两种呈现顺序检验早期证据的影响](ORDER_STABLE_EVIDENCE_20261203.md) | 说明 / 分析 |
 | 20261203 | [Does token-level matching admit relevant documents beyond the fitted cross-encoder?](NATIVE_TOKEN_MATCH_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [在从训练正例隔离的 1,211 道原生题上，微调究竟改善了什么](NATIVE_SUPPORT_DISJOINT_CROSSFIT_RESULTS_20261203.md) | 结果 |
 | 20261203 | [A native reranker comparison on held-out positive evidence](NATIVE_SUPPORT_DISJOINT_CROSSFIT_PROTOCOL_20261203.md) | 协议 |
@@ -117,7 +120,6 @@
 | 20261203 | [同样多的相关段落，为什么会漏掉不同线索？](COVERAGEBENCH_CRUX_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Transfer of the RETECO reranker to CoverageBench news passages](COVERAGEBENCH_CRUX_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Does the content already ranked first help select the next evidence?](CONTEXTUAL_EVIDENCE_ORDER_20261203.md) | 说明 / 分析 |
-| 20261203 | [Independent temporal transfer on ChronoQA](CHRONOQA_YEAR_GROUNDING_20261203.md) | 说明 / 分析 |
 | 20261203 | [RETECO-trained retrieval components on BRIGHT](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) | 结果 |
 | 20261203 | [微调重排器在 BRIGHT 上找回了哪些文档](BRIGHT_BOUNDARY_TRANSFER_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Where does the transferred reranking gain occur?](BRIGHT_BOUNDARY_TRANSFER_PROTOCOL_20261203.md) | 协议 |

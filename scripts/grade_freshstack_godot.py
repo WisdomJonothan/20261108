@@ -33,7 +33,7 @@ def main():
     cli.add_argument('--fp16',action='store_true',help='Grade the registered GPU precision replication')
     a=cli.parse_args()
     def path(suffix,ext):
-        label='fp16_' if a.fp16 and suffix!='evaluator' else ''
+        label='fp16_' if a.fp16 and suffix not in ('evaluator','lock') else ''
         return a.public/f'freshstack_godot_{label}{suffix}_20261203.{ext}'
     required={'rankings':'json.gz','retrieval':'json.gz','dense_cost':'json','zero_scores':'json.gz',
               'zero_clock':'json','tuned_scores':'json.gz','tuned_clock':'json'}

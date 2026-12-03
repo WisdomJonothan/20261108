@@ -4,6 +4,8 @@ The standing instruction is to continue research until the user stops it. Preser
 
 ## December 3 update
 
+[中文进度总览与成本](RESEARCH_PROGRESS_20261203.md)
+
 All 230 selected ChronoQA questions have reachable evidence in the full 292,673-article index. Resolving the correct calendar year changed equal-budget fused nDCG@10 from .17474 to .17499 and full-corpus dense Recall@100 from .23043 to .17826. On RETECO whole-domain holdouts, corpus-size weighting added .01486 nDCG@10 and .00032 Recall@100 over frozen mxbai. The next native experiment holds the sample count fixed and increases training coverage of documents originally ranked 101–1000. [ChronoQA results and costs](CHRONOQA_YEAR_GROUNDING_20261203.md) · [Entire-domain results](DENSE_COMPETITION_SCOPE_20261203.md) · [Stratified sampling protocol](STRATIFIED_CORPUS_COMPETITION_20261203.md)
 
 **11:20 CST.** Under native three-fold shared-evidence separation, corpus-size weighting of the same 256 additional training candidates raises query-side nDCG/Recall from .23454/.63143 to .26340/.69086. Frozen mxbai is .23489/.66136. A fresh independent 416-paper QASPER evaluation finds +.02509 nDCG and +3.03 points complete evidence versus identical unweighted samples. Against frozen mxbai, complete evidence increases 1.58 points and nDCG changes −.00171. All 39 follow-up fits leaving out whole native domains are complete. Separately, real versus same-length donor context adds .00396 [.00177,.00654] on 767 native TRAIN questions, largely through more relevant selections. [Corpus weighting and diagnostics](DENSE_COMPETITION_SCOPE_20261203.md) · [Independent QASPER](QASPER_INDEPENDENT_TRANSFER_20261203.md) · [Native contextual reranking](CONTEXTUAL_EVIDENCE_ORDER_20261203.md)

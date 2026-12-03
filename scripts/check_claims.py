@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Whole-domain held exact-normalizer Recall@100", 0.66671,
+     lambda: jload("analysis/native_lodo_exact_results_20261203.json.gz")["macro"]["query_exact"]["recall100"],
+     "analysis/native_lodo_exact_results_20261203.json.gz", False),
+    ("FreshStack Godot4 tuned GPU fusion alpha-nDCG", 0.18902,
+     lambda: jload("analysis/freshstack_godot_fp16_results_20261203.json.gz")["arms"]["tuned/fusion"]["mean"]["alpha_ndcg10"],
+     "analysis/freshstack_godot_fp16_results_20261203.json.gz", False),
     ("Whole-domain held corpus-weighted query retrieval nDCG", 0.24975,
      lambda: jload("analysis/native_lodo_corpus_competition_results_20261203.json.gz")["macro"]["query_weighted"]["ndcg10"],
      "analysis/native_lodo_corpus_competition_results_20261203.json.gz", False),
