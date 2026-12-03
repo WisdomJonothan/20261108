@@ -27,7 +27,7 @@ def exact(scores, k=100):
     return selected[np.lexsort((selected,-scores[selected]))]
 
 
-def search(work, store, corpus_root):
+def search(work, store, corpus_root, depth=100):
     with gzip.open(work/'queries.private.json.gz','rt',encoding='utf8') as f:
         locked=json.load(f)
     profile=json.loads((work/'query-profile-2048.json').read_text(encoding='utf8'))
@@ -56,11 +56,12 @@ def search(work, store, corpus_root):
                 for start in range(0,len(ids),8192):
                     values[:,start:start+8192]=queries[positions] @ matrix[start:start+8192].astype(np.float32).T
                 for k,i in enumerate(positions):
-                    predictions.append(dict(domain=d,qid=locked['rows'][i]['qid'],second=[ids[j] for j in exact(values[k])]))
+                    predictions.append(dict(domain=d,qid=locked['rows'][i]['qid'],second=[ids[j] for j in exact(values[k],depth)]))
         clocks[d]=perf_counter()-tick
         identities[d]=provenance['vector_sha256']
         print(d,len(ix),round(clocks[d],2),flush=True)
-    with gzip.open(work/'second-search.json.gz','wt',encoding='utf8') as out:
+    destination='second-search.json.gz' if depth==100 else f'second-search-{depth}.json.gz'
+    with gzip.open(work/destination,'wt',encoding='utf8') as out:
         json.dump(dict(rows=predictions,sha256=digest(predictions),query_sha256=locked['sha256'],
                        vector_sha256=identities,seconds=clocks),out,separators=(',',':'))
 
@@ -69,5 +70,6 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     for name in ('work','store','corpus'):
         cli.add_argument('--'+name,type=Path,required=True)
+    cli.add_argument('--depth',type=int,default=100)
     a=cli.parse_args()
-    search(a.work,a.store,a.corpus)
+    search(a.work,a.store,a.corpus,a.depth)
