@@ -1,4 +1,4 @@
-"""Stage the BEIR SciFact test topics and both content-based full-corpus searches."""
+"""Stage a checksum-pinned BEIR test split and both content-based full-corpus searches."""
 import argparse
 from collections import Counter
 import gzip
@@ -19,44 +19,52 @@ PREFIX='Represent this sentence for searching relevant passages: '
 INSTRUCTION='Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:'
 
 
-def prepare(work, public):
-    archive=work/'scifact.zip'
-    assert file_sha(archive)==ARCHIVE
-    folder=work/'data/scifact'
+DATASETS = {
+    'scifact': (ARCHIVE, '5f7d1de60b170fc8027bb7898e2efca1', 5183, 300),
+    'nfcorpus': ('efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b', 'a89dba18a62ef92f7d323ec890a0d38d', 3633, 323),
+}
+
+
+def prepare(work, public, dataset='scifact'):
+    sha, md5, n_docs, n_queries = DATASETS[dataset]
+    archive=work/f'{dataset}.zip'
+    assert file_sha(archive)==sha
+    folder=work/'data'/dataset
     folder.mkdir(parents=True,exist_ok=True)
     docs=folder/'documents.jsonl'
     with zipfile.ZipFile(archive) as src:
         ids=[]
         with docs.open('w',encoding='utf8',newline='\n') as out:
-            for line in src.open('scifact/corpus.jsonl'):
+            for line in src.open(f'{dataset}/corpus.jsonl'):
                 r=json.loads(line)
                 doc=str(r['_id'])
                 ids.append(doc)
                 out.write(json.dumps(dict(id=doc,content=(r['title'].strip()+' '+r['text'].strip()).strip()),ensure_ascii=False)+'\n')
-        with src.open('scifact/qrels/test.tsv') as index:
+        with src.open(f'{dataset}/qrels/test.tsv') as index:
             assert next(index).split(b'\t',1)[0]==b'query-id'
             # Test membership only; document identifiers and relevance fields stay outside inference packets.
             selected={line.split(b'\t',1)[0].decode() for line in index}
-        rows=[dict(qid=str(r['_id']),query=r['text']) for line in src.open('scifact/queries.jsonl')
+        rows=[dict(qid=str(r['_id']),query=r['text']) for line in src.open(f'{dataset}/queries.jsonl')
               if str((r:=json.loads(line))['_id']) in selected]
-    assert len(ids)==len(set(ids))==5183 and len(rows)==len(selected)==300
+    assert len(ids)==len(set(ids))==n_docs and len(rows)==len(selected)==n_queries
     identity=file_sha(docs)
     write(work/'queries.private.json.gz',dict(rows=rows,sha256=digest(rows),query_caps=[2048],instruction=INSTRUCTION,
-          source_corpora={'scifact':{'corpus_sha256':identity}}))
+          source_corpora={dataset:{'corpus_sha256':identity}}))
     model_info=json.loads((public/'longmemeval_date_lock_20261203.json').read_text(encoding='utf8'))
-    lock=dict(archive_sha256=ARCHIVE,published_md5='5f7d1de60b170fc8027bb7898e2efca1',corpus_sha256=identity,
+    lock=dict(dataset=dataset,archive_sha256=sha,published_md5=md5,corpus_sha256=identity,
               query_sha256=digest(rows),ordered_ids_sha256=digest(ids),test_qids=[r['qid'] for r in rows],
-              model_sha256=model_info['model_sha256'],rows=300,documents=5183)
+              model_sha256=model_info['model_sha256'],rows=n_queries,documents=n_docs)
     (work/'lock.json').write_text(json.dumps(lock,indent=2)+'\n',encoding='utf8')
-    (public/'scifact_cutoff_query_lock_20261203.json').write_text(json.dumps(lock,indent=2)+'\n',encoding='utf8')
+    (public/f'{dataset}_cutoff_query_lock_20261203.json').write_text(json.dumps(lock,indent=2)+'\n',encoding='utf8')
 
 
 def mxbai(work,model_path):
     import torch
     from transformers import AutoModel,AutoTokenizer
     lock=json.loads((work/'lock.json').read_text(encoding='utf8'))
+    dataset=lock.get('dataset','scifact')
     assert file_sha(model_path/'model.safetensors')==lock['model_sha256']['dense_sha256']
-    path=work/'data/scifact/documents.jsonl'
+    path=work/'data'/dataset/'documents.jsonl'
     assert file_sha(path)==lock['corpus_sha256']
     with path.open(encoding='utf8') as src:
         texts=[json.loads(l)['content'] for l in src]
@@ -97,15 +105,16 @@ def mxbai(work,model_path):
 
 def candidates(work):
     lock=json.loads((work/'lock.json').read_text(encoding='utf8'))
+    dataset=lock.get('dataset','scifact')
     first=json.loads((work/'mxbai-cost.json').read_text(encoding='utf8'))
-    second=json.loads((work/'index/scifact/document-profile.json').read_text(encoding='utf8'))
+    second=json.loads((work/'index'/dataset/'document-profile.json').read_text(encoding='utf8'))
     newq=json.loads((work/'index/query-profile-2048.json').read_text(encoding='utf8'))
     packet=read(work/'queries.private.json.gz')
     assert digest(packet['rows'])==lock['query_sha256']==newq['query_sha256']
-    ids=[json.loads(l)['id'] for l in (work/'data/scifact/documents.jsonl').read_text(encoding='utf8').splitlines()]
+    ids=[json.loads(l)['id'] for l in (work/'data'/dataset/'documents.jsonl').read_text(encoding='utf8').splitlines()]
     assert digest(ids)==lock['ordered_ids_sha256']==second['ordered_ids_sha256']
     inputs=[(work/'mxbai-docs.npy',first['document_sha256']),(work/'mxbai-queries.npy',first['vector_sha256']),
-            (work/'index/scifact/documents.fp16.npy',second['vector_sha256']),(work/'index/queries-2048.npy',newq['vector_sha256'])]
+            (work/'index'/dataset/'documents.fp16.npy',second['vector_sha256']),(work/'index/queries-2048.npy',newq['vector_sha256'])]
     assert all(file_sha(p)==h for p,h in inputs)
     olddocs,oldq,newdocs,newqvalues=[np.load(p).astype(np.float32,copy=False) for p,_ in inputs]
     rows,ce_inputs,clocks=[],[],[]
@@ -119,7 +128,7 @@ def candidates(work):
             mixed=list(dict.fromkeys(d for pair in zip(old[:100],new[:100],strict=True) for d in pair))[:100]
             assert len(mixed)==len(set(mixed))==100
             rows.append(dict(qid=q['qid'],first=old,second=new,mixed=mixed))
-            ce_inputs.append(dict(dataset='scifact',domain='scifact',qid=q['qid'],query=q['query'],docs=mixed))
+            ce_inputs.append(dict(dataset=dataset,domain=dataset,qid=q['qid'],query=q['query'],docs=mixed))
     write(work/'retrieval.json.gz',dict(rows=rows,sha256=digest(rows),cost=dict(mxbai=first,
         diver_index=second,diver_query={k:v for k,v in newq.items() if k!='token_records'},seconds=clocks)))
     write(work/'ce-inputs.private.json.gz',dict(rows=ce_inputs,input_sha256=digest(ce_inputs),query_sha256=lock['query_sha256']))
@@ -131,7 +140,8 @@ if __name__=='__main__':
     cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--model',type=Path)
     cli.add_argument('--public',type=Path,default=Path(__file__).resolve().parents[1]/'results/analysis')
+    cli.add_argument('--dataset',choices=DATASETS,default='scifact')
     a=cli.parse_args()
-    if a.stage=='prepare':prepare(a.work,a.public)
+    if a.stage=='prepare':prepare(a.work,a.public,a.dataset)
     elif a.stage=='mxbai':mxbai(a.work,a.model)
     else:candidates(a.work)
