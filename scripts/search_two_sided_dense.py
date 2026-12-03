@@ -16,6 +16,8 @@ from score_query_fusion_ce import digest
 PUBLIC=Path(__file__).resolve().parents[1]/'results/analysis'
 ARMS=('frozen','query_gold','query_taught','both_gold','both_taught')
 FROZEN=PUBLIC/'two_sided_dense_rankings_20261203.json.gz'
+CORPUS_ARMS=('frozen','query_unweighted','query_weighted','both_unweighted','both_weighted')
+CORPUS_RANKINGS=PUBLIC/'corpus_competition_rankings_20261203.json.gz'
 
 
 def unit(v):
@@ -47,27 +49,32 @@ def merge(scores,block_ids,previous):
         previous[i]=(where[selected],joined[selected])
 
 
-def main(root,work,destination=FROZEN):
+def main(root,work,destination=FROZEN,competition=False):
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8')); groups=load(work/'groups.private.json.gz')['rows']
     assert digest(groups)==manifest['row_sha256'] and checksum_queries(work,manifest)
     query=unit(np.load(work/'query-vectors.npy'))
-    trained=work/'trained';cases={};cost={}
+    arms=CORPUS_ARMS if competition else ARMS
+    trained=work/('trained-competition' if competition else 'trained');cases={};cost={}
     for fold in range(3):
-        ordering=set()
-        for arm in ARMS[1:]:
+        ordering=set();draws=set()
+        for arm in arms[1:]:
             tag=f'fold{fold}-{arm}'
             record=json.loads((trained/(tag+'.json')).read_text(encoding='utf8'))
             assert record['inputs']==manifest['row_sha256'] and file_sha(trained/(tag+'.npz'))==record['model_sha256']
             fit=[(r['domain'],r['qid']) for r in groups if r['fold']!=fold and r['n_positive']]
             assert digest(fit)==record['fit_keys_sha256']
             ordering.add(tuple(record['epoch_order_hashes']))
+            if competition:
+                assert record['sampled_documents_per_query']==256
+                draws.add(record['competition_draws_sha256'])
             with np.load(trained/(tag+'.npz')) as arrays:cases[fold,arm]={k:arrays[k] for k in arrays.files}
             cost[tag]=record
-        assert len(ordering)==1
+        assert len(ordering)==1 and (not competition or len(draws)==1)
     signature=digest([manifest['feature_sha256'],file_sha(Path(__file__)),[(k,v['model_sha256']) for k,v in cost.items()]])
     out=[];profiles={}
     for domain in DOMAINS:
-        dst=work/f'search-{domain}.json.gz'
+        prefix='corpus-competition' if competition else 'search'
+        dst=work/f'{prefix}-{domain}.json.gz'
         if dst.exists():
             packet=load(dst)
             assert packet['signature']==signature and digest(packet['rows'])==packet['sha256']
@@ -86,7 +93,7 @@ def main(root,work,destination=FROZEN):
             ixs=[i for i,r in enumerate(groups) if r['domain']==domain and r['fold']==fold]
             if not ixs:continue
             members[fold]=[groups[i]['qid'] for i in ixs]
-            for arm in ARMS:
+            for arm in arms:
                 begun=perf_counter();q=query[ixs]
                 matrices[fold,arm]=q if arm=='frozen' else transform(q,cases[fold,arm],'query')
                 clocks[arm+'/query_projection_seconds']+=perf_counter()-begun
@@ -110,7 +117,7 @@ def main(root,work,destination=FROZEN):
         save(dst,dict(rows=rows,sha256=digest(rows),signature=signature,timing=timing))
         out.extend(rows);profiles[domain]=timing
         print('Complete corpus',domain,len(ids),'documents',len(rows),'queries',round(timing['total_wall_seconds'],2),flush=True)
-    assert len(out)==1211 and len({(r['domain'],r['qid']) for r in out})==1211 and all(set(r['ranks'])==set(ARMS) for r in out)
+    assert len(out)==1211 and len({(r['domain'],r['qid']) for r in out})==1211 and all(set(r['ranks'])==set(arms) for r in out)
     save(destination,dict(rows=out,sha256=digest(out),signature=signature,training_cost=cost,search_cost=profiles,
                      supervision_lock_sha256=manifest['row_sha256'],inputs_sha256=manifest['feature_sha256']))
 
@@ -122,6 +129,7 @@ def checksum_queries(work,manifest):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root',type=Path,default=Path('D:/RETECO'));cli.add_argument('--work',type=Path,required=True)
-    cli.add_argument('--predictions',type=Path,default=FROZEN)
+    cli.add_argument('--predictions',type=Path)
+    cli.add_argument('--competition',action='store_true')
     a=cli.parse_args()
-    with threadpool_limits(limits=4):main(a.root,a.work,a.predictions)
+    with threadpool_limits(limits=4):main(a.root,a.work,a.predictions or (CORPUS_RANKINGS if a.competition else FROZEN),a.competition)

@@ -16,13 +16,26 @@ from search_two_sided_dense import PUBLIC, merge, transform, unit
 
 
 CELLS=('00','10','01','11')
+INTERACTION_CELLS=(*CELLS,'additive_full','joint_half','additive_half')
 
 
-def output(dataset):
-    return PUBLIC/f'{dataset}_dense_residual_switches_20261203.json.gz'
+def output(dataset,interaction=False):
+    stage='score_interaction' if interaction else 'residual_switches'
+    return PUBLIC/f'{dataset}_dense_{stage}_20261203.json.gz'
 
 
-def run(dataset, root):
+def score_views(q, fitted_q, raw, adjusted):
+    original=q@raw.T
+    query=fitted_q@raw.T
+    document=q@adjusted.T
+    joint=fitted_q@adjusted.T
+    combined=query.astype(np.float64)+document
+    return {'00':original,'10':query,'01':document,'11':joint,
+            'additive_full':combined-original,'joint_half':(combined+original+joint)*.25,
+            'additive_half':combined*.5}
+
+
+def run(dataset, root, interaction=False):
     native = dataset=='native'
     work = root/'experiments/two-sided-dense-20261203'
     external = root/'experiments/bright-full-pipeline-20261202'
@@ -82,7 +95,8 @@ def run(dataset, root):
             fitted_q=transform(q,weights[fold],'query')
             clocks['query_transform']+=perf_counter()-start
             masks=[np.array([positions[d] for d in (r.get('excluded_ids') or []) if d in positions],dtype=int) for r in local]
-            heads={c:[(np.empty(0,np.int32),np.empty(0,np.float32)) for _ in selected] for c in CELLS}
+            cells=INTERACTION_CELLS if interaction else CELLS
+            heads={c:[(np.empty(0,np.int32),np.empty(0,np.float32)) for _ in selected] for c in cells}
             for begin in range(0,len(ids),2048):
                 end=min(begin+2048,len(ids))
                 start=perf_counter()
@@ -90,9 +104,12 @@ def run(dataset, root):
                 adjusted=transform(raw,weights[fold],'document')
                 clocks['index_normalize_and_transform']+=perf_counter()-start
                 axis=np.arange(begin,end,dtype=np.int32)
-                for c,a,b in (('00',q,raw),('10',fitted_q,raw),('01',q,adjusted),('11',fitted_q,adjusted)):
+                start=perf_counter()
+                scores_by_cell=score_views(q,fitted_q,raw,adjusted) if interaction else {
+                    '00':q@raw.T,'10':fitted_q@raw.T,'01':q@adjusted.T,'11':fitted_q@adjusted.T}
+                clocks['shared_products_and_algebra']+=perf_counter()-start
+                for c,scores in scores_by_cell.items():
                     start=perf_counter()
-                    scores=a@b.T
                     for i,m in enumerate(masks):
                         if m.size:
                             scores[i,m[(m>=begin)&(m<end)]-begin]=-np.inf
@@ -100,7 +117,7 @@ def run(dataset, root):
                     clocks['search_'+c]+=perf_counter()-start
             for j,r in enumerate(local):
                 ranks={}
-                for c in CELLS:
+                for c in cells:
                     idx,vals=heads[c][j]
                     assert len(set(idx))==100 and np.isfinite(vals).all() and set(idx).isdisjoint(masks[j])
                     ranks[c]=[ids[k] for k in idx]
@@ -115,7 +132,7 @@ def run(dataset, root):
                            stages=dict(clocks),control_reproduction=dict(control_counts))
         print('Crossed full-corpus search',dataset,domain,round(costs[domain]['wall_seconds'],2),flush=True)
     assert len(rows)==len({(r['domain'],r['qid'],r['fold']) for r in rows})==(1211 if native else 4152)
-    save(output(dataset),dict(dataset=dataset,rows=rows,sha256=digest(rows),reference_sha256=reference['sha256'],
+    save(output(dataset,interaction),dict(dataset=dataset,rows=rows,sha256=digest(rows),reference_sha256=reference['sha256'],
                               model_hashes={f:lock['models'][f'fold{f}-both_taught'] for f in range(3)},cost=costs))
 
 
@@ -123,6 +140,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('dataset',choices=('native','bright'))
     cli.add_argument('--root',type=Path,default=Path('D:/RETECO'))
+    cli.add_argument('--score-interaction',action='store_true')
     args=cli.parse_args()
     with threadpool_limits(limits=4):
-        run(args.dataset,args.root)
+        run(args.dataset,args.root,args.score_interaction)

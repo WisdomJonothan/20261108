@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 244 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 245 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -111,6 +111,7 @@
 | 20261203 | [FreshStack Godot4 independent full-corpus transfer](FRESHSTACK_GODOT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Does a ranker choose complementary evidence among equally relevant documents?](EVIDENCE_CHOICE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [学到的查询表示和文档表示，哪一部分发生了迁移？](DENSE_PROJECTION_TRANSFER_20261203.md) | 说明 / 分析 |
+| 20261203 | [训练时见到的候选，能否代表上线后的竞争？](DENSE_COMPETITION_SCOPE_20261203.md) | 说明 / 分析 |
 | 20261203 | [同样多的相关段落，为什么会漏掉不同线索？](COVERAGEBENCH_CRUX_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Transfer of the RETECO reranker to CoverageBench news passages](COVERAGEBENCH_CRUX_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Does the content already ranked first help select the next evidence?](CONTEXTUAL_EVIDENCE_ORDER_20261203.md) | 说明 / 分析 |

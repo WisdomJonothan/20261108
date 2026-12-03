@@ -13,3 +13,20 @@ Rank the fourteen targets by equal-weight within-slate standardization of contex
 Remove the official steps already satisfied by the three protected leaders. On every annotated query with at least one remaining step, measure which remaining steps the seven selected targets cover. Separately count queries with even one reachable remaining step in the fourteen. Given the number of selected judged-positive targets, compare the actual coverage with uniformly drawing the same number of positive targets from the fourteen. A second exact reference also fixes their distribution of support breadth, measured on the remaining steps. This applies the project's earlier finite-population control to the decisions whose context was intervened on. A real-versus-donor difference in nDCG alone establishes a context effect on ranking; the conditional endpoints identify how much of a coverage change comes from additional positive slots, from choosing positives that individually cover more outstanding steps, or from choices among equally broad positives. This addition predates completion and scoring, and leaves the primary comparison and promotion rule intact. [Original control and enumeration check](EVIDENCE_CHOICE_PROTOCOL_20261203.md)
 
 The label-free intervention check counts how often true and donor contexts change the selected seven. Compute the magnitude of their within-slate standardized score difference separately in the two presentation orders. Compare the two signed difference vectors by cosine to see whether the same candidates benefit in both orders. Also report score changes under order reversal while using the same context. All fourteen coordinates refer to the same candidate IDs; reconstruct the released rankings from the raw two-pass scores and the original rank discount before interpreting a difference. These measures distinguish a weak intervention at the selection boundary from a change that affects many choices but has little net quality effect.
+
+## 767 道原生留出题的结果
+
+| 输入与选择方式 | 13 域 nDCG@10 | 714 道有标注题的步骤覆盖率 | 相对原前十新增 / 移出正例 |
+|---|---:|---:|---:|
+| 原系统 | .28106 | 52.44% | 0 / 0 |
+| 真实前三篇 | **.28916** | **55.04%** | 69 / 51 |
+| 同域另一题的前三篇，输入长度相同 | .28520 | 53.94% | 64 / 59 |
+| 不给前三篇 | .28655 | 54.01% | 65 / 57 |
+
+相同预算下，真实上下文相对同域替身增加 .00396，按共享证据簇的 95% 配对区间 [.00177, .00654]。相对起点增加 .00810 [.00275, .01373]。相对不给前三篇增加 .00261 [−.00007, .00537]。整个可更换范围的理想排序上限为 .33939。本轮选择门槛是比起点至少增加 .010；保留机制发现，结束这一配方的参赛晋级。所有排序在 `9582346` 锁定，逐题用第二个评分器复核。 [逐题结果](../results/analysis/native_context_order_results_20261203.json.gz) · [独立核算](../results/analysis/native_context_order_independent_scores_20261203.json)
+
+**上下文帮助选进更多相关文档。** 558 道题的前三篇尚有未覆盖步骤，其中 325 道在接下来 14 个候选里有至少一项可补。对这 558 题，真实与替身上下文覆盖剩余步骤的比例为 35.74% 和 33.69%，差 +2.04 个百分点 [+.52, +4.03]。把两路各自选入的正例篇数固定，只在同一批正例中随机抽取，两路的期望差为 +2.11 点。扣去该项后为 −.06 点 [−.66, +.35]。进一步固定每篇正例能覆盖多少步骤后，真实上下文分支仅有 3 道题允许改变覆盖数。该比较清楚地区分了获取相关位置的收益与在同样多的相关文档中选对互补证据的空间。信息检索已有使用历史所选文档和候选间交互的模型；这里实测的是时间约束任务上固定所有候选、打分器和预算后，替换历史文本这一项会改变什么。 [GDESA 原论文](https://playbigdata.ruc.edu.cn/dou/publication/2023_tois_gdesa.pdf)
+
+**改变顺序的影响大于改变历史文本。** 真实与替身在 550 道题上改变后七名的次序，在 187 道题上改变入选成员。14 个候选上的标准化分数均方根差，切换上下文时平均 .230，在相同上下文内反转输入顺序时平均 .435。两种顺序下“哪些候选因真实上下文得益”这一分数变化向量的中位余弦为 .067。每个已发布排名均可由两次原始打分和固定权重逐位复原。 [顺序和成员核查](../results/analysis/native_context_order_intervention_20261203.json.gz)
+
+真实上下文分支在 RTX 4060 Laptop 上每题两次模型前向，平均 5,795 个输入 token，零生成 token，1.623 秒/题、0.616 题/秒、0.451 GPU 小时/千题。全部三组对照合计六次前向，包含准备的平均常驻耗时 4.717 秒/题。加载 17.99 秒；整次进程的最高已分配/保留显存为 3,637/4,456 MiB。以设备小时价 p 计，部署时只用真实分支的新增打分成本为 0.451p/千题，无付费 API 调用。 [原始逐题计时与模型标识](../results/analysis/native_context_order_scores_20261203.json.gz)
