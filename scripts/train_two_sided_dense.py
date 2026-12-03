@@ -42,7 +42,7 @@ class Retriever(nn.Module):
         return self.document(vectors) if self.document is not None else F.normalize(vectors,dim=-1)
 
 
-def main(work, competition_root=None, leave_domain_out=False):
+def main(work, competition_root=None, leave_domain_out=False, stratified=False):
     cpu_start=perf_counter()
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8'))
     bank=load(work/'groups.private.json.gz');rows=bank['rows']
@@ -50,11 +50,16 @@ def main(work, competition_root=None, leave_domain_out=False):
     assert all(file_sha(work/name)==h for name,h in manifest['feature_sha256'].items())
     sampler=None
     arms=ARMS
-    if competition_root is not None:
+    if stratified:
+        assert leave_domain_out and competition_root is not None
+        from sample_corpus_competitors import StratifiedCompetitors
+        sampler=StratifiedCompetitors(competition_root,rows,manifest,work/'strata.private.json.gz')
+        arms=('query_strata_unweighted','query_strata_weighted')
+    elif competition_root is not None:
         from sample_corpus_competitors import CorpusCompetitors
         sampler=CorpusCompetitors(competition_root,rows,manifest)
         arms=('query_unweighted','query_weighted','both_unweighted','both_weighted')
-    if leave_domain_out:
+    if leave_domain_out and not stratified:
         assert sampler is not None
         arms=('query_taught','query_unweighted','query_weighted')
     torch.set_num_threads(4)
@@ -71,7 +76,8 @@ def main(work, competition_root=None, leave_domain_out=False):
     positives=torch.zeros((n,width));mask=torch.arange(width).view(1,-1)<torch.tensor([len(r['group']) for r in rows]).view(-1,1)
     for i,r in enumerate(rows):positives[i,:len(r['group'])]=torch.tensor(r['gold'],dtype=torch.float)
     target=(positives/positives.sum(1,keepdim=True).clamp_min(1)).cuda();mask=mask.cuda()
-    folder='trained-lodo' if leave_domain_out else ('trained-competition' if sampler is not None else 'trained')
+    folder='trained-stratified' if stratified else (
+        'trained-lodo' if leave_domain_out else ('trained-competition' if sampler is not None else 'trained'))
     output=work/folder;output.mkdir(exist_ok=True)
     preparation=perf_counter()-cpu_start
     split_key='domain' if leave_domain_out else 'fold'
@@ -89,6 +95,7 @@ def main(work, competition_root=None, leave_domain_out=False):
             rng=np.random.default_rng(431);orders=[];losses=[];calls=0;tick=perf_counter()
             draw_hash=hashlib.sha256()
             noise_ess=noise_mass=0.
+            stratum_ess=np.zeros(2)
             torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
             for epoch in range(8):
                 order=rng.permutation(fit);orders.append(digest(order.tolist()));epoch_loss=0.
@@ -105,12 +112,16 @@ def main(work, competition_root=None, leave_domain_out=False):
                         additional=model.documents(torch.from_numpy(samples).to(q.device))
                         noise=20*torch.einsum('bi,bji->bj',q,additional)
                         if arm.endswith('_weighted'):
-                            noise=noise+torch.as_tensor(np.log(pop/sampler.size),device=q.device,dtype=q.dtype)[:,None]
+                            log_weights=np.repeat(pop,sampler.per_stratum,axis=1) if stratified else np.log(pop/sampler.size)[:,None]
+                            noise=noise+torch.as_tensor(log_weights,device=q.device,dtype=q.dtype)
                         normalizer=torch.logaddexp(local.logsumexp(1),noise.logsumexp(1))
                         supervised=normalizer-(target[ix]*logits).sum(1)
                         with torch.no_grad():
                             noise_ess+=(1/noise.softmax(1).square().sum(1)).sum().item()
                             noise_mass+=(noise.logsumexp(1)-normalizer).exp().sum().item()
+                            if stratified:
+                                stratum_ess+=(1/noise.reshape(len(selected),2,sampler.per_stratum).softmax(2)
+                                              .square().sum(2)).sum(0).cpu().numpy()
                     if arm.endswith('taught') or sampler is not None:
                         distilled=-(F.log_softmax(logits[:,:100],dim=1)*teacher[ix]).sum(1)
                         per_query=.5*(supervised+distilled)
@@ -133,6 +144,9 @@ def main(work, competition_root=None, leave_domain_out=False):
             if sampler is not None and arm!='query_taught':
                 result.update(competition_draws_sha256=draw_hash.hexdigest(),sampled_documents_per_query=sampler.size,
                               mean_effective_sample_size=noise_ess/(8*len(fit)),mean_softmax_mass_outside=noise_mass/(8*len(fit)))
+                if stratified:
+                    result.update(strata_sha256=sampler.strata_sha256,
+                                  mean_effective_sample_size_by_stratum=(stratum_ess/(8*len(fit))).tolist())
             (output/(tag+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
             print(tag,'training finished',round(seconds,2),'s',flush=True)
             del model,optimizer
@@ -143,4 +157,5 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--competition-root',type=Path)
     cli.add_argument('--leave-domain-out',action='store_true')
-    args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out)
+    cli.add_argument('--stratified',action='store_true')
+    args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out,args.stratified)
