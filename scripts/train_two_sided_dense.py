@@ -42,7 +42,7 @@ class Retriever(nn.Module):
         return self.document(vectors) if self.document is not None else F.normalize(vectors,dim=-1)
 
 
-def main(work, competition_root=None, leave_domain_out=False, stratified=False):
+def main(work, competition_root=None, leave_domain_out=False, stratified=False, exact=False):
     cpu_start=perf_counter()
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8'))
     bank=load(work/'groups.private.json.gz');rows=bank['rows']
@@ -50,7 +50,10 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False):
     assert all(file_sha(work/name)==h for name,h in manifest['feature_sha256'].items())
     sampler=None
     arms=ARMS
-    if stratified:
+    if exact:
+        assert leave_domain_out and competition_root is not None and not stratified
+        arms=('query_exact',)
+    elif stratified:
         assert leave_domain_out and competition_root is not None
         from sample_corpus_competitors import StratifiedCompetitors
         sampler=StratifiedCompetitors(competition_root,rows,manifest,work/'strata.private.json.gz')
@@ -59,24 +62,37 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False):
         from sample_corpus_competitors import CorpusCompetitors
         sampler=CorpusCompetitors(competition_root,rows,manifest)
         arms=('query_unweighted','query_weighted','both_unweighted','both_weighted')
-    if leave_domain_out and not stratified:
+    if leave_domain_out and not (stratified or exact):
         assert sampler is not None
         arms=('query_taught','query_unweighted','query_weighted')
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     torch.set_float32_matmul_precision('highest')
     torch.backends.cuda.matmul.allow_tf32=False
-    torch.cuda.set_per_process_memory_fraction(.16)
+    torch.cuda.set_per_process_memory_fraction(.34 if exact else .16)
     def tensor(name):
         return torch.from_numpy(np.load(work/name)).float().cuda()
     documents=tensor('group-vectors.npy');queries=tensor('query-vectors.npy');raw_teacher=tensor('teacher.npy')
     with torch.no_grad():
         teacher=F.softmax((raw_teacher-raw_teacher.mean(1,keepdim=True))/raw_teacher.std(1,keepdim=True,unbiased=False).clamp_min(1e-12),dim=1)
     n,width,_=documents.shape;assert (n,width)==(1211,manifest['width'])
+    if exact:
+        from exact_corpus_partition import check,load_matrices,log_partition
+        check()
+        matrices=load_matrices(competition_root,manifest)
+        domains=[r['domain'] for r in rows]
+        with torch.no_grad():
+            selected=list(range(0,len(rows),53))
+            q=F.normalize(queries[selected],dim=1)
+            torch.testing.assert_close(log_partition(q,selected,domains,matrices),torch.stack([
+                torch.logsumexp((matrices[domains[i]]@q[j])*20,dim=0)
+                for j,i in enumerate(selected)
+            ]),rtol=1e-5,atol=1e-4)
+        print('Exact normalizers and gradients verified',flush=True)
     positives=torch.zeros((n,width));mask=torch.arange(width).view(1,-1)<torch.tensor([len(r['group']) for r in rows]).view(-1,1)
     for i,r in enumerate(rows):positives[i,:len(r['group'])]=torch.tensor(r['gold'],dtype=torch.float)
     target=(positives/positives.sum(1,keepdim=True).clamp_min(1)).cuda();mask=mask.cuda()
-    folder='trained-stratified' if stratified else (
+    folder='trained-exact' if exact else 'trained-stratified' if stratified else (
         'trained-lodo' if leave_domain_out else ('trained-competition' if sampler is not None else 'trained'))
     output=work/folder;output.mkdir(exist_ok=True)
     preparation=perf_counter()-cpu_start
@@ -95,6 +111,7 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False):
             rng=np.random.default_rng(431);orders=[];losses=[];calls=0;tick=perf_counter()
             draw_hash=hashlib.sha256()
             noise_ess=noise_mass=0.
+            exact_pairs=0
             stratum_ess=np.zeros(2)
             torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
             for epoch in range(8):
@@ -105,7 +122,11 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False):
                     q=model.query(queries[ix]);d=model.documents(documents[ix])
                     logits=20*torch.einsum('bi,bji->bj',q,d)
                     local=logits.masked_fill(~mask[ix],-1e4)
-                    if sampler is None or arm=='query_taught':
+                    if exact:
+                        normalizer=log_partition(q,selected,domains,matrices)
+                        supervised=normalizer-(target[ix]*logits).sum(1)
+                        exact_pairs+=sum(len(matrices[domains[i]]) for i in selected)
+                    elif sampler is None or arm=='query_taught':
                         supervised=-(F.log_softmax(local,dim=1)*target[ix]).sum(1)
                     else:
                         samples,pop=sampler.sample(selected,epoch,draw_hash)
@@ -122,7 +143,7 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False):
                             if stratified:
                                 stratum_ess+=(1/noise.reshape(len(selected),2,sampler.per_stratum).softmax(2)
                                               .square().sum(2)).sum(0).cpu().numpy()
-                    if arm.endswith('taught') or sampler is not None:
+                    if arm.endswith('taught') or sampler is not None or exact:
                         distilled=-(F.log_softmax(logits[:,:100],dim=1)*teacher[ix]).sum(1)
                         per_query=.5*(supervised+distilled)
                     else:per_query=supervised
@@ -147,6 +168,9 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False):
                 if stratified:
                     result.update(strata_sha256=sampler.strata_sha256,
                                   mean_effective_sample_size_by_stratum=(stratum_ess/(8*len(fit))).tolist())
+            if exact:
+                result.update(exact_query_document_products=exact_pairs,embedding_sha256={
+                    d:identity['vector_sha256'] for d,identity in manifest['corpus'].items() if d!=fold})
             (output/(tag+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
             print(tag,'training finished',round(seconds,2),'s',flush=True)
             del model,optimizer
@@ -158,4 +182,5 @@ if __name__=='__main__':
     cli.add_argument('--competition-root',type=Path)
     cli.add_argument('--leave-domain-out',action='store_true')
     cli.add_argument('--stratified',action='store_true')
-    args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out,args.stratified)
+    cli.add_argument('--exact',action='store_true')
+    args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out,args.stratified,args.exact)
