@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 246 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 247 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -94,6 +94,7 @@
 | 20261203 | [第一阶段找到的证据不同，能解释多少迁移差异？](TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Does the location of available evidence explain the transfer reversal?](TRANSFER_EVIDENCE_MIX_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [两种检索器找到的候选，能否由同一个评分器接住？](STRONG_DENSE_BACKBONE_RESULTS_20261203.md) | 结果 |
+| 20261203 | [把训练采样集中在最可能越过候选边界的文档](STRATIFIED_CORPUS_COMPETITION_20261203.md) | 说明 / 分析 |
 | 20261203 | [固定 100 篇精排，只增加可见的检索名次](RETRIEVER_CUTOFF_EVIDENCE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [两个检索器认可同一篇文档，值多少排序分？](RETRIEVER_CORROBORATION_20261203.md) | 说明 / 分析 |
 | 20261203 | [同两篇文档换一道问题，重排器会换对证据吗？](RECIPROCAL_SUPPORT_RESULTS_20261203.md) | 结果 |

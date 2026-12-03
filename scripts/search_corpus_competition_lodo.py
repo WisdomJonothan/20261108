@@ -14,30 +14,42 @@ from search_two_sided_dense import PUBLIC,merge,transform,unit
 
 ARMS=('frozen','query_taught','query_unweighted','query_weighted')
 RANKS=PUBLIC/'native_lodo_corpus_competition_ranks_20261203.json.gz'
+STRATIFIED_ARMS=('query_strata_unweighted','query_strata_weighted')
+STRATIFIED_RANKS=PUBLIC/'native_lodo_stratified_ranks_20261203.json.gz'
 
 
-def search(root):
+def search(root,stratified=False):
     work=root/'experiments/two-sided-dense-20261203'
     identity=json.loads((work/'manifest.json').read_text(encoding='utf8'))
     groups=load(work/'groups.private.json.gz')
     assert digest(groups['rows'])==groups['sha256']==identity['row_sha256']
     assert file_sha(work/'query-vectors.npy')==identity['feature_sha256']['query-vectors.npy']
     queries=unit(np.load(work/'query-vectors.npy'))
+    if stratified:
+        source=json.loads((PUBLIC/'native_competition_strata_lock_20261203.json').read_text(encoding='utf8'))
+        assert source['group_sha256']==groups['sha256']
+        prior=load(RANKS)
+        assert digest(prior['rows'])==prior['sha256'] and prior['inputs_sha256']==identity['feature_sha256']
+        fixed={(r['domain'],r['qid']):r for r in prior['rows']}
     rows=[];cost={};training={}
     for domain in DOMAINS:
         tick,cpu=perf_counter(),process_time()
         selected=[i for i,r in enumerate(groups['rows']) if r['domain']==domain]
         fit=[(r['domain'],r['qid']) for r in groups['rows'] if r['domain']!=domain and r['n_positive']]
-        q=queries[selected];arms={'frozen':q}
+        q=queries[selected];arms={} if stratified else {'frozen':q}
         updates=set();draws=set()
-        for arm in ARMS[1:]:
+        folder=work/('trained-stratified' if stratified else 'trained-lodo')
+        for arm in STRATIFIED_ARMS if stratified else ARMS[1:]:
             tag=f'fold{domain}-{arm}'
-            data=json.loads((work/'trained-lodo'/(tag+'.json')).read_text(encoding='utf8'))
-            weights=work/'trained-lodo'/(tag+'.npz')
+            data=json.loads((folder/(tag+'.json')).read_text(encoding='utf8'))
+            weights=folder/(tag+'.npz')
             assert file_sha(weights)==data['model_sha256'] and data['fit_keys_sha256']==digest(fit)
             assert data['fold']==domain and set(data['fit_domain_counts'])==set(DOMAINS)-{domain}
             assert data['inputs']==identity['row_sha256'] and data['held_queries']==len(selected)
             updates.add(tuple(data['epoch_order_hashes']))
+            if stratified:
+                assert data['strata_sha256']==source['rows_sha256']
+                assert data['epoch_order_hashes']==prior['training'][f'fold{domain}-query_weighted']['epoch_order_hashes']
             if arm!='query_taught':draws.add(data['competition_draws_sha256'])
             with np.load(weights) as w:arms[arm]=transform(q,{k:w[k] for k in w.files},'query')
             training[tag]=data
@@ -60,17 +72,25 @@ def search(root):
         for j,i in enumerate(selected):
             r=groups['rows'][i]
             ranks={a:[ids[k] for k in prev[a][j][0]] for a in arms}
+            if stratified:
+                historical=fixed[domain,r['qid']]
+                assert historical['component']==r['component']
+                ranks.update(historical['ranks'])
             assert all(len(set(rank))==len(rank)==100 for rank in ranks.values())
             rows.append(dict(domain=domain,qid=r['qid'],component=r['component'],ranks=ranks))
         cost[domain]=dict(documents=len(ids),questions=len(selected),wall_seconds=perf_counter()-tick,cpu_seconds=process_time()-cpu,
                           search_seconds=clocks)
         print('Held entire domain',domain,len(selected),round(cost[domain]['wall_seconds'],2),flush=True)
-    assert len(rows)==1211 and len(training)==39
-    save(RANKS,dict(rows=rows,sha256=digest(rows),training=training,cost=cost,inputs_sha256=identity['feature_sha256']))
+    assert len(rows)==1211 and len(training)==(26 if stratified else 39)
+    result=dict(rows=rows,sha256=digest(rows),training=training,cost=cost,inputs_sha256=identity['feature_sha256'])
+    if stratified:
+        result.update(prior_sha256=prior['sha256'],strata_sha256=source['rows_sha256'])
+    save(STRATIFIED_RANKS if stratified else RANKS,result)
 
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root',type=Path,default=Path('D:/RETECO'))
+    cli.add_argument('--stratified',action='store_true')
     a=cli.parse_args()
-    with threadpool_limits(limits=4):search(a.root)
+    with threadpool_limits(limits=4):search(a.root,a.stratified)

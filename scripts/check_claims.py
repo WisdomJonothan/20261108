@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Whole-domain held corpus-weighted query retrieval nDCG", 0.24975,
+     lambda: jload("analysis/native_lodo_corpus_competition_results_20261203.json.gz")["macro"]["query_weighted"]["ndcg10"],
+     "analysis/native_lodo_corpus_competition_results_20261203.json.gz", False),
+    ("ChronoQA fixed-pool fused resolved-year nDCG", 0.17499,
+     lambda: jload("analysis/chronoqa_year_results_20261203.json.gz")["groups"]["all_with_published_urls"]["macro"]["fused/resolved/ndcg"],
+     "analysis/chronoqa_year_results_20261203.json.gz", False),
     ("Held native corpus-weighted query retrieval nDCG", 0.26340,
      lambda: jload("analysis/corpus_competition_results_20261203.json.gz")["macro"]["query_weighted"]["ndcg10"],
      "analysis/corpus_competition_results_20261203.json.gz", False),
