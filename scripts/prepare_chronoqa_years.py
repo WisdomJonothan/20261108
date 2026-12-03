@@ -3,6 +3,7 @@ import argparse
 import csv
 from datetime import date
 import hashlib
+import gzip
 import io
 import json
 from pathlib import Path
@@ -95,14 +96,30 @@ def corpus(work):
     counts['documents']=db.execute('SELECT COUNT(*) FROM article').fetchone()[0]
     counts['corpus_sha256']=checksum(path)
     (work/'corpus-manifest.json').write_text(json.dumps(counts,indent=2)+'\n',encoding='utf8')
+    article_inventory(work)
     print(counts,flush=True)
+
+
+def article_inventory(work):
+    manifest=json.loads((work/'corpus-manifest.json').read_text(encoding='utf8'))
+    corpus=work/'data/chronoqa/documents.jsonl'
+    assert checksum(corpus)==manifest['corpus_sha256']
+    with corpus.open(encoding='utf8') as stream:
+        ids=[json.loads(line)['id'] for line in stream]
+    assert len(ids)==len(set(ids))==manifest['documents']
+    target=work/'article-ids.json.gz'
+    partial=target.with_suffix('.part')
+    with gzip.open(partial,'wt',encoding='utf8') as out:
+        json.dump(ids,out)
+    partial.replace(target)
 
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('stage',choices=('questions','corpus'))
+    cli.add_argument('stage',choices=('questions','corpus','inventory'))
     cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--public',type=Path,default=Path(__file__).resolve().parents[1]/'results/analysis')
     a=cli.parse_args()
     if a.stage=='questions':questions(a.work,a.public)
-    else:corpus(a.work)
+    elif a.stage=='corpus':corpus(a.work)
+    else:article_inventory(a.work)
