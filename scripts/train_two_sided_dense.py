@@ -12,7 +12,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from conditional_residual_retrieval import file_sha,load
+from conditional_residual_retrieval import DOMAINS,file_sha,load
 from score_query_fusion_ce import digest
 
 
@@ -42,7 +42,7 @@ class Retriever(nn.Module):
         return self.document(vectors) if self.document is not None else F.normalize(vectors,dim=-1)
 
 
-def main(work, competition_root=None):
+def main(work, competition_root=None, leave_domain_out=False):
     cpu_start=perf_counter()
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8'))
     bank=load(work/'groups.private.json.gz');rows=bank['rows']
@@ -54,6 +54,9 @@ def main(work, competition_root=None):
         from sample_corpus_competitors import CorpusCompetitors
         sampler=CorpusCompetitors(competition_root,rows,manifest)
         arms=('query_unweighted','query_weighted','both_unweighted','both_weighted')
+    if leave_domain_out:
+        assert sampler is not None
+        arms=('query_taught','query_unweighted','query_weighted')
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     torch.set_float32_matmul_precision('highest')
@@ -68,11 +71,13 @@ def main(work, competition_root=None):
     positives=torch.zeros((n,width));mask=torch.arange(width).view(1,-1)<torch.tensor([len(r['group']) for r in rows]).view(-1,1)
     for i,r in enumerate(rows):positives[i,:len(r['group'])]=torch.tensor(r['gold'],dtype=torch.float)
     target=(positives/positives.sum(1,keepdim=True).clamp_min(1)).cuda();mask=mask.cuda()
-    output=work/('trained-competition' if sampler is not None else 'trained');output.mkdir(exist_ok=True)
+    folder='trained-lodo' if leave_domain_out else ('trained-competition' if sampler is not None else 'trained')
+    output=work/folder;output.mkdir(exist_ok=True)
     preparation=perf_counter()-cpu_start
-    for fold in range(3):
-        fit=[i for i,r in enumerate(rows) if r['fold']!=fold and r['n_positive']]
-        held=[i for i,r in enumerate(rows) if r['fold']==fold]
+    split_key='domain' if leave_domain_out else 'fold'
+    for fold in (DOMAINS if leave_domain_out else range(3)):
+        fit=[i for i,r in enumerate(rows) if r[split_key]!=fold and r['n_positive']]
+        held=[i for i,r in enumerate(rows) if r[split_key]==fold]
         assert {rows[i]['component'] for i in fit}.isdisjoint(rows[i]['component'] for i in held)
         sizes=Counter(rows[i]['domain'] for i in fit)
         weights=torch.tensor([len(fit)/(len(sizes)*sizes[r['domain']]) if r['domain'] in sizes else 0 for r in rows],device='cuda')
@@ -93,7 +98,7 @@ def main(work, competition_root=None):
                     q=model.query(queries[ix]);d=model.documents(documents[ix])
                     logits=20*torch.einsum('bi,bji->bj',q,d)
                     local=logits.masked_fill(~mask[ix],-1e4)
-                    if sampler is None:
+                    if sampler is None or arm=='query_taught':
                         supervised=-(F.log_softmax(local,dim=1)*target[ix]).sum(1)
                     else:
                         samples,pop=sampler.sample(selected,epoch,draw_hash)
@@ -125,16 +130,17 @@ def main(work, competition_root=None):
                         gpu=torch.cuda.get_device_name(),torch_version=torch.__version__,seed=431,
                         peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,
                         shared_preparation_seconds=preparation)
-            if sampler is not None:
+            if sampler is not None and arm!='query_taught':
                 result.update(competition_draws_sha256=draw_hash.hexdigest(),sampled_documents_per_query=sampler.size,
                               mean_effective_sample_size=noise_ess/(8*len(fit)),mean_softmax_mass_outside=noise_mass/(8*len(fit)))
             (output/(tag+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
             print(tag,'training finished',round(seconds,2),'s',flush=True)
             del model,optimizer
-    print('All 12 fits completed',flush=True)
+    print('All',len(arms)*(len(DOMAINS) if leave_domain_out else 3),'fits completed',flush=True)
 
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--competition-root',type=Path)
-    args=cli.parse_args();main(args.work,args.competition_root)
+    cli.add_argument('--leave-domain-out',action='store_true')
+    args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out)
