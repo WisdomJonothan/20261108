@@ -1,0 +1,148 @@
+{
+  "datasets": {
+    "native": {
+      "queries": 767,
+      "domains": 13,
+      "max_query_error": 2.220446049250313e-16,
+      "per_domain": {
+        "bitcoin": {
+          "shallow": 0.16770724456577393,
+          "deep": 0.178403433450045,
+          "deep_shallow_scale": 0.16770724456577393,
+          "shallow_deep_scale": 0.178403433450045,
+          "tail_member": 0.17688538081396862,
+          "tail_shuffled": 0.1767185606922725
+        },
+        "cardano": {
+          "shallow": 0.2663597448792708,
+          "deep": 0.27505637311272557,
+          "deep_shallow_scale": 0.27220417818827697,
+          "shallow_deep_scale": 0.27203369597079574,
+          "tail_member": 0.2728324612574947,
+          "tail_shuffled": 0.2728324612574947
+        },
+        "economics": {
+          "shallow": 0.27457565199710143,
+          "deep": 0.2752168050373659,
+          "deep_shallow_scale": 0.27065791085203567,
+          "shallow_deep_scale": 0.27642252018269114,
+          "tail_member": 0.2808458696361458,
+          "tail_shuffled": 0.2754262308725657
+        },
+        "genealogy": {
+          "shallow": 0.36129014255261993,
+          "deep": 0.3519073215630223,
+          "deep_shallow_scale": 0.3617984231991424,
+          "shallow_deep_scale": 0.35139904091649976,
+          "tail_member": 0.35108517656892313,
+          "tail_shuffled": 0.3539686849757277
+        },
+        "history": {
+          "shallow": 0.3593035345006904,
+          "deep": 0.3628898792384712,
+          "deep_shallow_scale": 0.3638593364924341,
+          "shallow_deep_scale": 0.35837207279758565,
+          "tail_member": 0.3606207376956371,
+          "tail_shuffled": 0.36044375563810976
+        },
+        "hsm": {
+          "shallow": 0.35063724568334337,
+          "deep": 0.348492147090341,
+          "deep_shallow_scale": 0.35337874485895315,
+          "shallow_deep_scale": 0.34575064791473115,
+          "tail_member": 0.35012637480557357,
+          "tail_shuffled": 0.3533046023492155
+        },
+        "iota": {
+          "shallow": 0.11400860604765276,
+          "deep": 0.11319698418934183,
+          "deep_shallow_scale": 0.11319698418934183,
+          "shallow_deep_scale": 0.11400860604765276,
+          "tail_member": 0.11400860604765276,
+          "tail_shuffled": 0.11400860604765276
+        },
+        "law": {
+          "shallow": 0.38713910065234436,
+          "deep": 0.3779894188147583,
+          "deep_shallow_scale": 0.3799995231032682,
+          "shallow_deep_scale": 0.3779894188147583,
+          "tail_member": 0.38713910065234436,
+          "tail_shuffled": 0.38713910065234436
+        },
+        "monero": {
+          "shallow": 0.1654496700646096,
+          "deep": 0.16996952024754908,
+          "deep_shallow_scale": 0.17023780828448506,
+          "shallow_deep_scale": 0.16562932250335927,
+          "tail_member": 0.16562932250335927,
+          "tail_shuffled": 0.16536878471016297
+        },
+        "politics": {
+          "shallow": 0.35262678936672875,
+          "deep": 0.35901063854169546,
+          "deep_shallow_scale": 0.3592232187576181,
+          "shallow_deep_scale": 0.3524142091508061,
+          "tail_member": 0.3584740597515961,
+          "tail_shuffled": 0.3498387983978565
+        },
+        "quant": {
+          "shallow": 0.26181839082766956,
+          "deep": 0.2638772503470131,
+          "deep_shallow_scale": 0.27114677434261947,
+          "shallow_deep_scale": 0.2638772503470131,
+          "tail_member": 0.264453881608656,
+          "tail_shuffled": 0.2634072768638513
+        },
+        "travel": {
+          "shallow": 0.20998571779534633,
+          "deep": 0.21868462219659465,
+          "deep_shallow_scale": 0.20998571779534633,
+          "shallow_deep_scale": 0.21868462219659465,
+          "tail_member": 0.22497647020358727,
+          "tail_shuffled": 0.2181637236173044
+        },
+        "workplace": {
+          "shallow": 0.38288301354854354,
+          "deep": 0.37501790232348414,
+          "deep_shallow_scale": 0.38288301354854354,
+          "shallow_deep_scale": 0.39006940210668317,
+          "tail_member": 0.3884428659412188,
+          "tail_shuffled": 0.37398962462532437
+        }
+      },
+      "macro": {
+        "shallow": 0.28106037326782274,
+        "deep": 0.2822855612424929,
+        "deep_shallow_scale": 0.2827906829367568,
+        "shallow_deep_scale": 0.28192724941532427,
+        "tail_member": 0.28427079288355056,
+        "tail_shuffled": 0.2818930931307602
+      }
+    },
+    "scifact": {
+      "queries": 300,
+      "domains": 1,
+      "max_query_error": 1.1102230246251565e-16,
+      "per_domain": {
+        "scifact": {
+          "shallow": 0.7484506959991823,
+          "deep": 0.75102428632729,
+          "deep_shallow_scale": 0.749238379932466,
+          "shallow_deep_scale": 0.7501628889733187,
+          "tail_member": 0.7490645882700631,
+          "tail_shuffled": 0.7480247926697544
+        }
+      },
+      "macro": {
+        "shallow": 0.7484506959991823,
+        "deep": 0.75102428632729,
+        "deep_shallow_scale": 0.749238379932466,
+        "shallow_deep_scale": 0.7501628889733187,
+        "tail_member": 0.7490645882700631,
+        "tail_shuffled": 0.7480247926697544
+      }
+    }
+  },
+  "metric": "pytrec_eval ndcg_cut.10",
+  "result_file_sha256": "e0204094868ef65431eaf231821b3b2a02ac199e297efcb4375c48230e613df0"
+}

@@ -1,0 +1,308 @@
+{
+  "first": {
+    "rows": [
+      {
+        "domain": "bitcoin",
+        "qid": "125174_3",
+        "encoder_seconds": 0.8708316999982344,
+        "search_seconds": 0.29266659999848343,
+        "real_tokens": 163,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 951.98486328125,
+        "peak_reserved_mib": 966.0
+      },
+      {
+        "domain": "cardano",
+        "qid": "857_138",
+        "encoder_seconds": 0.05787659999623429,
+        "search_seconds": 0.002391300004092045,
+        "real_tokens": 122,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 836.2431640625,
+        "peak_reserved_mib": 966.0
+      },
+      {
+        "domain": "economics",
+        "qid": "55778_177",
+        "encoder_seconds": 0.06573879999632481,
+        "search_seconds": 0.0027847000019392,
+        "real_tokens": 371,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 947.4970703125,
+        "peak_reserved_mib": 968.0
+      },
+      {
+        "domain": "genealogy",
+        "qid": "15210_259",
+        "encoder_seconds": 0.04716780000308063,
+        "search_seconds": 0.00479300000006333,
+        "real_tokens": 106,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 1182.4111328125,
+        "peak_reserved_mib": 1500.0
+      },
+      {
+        "domain": "history",
+        "qid": "58889_653",
+        "encoder_seconds": 0.05342450000171084,
+        "search_seconds": 0.007663700002012774,
+        "real_tokens": 284,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 1436.09521484375,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "hsm",
+        "qid": "19010_649",
+        "encoder_seconds": 0.04991590000281576,
+        "search_seconds": 0.006176399998366833,
+        "real_tokens": 512,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 99,
+        "top100_identical": false,
+        "peak_allocated_mib": 1321.076171875,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "iota",
+        "qid": "311_807",
+        "encoder_seconds": 0.05289949999132659,
+        "search_seconds": 0.02220829999714624,
+        "real_tokens": 153,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 689.66064453125,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "law",
+        "qid": "106290_825",
+        "encoder_seconds": 0.06554149999283254,
+        "search_seconds": 0.0017081999976653606,
+        "real_tokens": 455,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 798.59375,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "monero",
+        "qid": "6113_888",
+        "encoder_seconds": 0.056319700001040474,
+        "search_seconds": 0.002239299996290356,
+        "real_tokens": 81,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 860.7822265625,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "politics",
+        "qid": "88281_964",
+        "encoder_seconds": 0.044736900003044866,
+        "search_seconds": 0.004428599990205839,
+        "real_tokens": 512,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 1186.916015625,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "quant",
+        "qid": "70286_1087",
+        "encoder_seconds": 0.049878999998327345,
+        "search_seconds": 0.0024932000087574124,
+        "real_tokens": 310,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 752.23193359375,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "travel",
+        "qid": "189951_1141",
+        "encoder_seconds": 0.08175460000347812,
+        "search_seconds": 0.005646000005071983,
+        "real_tokens": 183,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": false,
+        "peak_allocated_mib": 1272.45751953125,
+        "peak_reserved_mib": 2284.0
+      },
+      {
+        "domain": "workplace",
+        "qid": "184964_1207",
+        "encoder_seconds": 0.04376030000275932,
+        "search_seconds": 0.002745300007518381,
+        "real_tokens": 414,
+        "inputs": 1,
+        "forwards": 1,
+        "top100_overlap": 100,
+        "top100_identical": true,
+        "peak_allocated_mib": 826.90673828125,
+        "peak_reserved_mib": 2284.0
+      }
+    ],
+    "sha256": "76d34f4f4ff3770e7d7e93177fe4b8e5a05fb2cf97aaab71ee50ea340232d2b5",
+    "plan_sha256": "33ad1e1c574cd4489578c29755588db32943f2d250a917b065aa3e3975effb88",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "second": {
+    "rows": [
+      {
+        "domain": "bitcoin",
+        "qid": "125174_3",
+        "search_seconds": 0.6760767572559416,
+        "top100_overlap": 98,
+        "top100_identical": false
+      },
+      {
+        "domain": "cardano",
+        "qid": "857_138",
+        "search_seconds": 0.38454308081418276,
+        "top100_overlap": 100,
+        "top100_identical": false
+      },
+      {
+        "domain": "economics",
+        "qid": "55778_177",
+        "search_seconds": 0.6006618519313633,
+        "top100_overlap": 99,
+        "top100_identical": false
+      },
+      {
+        "domain": "genealogy",
+        "qid": "15210_259",
+        "search_seconds": 1.1304169869981706,
+        "top100_overlap": 98,
+        "top100_identical": false
+      },
+      {
+        "domain": "history",
+        "qid": "58889_653",
+        "search_seconds": 1.7054959028027952,
+        "top100_overlap": 100,
+        "top100_identical": false
+      },
+      {
+        "domain": "hsm",
+        "qid": "19010_649",
+        "search_seconds": 1.454622883349657,
+        "top100_overlap": 99,
+        "top100_identical": false
+      },
+      {
+        "domain": "iota",
+        "qid": "311_807",
+        "search_seconds": 0.07706847600638866,
+        "top100_overlap": 99,
+        "top100_identical": false
+      },
+      {
+        "domain": "law",
+        "qid": "106290_825",
+        "search_seconds": 0.3740757876075804,
+        "top100_overlap": 100,
+        "top100_identical": false
+      },
+      {
+        "domain": "monero",
+        "qid": "6113_888",
+        "search_seconds": 0.5869705430231988,
+        "top100_overlap": 99,
+        "top100_identical": false
+      },
+      {
+        "domain": "politics",
+        "qid": "88281_964",
+        "search_seconds": 1.5080626159906387,
+        "top100_overlap": 99,
+        "top100_identical": false
+      },
+      {
+        "domain": "quant",
+        "qid": "70286_1087",
+        "search_seconds": 0.25510497158393264,
+        "top100_overlap": 96,
+        "top100_identical": false
+      },
+      {
+        "domain": "travel",
+        "qid": "189951_1141",
+        "search_seconds": 2.0633121309801936,
+        "top100_overlap": 99,
+        "top100_identical": false
+      },
+      {
+        "domain": "workplace",
+        "qid": "184964_1207",
+        "search_seconds": 0.3656475218012929,
+        "top100_overlap": 100,
+        "top100_identical": false
+      }
+    ],
+    "sha256": "fc5f8bcf2b9f41e1747800f644b544fa8df5d7821414df6fd6fabc47b6612125",
+    "plan_sha256": "33ad1e1c574cd4489578c29755588db32943f2d250a917b065aa3e3975effb88",
+    "encoder": {
+      "cost": {
+        "model_inputs": 13,
+        "forward_batches": 13,
+        "input_tokens": 3654,
+        "padded_tokens": 3654,
+        "generated_tokens": 0,
+        "scoring_seconds": 1.4330176645889878,
+        "empty_inputs": 0,
+        "token_cap_reached": 0,
+        "character_cap_binds": 0
+      },
+      "query_batch": 1,
+      "query_sha256": "eb6b28eb840f00c13efd6c24365fb5a274335554e47bfe4a8db1de9d4ca970c5",
+      "model_manifest_sha256": "4ba78ab95b1dffdc67994d4766810059404764e02553675da2583f2ce7e58808",
+      "vector_sha256": "02bc2be38c103002f5215bd8b021d835aad095648c8c743a0e9044d0b3870e3d",
+      "peak_allocated_mib": 3319.8359375,
+      "peak_reserved_mib": 3336.0
+    }
+  },
+  "estimates_seconds": {
+    "base": 3.255981600002717,
+    "mixed": 3.8414242442108497
+  },
+  "throughput_qps": {
+    "base": 0.30712704273241764,
+    "mixed": 0.26032011473531785
+  },
+  "charged_hours_per_1000": {
+    "base": 0.9044393333340881,
+    "mixed": 1.0670622900585693
+  },
+  "new_model_prompts": 0,
+  "scope": "Sum of measured resident stage service times across workstation GPU, server GPU and server CPU; excludes transfer, queue and startup"
+}
