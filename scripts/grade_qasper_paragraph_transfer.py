@@ -9,15 +9,14 @@ from ir_metrics import ndcg_at_k
 from prepare_qasper_paragraph_transfer import paragraphs_id, read_release, PUBLIC, WORK
 from score_query_fusion_ce import digest
 from search_dense_residual_switches import INTERACTION_CELLS
-from search_qasper_paragraph_transfer import RANKS
+from search_qasper_paragraph_transfer import RANKS,SAMPLED_RANKS
 
 
-def report(rows):
+def report(rows,cells,contrasts):
     if not rows:
         return dict(questions=0)
-    values={c:np.array([r['metrics'][c] for r in rows]) for c in INTERACTION_CELLS}
+    values={c:np.array([r['metrics'][c] for r in rows]) for c in cells}
     names=('best_reference_ndcg10','any_reference_complete10')
-    contrasts=[('additive_full','11'),('additive_full','00'),('additive_full','01'),('additive_half','joint_half')]
     data=np.column_stack([values[a]-values[b] for a,b in contrasts])
     labels,groups=np.unique([r['paper'] for r in rows],return_inverse=True)
     sizes=np.bincount(groups)
@@ -39,12 +38,15 @@ def report(rows):
             effects[a+'_minus_'+b][metric]=dict(point=float(delta[col]),paper_ci95=np.quantile(draws[:,col],[.025,.975]).tolist(),
                  simultaneous_paper_ci95=[float(delta[col]-radius[col]),float(delta[col]+radius[col])])
     return dict(questions=len(rows),papers=len(labels),mean={c:dict(zip(names,v.mean(0).tolist())) for c,v in values.items()},
-                per_checkpoint={f:{c:np.mean([r['by_fold'][f][c] for r in rows],0).tolist() for c in INTERACTION_CELLS}
+                per_checkpoint={f:{c:np.mean([r['by_fold'][f][c] for r in rows],0).tolist() for c in cells}
                                 for f in range(3)},contrasts=effects)
 
 
-def grade(work):
-    p=load(RANKS)
+def grade(work,competition=False):
+    p=load(SAMPLED_RANKS if competition else RANKS)
+    cells=('00','query_unweighted','query_weighted') if competition else INTERACTION_CELLS
+    contrasts=([('query_weighted','00'),('query_weighted','query_unweighted')] if competition else
+               [('additive_full','11'),('additive_full','00'),('additive_full','01'),('additive_half','joint_half')])
     assert len(p['rows'])==4353 and digest(p['rows'])==p['sha256']
     inputs=load(work/'legal-inputs.private.json.gz')
     assert digest(inputs['corpus'])==p['corpus_sha256'] and digest(inputs['topics'])==p['query_sha256']
@@ -52,7 +54,7 @@ def grade(work):
     for r in inputs['corpus']:available[r['paper']].add(r['doc'])
     predicted=defaultdict(dict)
     for r in p['rows']:
-        assert r['fold'] not in predicted[r['paper'],r['qid']] and set(r['ranks'])==set(INTERACTION_CELLS)
+        assert r['fold'] not in predicted[r['paper'],r['qid']] and set(r['ranks'])==set(cells)
         for rank in r['ranks'].values():
             assert len(set(rank))==len(rank)==min(10,len(available[r['paper']])) and set(rank)<=available[r['paper']]
         predicted[r['paper'],r['qid']][r['fold']]=r['ranks']
@@ -82,14 +84,15 @@ def grade(work):
             for f,rankings in fits.items():
                 by_fold[f]={c:[max(ndcg_at_k(rank,t) for t in refs),float(any(t<=set(rank) for t in refs))]
                             for c,rank in rankings.items()}
-            metrics={c:np.mean([by_fold[f][c] for f in fits],0).tolist() for c in INTERACTION_CELLS}
+            metrics={c:np.mean([by_fold[f][c] for f in fits],0).tolist() for c in cells}
             rows.append(dict(paper=paper,qid=qid,metrics=metrics,by_fold=by_fold,multi=all(len(t)>=2 for t in refs),
                              any_unmatched=any(t-available[paper] for t in refs),all_references_unreachable=all(t-available[paper] for t in refs),
                              references=len(refs)))
     assert sum(categories.values())==1451
-    reports={'all_text':report(rows),'multi':report([r for r in rows if r['multi']]),
-             'any_unmatched':report([r for r in rows if r['any_unmatched']])}
-    save(PUBLIC/'qasper_paragraph_transfer_results_20261203.json.gz',
+    reports={'all_text':report(rows,cells,contrasts),'multi':report([r for r in rows if r['multi']],cells,contrasts),
+             'any_unmatched':report([r for r in rows if r['any_unmatched']],cells,contrasts)}
+    report_name='qasper_corpus_competition' if competition else 'qasper_paragraph_transfer'
+    save(PUBLIC/(report_name+'_results_20261203.json.gz'),
          dict(rows=rows,reports=reports,question_categories=categories,prediction_sha256=p['sha256']))
     print('Independent QASPER',categories,reports['all_text']['mean'],flush=True)
 
@@ -98,4 +101,5 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     from pathlib import Path
     cli.add_argument('--work',type=Path,default=WORK)
-    grade(cli.parse_args().work)
+    cli.add_argument('--corpus-competition',action='store_true')
+    args=cli.parse_args();grade(args.work,args.corpus_competition)
