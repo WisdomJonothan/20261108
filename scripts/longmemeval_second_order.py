@@ -154,10 +154,48 @@ def grade(work,public):
     print('127 temporal queries, matched second-order wins and losses',wins,losses,results['complete']['means'])
 
 
+def audit(work,public):
+    source=work/'source.json'
+    assert file_hash(source)==SOURCE
+    report=read(public/'longmemeval_second_order_results_20261203.json.gz')
+    evaluated={r['qid']:r for r in report['rows']}
+    prediction=read(public/'longmemeval_second_order_rankings_20261203.json.gz')
+    assert digest(prediction['rows'])==report['rank_sha256']
+    ranks={r['qid']:r['ranks'] for r in prediction['rows']}
+    arms=('base','rrf','membership','shuffled')
+    counts={k:0 for k in arms}
+    records=[]
+    for sample in json.loads(source.read_bytes()):
+        q=sample['question_id']
+        if q not in evaluated:continue
+        ids=sample['haystack_session_ids']
+        declared=set(sample['answer_session_ids'])
+        flagged={doc for doc,turns in zip(ids,sample['haystack_sessions'],strict=True)
+                 if 'answer' in doc and any(t.get('has_answer') for t in turns if t['role']=='user')}
+        labels={}
+        for arm in arms:
+            head={ids[i] for i in ranks[q][arm][:5]}
+            official=int(flagged<=head)
+            assert official==evaluated[q]['scores'][arm]['complete']
+            labels[arm]=dict(publisher=official,top_level=int(declared<=head))
+            counts[arm]+=labels[arm]['top_level']
+        cases=[]
+        if labels['rrf']!=labels['membership']:
+            for i,doc in enumerate(ids):
+                if doc in flagged|declared:
+                    cases.append(dict(index=i,id=doc,publisher=doc in flagged,top_level=doc in declared,
+                                      ranks={arm:ranks[q][arm].index(i)+1 for arm in arms}))
+        records.append(dict(qid=q,scores=labels,changed_targets=cases))
+    assert len(records)==127
+    write(public/'longmemeval_second_order_targets_20261203.json.gz',dict(rows=records,
+          source_top_level_successes=counts,rank_sha256=report['rank_sha256']))
+    print('Source top-level session retrieval',counts)
+
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('stage',choices=('prepare','predict','grade'))
+    cli.add_argument('stage',choices=('prepare','predict','grade','audit'))
     cli.add_argument('--work',type=Path,required=True)
     cli.add_argument('--public',type=Path,default=Path(__file__).resolve().parents[1]/'results/analysis')
     args=cli.parse_args()
-    {'prepare':prepare,'predict':predict,'grade':grade}[args.stage](args.work,args.public)
+    {'prepare':prepare,'predict':predict,'grade':grade,'audit':audit}[args.stage](args.work,args.public)

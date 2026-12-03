@@ -45,7 +45,11 @@ def main():
                      help='Retain individual logits for aggregation research; existing default caches are unchanged')
     cli.add_argument('--stream-domains', action='store_true',
                      help='Discard previous domains’ raw corpus and window caches when changing datasets')
+    cli.add_argument('--time-fresh-queries', action='store_true',
+                     help='Measure each complete reranking request with the corpus resident and uncached windows')
     args = cli.parse_args()
+    if args.time_fresh_queries and args.cache:
+        cli.error('Full-request clocks require uncached model scores')
     if args.output.exists():
         cli.error('Use a fresh output')
     packet = load(args.inputs)
@@ -128,6 +132,9 @@ def main():
             corpora[dataset] = dict(zip(ids, texts))
             del ids, texts
         old = cached.get(key(row))
+        if args.time_fresh_queries:
+            window_cache.clear()
+            request_start = perf_counter()
         query_hash = digest(row['query'])
         if old and old['query_sha256'] != query_hash:
             raise ValueError('A cached query text differs')
@@ -191,6 +198,8 @@ def main():
                       {'query_sha256': query_hash, 'docs': row['docs'],
                        'documents': [book[d] for d in row['docs']], 'new_documents': len(missing),
                        'new_scoring_seconds': elapsed})
+        if args.time_fresh_queries:
+            output[-1]['resident_request_seconds'] = perf_counter() - request_start
         total_sequences += len(flat)
         total_tokens += sum(real)
         total_padded += sum(padded)
