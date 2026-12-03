@@ -10,10 +10,10 @@ from scipy.special import ndtr
 from threadpoolctl import threadpool_limits
 
 from conditional_residual_retrieval import DOMAINS,file_sha,load,save
-from evaluate_fixed_pool_cutoff import PUBLIC
 from score_query_fusion_ce import digest
 
 
+PUBLIC=Path(__file__).resolve().parents[1]/'results/analysis'
 ARMS=('frozen','query_gold','query_taught','both_gold','both_taught')
 FROZEN=PUBLIC/'two_sided_dense_rankings_20261203.json.gz'
 
