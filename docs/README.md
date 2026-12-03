@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 245 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 246 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -99,6 +99,7 @@
 | 20261203 | [同两篇文档换一道问题，重排器会换对证据吗？](RECIPROCAL_SUPPORT_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Can the same reranker reverse its document preference when the supporting question changes?](RECIPROCAL_SUPPORT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Can scores from unrelated questions identify a reusable document preference?](RECIPROCAL_REFERENCE_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [在独立科研问答中，检索器能否找齐证据段落？](QASPER_INDEPENDENT_TRANSFER_20261203.md) | 说明 / 分析 |
 | 20261203 | [Does token-level matching admit relevant documents beyond the fitted cross-encoder?](NATIVE_TOKEN_MATCH_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [在从训练正例隔离的 1,211 道原生题上，微调究竟改善了什么](NATIVE_SUPPORT_DISJOINT_CROSSFIT_RESULTS_20261203.md) | 结果 |
 | 20261203 | [A native reranker comparison on held-out positive evidence](NATIVE_SUPPORT_DISJOINT_CROSSFIT_PROTOCOL_20261203.md) | 协议 |

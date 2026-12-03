@@ -1,0 +1,52 @@
+"""Replay all fixed ten-paragraph outputs through QASPER's original text-evidence scorer."""
+import argparse
+from collections import defaultdict
+import importlib.util
+import json
+from pathlib import Path
+
+from conditional_residual_retrieval import file_sha,load
+from prepare_qasper_paragraph_transfer import PUBLIC,WORK,paragraphs_id,read_release
+from score_query_fusion_ce import digest
+from search_qasper_paragraph_transfer import RANKS,SAMPLED_RANKS
+
+
+def verify(work):
+    path=work/'qasper_evaluator.py'
+    assert file_sha(path)=='781aba7cd8e524bef4f0a1b4bf3504e5b02cb1d8d5bf32a8f0a89dfa83e86bfe'
+    spec=importlib.util.spec_from_file_location('published_qasper_evaluator',path)
+    scorer=importlib.util.module_from_spec(spec);spec.loader.exec_module(scorer)
+    release=read_release(work)
+    gold=scorer.get_answers_and_evidence(release,text_evidence_only=True)
+    literal={}
+    for paper,r in release.items():
+        for text in [r['abstract']]+[s for sec in r['full_text'] for s in sec['paragraphs']]:
+            if text.strip() and 'FLOAT SELECTED' not in text:
+                literal.setdefault((paper,paragraphs_id(text)),text)
+    report={}
+    for name,path in [('switches',RANKS),('competition',SAMPLED_RANKS)]:
+        ranks=load(path)
+        assert digest(ranks['rows'])==ranks['sha256']
+        models=defaultdict(list)
+        for fold in range(3):
+            rows=[r for r in ranks['rows'] if r['fold']==fold]
+            assert len(rows)==len(gold)==1451
+            for c in rows[0]['ranks']:
+                submission={r['qid']:dict(answer='',evidence=[literal[r['paper'],d] for d in r['ranks'][c]]) for r in rows}
+                assert submission.keys()==gold.keys()
+                got=scorer.evaluate(gold,submission)['Evidence F1']
+                manual=sum(max(scorer.paragraph_f1_score(submission[q]['evidence'],v['evidence']) for v in refs)
+                           for q,refs in gold.items())/len(gold)
+                assert abs(got-manual)<1e-12
+                models[c].append(got)
+        report[name]=dict(per_fold=models,mean={k:sum(v)/len(v) for k,v in models.items()},rank_sha256=ranks['sha256'])
+    destination=PUBLIC/'qasper_publisher_evidence_f1_20261203.json'
+    destination.write_text(json.dumps(dict(questions=1451,papers=len(release),results=report,
+         metric='QASPER v0.3 text-only Evidence F1, submitting <=10 paragraphs; answer scores omitted',
+         evaluator_sha256=file_sha(work/'qasper_evaluator.py')),indent=2)+'\n',encoding='utf8')
+    print('QASPER publisher metric',{k:v['mean'] for k,v in report.items()})
+
+
+if __name__=='__main__':
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--work',type=Path,default=WORK);verify(cli.parse_args().work)

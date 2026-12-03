@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Held native corpus-weighted query retrieval nDCG", 0.26340,
+     lambda: jload("analysis/corpus_competition_results_20261203.json.gz")["macro"]["query_weighted"]["ndcg10"],
+     "analysis/corpus_competition_results_20261203.json.gz", False),
+    ("Held native real-leader reranking nDCG", 0.28916,
+     lambda: jload("analysis/native_context_order_results_20261203.json.gz")["macro"]["true"],
+     "analysis/native_context_order_results_20261203.json.gz", False),
+    ("Independent QASPER weighted query complete evidence", 0.67761,
+     lambda: jload("analysis/qasper_corpus_competition_results_20261203.json.gz")["reports"]["all_text"]["mean"]["query_weighted"]["any_reference_complete10"],
+     "analysis/qasper_corpus_competition_results_20261203.json.gz", False),
     ("BRIGHT two-sided taught first-stage nDCG", 0.11128,
      lambda: jload("analysis/bright_two_sided_results_20261203.json.gz")["full"]["macro"]["both_taught"]["ndcg10"],
      "analysis/bright_two_sided_results_20261203.json.gz", False),

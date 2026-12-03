@@ -11,6 +11,8 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 <summary>展开历次实验、机制分析与协议</summary>
 
 [索引适配的跨数据迁移与同检查点拆解](docs/DENSE_PROJECTION_TRANSFER_20261203.md) ·
+[训练分母与全库检索提分](docs/DENSE_COMPETITION_SCOPE_20261203.md) ·
+[独立 QASPER 多段证据检索与成本](docs/QASPER_INDEPENDENT_TRANSFER_20261203.md) ·
 [已有前三篇证据能否帮助选择后七篇](docs/CONTEXTUAL_EVIDENCE_ORDER_20261203.md) ·
 [独立中文新闻检索的年份对照](docs/CHRONOQA_YEAR_GROUNDING_20261203.md) ·
 [第二个检索器补回了哪些证据步骤](docs/NATIVE_SECOND_SOURCE_STEP_FLOW_20261203.md) ·
