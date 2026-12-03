@@ -1,0 +1,88 @@
+{
+  "queries": 1211,
+  "width": 131,
+  "fold_sha256": "c764cb78184b49191c46df1f41594b56659ad881e15cb7ceb548794f8eb7ccb6",
+  "row_sha256": "4c63086747025cfb251346c99344d6866bf4d220760f07fc9663786f6226a7d6",
+  "feature_sha256": {
+    "group-vectors.npy": "bad862f4a51f00ab5546549c19a5eec1a8357127ca225c7c3ed03fd8567eaa94",
+    "query-vectors.npy": "7f175d1ce5056a8a6dc947828fbc7b6494207a1ce08c147a47c670fd010d02d8",
+    "teacher.npy": "7af0c2500ffa286ac618602b5ce3bbe7339442016e3ac949de3636de1d26d425"
+  },
+  "original_query_cache_sha256": "573a93226922b8cf6c0f5a248f71f09aacc68bde534b1a0cf925feb97d8fb718",
+  "teacher_weight_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+  "teacher_scores_sha256": {
+    "0": "ff0ceaa9ccd1df66d4fac0b1a7a37ce30509159576e479a01288634c522e22d8",
+    "1": "c29bffc5d0a68626336766e65e55b6f8a615b30b7aad0553e8551c70c5b5d83c",
+    "2": "5177ba6b4b0daf2608c677ce7759e7e133cabb041ca93581a528da7824e8b91c"
+  },
+  "corpus": {
+    "bitcoin": {
+      "documents": 76706,
+      "ids_sha256": "48fa33415ef69b7392b1ee9cc927334850581559b31736d5a97a870d1374b4ad",
+      "vector_sha256": "3eaea6319fbe4ddc7edbc0a23fd5e0e7616f3c9221ccefe7761516236b2f232b"
+    },
+    "cardano": {
+      "documents": 47509,
+      "ids_sha256": "eccaff113052880784148b1ecb37b82c0c88508669ad53164825f3faedf8279a",
+      "vector_sha256": "25fb6f4504ba34ce048a04027b63f0bc75c6ea1454c05d0be563cbaacb5bdb1f"
+    },
+    "economics": {
+      "documents": 74692,
+      "ids_sha256": "815d8bdf4b8530856b5c5965cc820ea2a848ccd95e78ca7e89b5e7421f4d42e1",
+      "vector_sha256": "cc10b5805ac254d45b602f29ad34291867737f1bcfcb8157dadb021b39b8b8c0"
+    },
+    "genealogy": {
+      "documents": 136101,
+      "ids_sha256": "001a38de35d893b2fc2e0b56eaa1c9f50a198d3faf389cd34606bb40cba6b597",
+      "vector_sha256": "cc431d9d6c6dc7fcea9a30ff505be7ef26689fad75f3c60fb6f86fc7732d7b32"
+    },
+    "history": {
+      "documents": 200252,
+      "ids_sha256": "d87b0d9ca8bbaaf19a1e8d009e5241b7a1697b11e34f36f3ec57824952964470",
+      "vector_sha256": "b3d47beccbc6a24c15fe83d3befcd0f9ae608497a4ae8d866da83882160f1464"
+    },
+    "hsm": {
+      "documents": 169552,
+      "ids_sha256": "e65539fb63483c781bb331d9ff389362e95258f9d772271e15ed5b92870477bc",
+      "vector_sha256": "2e0486f12db47cf847e987984fdd1710a6d3516300c730a006ecd3fe195c1f02"
+    },
+    "iota": {
+      "documents": 9680,
+      "ids_sha256": "c1f9815559db15f70ca0297934af11cd513e37a572a867066502db608b803595",
+      "vector_sha256": "f7b56c42c93409c1fa6518b69173fb67a8c080cfa8bb15624fd23dab90292e5b"
+    },
+    "law": {
+      "documents": 36110,
+      "ids_sha256": "2541c6e0fa9d33291585f7c3f7d62c40459f275b081aee53405a1cb238bf4987",
+      "vector_sha256": "5c7a6d3673a53b981a9fe6ece3506bf406c7ffff77180c9bfc3e99fa395d58a6"
+    },
+    "monero": {
+      "documents": 53955,
+      "ids_sha256": "560b4a3de632a9cafe057d486fdb8c476c9ac876981b3cd3d156c6f5bc046bbe",
+      "vector_sha256": "38c93781902f662fff2324c53dd29763d8b670331c134a95b9ca6db850c18a83"
+    },
+    "politics": {
+      "documents": 135207,
+      "ids_sha256": "886c3fbf2faa27ae43178e6ac5ad5f5c5acdd44c5f42ddd4773feb1acfc4218f",
+      "vector_sha256": "27f313f1a0c7391d4863cdadbb352cfa4f65dbae75d191a45b9e889c6655b3d1"
+    },
+    "quant": {
+      "documents": 25040,
+      "ids_sha256": "b0bc89f2c8935cab2f2fb0761d9fc03a3301cce03d574b6f656a4aa9fdd68e30",
+      "vector_sha256": "a001a170116c39772151bf031714f038b282b959ae54b6d917832d3fa37e3f46"
+    },
+    "travel": {
+      "documents": 158771,
+      "ids_sha256": "8f8e1c174e33f3a8ccd7b021d9ea038d75b5c3737c134df07966224467f2aedd",
+      "vector_sha256": "5551f32543f7b38f78ee8d9aeebacd06ced0be7ac54b6a08c41c0e6b2cd687ef"
+    },
+    "workplace": {
+      "documents": 43584,
+      "ids_sha256": "5731856580b647fd07b07970ea58e2cb4a7a535953443e7bad35fc02f5bb69cf",
+      "vector_sha256": "f98ae504853bfef57ce85990c50074c6e3a64828fc9b10ba98f6309ee159eeb1"
+    }
+  },
+  "domain_count": 13,
+  "total_docs": 1167159,
+  "queries_with_positive": 1211
+}

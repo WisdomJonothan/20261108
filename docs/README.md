@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 240 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 243 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -90,6 +90,7 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261203 | [Can adapting the document space improve absolute full-corpus retrieval?](TWO_SIDED_DENSE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [第一阶段找到的证据不同，能解释多少迁移差异？](TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Does the location of available evidence explain the transfer reversal?](TRANSFER_EVIDENCE_MIX_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [两种检索器找到的候选，能否由同一个评分器接住？](STRONG_DENSE_BACKBONE_RESULTS_20261203.md) | 结果 |
@@ -111,6 +112,8 @@
 | 20261203 | [Does a ranker choose complementary evidence among equally relevant documents?](EVIDENCE_CHOICE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [同样多的相关段落，为什么会漏掉不同线索？](COVERAGEBENCH_CRUX_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Transfer of the RETECO reranker to CoverageBench news passages](COVERAGEBENCH_CRUX_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [Does the content already ranked first help select the next evidence?](CONTEXTUAL_EVIDENCE_ORDER_20261203.md) | 说明 / 分析 |
+| 20261203 | [Independent temporal transfer on ChronoQA](CHRONOQA_YEAR_GROUNDING_20261203.md) | 说明 / 分析 |
 | 20261203 | [RETECO-trained retrieval components on BRIGHT](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) | 结果 |
 | 20261203 | [微调重排器在 BRIGHT 上找回了哪些文档](BRIGHT_BOUNDARY_TRANSFER_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Where does the transferred reranking gain occur?](BRIGHT_BOUNDARY_TRANSFER_PROTOCOL_20261203.md) | 协议 |
