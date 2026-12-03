@@ -43,6 +43,18 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native calibrated held-domain nDCG", 0.28398,
+     lambda: jload("analysis/retriever_corroboration_results_20261203.json.gz")["datasets"]["native"]["macro"]["calibrated"],
+     "analysis/retriever_corroboration_results_20261203.json.gz", False),
+    ("Independent NFCorpus calibrated graded nDCG", 0.3774,
+     lambda: jload("analysis/retriever_corroboration_results_20261203.json.gz")["datasets"]["nfcorpus"]["macro"]["calibrated"],
+     "analysis/retriever_corroboration_results_20261203.json.gz", False),
+    ("Newly available native evidence steps", 72.0,
+     lambda: jload("analysis/native_second_source_step_flow_20261203.json.gz")["reports"]["all_annotated"]["shallow"]["totals"]["pool_admissions"],
+     "analysis/native_second_source_step_flow_20261203.json.gz", False),
+    ("Newly available steps returned in the first ten", 7.0,
+     lambda: jload("analysis/native_second_source_step_flow_20261203.json.gz")["reports"]["all_annotated"]["shallow"]["totals"]["head_gains_new_pool"],
+     "analysis/native_second_source_step_flow_20261203.json.gz", False),
     ("Native support-disjoint fine-tuned fusion, re-averaged across domains", 0.2716945,
      lambda: sum(d["mean_scores"]["tuned/fusion"] for d in jload("analysis/native_crossfit_results_20261203.json.gz")["per_domain"].values()) / 13,
      "analysis/native_crossfit_results_20261203.json.gz", False),
