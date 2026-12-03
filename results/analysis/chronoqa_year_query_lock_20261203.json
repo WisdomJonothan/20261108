@@ -1,0 +1,1618 @@
+{
+  "qa_md5": "63029d6c5cdb24b0a3e1c5731d2d99b3",
+  "qa_sha256": "baeb15ae83c5229d4b4d0255c2cd49cb5575d9e768f691414c9f5905601c8760",
+  "raw_archive_md5": "36ba176069568f32cb96d69c66117698",
+  "input_sha256": "7c61e150712b670385199bc50068a7501dbef8c178191fe5e0fd44875dcfed49",
+  "rows": [
+    {
+      "qid": "f9735de7bb98d7203cf60e2086b1041618a4359efb0bdc668bae65a38d1cfac2",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "3a6e4f6e26f43c03b66da70bcbef30a735b39938e9a9526325d55d548bad3d93",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "ad44c4cc4a6131747a545196f2e0f36daa316bbd10700beb572fd8a42208bd4e",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "485bdb6378e44acbf3ce29643092e3751cdb2f9007f7aba1c44e3921f8f59ffe",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "f6b4735095b1149fc59ad32d3444bb7d6848b7ae39f2854db4c39ec8fb23a5af",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "c68cece72582a86a660f3be129e4dc1bd4cd9f96a46ffa326bff24b47cbafc2e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "5acdce71ddc51944677d15dd5b832bec9774c6498f998816cbe55a172546b0da",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "ce6e486c327098c81231c7040cdb759140458769665f2f8608392d0e699f2f06",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "1daff924950fdef5508a307b6ff09ddc1b40328f5ca3e9404c08e2148b8c6151",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "6e0493e5c263ec4881a5d41ee3f621d70fffcbad8f7b8059af238c0bb9fe9c0e",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "4bbe14987416fa9532b643441aa1c388d44b3c75ae7eb81094d4e095bcc5b5b6",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "ef91d9c3561806903e658e9c5aea5a322e730357be8f5b4640b501f3ba52ab15",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "c752c11a9c2d70562dee144e25cdfb2c9b2ce517e717f8c4b7b8a2221e962125",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "6086d66ba70460ef7d30dc284a56b7766cd9d6b25cca8919d5c3bdfcb25d8ad0",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": -1
+    },
+    {
+      "qid": "64f65b1ea88e87a5bca94d0c40948c6d2f45a9e5634be53b519ed10fd72fb49d",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "c20ce4545504734b1c4f832cd5730a78d40abdb6987c494090b6375db25b010b",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "a4d411106cd2062ac4b4a43ac32cc1e4f66461d5daf6e1875c86462230ba3e3a",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "8c9984cbd91e6c8cd319f1e8ac80a4cb9f5099323109fd05c9cf2434c35884ff",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "40aa1d21c6dc6ab84976309c59a9a1d9485509c7d88839dbd0e415ece1d84612",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "8416e1fcf1d84c60b93084946fb05a4e93b6f40ab2fcb19c50bc3a4c3b147f15",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "2a1241068462f38ae48dc2fcaa8bd5de1574a264c5769817a96c90df5a82f8df",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "1563ec19b2bbcd1a6754f2b5696ac7bf937117ad805288957ede9e5af89a9622",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "f8ef5539c64de9475540abe725034380e2e0fcf13b6ade769a9898d2ef277dc1",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "c9266d614dc2f7ff6fac2ac1f822755935501266403bdb2ba7933f15729bc4a3",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "7f7f17a26893fe550d79b763c6fab445e5c8b0f8434297155bfc329a29a250d0",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "9e42ccbb1ae346d3e988f6e7d2fdf344d321f1696bdd95b12f8e83289f8ce693",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "3f4c948e08b7f7f3ef89e509b8f4f1d765dd4d87da9e007ab6f637aa24c80b83",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "d4e4612623cca724c2c431e92ba74b8b675161aa5c7e2373e865eaabe9b66d6f",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "f5578cb5afbec0288f0345a9f79423639047a7173e8e659958d7a2acfc8e8267",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "8ba7fa089017329c1a2f76d2dfc94cf6f3692ea0962a73c792614b97d080f3c8",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "c23cd6bd7b1f9a1c60250ecad5582056db8230d77a29acef552cdd7dfa70668d",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "c5c2f3d238f3e0d4ab31583f3469803df1710cf176d64c8cab67d5b1cf7096a3",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "1e02c8ddd1679a40ecb47f47ea9997c94e48c0ee0633e2e68b28e58b31188239",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "4638e79e5f32e9571ddc3b9f0586c1d05d6b8273618e409cec6f2ffc366ad4dd",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "d6fa51bac6fba8e66bc4b2036e8d6ebf50f1d83cd6915b62724d41ea7f12fc12",
+      "date": "2024-11-12",
+      "cue": "明年",
+      "year": 2025,
+      "shift": -1
+    },
+    {
+      "qid": "1f3258e67bee012e31c1e929288443b39f82c70878a7e048d02491d327eae901",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "9a1debcb81ccdfe6a2e2f59b65152ff0aabd6823ea7ac487fd4212733932de88",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "2c3a1e8e799e5f33cc237da417f401fe42edf4238e01b915833384c77b9256f5",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "76d388a6d014678127b0c9d1da11e7405ac4c0a449039f6a0a6ddd81dfab2705",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "b459b1b323355826d6ba18f387e179ac1d4cbaa5a0c17c9837409f7ae98ff8cd",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "d3f02c311769b17cb4df859ad3d467c6710d5fd8c70630e47dfb6d850eaaf097",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "8f853cbb9edab36cb9ac3c98c39c39fedc5ba37c227c3d447b0da76ba4c0a35e",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "80a45594f30d138b83965d39e59530987fd0024898e2ba4a6e8ce836780b9bfa",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "c9bad973190b44abd70151c1f9d2040d9a37717c3bc5387d42a52db6ea2cfd86",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "adcd37f85ede54a9b31c66aeae1ad8e098a359ed35e5f11cfdb5d2adf8358196",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "17b402098ed6bb067054f7d192e8884b35ff67455297c08384956062bdf6ca8d",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "62e98738bc6fccb842454c2958d0e55490d826dbb895542a61c3096415f7f1c7",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "e3edd3e91cbb7ff9ea7fcc5a0ef7848be3d679ddfdb885fc9190ea8efb175309",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "9a48635da53d5acf0788cfce041cd4706b812f8abda341620c3111d7d55bfead",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "ef5808ae5e740dd97ea4c2916f1012c16635131456625e83a97f7b195aa645e0",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "c0efb98c8968aaba48ace4e0ae4f6fd8e32aabc1666dd5bf650d03e0328ee9a0",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "f0c28f16cbd404dffc2f27a11043f8ff00ee6b4b6f6f4ba6f910f51efa3262d0",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "9462da5e97543afbcddb6aea5f2d17772ae67ad2076e26de924a100606d87f5a",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "2c9d6d0bf027ff853e5e8a102deb671bf4f1e8af46b7281b4b689b6fd4293db9",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "39e34ff91b7a59842f732d826cf0e4a67e4405b41f656112263658089adf521e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "2a939baca679d5bc2193a0409fe2dfd870fb82916a407befaa5ed1b503244705",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "f92f6c7ab638400ee3d7f66258c319d9e06257134d5317cdfc68a2978bc58407",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "aa2185c9659c3cd7251b099aac35d89f0498b27628fbaf8fe51447df4fafa5e0",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "395cf781a7ff1923f271445f4862a6751cc6a85a0e85dd8e88575ca5e1c948ca",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "b53a94925016c72e49c84e6f347cdc09ce0461f4087ce4c5dc7e022dcfa7eeb3",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "49e2bbe5aa8d1e4d86c0e0ae97deeada8a7dce8ef56e6d70c4d4533370b044f9",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "2518b826562157f144eb50c1d3eab6d98f0f7d16d35bcb02eeeec638baa098a7",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "8e02884258e22c699791653a773b02646946f2d9be6b08aea209bcdbbd0b65eb",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "f3291c71ec95b6c4f7f0837fffe834385134c7ab9de10319435f4415a5ec9bf5",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "0319a52f563ab3c41e84e46eb7b4f323bc3ef035c470ffb23e9f38e90d7d5bd1",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "c93f13429ab7c5f253b8bfd79af5355f3d06977c8fadc5fc94dc58bb0a337f59",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "0751b0320e62cdee49221e3eb45636fafeee10c6a5cd8c6cdaad75a1bbe45053",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "7119654b8b8ae61190ed1375c6fbbe2d813ca0c538c1ceefecd69ae8bb76bbaa",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "2f602050272ef1e9d15ecc68ff779baf343645641aa1cd8e06c7f9ce949c795c",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "72b3fc397f6d569ac26579b1759ebd8d6517469f43e8fbbe22dfe34a6bc048c0",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "94da440e429417141fdfa429770a73497b8e942deaf10b9643dd749d526e3624",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "9eb209ddb5372b17ed976b32bf51a36a4ee659cea92e9cf90b15650dc2d3ceee",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "565dc8abf7b091bb937a0092569f72d9be5cf0d1b3ae4d2357791d46c71c755b",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "809fd5209177897f0647563a32e2be81db12c1868cd7c9e5f98476b7c42f011a",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "bc2a78ab382fcab0dee52ef2eac7da0e8dd08ae7ed62d231ea013e764eba6fff",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "593cd1e756cf6ca7536b5b9c784d6e98b99973e5f9a7dd573c041f2912d5e2fc",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "d4c9e1f1507f9ff1bc0af3fb099a5d2977126e9f4d70cd5917c87eb441dbd87c",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "9a2bb74bd47be196492a7610a6b6b32d0dfab6ba8ade29d5851301abf0cc87a6",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "b605bbbd9d14db21c442760437a704cc5ece264cb9e6ce17cf1157f8fbcccf84",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "71bebfddeb27efb885934d3d452d30d736d1355e7f82a841ddf28f5a76f9ffb8",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "598503f0d22cc63e7805e203aa9c0d0b90d25550ab67d4da8e59c9c89aa363dc",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "2371f031ed1681b5fc07dfb51548aaacd4cbeb3c454cade185ac684705397b9c",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "c5e405cebd6320b1a34a3dad21860d8c3964d523fd964e071e562ebf1183d1ed",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "e199f01722629d1de897707fea511eb02d33971e836ed89cdb1e213b2e69ed73",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "2b23fc82dccbe6aad5bdac505127f3a216897dd0b77827436b03871354f5e142",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "9de24c78b7677076adf1b6c8799eb81f15e78d5081cd279e36ce4a3c5107fe15",
+      "date": "2024-02-17",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "2f837f8998756b4aec96d2a6641a710bbc57745544451b34cc61bd315abb250f",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "34717b6b3b821e4fa9a9618f60197d4c1132263f9fbb476fc72675234bf03efb",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "f22b69c01bd208134f29acf2ec50dfaaecc2a3959fefb9445da4b0f68330d633",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "b598ba193f3eeabc0f65f3c83e87838102ff4da011dbfbef0d5e6ce5097dba35",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "f7b118d47f9fece962e3938da018b065bc30f9e38cb23deac1e988e3474388f2",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "1dcc525aebdcd84c61b1b4c72aa24403425d509b8dac3d16d5a90241cedb25c8",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "790792d059b70abd3d255d6f396228bdf24fe6aee988bea7dbe407a6c5d00b4b",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "d570052bb51b612b307759334128ea2471121443dce013719f6a8f4939a673c6",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "841880113aac1c01a7307c92bde70da3cd81eea02205b6cd79b5feda1339f719",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "fcb64652de7311abaf48093a2f9681051888fb0090355d45c2ac19271ade994b",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": -1
+    },
+    {
+      "qid": "6dc2271ee58fe435afee94e1ecb237ee3080efa69288e367beeba5e984b4d231",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "e7118477b9b098ec0b6ae24adc5acf50564e9eb53ac9e22ceb1e1afa7cf30613",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "8597df3746cf2ff71a1e15972cbf93aa775ab90d2543ab2eb2cd4dcadd224b85",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "5ecc40652e784592c13e45c22315bc73541d99a29a06722d34a49f0f7ae9169a",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "9258ac40775a60783d120f15e1c5724aec40bdaeceda64989491acf8ba361ce5",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "9ccec4cbe6e1ac80ea51b3d2399534901ea273e71c3ad9deb7c58b237dc887ff",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "53ea1778c9cef3fe2b412ea48689216c07a64e47398fd8cf2a015d3dcf45470b",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": 1
+    },
+    {
+      "qid": "04ac7367861da90e0bc2c21851d8b43cefdb12b4561d2473d317cf5a76a74ffa",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "ccb25ac7a89dfb5c3bab881b427570aad4227e0c352893f998bb8c6e8a2512c8",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "c2ce21d758704a4f9104b984576eb68b662c8d02c0788edf883adf315965ca17",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "bc131196cc712b3b19f5fdbd2107bd92a8c51754bea4888c4f1d5b10e901aeed",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "522f358b49b8050e783c041f5e571d164b857da26361c6d7a8558a801e6ef140",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "20105578764d56d27141a3cd0a5c13a3282448ca832a2e2fbfdda015ad387c0f",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "90690dc2aba182255409e190b102291e082d6b8bb06b1356d86546ec49e24b75",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "2e1f9afce92bc275ba4f2aacdbc83d0d230f87106a8f89ae5e122ac667702940",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "7d06754f685088e5ce472f5a31d0a88ac4826ebff7d05bf4548179fd5af2ab84",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "ba71d8b490654502948979b60a8afabf9566cd4033b2a8f8d02c39835307bde7",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "77a7bdfd26c424bf3cbec93bb2b5a01bf258c6fde6417d88f9ef8caac80b7b1e",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "cb48240c78984883090765dbe203dfc8c079b59d5d362a5c340226a31e986c11",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "34c8691e5ceebd65019bc39bded3ce152efcee5a17e3d03badb0dfa4b25b68e1",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "720e6974908239be8c4007155e166833c44fa7d1817a918b77451d1078953e3a",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "4613cb49a1e4a784e0cbb3d082cd25586acb9ea4c3e0b0b37f87d03f9ba1f471",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "17cad2db292368161670f84064684c35f664855dada1321a3c2fb40a6f8e5853",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "ebb4648f7df388ff248db75db831aa667acdd2acf438534ad1ce709d3ba722a5",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "1943a2e9c3369901ed45c1a857e459bf0f4f4fa1966017a3c0e0bf47794e2ce2",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "41d01fb423d2a54a0ec4702d5454065b7c578438b9d0cdd401c0ab28102bf348",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "eb314069d339d4090f6b97bb42bc96bf836d1a8301b074d26a931ad646cd370b",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "22e50fd038bb6cbfcd9cd2da6afd75fd9e96acbb30ce239d3e51d5b803173cbe",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": -1
+    },
+    {
+      "qid": "dd3dfb1b5041be0893fbcef9db2bd72a04236005e66fd646d33fcbf78348e9ce",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "970020b051a17e8799f0b79bdbb8298d7e5c11be954397edad2a7ca2225acfdc",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "6369716b0295484102c94da2e3816d109cd350eacb13703b136b4cde628223ac",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "e711e42efce15abde90b051f945e49f6f7c37fa1bb012f7f680e2a434a6492c2",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": 1
+    },
+    {
+      "qid": "6cef462c7bc898c5ef89710c04154123ae51f926038801bcfdcb9f399d67a993",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "be9184303f33ba3b18014cf89f4daa4b945ff76b42547e7718f574f8016482af",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "83258ff265d43d12656dea8b8ee3e0d6d0f8131eca67428b0a894a39a2989ca1",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "9d17dd0ab4c8c946c8a68f337a4f1018a71c1e8e38bf545dd4aba607cdb42aea",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "3762c4c0b1d9278b833767df379f4155e0d5300fc89460414d18cccd3fa54324",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "187c3b152c57764bb784de2df1d08cf10cc646e5b646783509883b8fb8d34280",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "488277823e8c4f4a67ce8c9bd4a1dfc969abc0114c295a590dd27d5c01bd89cc",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "da26c5601a62b60184f43e2651b12997e9b08e6393eca2a8462f8ce99a16805f",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "8b5d2cce48a832d0f0a5b53d090111fd4a6178b8cdd4dd7fab52e08989e7f13e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "5254e4ed5521a0cd75a4350485d1148ba6f25e761c587150922ce9d3bcf64b7c",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "ec9241fb0cb08e93f6581e9cf07bdf49b45df7f22cd02794040434125e8315e1",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "29273dd74bb4291b535dc2f33312ae6a05f8a157ee388cdc517862c66ee4bf15",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "0d7b453c9dcb314970acd888f3781d39ccf2f6e800b8a16f9738da3a21cccb4e",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "cae91bea39682bc49def1ffecf18ef585c06fa863b80d9d30eea9f8fb04f56ec",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "9bd8de9fbadd68beed82b9eb700f97f9c883abcfc81e4b9da21df28e85e2cb98",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": 1
+    },
+    {
+      "qid": "7aaebd62b3fde64723214b97bbdf4fdb42e5692d83cad2c2964c5f39821df199",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "147e17b00df024429f5185af12ae3be57988f50a9377223917c0e6607795577a",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "efe565534c253a05bba024225237cff338dae056295e03ca7f5ddbd8ea7df6c1",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": 1
+    },
+    {
+      "qid": "153cbeecf6b034978d44b61164c610f5413605c41b0ba5149dca8472ab489488",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "b03eec94b38f29051be24654490ceb682c2afa6213309694f9e52ccdbaecf583",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "09e54de797a17789c06ffe56249d7350a858bcd7087a9d8814bef79c46da25c3",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "aa6e42081170cc01705501b9ffa48025bce5a6ace706031be0f21d82eb247ae5",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": -1
+    },
+    {
+      "qid": "fe535e071ed6c1c6994d08d3062ed2399eb2b4433b14b4c0633366ea10aad72b",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "b517f1f86658b01ac4b87b71eca4e01baab09e7e1f2b1ef4c2236d2bd3a6b86e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "98ea1c3e7a06098772e32cb3ed16a3d3c89d4b91fc24c02caa3dec0b701a22b9",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "039dff08397fb8b58551b4ff4f4a831f42ad46e71da6739be70363d6653f7a32",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "81d13c87d9312175221c86896747460b700b19b74fe3a5a601038cbc52436ac0",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "e7da48b9dcd67a7121c4d925acf12a9ab37c032fcb3f1745493c46e00daf2536",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "dc2d57bdb5b84361414b607f8d688cad662bcd69de76cd9bd554133a9cf3ec4e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "fa9eb03fed6163838df998b063ff5f8f37c6b6c31ec74a88317db631f36e04c0",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "daa3a5a8b1b2f1fd028516558115cb3a8336fa25b1e12c56d52377f7b8384949",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "574c5fb671a1fab7b7eb2192f6377b2cedb9b05697babc562bd039de45ae8972",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "5cfe261e171ca5d097749b9a936537d35933dba6ad97645c9b30fe377d7a0b05",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "31196bc19fa69ed1fa0d4573a3237e37c3c23f47a34290c5fcc531fe085306e9",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "d3a5b1190c6d55d5905badf71caa95a937be962466d350d341219aca77f348ff",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "0e10e9cc7e85136b351dda9df17e8aee5189e415cc93a8a7747a22ad5e39bb9b",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "881ca338141c064074066a73fd7955edffda762a626cd91f16eebf50e718f8b6",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "65826361dcaf486ef41fbfffc6fd82d1256d2bfb2d123cdd37d21b67296fe970",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "d2d5a216e5f139c3e9c720919cba5eaa162d0fd32fbd1ce00f8658560391eaa0",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "ad0bb1c6ba8eddf92960e6760486f17d35fb3accd6d3244e13899e61f90fa77b",
+      "date": "2024-11-12",
+      "cue": "明年",
+      "year": 2025,
+      "shift": 1
+    },
+    {
+      "qid": "3f306e313489c233d22e14c48191723049959c1c5950d72a89f65d1bdf06bc12",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "fc58542e6549fd5df6c6e0f3ec06b0ae03a17010aa4a37f06ffa348f89f7f0fc",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "02af9b3d774be676b7c9c17f546bd29ea34201d9c16607d7618a7c461c368f98",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "691fe90f4ccc3184ae902b250c6fb0b6cebe3f137be41eac0544afeab4ce3c8c",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "03109674d5fc416c858af8097fd2eceaf464e735f7804ee137641a749d0eec64",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": 1
+    },
+    {
+      "qid": "ef58d314ecd9437b8d0bb4cf46d8f2c750c314d6023879065058c6755f524df6",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "932bd27405df91c92817a5aea4def730c4f5b1d6ab29fd597fd9f1aac94c5239",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "788c79a743d914caf7ee41ab812d7d36ee179a10e6fcc9f6ebec0b732bb455ff",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "af469abc7b6149568946a7f5bda46dff62486c853d1e9e7f8110e04590eb35d9",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "d876afc0510f5445271ca7103b105157534c589f362d79b1a23743f70665d334",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "81e2e673404f9f803e0e087258f11f04c5873cd923e7762bc9cc54f9c4387fc6",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "906454c6afce7e391c1700492230a0dc8662c8bdf11084c19ca7cb3df7a894bc",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "36ab7c92002c0c608678b81616a96ae43c157ec910044f9f92925a6b972a25de",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "61bfd3f6ede370b807bf978bb3fba60a425080fadacd2ae822ec196302130fbf",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "1eb7c0d784581cc9668ab18b2d4794fca69e9fdb6371fd37c0408eb77a9e2d4d",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "5a85925e9b0165232ad3fd4c0a5293a6b93f4e87cad12141f6cdcd743b794fa3",
+      "date": "2024-11-12",
+      "cue": "前年",
+      "year": 2022,
+      "shift": -1
+    },
+    {
+      "qid": "6b4e1b3eab5d91108f3a30dc4a65d5cab20081892f4bda475082f014edec5951",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "ec3211a4157e77c1892978d662eef78983a6723654dd13def3e0c169130689dd",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "74790ee3b129552665abf7a289951d89d9ec0778aa4a0cbbf684b0d1c1f5b0e7",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "ebaf76dcb1e7dfa7d3f9e10a29e43455d43aec84a900f9be56be64959f08bd70",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "6d2aa572b3eb73c21a5d3ab27a0c6e15d1f93c445a8cdf92658a76db6c189a94",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "1576526d4407b1c7073f9784efce4bc1ee8841e37fa60c8528aea36bddec44d6",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "3c8e9027ea1d0ca21c99aacadb6124f4bafed94d1b58008a8088e11f56a3f2ce",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "8be89bd1247b82f15a5c08a8dee1920c7cb273b7135f3a3c1210c68bc5d8af5f",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "3a3c478af94eec5d784bf4dfa09c84fd41db53c75ea4d8f659e017a8597e4d0e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "6021121287a0d39a42e3b4707c977596d23d35ebd8c944104e08f415e8dbc3a2",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "ae59e4cc834f1e06b4d8ca0cc9ce596b521270ecdd68e6601b467fa9eaf4abcc",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "90905dcb8a350ce6dccd6f3d5eba223b939c780efdb7370299af074ba4b8f402",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "4f7e80aa59944a3ca25e9bc9c7af8f63c1135226355c5aa0a04df84c5ab97611",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "f664a6681d6098b764b413557ac34340bf9cf22269a3dcb050a60fffd12e449e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "25e0130927a79a2949ef84878f3be66eb85398c2c5dd76f9a9da369629098ffd",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "b1489171b9425f601da92315f2810020b087a1a03161e3367b8ee499798626ac",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "c365980203fbb4c99c28510acec0bfeb00909ba7287ccb26f20de9d8c62d7178",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "352c6086baccf7b01829657e418bae18ac8f0b3e77fb4dc66e329f21c7596ca6",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "f5bc954b3aabc92e9b3531d90be0b49a7b896af434b77f1b3ef150f643009d40",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "d3b6dc6344eedff00cc1fabbd168337477414132f803a0aca60d84599295ae3d",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "1c41a133be35fb51a2792b49d3eadc34526a728d44b322efe418bced37c5b404",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "4983dffc2315695f22ddbb3e5d3524b79394de29275214a8fe0191ad6805c97d",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "1a0189bdaea4479754d0311e0ca7d11f1bd2a31d182b721a1e68f97d9018060e",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "2d207e65a5a6ea722063877c20f06b2986251bfa1c337d5d897d70ab82c46f54",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "72db4a2433f526313e1de98fd2bfe73780c73ab88fe46bde37eb48d488fd7219",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "d0317b146d220bd185525d95e36bfff0f459178051165edaf49c8bb069f4e374",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "d5904913ac394f24edde04c61c6c40490943bef9edf6af3b4af7f5cb85bade89",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "a350223fbd3ebb78893536575a20667bdf5338bc557a2e6e2d904e0edcf564de",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "cf9e2a823bf178c7b76079e45b501f61579a1021f2c691fb6a21f7fc9022962b",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "70c17480ce21a36bc2c1dae51b3b2ba73e16c75129154f32abd1169ac35c686f",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "4da0f7e8b5d115ea0f5356f452316eebe1f4e38c3548c9c593f56eb9606cd293",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "1eb22774414812dbe26c9409ff1fafe232c978a63d625c18f57f11e74fe7903c",
+      "date": "2024-08-30",
+      "cue": "去年",
+      "year": 2023,
+      "shift": -1
+    },
+    {
+      "qid": "a9807ea99571fbea5e3c7a2db94cab96b4abf40914d8d720be257c399a772196",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "d1159acbaf9710dd4ffe275aa5907ce6d89e90d786ca64b853643b0962a1e64e",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "2a1db21e250dfdf3f9992e60e9e5a2a18af516e8069615320324cb549c713555",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "271f8e15ff7ca29550b8d4f3df5043ec8ef99e61dedc38c1de21dc97e683ba4c",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "dae5af099233ed357f6896dd256dcf793c117ded82385a372ff696c21c16d1ed",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "297a4e97627e8ef33ab53aae4244ab90ca213fdd46aef164738ad8a175458ac5",
+      "date": "2024-08-30",
+      "cue": "明年",
+      "year": 2025,
+      "shift": 1
+    },
+    {
+      "qid": "079237823bd973c956bf97631cc4ce9de469c4dbf16b6caaed15d13f212bcb3b",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "b33597206a8f33603df4814e5a46475883c875707212e8cc462b7ee96bae43ed",
+      "date": "2024-01-01",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "6976c6b0429437198b9e61afcbbc91b4f439f1e9bd880865595ea9667f038771",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "6d15f14b3f98f261ac468531b38160dd34ed060f49dcfb47ec72c80f584cbc34",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "3f8f0e87b4598d49169f6c1265002020f083d5b690c2025f2b8b504e573e700d",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": 1
+    },
+    {
+      "qid": "e9708d91698453b6daa0f77b4d678101a90708159f0d8b075d8a2831f2ea23a0",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    },
+    {
+      "qid": "a2aba81838c2d07b141c0e38e9dc88ff766bd93907011896df9c7567c83d73a7",
+      "date": "2024-11-12",
+      "cue": "今年",
+      "year": 2024,
+      "shift": -1
+    },
+    {
+      "qid": "9b6281d6c48bd4860703d0f9e3b8f5da129958632ef0449a242ae24a3c52a355",
+      "date": "2024-11-12",
+      "cue": "去年",
+      "year": 2023,
+      "shift": 1
+    }
+  ]
+}
