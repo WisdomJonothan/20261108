@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("BRIGHT two-sided taught first-stage nDCG", 0.11128,
+     lambda: jload("analysis/bright_two_sided_results_20261203.json.gz")["full"]["macro"]["both_taught"]["ndcg10"],
+     "analysis/bright_two_sided_results_20261203.json.gz", False),
+    ("BRIGHT query-only taught first-stage nDCG", 0.13795,
+     lambda: jload("analysis/bright_two_sided_results_20261203.json.gz")["full"]["macro"]["query_taught"]["ndcg10"],
+     "analysis/bright_two_sided_results_20261203.json.gz", False),
     ("Native calibrated held-domain nDCG", 0.28398,
      lambda: jload("analysis/retriever_corroboration_results_20261203.json.gz")["datasets"]["native"]["macro"]["calibrated"],
      "analysis/retriever_corroboration_results_20261203.json.gz", False),

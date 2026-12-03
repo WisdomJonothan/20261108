@@ -10,6 +10,9 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
 
+[索引适配的跨数据迁移与同检查点拆解](docs/DENSE_PROJECTION_TRANSFER_20261203.md) ·
+[已有前三篇证据能否帮助选择后七篇](docs/CONTEXTUAL_EVIDENCE_ORDER_20261203.md) ·
+[独立中文新闻检索的年份对照](docs/CHRONOQA_YEAR_GROUNDING_20261203.md) ·
 [第二个检索器补回了哪些证据步骤](docs/NATIVE_SECOND_SOURCE_STEP_FLOW_20261203.md) ·
 [检索器一致性的价值及独立医学检索验证](docs/RETRIEVER_CORROBORATION_20261203.md) ·
 [116.7 万文档换底座与同预算混合提名的得失](docs/NATIVE_FIXED_BUDGET_NOMINATION_20261203.md) ·
