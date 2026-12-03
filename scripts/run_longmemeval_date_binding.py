@@ -72,7 +72,7 @@ def z(values):
     return (values-values.mean())/max(float(values.std()),1e-8)
 
 
-def run(work, dense, tuned, lock_path):
+def run(work, dense, tuned, lock_path, raw_actual=False):
     import torch
     from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
     from run_chunk_rerank import windows_of
@@ -141,7 +141,7 @@ def run(work, dense, tuned, lock_path):
         passages=[windows_of(tok,docs[k],250,192) for k in r['documents']]
         base_seconds=perf_counter()-before
         mode_cost={}
-        for mode in MODES:
+        for mode in (('actual',) if raw_actual else MODES):
             begin=perf_counter()
             texts=[]
             bounds=[]
@@ -164,12 +164,16 @@ def run(work, dense, tuned, lock_path):
             ranking[mode+'/fusion']=rank(z(scores)+z(raw))
             cost['wall_seconds']=perf_counter()-begin
             mode_cost[mode]=dict(cost)
-        rank_rows.append(dict(qid=qid,ranks=ranking,unchanged_date_assignments=sum(assigned[i]==r['dates'][i] for i in candidates)))
+        record=dict(qid=qid,ranks=ranking,unchanged_date_assignments=sum(assigned[i]==r['dates'][i] for i in candidates))
+        if raw_actual:
+            record.update(dense_scores=scores.tolist(),actual_ce_scores=raw.tolist())
+        rank_rows.append(record)
         costs.append(dict(qid=qid,query_encoding=query_clocks[qid],preparation_and_search_seconds=base_seconds,ce=mode_cost))
         if (n+1)%10==0:
             print('Temporal queries',n+1,'/',len(rows),flush=True)
     assert len(rank_rows)==info['questions']
-    write(work/'rankings.json.gz',dict(rows=rank_rows,costs=costs,source_sha256=SOURCE,input_sha256=info['inputs_sha256'],
+    destination='actual-raw-scores.json.gz' if raw_actual else 'rankings.json.gz'
+    write(work/destination,dict(rows=rank_rows,costs=costs,source_sha256=SOURCE,input_sha256=info['inputs_sha256'],
           checkpoints=info['model_sha256'],index_cost=dict(dense_cost),dense_query_cost=dict(query_cost),
           peak_mib=dict(dense=dense_peak,ce=[torch.cuda.max_memory_allocated()/2**20,torch.cuda.max_memory_reserved()/2**20]),
           device=torch.cuda.get_device_name(),wall_seconds=perf_counter()-started,torch=str(torch.__version__),
@@ -183,10 +187,11 @@ if __name__=='__main__':
     prep.add_argument('--work',type=Path,required=True)
     prep.add_argument('--public',type=Path,default=Path(__file__).resolve().parents[1]/'results/analysis')
     job=sub.add_parser('run')
+    job.add_argument('--raw-actual',action='store_true',help='Replay the real-date arm and save dense and CE scores for a locked cross-retriever test')
     for name in ('work','dense','tuned','lock'):
         job.add_argument('--'+name,type=Path,required=True)
     a=cli.parse_args()
     if a.stage=='prepare':
         prepare(a.work,a.public)
     else:
-        run(a.work,a.dense,a.tuned,a.lock)
+        run(a.work,a.dense,a.tuned,a.lock,a.raw_actual)

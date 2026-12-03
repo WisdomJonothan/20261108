@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 232 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 237 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -68,6 +68,7 @@
 
 | 日期 | 文档 | 类型 |
 | --- | --- | --- |
+| 20261203 | [独立时间检索中，第二路名次的价值](LONGMEMEVAL_SECOND_RETRIEVER_ORDER_20261203.md) | 说明 / 分析 |
 | 20261203 | [Does binding a timestamp to its own passage help a frozen retrieval system?](LONGMEMEVAL_DATE_BINDING_PROTOCOL_20261203.md) | 协议 |
 | 20261202 | [Train-only temporal supervision audit and next decisions](TRAIN_TEMPORAL_SIGNAL_AUDIT_20261202.md) | 说明 / 分析 |
 | 20261129 | [Separate event identity, support, and explicit contradiction on TimeQA facts](TIMEQA_PROOF_PROTOCOL_20261129.md) | 协议 |
@@ -91,14 +92,18 @@
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
 | 20261203 | [第一阶段找到的证据不同，能解释多少迁移差异？](TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Does the location of available evidence explain the transfer reversal?](TRANSFER_EVIDENCE_MIX_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [两种检索器找到的候选，能否由同一个评分器接住？](STRONG_DENSE_BACKBONE_RESULTS_20261203.md) | 结果 |
 | 20261203 | [同两篇文档换一道问题，重排器会换对证据吗？](RECIPROCAL_SUPPORT_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Can the same reranker reverse its document preference when the supporting question changes?](RECIPROCAL_SUPPORT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Can scores from unrelated questions identify a reusable document preference?](RECIPROCAL_REFERENCE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Does token-level matching admit relevant documents beyond the fitted cross-encoder?](NATIVE_TOKEN_MATCH_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [在从训练正例隔离的 1,211 道原生题上，微调究竟改善了什么](NATIVE_SUPPORT_DISJOINT_CROSSFIT_RESULTS_20261203.md) | 结果 |
 | 20261203 | [A native reranker comparison on held-out positive evidence](NATIVE_SUPPORT_DISJOINT_CROSSFIT_PROTOCOL_20261203.md) | 协议 |
+| 20261203 | [第二路检索器的排序信息值多少？在 767 道题上的折外复验](NATIVE_SECOND_RETRIEVER_ORDER_20261203.md) | 说明 / 分析 |
+| 20261203 | [Can literal passage continuation recover missing evidence?](NATIVE_PASSAGE_CONTINUATION_20261203.md) | 说明 / 分析 |
 | 20261203 | [How many distinct documents do the released evidence steps require?](NATIVE_MINIMUM_EVIDENCE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [RETECO 里哪些题确实需要找齐多篇文档？](NATIVE_MINIMUM_EVIDENCE_INVENTORY_20261203.md) | 说明 / 分析 |
+| 20261203 | [两路提名、固定百篇预算的原生检索实验](NATIVE_FIXED_BUDGET_NOMINATION_20261203.md) | 说明 / 分析 |
 | 20261203 | [FreshStack Godot4 independent full-corpus transfer](FRESHSTACK_GODOT_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [Does a ranker choose complementary evidence among equally relevant documents?](EVIDENCE_CHOICE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [同样多的相关段落，为什么会漏掉不同线索？](COVERAGEBENCH_CRUX_RESULTS_20261203.md) | 结果 |

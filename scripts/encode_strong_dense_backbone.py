@@ -29,8 +29,11 @@ def main():
     for key in ('inputs','model','data-root','work'):
         cli.add_argument('--'+key,type=Path,required=True)
     cli.add_argument('--batch',type=int,default=16)
+    cli.add_argument('--query-batch',type=int,default=4)
     cli.add_argument('--gpu-fraction',type=float,default=.25)
     cli.add_argument('--domain',action='append')
+    cli.add_argument('--queries-only',action='store_true',
+                     help='Encode the locked query caps against an existing document index')
     cli.add_argument('--verify-prefix-cache',type=Path,
                      help='Optional execution-only check against an existing same-model prefix cache')
     cli.add_argument('--verify-corpus',type=Path)
@@ -113,8 +116,8 @@ def main():
         torch.cuda.reset_peak_memory_stats()
         arrays=[]
         token_records=[]
-        for start in range(0,len(packet['rows']),4):
-            texts=[packet['instruction']+r['query'] for r in packet['rows'][start:start+4]]
+        for start in range(0,len(packet['rows']),a.query_batch):
+            texts=[packet['instruction']+r['query'] for r in packet['rows'][start:start+a.query_batch]]
             arrays.append(infer(texts,cap,account,token_records))
         np.save(target,np.concatenate(arrays))
         write(profile,dict(cost=account,query_sha256=packet['sha256'],model_manifest_sha256=identity['model_manifest_sha256'],
@@ -123,17 +126,20 @@ def main():
                   peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20))
         print('Frozen native backbone query cap',cap,len(packet['rows']),flush=True)
 
-    long=json.loads((a.work/'query-profile-2048.json').read_text(encoding='utf8'))
-    short=json.loads((a.work/'query-profile-512.json').read_text(encoding='utf8'))
-    same=np.array([x['token_ids_sha256']==y['token_ids_sha256'] for x,y in zip(long['token_records'],short['token_records'],strict=True)])
-    left=np.load(a.work/'queries-2048.npy')
-    right=np.load(a.work/'queries-512.npy')
-    cosine=(left*right).sum(1)
-    write(a.work/'query-context-control.json',dict(queries=len(same),identical_token_inputs=int(same.sum()),
-          changed_token_inputs=int((~same).sum()),
-          same_input_cosine_min=float(cosine[same].min()) if same.any() else None,
-          changed_input_cosine_mean=float(cosine[~same].mean()) if (~same).any() else None,
-          scope='Separate actual extra question context from padding/kernel numerical differences; no fitting or labels'))
+    if a.queries_only:
+        return
+    if {2048,512}.issubset(packet['query_caps']):
+        long=json.loads((a.work/'query-profile-2048.json').read_text(encoding='utf8'))
+        short=json.loads((a.work/'query-profile-512.json').read_text(encoding='utf8'))
+        same=np.array([x['token_ids_sha256']==y['token_ids_sha256'] for x,y in zip(long['token_records'],short['token_records'],strict=True)])
+        left=np.load(a.work/'queries-2048.npy')
+        right=np.load(a.work/'queries-512.npy')
+        cosine=(left*right).sum(1)
+        write(a.work/'query-context-control.json',dict(queries=len(same),identical_token_inputs=int(same.sum()),
+              changed_token_inputs=int((~same).sum()),
+              same_input_cosine_min=float(cosine[same].min()) if same.any() else None,
+              changed_input_cosine_mean=float(cosine[~same].mean()) if (~same).any() else None,
+              scope='Separate actual extra question context from padding/kernel numerical differences; no fitting or labels'))
 
     if a.verify_prefix_cache:
         # This optional check is used only by the separately launched parallel
