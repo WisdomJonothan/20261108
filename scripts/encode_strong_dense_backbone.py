@@ -38,6 +38,8 @@ def main():
                      help='Optional execution-only check against an existing same-model prefix cache')
     cli.add_argument('--verify-corpus',type=Path)
     a=cli.parse_args()
+    if a.query_batch < 1:
+        cli.error('The query batch size must be positive')
     if bool(a.verify_prefix_cache) != bool(a.verify_corpus):
         cli.error('Provide both prefix verification paths or neither')
     a.work.mkdir(parents=True,exist_ok=True)
@@ -110,6 +112,8 @@ def main():
         if target.exists():
             previous=json.loads(profile.read_text(encoding='utf8'))
             assert previous['query_sha256']==packet['sha256'] and previous['model_manifest_sha256']==identity['model_manifest_sha256']
+            legacy_batch=1 if previous['cost']['forward_batches']==len(packet['rows']) else 4
+            assert previous.get('query_batch',legacy_batch)==a.query_batch or len(packet['rows'])==1
             assert sha(target)==previous['vector_sha256']
             continue
         account=cost()
@@ -120,7 +124,7 @@ def main():
             texts=[packet['instruction']+r['query'] for r in packet['rows'][start:start+a.query_batch]]
             arrays.append(infer(texts,cap,account,token_records))
         np.save(target,np.concatenate(arrays))
-        write(profile,dict(cost=account,query_sha256=packet['sha256'],model_manifest_sha256=identity['model_manifest_sha256'],
+        write(profile,dict(cost=account,query_batch=a.query_batch,query_sha256=packet['sha256'],model_manifest_sha256=identity['model_manifest_sha256'],
                   token_records=token_records,
                   vector_sha256=sha(target),peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,
                   peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20))

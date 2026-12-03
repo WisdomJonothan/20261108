@@ -53,6 +53,13 @@ def freeze(root,work):
                 values=np.array([old.get(doc,0)+extra.get(doc,0) for doc in mixed])
                 ordered=np.argsort(-(z(values)+z(document_values)),kind='stable')
                 ranks[arm]=[mixed[i] for i in ordered]
+            real_values=np.array([old.get(doc,0)+new.get(doc,0) for doc in mixed])
+            member_values=np.array([old.get(doc,0)+(mean if doc in new else 0.) for doc in mixed])
+            for arm,values,ref in [('order_at_member_scale',real_values,member_values),
+                                   ('member_at_order_scale',member_values,real_values)]:
+                assert ref.std()>1e-12
+                order=np.argsort(-((values-values.mean())/ref.std()+z(document_values)),kind='stable')
+                ranks[arm]=[mixed[i] for i in order]
             logical={k:sum(v[k] for v in scored['documents']) for k in ('model_inputs','input_tokens')}
             logical['forward_batches']=(logical['model_inputs']+31)//32
             rows.append(dict(domain=d,qid=q,fold=f,component=expected[d,q]['component'],ranks=ranks,logical_ce=logical))
@@ -78,6 +85,12 @@ def grade(root,work):
         assert pos
         ranks=r['ranks']
         metrics={arm:ndcg_at_k(rank,pos) for arm,rank in ranks.items()}
+        metrics['order_value_effect']=.5*(metrics['order_at_member_scale']-metrics['membership']
+                                           +metrics['rrf']-metrics['member_at_order_scale'])
+        metrics['order_scale_effect']=.5*(metrics['member_at_order_scale']-metrics['membership']
+                                           +metrics['rrf']-metrics['order_at_member_scale'])
+        assert abs(metrics['order_value_effect']+metrics['order_scale_effect']-(metrics['rrf']-metrics['membership']))<1e-12
+        metrics['zero_effect']=0.
         for arm in ('base','rrf'):
             hits=pos.intersection(ranks[arm])
             metrics[arm+'_recall100']=len(hits)/len(pos)
@@ -85,7 +98,8 @@ def grade(root,work):
         scored.append(dict(domain=d,qid=q,component=r['component'],fold=r['fold'],metrics=metrics))
     contrasts=[('primary','rrf','base'),('order','rrf','membership'),('shuffle','rrf','shuffled'),
                ('membership','membership','first_only'),('recall','rrf_recall100','base_recall100'),
-               ('oracle','rrf_oracle','base_oracle')]
+               ('oracle','rrf_oracle','base_oracle'),('order_values','order_value_effect','zero_effect'),
+               ('order_scale','order_scale_effect','zero_effect')]
     values=np.array([[r['metrics'][a]-r['metrics'][b] for _,a,b in contrasts] for r in scored])
     groups=[np.array([i for i,r in enumerate(scored) if r['domain']==d]) for d in DOMAINS]
     inference=paired_intervals(scored,groups,values,DOMAINS,[c[0] for c in contrasts],[r['component'] for r in scored])
