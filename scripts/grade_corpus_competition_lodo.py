@@ -11,15 +11,17 @@ from check_head_release import label_bank
 from conditional_residual_retrieval import DOMAINS,load,save
 from ir_metrics import ndcg_at_k
 from score_query_fusion_ce import digest
-from search_corpus_competition_lodo import ARMS,PUBLIC,RANKS,STRATIFIED_ARMS,STRATIFIED_RANKS
+from search_corpus_competition_lodo import ARMS,EXACT_RANKS,PUBLIC,RANKS,STRATIFIED_ARMS,STRATIFIED_RANKS
 from prepare_corpus_competition_strata import LOCK
 import json
 
 
-def grade(root,stratified=False):
-    p=load(STRATIFIED_RANKS if stratified else RANKS)
-    assert len(p['rows'])==1211 and digest(p['rows'])==p['sha256'] and len(p['training'])==(26 if stratified else 39)
-    arms=ARMS+STRATIFIED_ARMS if stratified else ARMS
+def grade(root,stratified=False,exact=False):
+    p=load(EXACT_RANKS if exact else STRATIFIED_RANKS if stratified else RANKS)
+    assert len(p['rows'])==1211 and digest(p['rows'])==p['sha256'] and len(p['training'])==(13 if exact else 26 if stratified else 39)
+    arms=ARMS+STRATIFIED_ARMS if (stratified or exact) else ARMS
+    if exact:
+        arms+=('query_exact',)
     treatment=arms[-1]
     matched=arms[-2]
     gold=label_bank(p['rows'],root/'data/track1_tempo',None,'reteco')
@@ -49,13 +51,14 @@ def grade(root,stratified=False):
     advance=(primary['ndcg10']['point']>=.01 and primary['recall100']['point']>=.015
              and all(primary[k]['shared_support_ci95'][0]>0 for k in fields))
     result=dict(rows=rows,macro=macro,per_domain=per,effects=effects,metric_error=worst,rank_sha256=p['sha256'])
-    if stratified:
+    if stratified or exact:
         result['retrieval_movement']=attribute(root,p,gold,treatment)
         advance=advance and effects['query_weighted']['estimates']['recall100']['point']>0
     else:
         advance=advance and all(effects[matched]['estimates'][k]['point']>0 for k in fields)
     result['advance']=advance
-    name='native_lodo_stratified_results_20261203.json.gz' if stratified else 'native_lodo_corpus_competition_results_20261203.json.gz'
+    version='exact' if exact else 'stratified' if stratified else 'corpus_competition'
+    name=f'native_lodo_{version}_results_20261203.json.gz'
     save(PUBLIC/name,result)
     print('Entire-domain held retrieval',macro,'advance to BGE',advance)
 
@@ -90,5 +93,7 @@ def attribute(root,packet,gold,treatment):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root',type=Path,default=Path('D:/RETECO'))
-    cli.add_argument('--stratified',action='store_true')
-    a=cli.parse_args();grade(a.root,a.stratified)
+    modes=cli.add_mutually_exclusive_group()
+    modes.add_argument('--stratified',action='store_true')
+    modes.add_argument('--exact',action='store_true')
+    a=cli.parse_args();grade(a.root,a.stratified,a.exact)
