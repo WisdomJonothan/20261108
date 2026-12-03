@@ -19,10 +19,10 @@ MEASURES = ('observed', 'uniform', 'identity_advantage')
 BREADTH_EFFECTS = ('breadth_selection', 'within_breadth_selection')
 
 
-def measure(rank, gold, steps, match_breadth=False):
+def measure(rank, gold, steps, match_breadth=False, *, pool_size=100, head_size=10):
     pool = set(rank)
-    assert len(rank) == len(pool) == 100 and steps and all(step <= gold for step in steps)
-    head = set(rank[:10])
+    assert 0 <= head_size <= pool_size and len(rank) == len(pool) == pool_size and steps and all(step <= gold for step in steps)
+    head = set(rank[:head_size])
     positives, hits = len(pool & gold), len(head & gold)
     choices = comb(positives, hits)
     # Integer arithmetic counts subsets exactly, even when only one choice exists.

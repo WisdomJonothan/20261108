@@ -47,7 +47,7 @@ def merge(scores,block_ids,previous):
         previous[i]=(where[selected],joined[selected])
 
 
-def main(root,work):
+def main(root,work,destination=FROZEN):
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8')); groups=load(work/'groups.private.json.gz')['rows']
     assert digest(groups)==manifest['row_sha256'] and checksum_queries(work,manifest)
     query=unit(np.load(work/'query-vectors.npy'))
@@ -111,7 +111,7 @@ def main(root,work):
         out.extend(rows);profiles[domain]=timing
         print('Complete corpus',domain,len(ids),'documents',len(rows),'queries',round(timing['total_wall_seconds'],2),flush=True)
     assert len(out)==1211 and len({(r['domain'],r['qid']) for r in out})==1211 and all(set(r['ranks'])==set(ARMS) for r in out)
-    save(FROZEN,dict(rows=out,sha256=digest(out),signature=signature,training_cost=cost,search_cost=profiles,
+    save(destination,dict(rows=out,sha256=digest(out),signature=signature,training_cost=cost,search_cost=profiles,
                      supervision_lock_sha256=manifest['row_sha256'],inputs_sha256=manifest['feature_sha256']))
 
 
@@ -122,5 +122,6 @@ def checksum_queries(work,manifest):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root',type=Path,default=Path('D:/RETECO'));cli.add_argument('--work',type=Path,required=True)
+    cli.add_argument('--predictions',type=Path,default=FROZEN)
     a=cli.parse_args()
-    with threadpool_limits(limits=4):main(a.root,a.work)
+    with threadpool_limits(limits=4):main(a.root,a.work,a.predictions)
