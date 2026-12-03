@@ -1,6 +1,7 @@
 """Fit the registered native query-only and two-sided dense retrieval students."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from math import sqrt
 from pathlib import Path
@@ -41,12 +42,18 @@ class Retriever(nn.Module):
         return self.document(vectors) if self.document is not None else F.normalize(vectors,dim=-1)
 
 
-def main(work):
+def main(work, competition_root=None):
     cpu_start=perf_counter()
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8'))
     bank=load(work/'groups.private.json.gz');rows=bank['rows']
     assert digest(rows)==manifest['row_sha256']==bank['sha256']
     assert all(file_sha(work/name)==h for name,h in manifest['feature_sha256'].items())
+    sampler=None
+    arms=ARMS
+    if competition_root is not None:
+        from sample_corpus_competitors import CorpusCompetitors
+        sampler=CorpusCompetitors(competition_root,rows,manifest)
+        arms=('query_unweighted','query_weighted','both_unweighted','both_weighted')
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     torch.set_float32_matmul_precision('highest')
@@ -61,7 +68,7 @@ def main(work):
     positives=torch.zeros((n,width));mask=torch.arange(width).view(1,-1)<torch.tensor([len(r['group']) for r in rows]).view(-1,1)
     for i,r in enumerate(rows):positives[i,:len(r['group'])]=torch.tensor(r['gold'],dtype=torch.float)
     target=(positives/positives.sum(1,keepdim=True).clamp_min(1)).cuda();mask=mask.cuda()
-    output=work/'trained';output.mkdir(exist_ok=True)
+    output=work/('trained-competition' if sampler is not None else 'trained');output.mkdir(exist_ok=True)
     preparation=perf_counter()-cpu_start
     for fold in range(3):
         fit=[i for i,r in enumerate(rows) if r['fold']!=fold and r['n_positive']]
@@ -69,12 +76,14 @@ def main(work):
         assert {rows[i]['component'] for i in fit}.isdisjoint(rows[i]['component'] for i in held)
         sizes=Counter(rows[i]['domain'] for i in fit)
         weights=torch.tensor([len(fit)/(len(sizes)*sizes[r['domain']]) if r['domain'] in sizes else 0 for r in rows],device='cuda')
-        for arm in ARMS:
+        for arm in arms:
             torch.manual_seed(431)
             model=Retriever(arm).cuda()
             assert sum(p.numel() for p in model.parameters())==262144
             optimizer=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.01)
             rng=np.random.default_rng(431);orders=[];losses=[];calls=0;tick=perf_counter()
+            draw_hash=hashlib.sha256()
+            noise_ess=noise_mass=0.
             torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
             for epoch in range(8):
                 order=rng.permutation(fit);orders.append(digest(order.tolist()));epoch_loss=0.
@@ -83,8 +92,21 @@ def main(work):
                     ix=torch.as_tensor(selected,device='cuda')
                     q=model.query(queries[ix]);d=model.documents(documents[ix])
                     logits=20*torch.einsum('bi,bji->bj',q,d)
-                    supervised=-(F.log_softmax(logits.masked_fill(~mask[ix],-1e4),dim=1)*target[ix]).sum(1)
-                    if arm.endswith('taught'):
+                    local=logits.masked_fill(~mask[ix],-1e4)
+                    if sampler is None:
+                        supervised=-(F.log_softmax(local,dim=1)*target[ix]).sum(1)
+                    else:
+                        samples,pop=sampler.sample(selected,epoch,draw_hash)
+                        additional=model.documents(torch.from_numpy(samples).to(q.device))
+                        noise=20*torch.einsum('bi,bji->bj',q,additional)
+                        if arm.endswith('_weighted'):
+                            noise=noise+torch.as_tensor(np.log(pop/sampler.size),device=q.device,dtype=q.dtype)[:,None]
+                        normalizer=torch.logaddexp(local.logsumexp(1),noise.logsumexp(1))
+                        supervised=normalizer-(target[ix]*logits).sum(1)
+                        with torch.no_grad():
+                            noise_ess+=(1/noise.softmax(1).square().sum(1)).sum().item()
+                            noise_mass+=(noise.logsumexp(1)-normalizer).exp().sum().item()
+                    if arm.endswith('taught') or sampler is not None:
                         distilled=-(F.log_softmax(logits[:,:100],dim=1)*teacher[ix]).sum(1)
                         per_query=.5*(supervised+distilled)
                     else:per_query=supervised
@@ -103,6 +125,9 @@ def main(work):
                         gpu=torch.cuda.get_device_name(),torch_version=torch.__version__,seed=431,
                         peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,
                         shared_preparation_seconds=preparation)
+            if sampler is not None:
+                result.update(competition_draws_sha256=draw_hash.hexdigest(),sampled_documents_per_query=sampler.size,
+                              mean_effective_sample_size=noise_ess/(8*len(fit)),mean_softmax_mass_outside=noise_mass/(8*len(fit)))
             (output/(tag+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
             print(tag,'training finished',round(seconds,2),'s',flush=True)
             del model,optimizer
@@ -111,4 +136,5 @@ def main(work):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('--work',type=Path,required=True)
-    main(cli.parse_args().work)
+    cli.add_argument('--competition-root',type=Path)
+    args=cli.parse_args();main(args.work,args.competition_root)
