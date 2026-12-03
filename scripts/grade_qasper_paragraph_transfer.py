@@ -1,0 +1,101 @@
+"""Evaluate locked text-paragraph retrieval under QASPER's published reference annotations."""
+import argparse
+from collections import Counter, defaultdict
+
+import numpy as np
+
+from conditional_residual_retrieval import load, save
+from ir_metrics import ndcg_at_k
+from prepare_qasper_paragraph_transfer import paragraphs_id, read_release, PUBLIC, WORK
+from score_query_fusion_ce import digest
+from search_dense_residual_switches import INTERACTION_CELLS
+from search_qasper_paragraph_transfer import RANKS
+
+
+def report(rows):
+    if not rows:
+        return dict(questions=0)
+    values={c:np.array([r['metrics'][c] for r in rows]) for c in INTERACTION_CELLS}
+    names=('best_reference_ndcg10','any_reference_complete10')
+    contrasts=[('additive_full','11'),('additive_full','00'),('additive_full','01'),('additive_half','joint_half')]
+    data=np.column_stack([values[a]-values[b] for a,b in contrasts])
+    labels,groups=np.unique([r['paper'] for r in rows],return_inverse=True)
+    sizes=np.bincount(groups)
+    sums=np.zeros((len(labels),data.shape[1]));np.add.at(sums,groups,data)
+    rng=np.random.default_rng(20261203)
+    stats=[]
+    for _ in range(100):
+        indices=rng.integers(0,len(labels),(100,len(labels)))
+        stats.append(sums[indices].sum(1)/sizes[indices].sum(1)[:,None])
+    draws=np.concatenate(stats)
+    delta=data.mean(0)
+    radius=np.quantile(np.max(np.abs(np.divide(draws-delta,draws.std(0),out=np.zeros_like(draws),
+                                               where=draws.std(0)>0)),axis=1),.95)*draws.std(0)
+    effects={}
+    for i,(a,b) in enumerate(contrasts):
+        effects[a+'_minus_'+b]={}
+        for j,metric in enumerate(names):
+            col=i*2+j
+            effects[a+'_minus_'+b][metric]=dict(point=float(delta[col]),paper_ci95=np.quantile(draws[:,col],[.025,.975]).tolist(),
+                 simultaneous_paper_ci95=[float(delta[col]-radius[col]),float(delta[col]+radius[col])])
+    return dict(questions=len(rows),papers=len(labels),mean={c:dict(zip(names,v.mean(0).tolist())) for c,v in values.items()},
+                per_checkpoint={f:{c:np.mean([r['by_fold'][f][c] for r in rows],0).tolist() for c in INTERACTION_CELLS}
+                                for f in range(3)},contrasts=effects)
+
+
+def grade(work):
+    p=load(RANKS)
+    assert len(p['rows'])==4353 and digest(p['rows'])==p['sha256']
+    inputs=load(work/'legal-inputs.private.json.gz')
+    assert digest(inputs['corpus'])==p['corpus_sha256'] and digest(inputs['topics'])==p['query_sha256']
+    available=defaultdict(set)
+    for r in inputs['corpus']:available[r['paper']].add(r['doc'])
+    predicted=defaultdict(dict)
+    for r in p['rows']:
+        assert r['fold'] not in predicted[r['paper'],r['qid']] and set(r['ranks'])==set(INTERACTION_CELLS)
+        for rank in r['ranks'].values():
+            assert len(set(rank))==len(rank)==min(10,len(available[r['paper']])) and set(rank)<=available[r['paper']]
+        predicted[r['paper'],r['qid']][r['fold']]=r['ranks']
+    rows=[];categories=Counter()
+    for paper,record in read_release(work).items():
+        for q in record['qas']:
+            qid=q['question_id'];fits=predicted[paper,qid]
+            assert set(fits)=={0,1,2}
+            refs=[];float_only=False;all_unanswerable=True
+            for annotation in q['answers']:
+                answer=annotation['answer']
+                if answer['unanswerable']:
+                    continue
+                all_unanswerable=False
+                evidence=[s for s in answer['evidence'] if s.strip()]
+                text={paragraphs_id(s) for s in evidence if 'FLOAT SELECTED' not in s}
+                if text:
+                    refs.append(text)
+                elif evidence:
+                    float_only=True
+            if not refs:
+                key='all_unanswerable' if all_unanswerable and q['answers'] else 'figure_only' if float_only else 'no_text_reference'
+                categories[key]+=1
+                continue
+            categories['has_text_reference']+=1
+            by_fold={}
+            for f,rankings in fits.items():
+                by_fold[f]={c:[max(ndcg_at_k(rank,t) for t in refs),float(any(t<=set(rank) for t in refs))]
+                            for c,rank in rankings.items()}
+            metrics={c:np.mean([by_fold[f][c] for f in fits],0).tolist() for c in INTERACTION_CELLS}
+            rows.append(dict(paper=paper,qid=qid,metrics=metrics,by_fold=by_fold,multi=all(len(t)>=2 for t in refs),
+                             any_unmatched=any(t-available[paper] for t in refs),all_references_unreachable=all(t-available[paper] for t in refs),
+                             references=len(refs)))
+    assert sum(categories.values())==1451
+    reports={'all_text':report(rows),'multi':report([r for r in rows if r['multi']]),
+             'any_unmatched':report([r for r in rows if r['any_unmatched']])}
+    save(PUBLIC/'qasper_paragraph_transfer_results_20261203.json.gz',
+         dict(rows=rows,reports=reports,question_categories=categories,prediction_sha256=p['sha256']))
+    print('Independent QASPER',categories,reports['all_text']['mean'],flush=True)
+
+
+if __name__=='__main__':
+    cli=argparse.ArgumentParser(description=__doc__)
+    from pathlib import Path
+    cli.add_argument('--work',type=Path,default=WORK)
+    grade(cli.parse_args().work)
