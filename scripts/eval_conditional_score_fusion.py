@@ -134,8 +134,34 @@ def chronoqa_inputs(root):
         yield dict(domain='ChronoQA', qid=qid, source=source), docs, dense, variants
 
 
-INPUTS = {'native': native_inputs, 'bright': bright_inputs, 'chronoqa': chronoqa_inputs}
-COUNTS = dict(native=1211, bright=1384, chronoqa=230)
+def multihop_inputs(root, dataset):
+    local = root / 'experiments/probe-bge-confirmation-20261202' / dataset
+    reference = checked(PUBLIC / f'boundary_replication_{dataset}_rankings_20261203.json.gz', 'sha256')
+    retrieval = checked(PUBLIC / f'probe_bge_confirmation_{dataset}_retrieval_20261202.json.gz', 'sha256')
+    old_tuned = checked(PUBLIC / f'probe_bge_confirmation_{dataset}_rankings_20261202.json.gz', 'sha256')
+    assert old_tuned['retrieval_sha256'] == retrieval['sha256']
+    zero = checked(PUBLIC / f'boundary_replication_{dataset}_zero_scores_20261203.json.gz', 'row_sha256')
+    tuned = checked(local / 'ce.private.json.gz', 'row_sha256')
+    banks = (zero, tuned)
+    assert [b['row_sha256'] for b in banks] == [reference[f'{v}_scores_sha256'] for v in CHECKPOINTS]
+    assert tuned['row_sha256'] == old_tuned['ce_sha256']
+    stamp = (dataset, reference['sha256'], retrieval['sha256'], *(b['row_sha256'] for b in banks))
+    for q, old, a, b in zip(retrieval['rows'], reference['rows'], *(v['rows'] for v in banks), strict=True):
+        assert q['qid'] == old['qid'] == a['qid'] == b['qid']
+        assert q['docs'] == a['docs'] == b['docs']
+        docs = q['pools']['original']
+        assert docs == old['dense']
+        index = {d: i for i, d in enumerate(q['docs'])}
+        positions = [index[d] for d in docs]
+        variants = {v: ([bank['documents'][i]['score'] for i in positions], old['ranks'][v])
+                    for v, bank in zip(CHECKPOINTS, (a, b), strict=True)}
+        yield dict(domain=q['domain'], qid=q['qid'], source=stamp), docs, [q['dense'][i] for i in positions], variants
+
+
+INPUTS = dict(native=native_inputs, bright=bright_inputs, chronoqa=chronoqa_inputs,
+              musique=lambda root: multihop_inputs(root, 'musique'),
+              multihop_news=lambda root: multihop_inputs(root, 'multihop_news'))
+COUNTS = dict(native=1211, bright=1384, chronoqa=230, musique=192, multihop_news=42)
 
 
 def freeze(root, dataset):
@@ -169,6 +195,14 @@ def judgments(root, dataset, data):
     if dataset == 'native':
         labels = label_bank(data, root / 'data/track1_tempo', None, 'reteco')
         return dict(labels), {}, None
+    if dataset in ('musique', 'multihop_news'):
+        base = root / 'data/external_evidence_20261129'
+        lock = json.loads((PUBLIC / 'probe_bge_confirmation_lock_20261202.json').read_text(encoding='utf8'))['datasets'][dataset]
+        path = base / ('musique-dev.jsonl' if dataset == 'musique' else 'news-queries.json')
+        assert file_sha(path) == lock['source_sha256']
+        labels = label_bank(data, None, base, dataset)
+        meta = {key: {'corpus_sha256': lock['corpus_sha256']} for key in labels}
+        return dict(labels), meta, file_sha(path)
     if dataset == 'bright':
         path = root / 'experiments/bright-full-pipeline-20261202/graded-query-metrics.private.json.gz'
         packet = checked(path, 'sha256')
@@ -208,6 +242,8 @@ def summarize(rows, models, dataset):
     cluster = [r['component'] for r in rows] if dataset == 'native' else components(rows)
     effects = np.column_stack(delta)
     contrasts = paired_intervals(rows, groups, effects, domains, names, cluster)
+    secondary = paired_intervals(rows, groups, np.column_stack([table[m]['ce'] - table[m]['equal_z'] for m in models]),
+                                 domains, [f'{m}/ce_minus_equal_z' for m in models], cluster)
     shape = {model: {field: float(np.mean([r['shapes'][model][field] for r in rows]))
                      for field in rows[0]['shapes'][model]} for model in models}
     decomposition = {model: np.mean([np.mean([rows[i]['attribution'][model] for i in g], axis=0)
@@ -216,7 +252,7 @@ def summarize(rows, models, dataset):
                           improved=int((table[model]['local'] > table[model]['equal_z'] + 1e-12).sum()),
                           worsened=int((table[model]['local'] < table[model]['equal_z'] - 1e-12).sum()))
               for model in models}
-    return dict(macro=macro, contrasts=contrasts, score_shape=shape, local_attribution=decomposition,
+    return dict(macro=macro, contrasts=contrasts, ce_only_secondary=secondary, score_shape=shape, local_attribution=decomposition,
                 counts=counts, queries=len(rows), effects_by_domain={d: dict(zip(names, effects[g].mean(0).tolist()))
                                                                    for d, g in zip(domains, groups, strict=True)})
 
