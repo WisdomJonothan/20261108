@@ -4,12 +4,12 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from conditional_residual_retrieval import load, save
+from conditional_residual_retrieval import DOMAINS,load,save
 from ir_metrics import ndcg_at_k
 from prepare_qasper_paragraph_transfer import paragraphs_id, read_release, PUBLIC, WORK
 from score_query_fusion_ce import digest
 from search_dense_residual_switches import INTERACTION_CELLS
-from search_qasper_paragraph_transfer import RANKS,SAMPLED_RANKS
+from search_qasper_paragraph_transfer import MARGIN_ARMS,MARGIN_RANKS,RANKS,SAMPLED_RANKS
 
 
 def report(rows,cells,contrasts):
@@ -39,15 +39,23 @@ def report(rows,cells,contrasts):
                  simultaneous_paper_ci95=[float(delta[col]-radius[col]),float(delta[col]+radius[col])])
     return dict(questions=len(rows),papers=len(labels),mean={c:dict(zip(names,v.mean(0).tolist())) for c,v in values.items()},
                 per_checkpoint={f:{c:np.mean([r['by_fold'][f][c] for r in rows],0).tolist() for c in cells}
-                                for f in range(3)},contrasts=effects)
+                                for f in rows[0]['by_fold']},contrasts=effects)
 
 
-def grade(work,competition=False):
-    p=load(SAMPLED_RANKS if competition else RANKS)
-    cells=('00','query_unweighted','query_weighted') if competition else INTERACTION_CELLS
-    contrasts=([('query_weighted','00'),('query_weighted','query_unweighted')] if competition else
-               [('additive_full','11'),('additive_full','00'),('additive_full','01'),('additive_half','joint_half')])
-    assert len(p['rows'])==4353 and digest(p['rows'])==p['sha256']
+def grade(work,competition=False,boundary=False):
+    if boundary:
+        path=MARGIN_RANKS
+        cells=MARGIN_ARMS
+        contrasts=[('query_dynamic_boundary',a) for a in ('query_fixed_boundary','query_weighted','00')]
+        folds=DOMAINS
+    else:
+        path=SAMPLED_RANKS if competition else RANKS
+        cells=('00','query_unweighted','query_weighted') if competition else INTERACTION_CELLS
+        contrasts=([('query_weighted','00'),('query_weighted','query_unweighted')] if competition else
+                   [('additive_full','11'),('additive_full','00'),('additive_full','01'),('additive_half','joint_half')])
+        folds=range(3)
+    p=load(path)
+    assert len(p['rows'])==1451*len(folds) and digest(p['rows'])==p['sha256']
     inputs=load(work/'legal-inputs.private.json.gz')
     assert digest(inputs['corpus'])==p['corpus_sha256'] and digest(inputs['topics'])==p['query_sha256']
     available=defaultdict(set)
@@ -62,7 +70,7 @@ def grade(work,competition=False):
     for paper,record in read_release(work).items():
         for q in record['qas']:
             qid=q['question_id'];fits=predicted[paper,qid]
-            assert set(fits)=={0,1,2}
+            assert set(fits)==set(folds)
             refs=[];float_only=False;all_unanswerable=True
             for annotation in q['answers']:
                 answer=annotation['answer']
@@ -91,8 +99,7 @@ def grade(work,competition=False):
     assert sum(categories.values())==1451
     reports={'all_text':report(rows,cells,contrasts),'multi':report([r for r in rows if r['multi']],cells,contrasts),
              'any_unmatched':report([r for r in rows if r['any_unmatched']],cells,contrasts)}
-    report_name='qasper_corpus_competition' if competition else 'qasper_paragraph_transfer'
-    save(PUBLIC/(report_name+'_results_20261203.json.gz'),
+    save(path.with_name(path.name.replace('_ranks_','_results_')),
          dict(rows=rows,reports=reports,question_categories=categories,prediction_sha256=p['sha256']))
     print('Independent QASPER',categories,reports['all_text']['mean'],flush=True)
 
@@ -101,5 +108,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     from pathlib import Path
     cli.add_argument('--work',type=Path,default=WORK)
-    cli.add_argument('--corpus-competition',action='store_true')
-    args=cli.parse_args();grade(args.work,args.corpus_competition)
+    mode=cli.add_mutually_exclusive_group()
+    mode.add_argument('--corpus-competition',action='store_true')
+    mode.add_argument('--boundary',action='store_true')
+    args=cli.parse_args();grade(args.work,args.corpus_competition,args.boundary)
