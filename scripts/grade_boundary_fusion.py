@@ -63,6 +63,40 @@ def freeze(work):
     print('All native boundary fusion rankings frozen',flush=True)
 
 
+def evidence_coverage(data):
+    inventory=load(PUBLIC/'native_minimum_evidence_inventory_20261203.json.gz')
+    assert digest(inventory['rows'])==inventory['rows_sha256']
+    lookup={(r['domain'],r['qid']):r['steps'] for r in inventory['rows']}
+    rows=[]
+    for r in data:
+        steps=[set(s) for s in lookup.get((r['domain'],r['qid']),[])]
+        if not steps:
+            continue
+        pools={a:set(r['ranks'][a+'/dense']) for a in NAMES}
+        heads={a:set(r['ranks'][a+'/fuse_'+a][:10]) for a in NAMES}
+        covered={k:{a:{i for i,s in enumerate(steps) if stage[a]&s} for a in NAMES}
+                 for k,stage in [('pool',pools),('head',heads)]}
+        cells={k:{a:[len(v[a])/len(steps),len(v[a])==len(steps)] for a in NAMES} for k,v in covered.items()}
+        gained=covered['pool']['dynamic']-covered['pool']['frozen']
+        lost=covered['pool']['frozen']-covered['pool']['dynamic']
+        rows.append(dict(domain=r['domain'],qid=r['qid'],component=r['component'],
+                         multiple_documents=bool(all(steps) and not set.intersection(*steps)),
+                         scores=cells,added_steps=len(gained),lost_steps=len(lost),
+                         added_steps_delivered=len(gained&covered['head']['dynamic'])))
+    reports={}
+    for name,cohort in [('all',rows),('multiple',[r for r in rows if r['multiple_documents']])]:
+        domains=sorted({r['domain'] for r in cohort})
+        groups=[np.array([i for i,r in enumerate(cohort) if r['domain']==d]) for d in domains]
+        matrix={a:np.array([r['scores']['pool'][a]+r['scores']['head'][a] for r in cohort]) for a in NAMES}
+        fields=('pool_coverage','pool_complete','head_coverage','head_complete')
+        macro={a:dict(zip(fields,np.mean([v[g].mean(0) for g in groups],0).tolist())) for a,v in matrix.items()}
+        contrast=paired_intervals(cohort,groups,matrix['dynamic']-matrix['frozen'],domains,fields,
+                                  [r['component'] for r in cohort])
+        totals={f:sum(r[f] for r in cohort) for f in ('added_steps','lost_steps','added_steps_delivered')}
+        reports[name]=dict(queries=len(cohort),macro=macro,paired=contrast,counts=totals)
+    return dict(reports=reports,rows=rows,source_sha256=inventory['rows_sha256'])
+
+
 def score(root):
     packet=load(RANKS)
     assert digest(packet['rows'])==packet['sha256']
@@ -95,7 +129,8 @@ def score(root):
                                [r['component'] for r in rows])
     resources={a:{k:float(np.mean([r['deployment_inputs'][a][k] for r in data]))
                   for k in ('windows','forwards','tokens')} for a in NAMES}
-    save(RESULTS,dict(rows=rows,macro=macro,paired=contrasts,cost=packet['cost'],deployment_inputs=resources,rank_sha256=packet['sha256']))
+    save(RESULTS,dict(rows=rows,macro=macro,paired=contrasts,cost=packet['cost'],deployment_inputs=resources,
+                      evidence_coverage=evidence_coverage(data),rank_sha256=packet['sha256']))
     print('Held native fusion',macro,flush=True)
 
 
