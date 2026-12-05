@@ -9,7 +9,7 @@ from ir_metrics import ndcg_at_k
 from prepare_qasper_paragraph_transfer import paragraphs_id, read_release, PUBLIC, WORK
 from score_query_fusion_ce import digest
 from search_dense_residual_switches import INTERACTION_CELLS
-from search_qasper_paragraph_transfer import MARGIN_ARMS,MARGIN_RANKS,RANKS,SAMPLED_RANKS
+from search_qasper_paragraph_transfer import GLOBAL_RANKS,MARGIN_ARMS,MARGIN_RANKS,RANKS,SAMPLED_RANKS
 
 
 def report(rows,cells,contrasts):
@@ -42,9 +42,9 @@ def report(rows,cells,contrasts):
                                 for f in rows[0]['by_fold']},contrasts=effects)
 
 
-def grade(work,competition=False,boundary=False):
+def grade(work,competition=False,boundary=False,all_papers=False):
     if boundary:
-        path=MARGIN_RANKS
+        path=GLOBAL_RANKS if all_papers else MARGIN_RANKS
         cells=MARGIN_ARMS
         contrasts=[('query_dynamic_boundary',a) for a in ('query_fixed_boundary','query_weighted','00')]
         folds=DOMAINS
@@ -60,11 +60,15 @@ def grade(work,competition=False,boundary=False):
     assert digest(inputs['corpus'])==p['corpus_sha256'] and digest(inputs['topics'])==p['query_sha256']
     available=defaultdict(set)
     for r in inputs['corpus']:available[r['paper']].add(r['doc'])
+    if all_papers:
+        global_pool=set().union(*available.values())
+        assert p['global_document_count']==len(global_pool)
     predicted=defaultdict(dict)
     for r in p['rows']:
         assert r['fold'] not in predicted[r['paper'],r['qid']] and set(r['ranks'])==set(cells)
+        legal=global_pool if all_papers else available[r['paper']]
         for rank in r['ranks'].values():
-            assert len(set(rank))==len(rank)==min(10,len(available[r['paper']])) and set(rank)<=available[r['paper']]
+            assert len(set(rank))==len(rank)==min(10,len(legal)) and set(rank)<=legal
         predicted[r['paper'],r['qid']][r['fold']]=r['ranks']
     rows=[];categories=Counter()
     for paper,record in read_release(work).items():
@@ -93,14 +97,32 @@ def grade(work,competition=False,boundary=False):
                 by_fold[f]={c:[max(ndcg_at_k(rank,t) for t in refs),float(any(t<=set(rank) for t in refs))]
                             for c,rank in rankings.items()}
             metrics={c:np.mean([by_fold[f][c] for f in fits],0).tolist() for c in cells}
-            rows.append(dict(paper=paper,qid=qid,metrics=metrics,by_fold=by_fold,multi=all(len(t)>=2 for t in refs),
+            record=dict(paper=paper,qid=qid,metrics=metrics,by_fold=by_fold,multi=all(len(t)>=2 for t in refs),
                              any_unmatched=any(t-available[paper] for t in refs),all_references_unreachable=all(t-available[paper] for t in refs),
-                             references=len(refs)))
+                             references=len(refs))
+            if all_papers:
+                union=set().union(*refs)
+                record['head_counts']={c:np.mean([
+                    [len(set(f[c])&available[paper]),len(set(f[c])&union)] for f in fits.values()
+                ],axis=0).tolist() for c in cells}
+            rows.append(record)
     assert sum(categories.values())==1451
     reports={'all_text':report(rows,cells,contrasts),'multi':report([r for r in rows if r['multi']],cells,contrasts),
              'any_unmatched':report([r for r in rows if r['any_unmatched']],cells,contrasts)}
-    save(path.with_name(path.name.replace('_ranks_','_results_')),
-         dict(rows=rows,reports=reports,question_categories=categories,prediction_sha256=p['sha256']))
+    result=dict(rows=rows,reports=reports,question_categories=categories,prediction_sha256=p['sha256'])
+    if all_papers:
+        previous=load(MARGIN_RANKS.with_name(MARGIN_RANKS.name.replace('_ranks_','_results_')))
+        local={(r['paper'],r['qid']):r for r in previous['rows']}
+        differences=[]
+        for r in rows:
+            old=local[r['paper'],r['qid']]
+            delta={c:(np.array(r['metrics'][c])-old['metrics'][c]).tolist() for c in cells}
+            by_fold={f:{c:(np.array(vals[c])-old['by_fold'][str(f)][c]).tolist() for c in cells}
+                     for f,vals in r['by_fold'].items()}
+            differences.append(dict(paper=r['paper'],metrics=delta,by_fold=by_fold))
+        result['global_minus_local']=report(differences,cells,contrasts)
+        result['mean_head_counts']={c:np.mean([r['head_counts'][c] for r in rows],axis=0).tolist() for c in cells}
+    save(path.with_name(path.name.replace('_ranks_','_results_')),result)
     print('Independent QASPER',categories,reports['all_text']['mean'],flush=True)
 
 
@@ -111,4 +133,5 @@ if __name__=='__main__':
     mode=cli.add_mutually_exclusive_group()
     mode.add_argument('--corpus-competition',action='store_true')
     mode.add_argument('--boundary',action='store_true')
-    args=cli.parse_args();grade(args.work,args.corpus_competition,args.boundary)
+    mode.add_argument('--all-papers',action='store_true')
+    args=cli.parse_args();grade(args.work,args.corpus_competition,args.boundary or args.all_papers,args.all_papers)
