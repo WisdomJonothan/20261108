@@ -1,0 +1,33 @@
+{
+  "native_rank_sha256": "6754be371358867f28cfd9f19f105e39d44af9880212a2bf0229cf9712766815",
+  "assignment_sha256": "c764cb78184b49191c46df1f41594b56659ad881e15cb7ceb548794f8eb7ccb6",
+  "folds": {
+    "0": {
+      "queries": 406,
+      "new_pairs": 11602,
+      "union_pairs": 52189,
+      "input_sha256": "385aa14ed6ab8da35dbf4fc20608626e9cb37756599f30ab7da8975693d49581",
+      "metadata_sha256": "db793acd6d3924eb6f53e57d1435e0a2090bef97f49b25097144354cf4b91a6a",
+      "cache_sha256": "b880df6dabea3167346ac247cbdc63c6d522c0d7acfe2b6bf796d322aedf56cb",
+      "model_sha256": "77d32fa4c121666c168048b6d1d12b9ca581b09e736aa471957c61b639d3b893"
+    },
+    "1": {
+      "queries": 401,
+      "new_pairs": 11566,
+      "union_pairs": 51645,
+      "input_sha256": "41f86729dda57537b63a024c4301911d501cd0f7ec23e0e95a4a79278e0fb073",
+      "metadata_sha256": "7055b044da5635d74670f73e64db82d3dcd571a7e916d693fe0bdc90212c656c",
+      "cache_sha256": "29948fb565eca3938fff42eb4d1317327db6d71fd229e24d8f17986f8535ea71",
+      "model_sha256": "b3bb15f5c694a5ce7fe0539379d09a360bbb6d470982e7150ffc8ef233ea7359"
+    },
+    "2": {
+      "queries": 404,
+      "new_pairs": 11181,
+      "union_pairs": 51567,
+      "input_sha256": "aa3d8fe18a87835111179e354563ce349f9c14a526587e3c9a7cb6cb539481bf",
+      "metadata_sha256": "0d46c6cfbf9ae5b554b54a931db20ee0832d3e860f4a8e265bdf4a94afe747ec",
+      "cache_sha256": "77175c3004e02852d32da68b19d2b663c22ef045425329b2d40995406585ecec",
+      "model_sha256": "d87ae0058bb0654b6766bad500906f05730d4f23cad117d980ecb9012a0c2e47"
+    }
+  }
+}
