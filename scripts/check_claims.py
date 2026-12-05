@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Held native unanimous promotion fusion nDCG", 0.27782,
+     lambda: jload("analysis/native_unanimous_head_promotion_results_20261205.json.gz")["score"]["macro"]["unanimous"],
+     "analysis/native_unanimous_head_promotion_results_20261205.json.gz", False),
     ("Independent QASPER dynamic gain interaction at 512 matched competitors", 0.00611,
      lambda: jload("analysis/qasper_candidate_growth_results_20261205.json.gz")["paired"]["estimates"]["topical_minus_broad_512"]["point"],
      "analysis/qasper_candidate_growth_results_20261205.json.gz", False),

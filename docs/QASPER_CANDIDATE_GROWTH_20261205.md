@@ -12,6 +12,10 @@ Frozen ranks will include the legal candidates by construction, a hash of the ne
 
 These are 1,310 QASPER questions with at least one text evidence reference. The 13 RETECO checkpoints supply the dynamic column. Their predictions were frozen in `d5d5c5c` before this scoring.
 
+![QASPER adaptation gain and source-paper retention as the candidate pool grows](../results/analysis/qasper_candidate_growth_20261205.svg)
+
+Shading gives pointwise 95% intervals resampled by paper. The dotted line indicates the pre-specified comparison at 512 added paragraphs. The horizontal axis shows the tested pool sizes in order.
+
 | Extra paragraphs | Broad frozen | Broad dynamic | Broad gain | Topical frozen | Topical dynamic | Topical gain |
 |---:|---:|---:|---:|---:|---:|---:|
 | 0 | .49498 | .50667 | +.01169 | .49498 | .50667 | +.01169 |
