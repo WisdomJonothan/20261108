@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Independent ChronoQA original-query CE-only versus equal-z gain", 0.03584,
+     lambda: jload("analysis/chronoqa_conditional_score_fusion_results_20261205.json.gz")["full"]["ce_only_secondary"]["estimates"]["original/ce_minus_equal_z"]["point"],
+     "analysis/chronoqa_conditional_score_fusion_results_20261205.json.gz", False),
     ("Held native unanimous promotion fusion nDCG", 0.27782,
      lambda: jload("analysis/native_unanimous_head_promotion_results_20261205.json.gz")["score"]["macro"]["unanimous"],
      "analysis/native_unanimous_head_promotion_results_20261205.json.gz", False),

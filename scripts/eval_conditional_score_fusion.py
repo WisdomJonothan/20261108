@@ -201,7 +201,9 @@ def judgments(root, dataset, data):
         path = base / ('musique-dev.jsonl' if dataset == 'musique' else 'news-queries.json')
         assert file_sha(path) == lock['source_sha256']
         labels = label_bank(data, None, base, dataset)
-        meta = {key: {'corpus_sha256': lock['corpus_sha256']} for key in labels}
+        replication = json.loads((PUBLIC / 'boundary_multihop_replication_lock_20261203.json').read_text(encoding='utf8'))
+        corpus_id = replication['datasets'][dataset]['corpus_sha256']
+        meta = {key: {'corpus_sha256': corpus_id} for key in labels}
         return dict(labels), meta, file_sha(path)
     if dataset == 'bright':
         path = root / 'experiments/bright-full-pipeline-20261202/graded-query-metrics.private.json.gz'
@@ -291,12 +293,58 @@ def grade(root, dataset):
     print(dataset, summary['macro'], flush=True)
 
 
+def check(dataset):
+    import pytrec_eval
+
+    prediction = checked(file_for(dataset, 'ranks'), 'sha256')
+    report = load(file_for(dataset, 'results'))
+    assert report['rankings_sha256'] == prediction['sha256']
+    records = report['rows']
+    assert [r['qid'] for r in records] == [r['qid'] for r in prediction['rows']]
+    qrels = {str(i): {doc: 1 for doc in r['positive_ids']} for i, r in enumerate(records)}
+    oracle = pytrec_eval.RelevanceEvaluator(qrels, {'ndcg_cut.10'})
+    largest = 0.
+    for model in records[0]['scores']:
+        for arm in ARMS:
+            rankings = {str(i): {doc: 10 - j for j, doc in enumerate(r['ranks'][model][arm])}
+                        for i, r in enumerate(prediction['rows'])}
+            actual = oracle.evaluate(rankings)
+            assert len(actual) == len(records)
+            largest = max(largest, max(abs(actual[str(i)]['ndcg_cut_10'] - r['scores'][model][arm])
+                                         for i, r in enumerate(records)))
+    assert largest < 1e-12
+    changes = {}
+    for mode in records[0]['scores']:
+        groups = {}
+        added = removed = 0
+        for row, pred in zip(records, prediction['rows'], strict=True):
+            assert row['domain'] == pred['domain']
+            gold = set(row['positive_ids'])
+            before, after = (pred['ranks'][mode][a] for a in ('equal_z', 'ce'))
+            amounts = allocate(before, after, gold)
+            assert abs(sum(amounts) - (row['scores'][mode]['ce'] - row['scores'][mode]['equal_z'])) < 1e-12
+            groups.setdefault(row['domain'], []).append(amounts)
+            added += len((set(after) - set(before)) & gold)
+            removed += len((set(before) - set(after)) & gold)
+        membership, order = np.mean([np.mean(x, axis=0) for x in groups.values()], axis=0).tolist()
+        changes[mode] = dict(macro_membership=membership, macro_order=order, positive_entries=added, positive_exits=removed)
+    checks = dict(queries=len(records), policies=len(ARMS), modes=len(records[0]['scores']),
+                  max_score_error=largest, result_sha256=file_sha(file_for(dataset, 'results')),
+                  rankings_sha256=prediction['sha256'], ce_only_minus_equal_z=changes)
+    output = PUBLIC / f'{dataset}_conditional_score_fusion_replay_20261205.json'
+    output.write_text(json.dumps(checks, indent=2) + '\n', encoding='utf8')
+    print(dataset, checks, flush=True)
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('stage', choices=('freeze', 'grade'))
+    cli.add_argument('stage', choices=('freeze', 'grade', 'check'))
     cli.add_argument('dataset', choices=tuple(INPUTS))
     cli.add_argument('--root', type=Path, default=Path('D:/RETECO'))
     args = cli.parse_args()
     with threadpool_limits(limits=4):
-        action = freeze if args.stage == 'freeze' else grade
-        action(args.root, args.dataset)
+        if args.stage == 'check':
+            check(args.dataset)
+        else:
+            action = freeze if args.stage == 'freeze' else grade
+            action(args.root, args.dataset)

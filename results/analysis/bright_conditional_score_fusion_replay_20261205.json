@@ -1,0 +1,22 @@
+{
+  "queries": 1384,
+  "policies": 8,
+  "modes": 2,
+  "max_score_error": 3.3306690738754696e-16,
+  "result_sha256": "3ae00ea03e21199219c731fde81018826f496cd34d6923d7e0dfed46774bd3e0",
+  "rankings_sha256": "8be86ee4111020a763bad7af8a13ab29cf25b3cf5727e62e7196c710cbba746c",
+  "ce_only_minus_equal_z": {
+    "zero": {
+      "macro_membership": -0.01777306996237536,
+      "macro_order": -0.005967056409139782,
+      "positive_entries": 164,
+      "positive_exits": 276
+    },
+    "tuned": {
+      "macro_membership": -0.00568228635140202,
+      "macro_order": -0.008139923796305806,
+      "positive_entries": 218,
+      "positive_exits": 242
+    }
+  }
+}
