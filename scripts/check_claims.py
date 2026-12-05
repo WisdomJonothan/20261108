@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Independent QASPER dynamic gain interaction at 512 matched competitors", 0.00611,
+     lambda: jload("analysis/qasper_candidate_growth_results_20261205.json.gz")["paired"]["estimates"]["topical_minus_broad_512"]["point"],
+     "analysis/qasper_candidate_growth_results_20261205.json.gz", False),
     ("Held native dynamic boundary fixed-pool fusion mean gain across three seeds", 0.00670,
      lambda: jload("analysis/native_boundary_seed_replication_results_20261205.json.gz")["ndcg"]["paired"]["estimates"]["mean_seeds"]["point"],
      "analysis/native_boundary_seed_replication_results_20261205.json.gz", False),
