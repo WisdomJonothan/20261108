@@ -1,0 +1,152 @@
+{
+ "split": "dev",
+ "files": [
+  {
+   "run": "runs\\maintained_consensus_dev\\bitcoin.trec",
+   "domain": "bitcoin",
+   "split": "dev",
+   "topics": 30,
+   "lines": 300,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\cardano.trec",
+   "domain": "cardano",
+   "split": "dev",
+   "topics": 15,
+   "lines": 150,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\economics.trec",
+   "domain": "economics",
+   "split": "dev",
+   "topics": 25,
+   "lines": 250,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\genealogy.trec",
+   "domain": "genealogy",
+   "split": "dev",
+   "topics": 35,
+   "lines": 350,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\history.trec",
+   "domain": "history",
+   "split": "dev",
+   "topics": 240,
+   "lines": 2400,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\hsm.trec",
+   "domain": "hsm",
+   "split": "dev",
+   "topics": 45,
+   "lines": 450,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\iota.trec",
+   "domain": "iota",
+   "split": "dev",
+   "topics": 3,
+   "lines": 30,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\law.trec",
+   "domain": "law",
+   "split": "dev",
+   "topics": 11,
+   "lines": 110,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\monero.trec",
+   "domain": "monero",
+   "split": "dev",
+   "topics": 19,
+   "lines": 190,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\politics.trec",
+   "domain": "politics",
+   "split": "dev",
+   "topics": 45,
+   "lines": 450,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\quant.trec",
+   "domain": "quant",
+   "split": "dev",
+   "topics": 10,
+   "lines": 100,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\travel.trec",
+   "domain": "travel",
+   "split": "dev",
+   "topics": 30,
+   "lines": 300,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "run": "runs\\maintained_consensus_dev\\workplace.trec",
+   "domain": "workplace",
+   "split": "dev",
+   "topics": 11,
+   "lines": 110,
+   "topics_with_ties": 0,
+   "topics_with_tied_top10": 0,
+   "errors": [],
+   "warnings": []
+  }
+ ],
+ "total_errors": 0,
+ "require_all_domains": true,
+ "exact_count": 10,
+ "qrels_enabled": false
+}

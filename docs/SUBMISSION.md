@@ -143,3 +143,13 @@ python scripts/predict_maintained_consensus.py --inputs query-records.jsonl \
 ```
 
 The reference parameters reproduce all 5,190 reference positions and all 5,190 final TREC positions on the released dev examples, using original upstream scores. To regenerate the parameters, use `python scripts/freeze_maintained_reference.py --root /path/to/RETECO --output reference-model.json` from the repository. Fitting accesses TRAIN qrels. Verification reads the cached dev predictions and exported rankings. Inference accepts unseen query IDs and requires the upstream candidate pools and model scores for those queries. [Frozen parameters and training provenance](../results/analysis/maintained_reference_model_20261203.json) · [Measured upstream costs](OFFICIAL_INFERENCE_COST_20261203.md)
+
+The validator accepts the per-domain filenames written by the maintained exporter. Run it against the expected query files and full corpus IDs before packaging the maintained ten-result system. If the organizer distributes the topics outside the corpus directories, supply their location with `--examples-pattern`.
+
+```bash
+python scripts/validate_submission.py --runs 'path/to/fresh-maintained-runs/*.trec' \
+    --split test --data-root /path/to/RETECO/data/track1_tempo \
+    --no-qrels --all-domains --exact-count 10 --json path/to/submission_preflight.json
+```
+
+The 2026-12-05 rehearsal used the archived official dev topics. All 13 files covered the 519 expected topics with exactly 5,190 rows, valid corpus IDs, contiguous ranks and zero score ties. The validator accessed topic IDs and corpus IDs with qrels disabled. [Rehearsal report](../results/analysis/maintained_submission_preflight_20261205.json)

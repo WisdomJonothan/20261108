@@ -1,5 +1,7 @@
 # SemEval 2027 RETECO system paper — submission plan
 
+The official schedule checked on 2026-12-05 lists 10 January 2027 as the evaluation opening. The organizers list the closing date as to be announced, with 31 January as the latest possible date. Later progress, decisions and candidate experiments are tracked in the current research summary. [Official timeline](https://datascienceuibk.github.io/RETECO/#timeline) · [Research progress](RESEARCH_PROGRESS_20261203.md)
+
 Status vocabulary used throughout (do not blur these):
 
 * **draft** — exists locally, not reviewed by anyone outside this project.

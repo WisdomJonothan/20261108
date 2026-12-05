@@ -27,14 +27,14 @@ import sys
 
 ROOT = os.environ.get("RETEco_ROOT",
                       os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OFFICIAL = os.path.join(ROOT, "scripts", "official", "format_checker.py")
+OFFICIAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "official", "format_checker.py")
 
 
 DOMAINS = ["bitcoin", "cardano", "economics", "genealogy", "history", "hsm",
            "iota", "law", "monero", "politics", "quant", "travel", "workplace"]
 
 
-def domain_of(run_path):
+def domain_of(run_path, declared_split=None):
     """Resolve the domain from the file name, or refuse.
 
     An unrecognised name used to fall back to the second-to-last token, which
@@ -46,6 +46,8 @@ def domain_of(run_path):
     if not base.endswith(".trec"):
         raise SystemExit("[validate] %s: not a .trec file" % base)
     stem = base[:-5]
+    if stem in DOMAINS and declared_split is not None:
+        return stem, declared_split
     split = stem.rsplit("_", 1)[-1]
     if split not in ("dev", "test", "train"):
         raise SystemExit(
@@ -79,12 +81,14 @@ def read_corpus_ids(path):
     return ids
 
 
-def check_run(path, split, examples_pattern, detie):
-    domain, run_split = domain_of(path)
+def check_run(path, split, examples_pattern, detie, data_root=None, labels=True, exact_count=None):
+    domain, run_split = domain_of(path, split)
     errors, warnings = [], []
+    if run_split != split:
+        errors.append(f"file split {run_split!r} differs from requested split {split!r}")
 
     # official checker
-    data_dir = os.path.join(ROOT, "data", "track1_tempo", domain)
+    data_dir = os.path.join(data_root or os.path.join(ROOT, "data", "track1_tempo"), domain)
     qrels = os.path.join(data_dir, f"qrels_{split}.txt")
     corpus = os.path.join(data_dir, "documents.jsonl")
     if not os.path.isfile(corpus):
@@ -92,9 +96,9 @@ def check_run(path, split, examples_pattern, detie):
             "[validate] %s: missing %s, so this run cannot be checked "
             "(refusing to report it as clean)" % (path, corpus))
     cmd = [sys.executable, OFFICIAL, path]
-    if os.path.exists(qrels):
+    if labels and os.path.exists(qrels):
         cmd += ["--qrels", qrels]
-    elif split != "test":
+    elif labels and split != "test":
         warnings.append("no qrels_%s.txt; checked format and corpus only" % split)
     if os.path.exists(corpus):
         cmd += ["--corpus", corpus]
@@ -115,13 +119,18 @@ def check_run(path, split, examples_pattern, detie):
                 errors.append(f"bad column count: {ln[:80]}")
                 continue
             qid, _, docid, rank, score, _tag = parts
-            topics.setdefault(qid, []).append((int(rank), float(score), docid))
+            try:
+                row = (int(rank), float(score), docid)
+            except ValueError:
+                errors.append(f"{qid}: malformed rank or score")
+                continue
+            topics.setdefault(qid, []).append(row)
 
     examples = examples_pattern.format(domain=domain, split=split)
     if not os.path.exists(examples):
-        candidates = [os.path.join(data_dir, f"examples_{split}.jsonl"),
-                      os.path.join(data_dir, f"examples_{run_split}.jsonl")]
-        examples = next((c for c in candidates if os.path.exists(c)), examples)
+        local_examples = os.path.join(data_dir, f"examples_{split}.jsonl")
+        if os.path.exists(local_examples):
+            examples = local_examples
     if examples and os.path.exists(examples):
         want = read_topics(examples)
         got = set(topics)
@@ -146,6 +155,8 @@ def check_run(path, split, examples_pattern, detie):
     tied_top10 = 0
     for qid, rows in topics.items():
         rows.sort(key=lambda r: r[0])
+        if exact_count is not None and len(rows) != exact_count:
+            errors.append(f"{qid}: expected exactly {exact_count} rows, found {len(rows)}")
         ranks = [r[0] for r in rows]
         if ranks != list(range(1, len(rows) + 1)):
             errors.append(f"{qid}: ranks not contiguous 1..n")
@@ -162,7 +173,7 @@ def check_run(path, split, examples_pattern, detie):
             if len(set(scores[:10])) != len(scores[:10]):
                 tied_top10 += 1
 
-    if detie:
+    if detie and not errors:
         out = detie.format(domain=domain, split=run_split)
         # Always materialise the output for the current input, ties or not: the
         # eval pipeline scores this file unconditionally, so writing only when
@@ -215,6 +226,10 @@ def main():
     ap.add_argument("--runs", nargs="+", required=True, help="glob(s) or paths")
     ap.add_argument("--split", default="dev")
     ap.add_argument("--examples-pattern", default="data/track1_tempo/{domain}/examples_{split}.jsonl")
+    ap.add_argument("--data-root", help="Track 1a directory containing one folder per domain")
+    ap.add_argument("--no-qrels", action="store_true", help="Validate using query and corpus IDs only")
+    ap.add_argument("--all-domains", action="store_true", help="Require one run for each Track 1a domain")
+    ap.add_argument("--exact-count", type=int, help="Require this many results per topic")
     ap.add_argument("--detie", default=None, help="output pattern, e.g. 'runs/detied_{domain}_{split}.trec'")
     ap.add_argument("--json", default="results/submission_validation.json")
     args = ap.parse_args()
@@ -225,7 +240,17 @@ def main():
     if not paths:
         print("no run files matched", file=sys.stderr)
         return 2
-    reports = [check_run(p, args.split, args.examples_pattern, args.detie) for p in paths]
+    if args.split not in ("train","dev","test"):
+        ap.error("--split must be train, dev or test")
+    if args.exact_count is not None and args.exact_count<=0:
+        ap.error("--exact-count must be positive")
+    if args.all_domains:
+        domains = [domain_of(p,args.split)[0] for p in paths]
+        if len(domains)!=len(DOMAINS) or set(domains)!=set(DOMAINS):
+            print("--all-domains requires one file per Track 1a domain",file=sys.stderr)
+            return 2
+    reports = [check_run(p, args.split, args.examples_pattern, args.detie, args.data_root,
+                         not args.no_qrels, args.exact_count) for p in paths]
     n_err = sum(len(r["errors"]) for r in reports)
     for r in reports:
         status = "OK " if not r["errors"] else "FAIL"
@@ -238,7 +263,9 @@ def main():
     out = os.path.join(ROOT, args.json)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"split": args.split, "files": reports, "total_errors": n_err}, f, indent=1)
+        json.dump({"split": args.split, "files": reports, "total_errors": n_err,
+                   "require_all_domains": args.all_domains, "exact_count": args.exact_count,
+                   "qrels_enabled": not args.no_qrels}, f, indent=1)
     print(f"\n{len(reports)} files, {n_err} errors -> {out}")
     return 1 if n_err else 0
 
