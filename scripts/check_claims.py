@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Held native dynamic candidate boundary first-stage nDCG", 0.25988,
+     lambda: jload("analysis/native_lodo_boundary_results_20261205.json.gz")["macro"]["query_dynamic_boundary"]["ndcg10"],
+     "analysis/native_lodo_boundary_results_20261205.json.gz", False),
+    ("Independent QASPER dynamic boundary first-stage nDCG", 0.50667,
+     lambda: jload("analysis/qasper_competitive_boundary_results_20261205.json.gz")["reports"]["all_text"]["mean"]["query_dynamic_boundary"]["best_reference_ndcg10"],
+     "analysis/qasper_competitive_boundary_results_20261205.json.gz", False),
     ("Whole-domain held exact-normalizer Recall@100", 0.66671,
      lambda: jload("analysis/native_lodo_exact_results_20261203.json.gz")["macro"]["query_exact"]["recall100"],
      "analysis/native_lodo_exact_results_20261203.json.gz", False),
