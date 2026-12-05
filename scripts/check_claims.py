@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Held native dynamic boundary fixed-pool fusion mean gain across three seeds", 0.00670,
+     lambda: jload("analysis/native_boundary_seed_replication_results_20261205.json.gz")["ndcg"]["paired"]["estimates"]["mean_seeds"]["point"],
+     "analysis/native_boundary_seed_replication_results_20261205.json.gz", False),
     ("Held native fixed-pool dynamic boundary fusion nDCG", 0.28602,
      lambda: jload("analysis/native_boundary_fusion_results_20261205.json.gz")["macro"]["frozen/fuse_dynamic"],
      "analysis/native_boundary_fusion_results_20261205.json.gz", False),

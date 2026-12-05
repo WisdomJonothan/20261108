@@ -135,7 +135,7 @@ def freeze(root, work):
 def summarize(rows, names, field):
     domains = sorted({row['domain'] for row in rows})
     groups = [np.array([i for i, row in enumerate(rows) if row['domain'] == d]) for d in domains]
-    values = np.array([row[field] for row in rows])
+    values = np.array([row[field] for row in rows], dtype=np.float64)
     means = np.array([values[indices].mean(axis=0) for indices in groups])
     differences = values[:, 1:] - values[:, :1]
     intervals = paired_intervals(rows, groups, np.column_stack([differences, differences.mean(axis=1)]),
