@@ -1,0 +1,67 @@
+{
+  "wall_seconds": 21924.331784890965,
+  "user_cpu_seconds": 284570.93,
+  "system_cpu_seconds": 30317.87,
+  "peak_rss_kib": 4450112,
+  "exit_code": 0,
+  "parallel_workers": 4,
+  "threads_per_worker": 4,
+  "peak_rss_scope": "maximum individual worker RSS; sum of four per-worker peaks is a conservative aggregate upper bound",
+  "sum_worker_peak_rss_kib": 17646176,
+  "workers": [
+    {
+      "wall_seconds": 18492.5,
+      "user_cpu_seconds": 65092.56,
+      "system_cpu_seconds": 7038.73,
+      "peak_rss_kib": 4378128,
+      "exit_code": 0
+    },
+    {
+      "wall_seconds": 20690.63,
+      "user_cpu_seconds": 73123.27,
+      "system_cpu_seconds": 7546.85,
+      "peak_rss_kib": 4415924,
+      "exit_code": 0
+    },
+    {
+      "wall_seconds": 21924.22,
+      "user_cpu_seconds": 76749.5,
+      "system_cpu_seconds": 8582.55,
+      "peak_rss_kib": 4402012,
+      "exit_code": 0
+    },
+    {
+      "wall_seconds": 19687.39,
+      "user_cpu_seconds": 69605.6,
+      "system_cpu_seconds": 7149.74,
+      "peak_rss_kib": 4450112,
+      "exit_code": 0
+    }
+  ],
+  "replication_query": "76111264",
+  "replication_cost": {
+    "model_inputs": 278,
+    "forward_batches": 9,
+    "input_tokens": 129042,
+    "padded_tokens": 141192,
+    "generated_tokens": 0,
+    "scoring_seconds": 318.8210283741355,
+    "loading_seconds": 4.8289239327423275,
+    "preparation_seconds": 0.7867743051610887,
+    "total_seconds": 324.4407664909959,
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0,
+    "gpu": null,
+    "device": "CPU FP32, four threads",
+    "inference_dtype": "float32",
+    "cpu_threads": 4
+  },
+  "replication_process": {
+    "wall_seconds": 343.98,
+    "user_cpu_seconds": 1133.75,
+    "system_cpu_seconds": 124.34,
+    "peak_rss_kib": 4383732,
+    "exit_code": 0
+  },
+  "total_wall_including_replication": 22268.363861266058
+}
