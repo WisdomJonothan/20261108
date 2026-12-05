@@ -42,7 +42,8 @@ class Retriever(nn.Module):
         return self.document(vectors) if self.document is not None else F.normalize(vectors,dim=-1)
 
 
-def main(work, competition_root=None, leave_domain_out=False, stratified=False, exact=False, boundary=False):
+def main(work, competition_root=None, leave_domain_out=False, stratified=False, exact=False, boundary=False,
+         boundary_replication_seed=None):
     cpu_start=perf_counter()
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8'))
     bank=load(work/'groups.private.json.gz');rows=bank['rows']
@@ -50,9 +51,13 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
     assert all(file_sha(work/name)==h for name,h in manifest['feature_sha256'].items())
     sampler=None
     arms=ARMS
+    seed=431 if boundary_replication_seed is None else boundary_replication_seed
+    assert boundary_replication_seed is None or boundary
     if exact:
         assert leave_domain_out and competition_root is not None and not stratified
         arms=('query_fixed_boundary','query_dynamic_boundary') if boundary else ('query_exact',)
+        if boundary_replication_seed is not None:
+            arms=('query_dynamic_boundary',)
     else:
         assert not boundary
     if not exact and stratified:
@@ -99,6 +104,8 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
     target=(positives/positives.sum(1,keepdim=True).clamp_min(1)).cuda();mask=mask.cuda()
     folder='trained-boundary' if boundary else 'trained-exact' if exact else 'trained-stratified' if stratified else (
         'trained-lodo' if leave_domain_out else ('trained-competition' if sampler is not None else 'trained'))
+    if boundary_replication_seed is not None:
+        folder=f'trained-boundary-seed{seed}'
     output=work/folder;output.mkdir(exist_ok=True)
     preparation=perf_counter()-cpu_start
     split_key='domain' if leave_domain_out else 'fold'
@@ -108,7 +115,8 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
         assert {rows[i]['component'] for i in fit}.isdisjoint(rows[i]['component'] for i in held)
         sizes=Counter(rows[i]['domain'] for i in fit)
         weights=torch.tensor([len(fit)/(len(sizes)*sizes[r['domain']]) if r['domain'] in sizes else 0 for r in rows],device='cuda')
-        if boundary:
+        reference_seconds=0.
+        if 'query_fixed_boundary' in arms:
             tick=perf_counter()
             initial=torch.empty(len(rows),device='cuda')
             with torch.no_grad():
@@ -118,11 +126,11 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
             torch.cuda.synchronize()
             reference_seconds=perf_counter()-tick
         for arm in arms:
-            torch.manual_seed(431)
+            torch.manual_seed(seed)
             model=Retriever(arm).cuda()
             assert sum(p.numel() for p in model.parameters())==262144
             optimizer=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.01)
-            rng=np.random.default_rng(431);orders=[];losses=[];calls=0;tick=perf_counter()
+            rng=np.random.default_rng(seed);orders=[];losses=[];calls=0;tick=perf_counter()
             draw_hash=hashlib.sha256()
             noise_ess=noise_mass=0.
             exact_pairs=0
@@ -180,7 +188,7 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
                         epoch_order_hashes=orders,fit_keys_sha256=digest([(rows[i]['domain'],rows[i]['qid']) for i in fit]),
                         num_parameters=262144,epochs=8,updates=calls,epoch_losses=losses,seconds=seconds,
                         model_sha256=file_sha(path),inputs=manifest['row_sha256'],teacher=manifest['teacher_weight_sha256'],
-                        gpu=torch.cuda.get_device_name(),torch_version=torch.__version__,seed=431,
+                        gpu=torch.cuda.get_device_name(),torch_version=torch.__version__,seed=seed,
                         peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,
                         shared_preparation_seconds=preparation)
             if sampler is not None and arm!='query_taught':
@@ -194,7 +202,8 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
                     d:identity['vector_sha256'] for d,identity in manifest['corpus'].items() if d!=fold})
             if boundary:
                 result.update(competitor_cutoff=100,frozen_boundary_seconds=reference_seconds,
-                              frozen_boundary_products=sum(len(matrices[domains[i]]) for i in fit))
+                              frozen_boundary_products=(sum(len(matrices[domains[i]]) for i in fit)
+                                                        if 'query_fixed_boundary' in arms else 0))
             (output/(tag+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
             print(tag,'training finished',round(seconds,2),'s',flush=True)
             del model,optimizer
@@ -208,5 +217,6 @@ if __name__=='__main__':
     cli.add_argument('--stratified',action='store_true')
     cli.add_argument('--exact',action='store_true')
     cli.add_argument('--competitive-boundary',action='store_true')
+    cli.add_argument('--boundary-replication-seed',type=int)
     args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out,args.stratified,
-                              args.exact or args.competitive_boundary,args.competitive_boundary)
+                              args.exact or args.competitive_boundary,args.competitive_boundary,args.boundary_replication_seed)

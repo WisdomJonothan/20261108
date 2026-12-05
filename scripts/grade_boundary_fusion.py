@@ -74,9 +74,12 @@ def evidence_coverage(data):
             continue
         pools={a:set(r['ranks'][a+'/dense']) for a in NAMES}
         heads={a:set(r['ranks'][a+'/fuse_'+a][:10]) for a in NAMES}
-        covered={k:{a:{i for i,s in enumerate(steps) if stage[a]&s} for a in NAMES}
+        if 'frozen/fuse_dynamic' in r['ranks']:
+            pools['fixed_pool_dynamic_score']=pools['frozen']
+            heads['fixed_pool_dynamic_score']=set(r['ranks']['frozen/fuse_dynamic'][:10])
+        covered={k:{a:{i for i,s in enumerate(steps) if stage[a]&s} for a in stage}
                  for k,stage in [('pool',pools),('head',heads)]}
-        cells={k:{a:[len(v[a])/len(steps),len(v[a])==len(steps)] for a in NAMES} for k,v in covered.items()}
+        cells={k:{a:[len(v[a])/len(steps),len(v[a])==len(steps)] for a in v} for k,v in covered.items()}
         gained=covered['pool']['dynamic']-covered['pool']['frozen']
         lost=covered['pool']['frozen']-covered['pool']['dynamic']
         rows.append(dict(domain=r['domain'],qid=r['qid'],component=r['component'],
@@ -87,13 +90,18 @@ def evidence_coverage(data):
     for name,cohort in [('all',rows),('multiple',[r for r in rows if r['multiple_documents']])]:
         domains=sorted({r['domain'] for r in cohort})
         groups=[np.array([i for i,r in enumerate(cohort) if r['domain']==d]) for d in domains]
-        matrix={a:np.array([r['scores']['pool'][a]+r['scores']['head'][a] for r in cohort]) for a in NAMES}
+        matrix={a:np.array([r['scores']['pool'][a]+r['scores']['head'][a] for r in cohort])
+                for a in cohort[0]['scores']['head']}
         fields=('pool_coverage','pool_complete','head_coverage','head_complete')
         macro={a:dict(zip(fields,np.mean([v[g].mean(0) for g in groups],0).tolist())) for a,v in matrix.items()}
         contrast=paired_intervals(cohort,groups,matrix['dynamic']-matrix['frozen'],domains,fields,
                                   [r['component'] for r in cohort])
         totals={f:sum(r[f] for r in cohort) for f in ('added_steps','lost_steps','added_steps_delivered')}
         reports[name]=dict(queries=len(cohort),macro=macro,paired=contrast,counts=totals)
+        if 'fixed_pool_dynamic_score' in matrix:
+            reports[name]['fixed_pool_paired']=paired_intervals(
+                cohort,groups,matrix['fixed_pool_dynamic_score']-matrix['frozen'],
+                domains,fields,[r['component'] for r in cohort])
     return dict(reports=reports,rows=rows,source_sha256=inventory['rows_sha256'])
 
 
@@ -127,9 +135,13 @@ def score(root):
                             columns['dynamic/oracle']-columns['frozen/oracle']])
     contrasts=paired_intervals(rows,samples,values,DOMAINS,('total','candidate_pool','dense_scores','ce_only','pool_oracle'),
                                [r['component'] for r in rows])
+    direct=paired_intervals(rows,samples,np.column_stack([c-a,d-c,b-a]),DOMAINS,
+                            ('fixed_pool_only_new_score','extra_pool_change_after_scoring','fixed_scores_only_new_pool'),
+                            [r['component'] for r in rows])
     resources={a:{k:float(np.mean([r['deployment_inputs'][a][k] for r in data]))
                   for k in ('windows','forwards','tokens')} for a in NAMES}
-    save(RESULTS,dict(rows=rows,macro=macro,paired=contrasts,cost=packet['cost'],deployment_inputs=resources,
+    save(RESULTS,dict(rows=rows,macro=macro,paired=contrasts,secondary_cell_contrasts=direct,
+                      cost=packet['cost'],deployment_inputs=resources,
                       evidence_coverage=evidence_coverage(data),rank_sha256=packet['sha256']))
     print('Held native fusion',macro,flush=True)
 

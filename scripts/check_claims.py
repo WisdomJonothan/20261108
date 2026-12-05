@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Held native fixed-pool dynamic boundary fusion nDCG", 0.28602,
+     lambda: jload("analysis/native_boundary_fusion_results_20261205.json.gz")["macro"]["frozen/fuse_dynamic"],
+     "analysis/native_boundary_fusion_results_20261205.json.gz", False),
     ("Held native dynamic candidate boundary first-stage nDCG", 0.25988,
      lambda: jload("analysis/native_lodo_boundary_results_20261205.json.gz")["macro"]["query_dynamic_boundary"]["ndcg10"],
      "analysis/native_lodo_boundary_results_20261205.json.gz", False),

@@ -5,11 +5,12 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
-[最新研究进度](docs/RESEARCH_PROGRESS_20261203.md) · [历次进度记录](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [1,211 题三折实测与提分空间](docs/NATIVE_SUPPORT_DISJOINT_CROSSFIT_RESULTS_20261203.md) · [独立时间检索实测](docs/CHRONOQA_YEAR_GROUNDING_20261203.md) · [复现与文档索引](docs/README.md)
+[最新研究进度（12 月 5 日）](docs/RESEARCH_PROGRESS_20261203.md) · [候选与融合机制实测](docs/COMPETITIVE_RETRIEVAL_MARGIN_20261205.md) · [历次进度记录](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [复现与文档索引](docs/README.md)
 
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
 
+[1,211 题三折实测与提分空间](docs/NATIVE_SUPPORT_DISJOINT_CROSSFIT_RESULTS_20261203.md) ·
 [索引适配的跨数据迁移与同检查点拆解](docs/DENSE_PROJECTION_TRANSFER_20261203.md) ·
 [训练分母与全库检索提分](docs/DENSE_COMPETITION_SCOPE_20261203.md) ·
 [独立 QASPER 多段证据检索与成本](docs/QASPER_INDEPENDENT_TRANSFER_20261203.md) ·
