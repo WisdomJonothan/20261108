@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 249 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 250 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -92,6 +92,7 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261205 | [让训练目标直接看到前百竞争边界](COMPETITIVE_RETRIEVAL_MARGIN_20261205.md) | 说明 / 分析 |
 | 20261203 | [Can adapting the document space improve absolute full-corpus retrieval?](TWO_SIDED_DENSE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [第一阶段找到的证据不同，能解释多少迁移差异？](TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) | 结果 |
 | 20261203 | [Does the location of available evidence explain the transfer reversal?](TRANSFER_EVIDENCE_MIX_PROTOCOL_20261203.md) | 协议 |

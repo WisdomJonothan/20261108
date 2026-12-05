@@ -70,15 +70,20 @@ def grade(root,dataset):
     groups=[np.array([i for i,r in enumerate(data) if r['domain']==d]) for d in domains]
     by_arm={a:np.array([r['scores'][a] for r in data]) for a in arms}
     metrics={a:dict(zip(measures,np.mean([x[g].mean(0) for g in groups],0).tolist())) for a,x in by_arm.items()}
-    deltas=('norm_matched','true','none','baseline')
-    values=np.column_stack([by_arm['stable']-by_arm[k] for k in deltas])
-    names=[f'stable_minus_{a}/{m}' for a in deltas for m in measures]
+    pairs=[('stable',a) for a in ('norm_matched','true','none','baseline')]
+    values=np.column_stack([by_arm[a]-by_arm[b] for a,b in pairs])
+    names=[f'{a}_minus_{b}/{m}' for a,b in pairs for m in measures]
     contrasts=paired_intervals(data,groups,values,domains,names,labels)
+    secondary_pairs=[('true','donor'),('true','none'),('none','baseline')]
+    secondary_values=np.column_stack([by_arm[a]-by_arm[b] for a,b in secondary_pairs])
+    secondary_names=[f'{a}_minus_{b}/{m}' for a,b in secondary_pairs for m in measures]
+    secondary=paired_intervals(data,groups,secondary_values,domains,secondary_names,labels)
     if official:
         for arm,(alpha,coverage,recall) in official.items():
             expected=[alpha['alpha-nDCG@10'],coverage['Coverage@20'],recall['Recall@50']]
             assert all(abs(metrics[arm][m]-x)<.000056 for m,x in zip(measures[:3],expected,strict=True))
-    result=dict(metrics=metrics,contrasts=contrasts,rank_sha256=packet['sha256'],official=official,
+    result=dict(metrics=metrics,contrasts=contrasts,secondary_context_contrasts=secondary,
+                rank_sha256=packet['sha256'],official=official,
                 rows=[{k:v for k,v in r.items() if k not in ('positive_ids','corpus_sha256')} for r in data],
                 mean_context_agreement_coordinates=float(np.mean([r['agreement_coordinates'] for r in rows])),
                 matched_order_changed=sum(r['stable_and_matched_changed'] for r in rows))

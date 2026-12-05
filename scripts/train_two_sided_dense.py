@@ -42,7 +42,7 @@ class Retriever(nn.Module):
         return self.document(vectors) if self.document is not None else F.normalize(vectors,dim=-1)
 
 
-def main(work, competition_root=None, leave_domain_out=False, stratified=False, exact=False):
+def main(work, competition_root=None, leave_domain_out=False, stratified=False, exact=False, boundary=False):
     cpu_start=perf_counter()
     manifest=json.loads((work/'manifest.json').read_text(encoding='utf8'))
     bank=load(work/'groups.private.json.gz');rows=bank['rows']
@@ -52,13 +52,15 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
     arms=ARMS
     if exact:
         assert leave_domain_out and competition_root is not None and not stratified
-        arms=('query_exact',)
-    elif stratified:
+        arms=('query_fixed_boundary','query_dynamic_boundary') if boundary else ('query_exact',)
+    else:
+        assert not boundary
+    if not exact and stratified:
         assert leave_domain_out and competition_root is not None
         from sample_corpus_competitors import StratifiedCompetitors
         sampler=StratifiedCompetitors(competition_root,rows,manifest,work/'strata.private.json.gz')
         arms=('query_strata_unweighted','query_strata_weighted')
-    elif competition_root is not None:
+    elif not exact and competition_root is not None:
         from sample_corpus_competitors import CorpusCompetitors
         sampler=CorpusCompetitors(competition_root,rows,manifest)
         arms=('query_unweighted','query_weighted','both_unweighted','both_weighted')
@@ -77,9 +79,12 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
         teacher=F.softmax((raw_teacher-raw_teacher.mean(1,keepdim=True))/raw_teacher.std(1,keepdim=True,unbiased=False).clamp_min(1e-12),dim=1)
     n,width,_=documents.shape;assert (n,width)==(1211,manifest['width'])
     if exact:
-        from exact_corpus_partition import check,load_matrices,log_partition
+        from exact_corpus_partition import check,competitive_boundary,load_matrices,log_partition
         check()
-        matrices=load_matrices(competition_root,manifest)
+        if boundary:
+            matrices,positive_positions=load_matrices(competition_root,manifest,rows)
+        else:
+            matrices=load_matrices(competition_root,manifest)
         domains=[r['domain'] for r in rows]
         with torch.no_grad():
             selected=list(range(0,len(rows),53))
@@ -92,7 +97,7 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
     positives=torch.zeros((n,width));mask=torch.arange(width).view(1,-1)<torch.tensor([len(r['group']) for r in rows]).view(-1,1)
     for i,r in enumerate(rows):positives[i,:len(r['group'])]=torch.tensor(r['gold'],dtype=torch.float)
     target=(positives/positives.sum(1,keepdim=True).clamp_min(1)).cuda();mask=mask.cuda()
-    folder='trained-exact' if exact else 'trained-stratified' if stratified else (
+    folder='trained-boundary' if boundary else 'trained-exact' if exact else 'trained-stratified' if stratified else (
         'trained-lodo' if leave_domain_out else ('trained-competition' if sampler is not None else 'trained'))
     output=work/folder;output.mkdir(exist_ok=True)
     preparation=perf_counter()-cpu_start
@@ -103,6 +108,15 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
         assert {rows[i]['component'] for i in fit}.isdisjoint(rows[i]['component'] for i in held)
         sizes=Counter(rows[i]['domain'] for i in fit)
         weights=torch.tensor([len(fit)/(len(sizes)*sizes[r['domain']]) if r['domain'] in sizes else 0 for r in rows],device='cuda')
+        if boundary:
+            tick=perf_counter()
+            initial=torch.empty(len(rows),device='cuda')
+            with torch.no_grad():
+                for start in range(0,len(fit),16):
+                    ids=fit[start:start+16]
+                    initial[ids]=competitive_boundary(F.normalize(queries[ids],dim=1),ids,domains,matrices,positive_positions)
+            torch.cuda.synchronize()
+            reference_seconds=perf_counter()-tick
         for arm in arms:
             torch.manual_seed(431)
             model=Retriever(arm).cuda()
@@ -122,7 +136,14 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
                     q=model.query(queries[ix]);d=model.documents(documents[ix])
                     logits=20*torch.einsum('bi,bji->bj',q,d)
                     local=logits.masked_fill(~mask[ix],-1e4)
-                    if exact:
+                    if boundary:
+                        if arm=='query_dynamic_boundary':
+                            cutoff=competitive_boundary(q,selected,domains,matrices,positive_positions)
+                            exact_pairs+=sum(len(matrices[domains[i]]) for i in selected)
+                        else:
+                            cutoff=initial[ix]
+                        supervised=(F.softplus(cutoff[:,None]-logits)*target[ix]).sum(1)
+                    elif exact:
                         normalizer=log_partition(q,selected,domains,matrices)
                         supervised=normalizer-(target[ix]*logits).sum(1)
                         exact_pairs+=sum(len(matrices[domains[i]]) for i in selected)
@@ -171,6 +192,9 @@ def main(work, competition_root=None, leave_domain_out=False, stratified=False, 
             if exact:
                 result.update(exact_query_document_products=exact_pairs,embedding_sha256={
                     d:identity['vector_sha256'] for d,identity in manifest['corpus'].items() if d!=fold})
+            if boundary:
+                result.update(competitor_cutoff=100,frozen_boundary_seconds=reference_seconds,
+                              frozen_boundary_products=sum(len(matrices[domains[i]]) for i in fit))
             (output/(tag+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
             print(tag,'training finished',round(seconds,2),'s',flush=True)
             del model,optimizer
@@ -183,4 +207,6 @@ if __name__=='__main__':
     cli.add_argument('--leave-domain-out',action='store_true')
     cli.add_argument('--stratified',action='store_true')
     cli.add_argument('--exact',action='store_true')
-    args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out,args.stratified,args.exact)
+    cli.add_argument('--competitive-boundary',action='store_true')
+    args=cli.parse_args();main(args.work,args.competition_root,args.leave_domain_out,args.stratified,
+                              args.exact or args.competitive_boundary,args.competitive_boundary)
