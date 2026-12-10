@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Recovered Yuanbao live score bank exact consensus orders", 26,
+     lambda: jload("analysis/yuanbao_recovery_result_20261211.json")["exact_final_top10"],
+     "analysis/yuanbao_recovery_result_20261211.json", False),
     ("Historical to local BF16 exact six-action memberships", 19,
      lambda: jload("analysis/full_ce_routing_precision_20261211.json")["summary"]["historical_to_bf16"]["results"]["full"]["six"]["exact_membership"],
      "analysis/full_ce_routing_precision_20261211.json", False),
