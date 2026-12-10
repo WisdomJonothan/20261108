@@ -22,6 +22,42 @@ PAIR_TOKENS = 508
 BATCH = 4
 
 
+def score_topics(topics, top, texts, tokenizer, model):
+    ranked, calls, windows, input_tokens, padded_tokens = {}, 0, 0, 0, 0
+    started = perf_counter()
+    with torch.inference_mode():
+        for index, topic in enumerate(topics, 1):
+            qid = topic['id']
+            title, body = split_raw_query(topic['query'])
+            text = compose_query(clean_query(title), clean_query(body), 'full', 0)
+            query_ids = tokenizer(text, add_special_tokens=False)['input_ids'][:QUERY_TOKENS]
+            query = tokenizer.decode(query_ids)
+            flat, spans = [], []
+            for doc in top[qid]:
+                start = len(flat)
+                flat.extend(window_texts(tokenizer, texts[doc], WINDOW, STRIDE))
+                spans.append((start, len(flat)))
+            raw = []
+            for first in range(0, len(flat), BATCH):
+                batch = flat[first:first+BATCH]
+                encoded = tokenizer([query]*len(batch), batch, padding=True, truncation=True,
+                                    max_length=PAIR_TOKENS, return_tensors='pt')
+                input_tokens += int(encoded['attention_mask'].sum().item())
+                padded_tokens += encoded['input_ids'].numel()
+                raw.extend(model(**encoded.to(model.device)).logits.flatten().float().cpu().tolist())
+                calls += 1
+            values = np.array([max(raw[a:b]) for a,b in spans])
+            order = np.argsort(-values, kind='stable')
+            ranked[qid] = [(top[qid][j], float(values[j])) for j in order]
+            windows += len(flat)
+            if index % 10 == 0 or index == len(topics):
+                print(f'Scored {index}/{len(topics)} full-question topics', flush=True)
+    torch.cuda.synchronize()
+    cost = dict(topics=len(topics), windows=windows, forward_batches=calls, visible_input_tokens=input_tokens,
+                padded_tokens=padded_tokens, score_seconds=perf_counter()-started)
+    return ranked, cost
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('topics', 'corpus', 'dense', 'model', 'out', 'audit'):
@@ -46,40 +82,9 @@ def main():
     torch.cuda.synchronize()
     load_and_prepare_seconds = perf_counter()-started
     torch.cuda.reset_peak_memory_stats()
-    ranked, calls, windows, input_tokens, padded_tokens = {}, 0, 0, 0, 0
-    started = perf_counter()
-    with torch.inference_mode():
-        for index, topic in enumerate(topics, 1):
-            qid = topic['id']
-            title, body = split_raw_query(topic['query'])
-            text = compose_query(clean_query(title), clean_query(body), 'full', 0)
-            query_ids = tokenizer(text, add_special_tokens=False)['input_ids'][:QUERY_TOKENS]
-            query = tokenizer.decode(query_ids)
-            flat, spans = [], []
-            for doc in top[qid]:
-                start = len(flat)
-                flat.extend(window_texts(tokenizer, texts[doc], WINDOW, STRIDE))
-                spans.append((start, len(flat)))
-            raw = []
-            for first in range(0, len(flat), BATCH):
-                batch = flat[first:first+BATCH]
-                encoded = tokenizer([query]*len(batch), batch, padding=True, truncation=True,
-                                    max_length=PAIR_TOKENS, return_tensors='pt')
-                input_tokens += int(encoded['attention_mask'].sum().item())
-                padded_tokens += encoded['input_ids'].numel()
-                raw.extend(model(**encoded.to('cuda')).logits.flatten().float().cpu().tolist())
-                calls += 1
-            values = np.array([max(raw[a:b]) for a,b in spans])
-            order = np.argsort(-values, kind='stable')
-            ranked[qid] = [(top[qid][j], float(values[j])) for j in order]
-            windows += len(flat)
-            if index % 10 == 0 or index == len(topics):
-                print(f'Scored {index}/{len(topics)} full-question topics', flush=True)
-    torch.cuda.synchronize()
-    elapsed = perf_counter()-started
+    ranked, cost = score_topics(topics, top, texts, tokenizer, model)
     write_trec_run(args.out, ranked, tag='fusion100_full_ce_s17_20261115')
-    audit = dict(topics=len(topics), windows=windows, forward_batches=calls, visible_input_tokens=input_tokens,
-                 padded_tokens=padded_tokens, score_seconds=elapsed, load_and_prepare_seconds=load_and_prepare_seconds,
+    audit = dict(**cost, load_and_prepare_seconds=load_and_prepare_seconds,
                  peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20, gpu=torch.cuda.get_device_name(),
                  hashes={name:file_sha(path) for name,path in {'topics':args.topics,'dense':args.dense,'corpus':args.corpus,
                          'weights':args.model/'model.safetensors','trec':args.out}.items()},
