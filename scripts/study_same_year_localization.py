@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 from time import perf_counter
+from urllib.parse import unquote
 
 
 YEAR = re.compile(r'(?<![\w.])(?:1[5-9]\d{2}|20\d{2})(?![\w.])')
@@ -17,6 +18,7 @@ STOP = frozenset('a an the by if is are was were has have had with for from to i
 ROOT = Path('D:/RETECO')
 PUBLIC = Path(__file__).resolve().parents[1] / 'results/analysis'
 PREFIX = 'native_same_year_localization_20261210'
+TIMEQA = 'timeqa_same_year_localization_20261210'
 
 
 def words(s):
@@ -145,12 +147,12 @@ def features(query, window):
             sum(1 / d for d in closest.values()) / max(len(valid), 1)]
 
 
-def score(work, model_path):
+def score(work, model_path, prefix):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     packet = read_json(work / 'pairs.private.json.gz')
-    manifest = read_json(PUBLIC / f'{PREFIX}_inputs.json.gz')
+    manifest = read_json(PUBLIC / f'{prefix}_inputs.json.gz')
     rows = packet['rows']
     assert packet['sha256'] == digest(rows) and manifest['sha256'] == digest(manifest['rows'])
     assert [digest(r) for r in rows] == [m['inputs_sha256'] for m in manifest['rows']]
@@ -170,6 +172,10 @@ def score(work, model_path):
                 q.append(view)
                 d.append(w['text'])
     outputs, tokens, batches, clipped_queries = [], 0, 0, 0
+    cls, sep = tokenizer.cls_token_id, tokenizer.sep_token_id
+    probe_q, probe_d = 'Which event?', 'Existing event.'
+    qa, db = tokenizer([probe_q, probe_d], add_special_tokens=False)['input_ids']
+    assert tokenizer(probe_q, probe_d)['input_ids'] == [cls, *qa, sep, sep, *db, sep]
     begun = perf_counter()
     with torch.inference_mode():
         for first in range(0, len(q), 16):
@@ -179,8 +185,7 @@ def score(work, model_path):
             doc_ids = tokenizer(documents, add_special_tokens=False)['input_ids']
             assert max(map(len, doc_ids)) <= 251
             clipped_queries += sum(len(ids) > 256 for ids in query_ids)
-            items = [tokenizer.prepare_for_model(a[:256], b, add_special_tokens=True, return_attention_mask=True,
-                                                 return_token_type_ids=False, verbose=False) for a, b in zip(query_ids, doc_ids, strict=True)]
+            items = [dict(input_ids=[cls, *a[:256], sep, sep, *b, sep]) for a, b in zip(query_ids, doc_ids, strict=True)]
             batch = tokenizer.pad(items, padding=True, return_tensors='pt')
             tokens += int(batch['attention_mask'].sum())
             scores = model(**batch.to('cuda')).logits.float().view(-1).cpu().tolist()
@@ -193,14 +198,35 @@ def score(work, model_path):
     cost = dict(sequences=len(q), forwards=batches, input_tokens=tokens, query_clipped_inputs=clipped_queries,
                 seconds=elapsed, setup_seconds=load_seconds, gpu=torch.cuda.get_device_name(),
                 peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20)
-    write_json(PUBLIC / f'{PREFIX}_scores.json.gz', dict(rows=predictions, sha256=digest(predictions), cost=cost,
+    write_json(PUBLIC / f'{prefix}_scores.json.gz', dict(rows=predictions, sha256=digest(predictions), cost=cost,
                input_manifest_sha256=manifest['sha256'], model_sha256=sha(model_path / 'model.safetensors')))
     print(cost, flush=True)
 
 
-def grade():
+def pair_margins(records):
+    import numpy as np
+
+    return np.array([[r['logits'][0] - r['logits'][1], r['logits'][2] - r['logits'][3],
+                      *np.subtract(*r['features'])] for r in records])
+
+
+def fit_pair(train, domains, width):
     import numpy as np
     from sklearn.linear_model import LogisticRegression
+
+    counts = Counter(domains)
+    weights = np.array([1 / counts[d] for d in domains])
+    weights /= weights.mean()
+    sample = train[:, :width]
+    scale = np.maximum(sample.std(axis=0), 1e-6)
+    clf = LogisticRegression(C=1, fit_intercept=False, max_iter=1000)
+    y = np.r_[np.ones(len(sample)), np.zeros(len(sample))]
+    clf.fit(np.r_[sample, -sample] / scale, y, sample_weight=np.tile(weights, 2))
+    return clf.coef_[0] / scale
+
+
+def grade():
+    import numpy as np
     from analyze_bright_boundary_transfer import paired_intervals
     from evaluate_bright_full_pipeline import components
 
@@ -209,29 +235,17 @@ def grade():
     assert digest(packet['rows']) == packet['sha256'] and packet['input_manifest_sha256'] == manifest['sha256']
     records = packet['rows']
     labels = np.array([r['domain'] for r in records])
-    margins = []
-    for r in records:
-        a, b, c, d = r['logits']
-        lexical = np.subtract(*r['features'])
-        margins.append([a - b, c - d, *lexical])
-    x = np.array(margins)
+    x = pair_margins(records)
     estimates = np.zeros((len(records), 2))
     fit_info = {}
     begun = perf_counter()
     for domain in sorted(set(labels)):
         train, held = labels != domain, labels == domain
-        train_counts = Counter(labels[train])
-        weights = np.array([1 / train_counts[label] for label in labels[train]])
-        weights /= weights.mean()
         fit_info[domain] = {}
         for model, width in enumerate((4, 6)):
-            sample = x[train, :width]
-            scale = np.maximum(sample.std(axis=0), 1e-6)
-            classifier = LogisticRegression(C=1, fit_intercept=False, max_iter=1000)
-            y = np.r_[np.ones(len(sample)), np.zeros(len(sample))]
-            classifier.fit(np.r_[sample, -sample] / scale, y, sample_weight=np.tile(weights, 2))
-            estimates[held, model] = classifier.decision_function(x[held, :width] / scale)
-            fit_info[domain][str(width)] = dict(train=int(train.sum()), held=int(held.sum()), coefficients=classifier.coef_[0].tolist())
+            coefficients = fit_pair(x[train], labels[train], width)
+            estimates[held, model] = x[held, :width] @ coefficients
+            fit_info[domain][str(width)] = dict(train=int(train.sum()), held=int(held.sum()), coefficients=coefficients.tolist())
     fitting_seconds = perf_counter() - begun
     methods = ('BGE', 'no_year_query_BGE', 'lexical', 'pair_model', 'pair_model_with_proximity')
     values = np.column_stack([x[:, :3], estimates])
@@ -251,15 +265,118 @@ def grade():
     print(dict(zip(methods, report['macro'])), flush=True)
 
 
+def prepare_timeqa(source, work):
+    from eval_natural_interval_selection import RELATIONS, annotations, plain
+
+    prior = read_json(PUBLIC / 'timeqa_natural_interval_20261129.json.gz')
+    assert sha(source) == prior['source_sha256']
+    old_pages = {r['page'] for r in prior['rows']}
+    selected = []
+    for page in read_json(source):
+        facts = annotations(page)
+        relation = RELATIONS.get(page['type'])
+        if not facts or not relation:
+            continue
+        name = unquote(page['link'].split('/')[-1]).replace('_', ' ')
+        groups = defaultdict(list)
+        for i, para in enumerate(page['paras']):
+            tokens = list(re.finditer(r'\S+', para))
+            begins = [t.start() for t in tokens]
+            for m in YEAR.finditer(para):
+                center = bisect_right(begins, m.start()) - 1
+                if center < 20 or center + 20 >= len(tokens):
+                    continue
+                start, end = begins[center - 20], tokens[center + 20].end()
+                groups[m.group()].append(dict(para=i, start=start, end=end, anchor=m.start()-start, text=para[start:end]))
+        pairs = []
+        for year, candidates in groups.items():
+            if len(candidates) < 2:
+                continue
+            current = [s for lo, hi, spans in facts if lo <= int(year) <= hi for s in spans]
+            spans = {plain(x[3]) for x in current}
+            if len(spans) != 1:
+                continue
+            answer = next(iter(spans))
+            other = [s for lo, hi, spans in facts if not lo <= int(year) <= hi for s in spans if plain(s[3]) != answer]
+            query = f'What was the {relation} of {name} in {year}?'
+            background = (set(words(query)) - STOP) - set(words(answer))
+            for target in candidates:
+                local = [s for s in current if s[0] == target['para'] and target['start'] <= s[1] < s[2] <= target['end']]
+                if not local:
+                    continue
+                anchor = target['start'] + target['anchor']
+                text = page['paras'][target['para']]
+                local = [s for s in local if len(text[min(s[1], anchor):max(s[1], anchor)].split()) <= 12]
+                if not local:
+                    continue
+                alternatives = [f for f in candidates if (f['para'] != target['para'] or f['end'] <= target['start'] or f['start'] >= target['end'])
+                                and not (' ' + answer + ' ') in (' ' + plain(f['text']) + ' ')]
+                if not alternatives:
+                    continue
+                coverage = len(background & set(words(target['text'])))
+                foil = min(alternatives, key=lambda f: (abs(coverage - len(background & set(words(f['text'])))),
+                                                       digest([page['index'], year, f['para'], f['start']])))
+                hard = any(a[0] == foil['para'] and foil['start'] <= a[1] < a[2] <= foil['end'] for a in other)
+                pairs.append(dict(domain=page['type'], qid=page['index'], docid=page['link'], year=year, query=query,
+                                  exact_query_year=True, event=list(local[0][:3]), windows=[target, foil],
+                                  alternative_annotated=hard, previous_page=page['link'] in old_pages))
+        if pairs:
+            selected.append(min(pairs, key=digest))
+    assert len({r['qid'] for r in selected}) == len(selected)
+    rows = [dict(domain=r['domain'], qid=r['qid'], docid=r['docid'], year=r['year'], inputs_sha256=digest(r),
+                 event=r['event'], alternative_annotated=r['alternative_annotated'], previous_page=r['previous_page'],
+                 windows=[[w['para'], w['start'], w['end'], w['anchor']] for w in r['windows']]) for r in selected]
+    write_json(work / 'pairs.private.json.gz', dict(rows=selected, sha256=digest(selected)))
+    write_json(PUBLIC / f'{TIMEQA}_inputs.json.gz', dict(rows=rows, sha256=digest(rows), source_sha256=sha(source)))
+    print('TimeQA matched', len(rows), 'pages', len({r['docid'] for r in rows}), 'hard', sum(r['alternative_annotated'] for r in rows), flush=True)
+
+
+def grade_timeqa():
+    import numpy as np
+    from analyze_bright_boundary_transfer import paired_intervals
+
+    native = read_json(PUBLIC / f'{PREFIX}_scores.json.gz')
+    packet = read_json(PUBLIC / f'{TIMEQA}_scores.json.gz')
+    manifest = read_json(PUBLIC / f'{TIMEQA}_inputs.json.gz')
+    assert digest(native['rows']) == native['sha256'] and digest(packet['rows']) == packet['sha256']
+    assert manifest['sha256'] == packet['input_manifest_sha256']
+    train = pair_margins(native['rows'])
+    target = pair_margins(packet['rows'])
+    fit = {width: fit_pair(train, [r['domain'] for r in native['rows']], width) for width in (4, 6)}
+    values = np.column_stack([target[:, :3], *(target[:, :w] @ c for w, c in fit.items())])
+    accuracy = np.where(values > 1e-8, 1., np.where(values < -1e-8, 0., .5))
+    methods = ('BGE', 'no_year_query_BGE', 'lexical', 'pair_model', 'pair_model_with_proximity')
+    summaries = {}
+    for name, mask in [('all', [True] * len(accuracy)), ('alternative_annotated', [r['alternative_annotated'] for r in manifest['rows']]),
+                       ('unseen_in_previous_panel', [not r['previous_page'] for r in manifest['rows']])]:
+        if any(mask):
+            summaries[name] = dict(pairs=sum(mask), accuracy=dict(zip(methods, accuracy[mask].mean(0).tolist(), strict=True)))
+    paired = paired_intervals(manifest['rows'], [np.arange(len(accuracy))],
+                              np.column_stack([accuracy[:, 4] - accuracy[:, 3], accuracy[:, 0] - accuracy[:, 1]]),
+                              ['TimeQA'], ('proximity_minus_pair_model', 'original_minus_no_year'), [r['docid'] for r in manifest['rows']])
+    write_json(PUBLIC / f'{TIMEQA}_results.json.gz', dict(methods=methods, summaries=summaries, paired=paired,
+               coefficients={k: v.tolist() for k, v in fit.items()}, scores=values.tolist(),
+               source=packet['sha256'], training_source=native['sha256'], cost=packet['cost']))
+    print(summaries, flush=True)
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('stage', choices=('prepare', 'score', 'grade'))
+    cli.add_argument('--dataset', choices=('native', 'timeqa'), default='native')
     cli.add_argument('--root', type=Path, default=ROOT)
     args = cli.parse_args()
-    work = args.root / 'experiments/same-year-localization-20261210'
-    if args.stage == 'prepare':
+    base = args.root / 'experiments/same-year-localization-20261210'
+    work = base if args.dataset == 'native' else base / 'timeqa'
+    prefix = PREFIX if args.dataset == 'native' else TIMEQA
+    if args.stage == 'prepare' and args.dataset == 'timeqa':
+        work.mkdir(exist_ok=True)
+        prepare_timeqa(base / 'timeqa-annotated-test.json', work)
+    elif args.stage == 'prepare':
         prepare(args.root / 'experiments/grounded-time-pairs-20261202/pairs.private.jsonl.gz', work)
     elif args.stage == 'score':
-        score(work, args.root / 'models/bge-reranker-v2-m3')
+        score(work, args.root / 'models/bge-reranker-v2-m3', prefix)
+    elif args.dataset == 'timeqa':
+        grade_timeqa()
     else:
         grade()
