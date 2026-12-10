@@ -16,4 +16,33 @@ All 519 questions across the 13 domains reproduce the archived prompt count and 
 | Group by display order | 59,314,056 | 63,906,079 |
 | Group and reuse each prefix | 22,725,364 | 27,317,387 |
 
-Grouping alone raises padded slots by 3.64%. Cache reuse reduces them by 55.70% relative to the original. One reconstructed prompt has 62,010 tokens, while the maximum per question in the 13 hash-selected queries ranges from 376 to 1,006. The small-model profile therefore covers common workloads and leaves the long tail for later measurement. [519-query workload, exact source hashes and sample identities](../results/analysis/anchor_prefix_reuse_20261211_workload.json.gz) · [Reconstruction and benchmark script](../scripts/study_anchor_prefix_reuse.py)
+Grouping alone raises padded slots by 3.64%. Cache reuse reduces them by 55.70% relative to the original. Six of the 519 questions have an input longer than 2,048 tokens. The largest has 62,010. The maximum per question in the 13 hash-selected queries ranges from 376 to 1,006. The original evaluation identified runs of dash characters in some passages and evaluated long-prompt fallbacks separately. The batch-four counts here use the same accounting rule for all questions. The small-model profile leaves long-tail timing and memory for later measurement. [519-query workload, exact source hashes and sample identities](../results/analysis/anchor_prefix_reuse_20261211_workload.json.gz) · [Earlier prompt-length audit](ANCHOR_PROMPT_LENGTH_20261125.md) · [Reconstruction and benchmark script](../scripts/study_anchor_prefix_reuse.py)
+
+## Measured runtime and rank agreement
+
+All three schedules scored the same 2,574 full prompts using a resident Qwen2.5-1.5B checkpoint, BF16 and SDPA on the RTX 4060 Laptop GPU. Each schedule ran once per question. Grouping alone slowed every question. Adding the cache made all 13 faster than original interleaving, reducing mean resident scoring time by **40.32%**, from 14.049 to 8.384 seconds. Model loading took 20.407 seconds separately. There were zero paid API calls and zero generated tokens. [Benchmarked logits and raw clocks](../results/analysis/anchor_prefix_reuse_20261211_benchmark.json.gz) · [Verified summaries](../results/analysis/anchor_prefix_reuse_20261211_summary.json)
+
+| Measured small-model anchor stage | Interleaved | Grouped | Grouped + cache |
+| --- | ---: | ---: | ---: |
+| Logical prompts / query | 198 | 198 | 198 |
+| Fresh prefix + scoring forwards / query | 0 + 50 | 0 + 50 | 2 + 50 |
+| Logical input tokens / query | 85,399 | 85,399 | 85,399 |
+| Fresh token evaluations / query | 85,399 | 85,399 | 38,978 |
+| Padded token slots / query | 89,376 | 92,955 | 46,533 |
+| Mean resident scoring seconds / query | 14.049 | 14.582 | 8.384 |
+| Questions / GPU-second | .0712 | .0686 | .1193 |
+| GPU-hours / 1,000 questions | 3.902 | 4.051 | 2.329 |
+| Peak allocated / reserved MiB | 3,223 / 3,756 | 3,223 / 3,728 | 3,291 / 3,908 |
+
+At a device-hour price of *p*, the equivalent resident stage cost per thousand questions is 3.902 × *p* for interleaving and 2.329 × *p* for caching. The sample workload is lighter than the full 519-query cohort. Production memory and wall-clock estimates need observations on the actual 8B checkpoint and its full input lengths.
+
+Grouping without a cache changed at least one logit on 934 of 2,574 prompts while preserving every prompt's top choice. Grouping with a cache changed at least one logit on 2,500 prompts and changed one top choice. The ranges of shifted scores still changed the blended ranking. Against original interleaving, the grouped version retained all ten members on 10 of 13 questions and all positions on 4. The cached version retained all ten members on 6 of 13 and all positions on 2. It exchanged one document on each of the other seven questions. Maximum absolute three-class probability drift was .08505. The cached schedule materially reduces this model's runtime and increases peak reserved memory by 152 MiB. Exact rank retention failed even when grouping alone preserved every discrete pairwise decision. The maintained ranking continues to use its archived execution schedule. [Per-query comparisons and resource accounting](../results/analysis/anchor_prefix_reuse_20261211_summary.json)
+
+```bash
+python scripts/study_anchor_prefix_reuse.py prepare --root "$reteco_root"
+python scripts/study_anchor_prefix_reuse.py benchmark --root "$reteco_root"
+python scripts/study_anchor_prefix_reuse.py summarize --root "$reteco_root"
+python scripts/study_anchor_prefix_reuse.py verify-cache-math
+```
+
+Preparation expects the original stage's per-query timing ledger and tokenizer snapshot, along with the full dense and frozen base TREC runs. Token sequences are local files. The repository contains per-query counts and hashes, the three schedule logits and the aggregate rank comparisons. The float64 CPU check uses a two-layer Qwen2 with fixed random weights and mixed-length synthetic inputs, including partial batches and reused prefixes. Both regrouping and caching agree with original interleaving within 3.47e-17. This checks the position and masking construction in a high-precision control.

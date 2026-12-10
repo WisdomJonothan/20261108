@@ -75,6 +75,10 @@ The live RTX 3090 experiment completed all 52 timed runs. Both repeats of each i
 
 Every sampled domain's question was faster under reuse. The mean decrease was 26.8% for this stage. Model loading took 27.41 seconds separately. At a price of *p* per GPU-hour, the measured resident stage costs 1.818 × *p* or 1.332 × *p* per thousand questions, respectively. Both schedules used local weights with zero API requests. The paired timings came from a shared server, with both execution orders represented for each question. [Hardware benchmark](../scripts/benchmark_reference_view_reuse.py) · [Ranking replay](../scripts/compare_reference_view_clocks.py)
 
+## Shared-reference prefix reuse
+
+The measured 8B anchor input reconstruction reproduces all 519 archived prompt workloads. Ordered prefix reuse projects a 61.69% reduction in this stage's fresh token evaluations. It retains all 198 logical prompts per question. In a separate 13-domain Qwen2.5-1.5B device profile, the resident stage took 14.049 seconds per question before caching and 8.384 with caching, while the exact blended top-ten order matched on 2 of 13 questions. This provides measured schedule costs at small scale. The maintained official result and its archived hardware costs are described above. [Workload, measured schedule costs and ranking agreement](ANCHOR_PREFIX_REUSE_20261211.md)
+
 ## Reproduce the accounting
 
 Use the original 14-document manifest, unredacted evidence shards, four interrupted-shard domain checkpoints, rounded completion log and original local 4B tokenizer. The experiment workspace retains their private source archive, the original per-question anchor cost records, the pointwise-tokenizer directories, and hashed server output timestamps. Generated text and corpus content stay in the private workspace. The repository publishes source hashes and aggregate counts. The commands read inference records, official query text, and corpus documents. They compute no relevance scores from labels.

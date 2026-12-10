@@ -43,6 +43,17 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Anchor token evaluations saved by shared prefixes", 0.61686,
+     lambda: 1 - (jload("analysis/anchor_prefix_reuse_20261211_workload.json.gz")["sums"]["projected_tokens"]
+                  / jload("analysis/anchor_prefix_reuse_20261211_workload.json.gz")["sums"]["logical_tokens"]),
+     "analysis/anchor_prefix_reuse_20261211_workload.json.gz", False),
+    ("Small-model anchor cache measured runtime reduction", 0.40318,
+     lambda: 1 - (jload("analysis/anchor_prefix_reuse_20261211_summary.json")["schedules"]["cached"]["seconds_per_query"]
+                  / jload("analysis/anchor_prefix_reuse_20261211_summary.json")["schedules"]["interleaved"]["seconds_per_query"]),
+     "analysis/anchor_prefix_reuse_20261211_summary.json", False),
+    ("Small-model anchor cache exact blended top-ten agreement", 2,
+     lambda: jload("analysis/anchor_prefix_reuse_20261211_summary.json")["differences"]["interleaved_to_cached"]["agreements"]["same_top10"],
+     "analysis/anchor_prefix_reuse_20261211_summary.json", False),
     ("Held native ordered minus permuted window score fusion", 0.00068,
      lambda: jload("analysis/native_ordered_window_evidence_20261210_results.json.gz")["groups"]["all"]["paired"]["tuned"]["estimates"]["permutation"]["point"],
      "analysis/native_ordered_window_evidence_20261210_results.json.gz", False),
