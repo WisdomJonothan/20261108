@@ -1,6 +1,6 @@
 """Test exact year-token deletion on preselected document ranking candidates."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 import math
 from pathlib import Path
 import re
@@ -191,6 +191,16 @@ def order(documents, logits):
     return {k: [documents[i]['doc'] for i in v] for k, v in ranks.items()}, opportunity
 
 
+def cross_rank(slots, order, years):
+    def group(doc):
+        return ('shared', years[doc]) if years[doc] else ('single', doc)
+
+    available = defaultdict(deque)
+    for doc in order:
+        available[group(doc)].append(doc)
+    return [available[group(doc)].popleft() for doc in slots]
+
+
 def score(root, dataset, work):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -261,11 +271,14 @@ def grade(root, dataset):
         gold = label_bank(raw, root / 'data/track1_tempo', None, 'reteco')
     else:
         pages = timeqa_source(root)
+        previous = read_json(PUBLIC / 'timeqa_same_year_localization_20261210_inputs.json.gz')
+        assert digest(previous['rows']) == previous['sha256']
+        target_years = {r['qid']: r['year'] for r in previous['rows']}
         gold = {}
         for row in manifest['rows']:
             qid = row['qid']
-            assert len(row['years']) == 1
-            year = int(row['years'][0])
+            assert target_years[qid] in row['years']
+            year = int(target_years[qid])
             gold['TimeQA', qid] = {str(p) for a, b, spans in annotations(pages[qid]) if a <= year <= b for p, _, _, _ in spans}
     rows = []
     discount = 1 / np.log2(np.arange(10) + 2)
@@ -290,6 +303,13 @@ def grade(root, dataset):
         oracle_group = ndcg_at_k(oracle, positives)
         oracle_twenty = ndcg_at_k(list(positives & set(initial)), positives)
         assert metrics['group_mask'] <= oracle_group + 1e-12 <= oracle_twenty + 2e-12
+        masked = r['ranks']['masked']
+        slots_only = ndcg_at_k(cross_rank(masked, initial, years), positives)
+        within_only = ndcg_at_k(cross_rank(initial, masked, years), positives)
+        actual_full, actual_masked = metrics['full'], metrics['masked']
+        across = .5 * (slots_only - actual_full + actual_masked - within_only)
+        within = .5 * (within_only - actual_full + actual_masked - slots_only)
+        assert abs(across + within - (actual_masked - actual_full)) < 1e-12
         idcg = discount[:len(positives)].sum()
         def graded(rank):
             return {d: w / idcg for d, w in zip(rank, discount) if d in positives}
@@ -302,6 +322,9 @@ def grade(root, dataset):
                          pool_recall=len(positives & set(r['pool']))/len(positives), shortlist_recall=len(positives & set(baseline))/len(positives),
                          member_delta=members, order_delta=reorder, positive_ids=sorted(positives),
                          oracle_group=oracle_group, oracle_twenty=oracle_twenty,
+                         across_group_effect=across, within_group_effect=within,
+                         cross_slots_only_score=slots_only, cross_within_only_score=within_only,
+                         cross_matches_policy=cross_rank(initial, masked, years) == r['ranks']['group_mask'],
                          can_cross_ten=any(group[0] < 10 <= group[-1] for group in slots.values())))
     cohorts = {'all': rows, 'opportunity': [r for r in rows if r['opportunity']],
                'can_cross_ten': [r for r in rows if r['can_cross_ten']]}
@@ -316,6 +339,8 @@ def grade(root, dataset):
         values = np.array([[r['scores'][m] for m in POLICIES] for r in subset])
         dif = dict(group_vs_full=values[:, 4]-values[:, 1], group_vs_placebo=values[:, 4]-values[:, 5],
                    group_vs_reference=values[:, 4]-values[:, 0], global_vs_full=values[:, 2]-values[:, 1])
+        dif['across_group_effect'] = [r['across_group_effect'] for r in subset]
+        dif['within_group_effect'] = [r['within_group_effect'] for r in subset]
         if dataset == 'native':
             cluster = components([dict(corpus_sha256=r['domain'], positive_ids=['doc:'+d for d in r['positive_ids']]+
                                        ['family:'+r['qid'].rsplit('_', 1)[0]]) for r in subset])
@@ -327,7 +352,8 @@ def grade(root, dataset):
             macro=dict(zip(POLICIES, macro.tolist(), strict=True)), paired=inference,
             accounted={k: float(np.mean([np.mean([subset[i][k] for i in g]) for g in groups]))
                        for k in ('pool_recall', 'shortlist_recall', 'member_delta', 'order_delta',
-                                 'oracle_group', 'oracle_twenty')})
+                                 'oracle_group', 'oracle_twenty', 'cross_slots_only_score', 'cross_within_only_score',
+                                 'cross_matches_policy')})
     write_json(artifact(dataset, 'results'), dict(rows=rows, summaries=summaries, cost=prediction['cost'], ranks_sha256=prediction['sha256']))
     print(dataset, summaries['all']['macro'], flush=True)
 
