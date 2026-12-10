@@ -373,6 +373,47 @@ def grade_timeqa():
     print(summaries, flush=True)
 
 
+def grade_visible_mask(prefix):
+    import numpy as np
+    from analyze_bright_boundary_transfer import paired_intervals
+    from evaluate_bright_full_pipeline import components
+
+    manifest = read_json(PUBLIC / f'{prefix}_inputs.json.gz')
+    original = read_json(PUBLIC / f'{prefix}_scores.json.gz')
+    matched = read_json(PUBLIC / f'{prefix}_visible_mask_scores.json.gz')
+    assert original['input_manifest_sha256'] == matched['input_manifest_sha256'] == manifest['sha256']
+    assert original['model_sha256'] == matched['model_sha256']
+    assert digest(matched['rows']) == matched['sha256'] and digest(original['rows']) == original['sha256']
+    keys = lambda rows: [(r['domain'], r['qid'], r['docid']) for r in rows]
+    assert keys(matched['rows']) == keys(original['rows']) == keys(manifest['rows'])
+    before = np.array([r['logits'] for r in original['rows']])
+    after = np.array([r['logits'] for r in matched['rows']])
+    margins = np.column_stack([before[:, 0]-before[:, 1], before[:, 2]-before[:, 3], after[:, 0]-after[:, 1], after[:, 2]-after[:, 3]])
+    hit = np.where(margins > 1e-8, 1., np.where(margins < -1e-8, 0., .5))
+    assert np.array_equal(hit[:, 0], hit[:, 2]), 'Unexpected changed original ranking on replay'
+    names = ('original_from_first_run', 'original_string_edit', 'original_replayed', 'visible_token_removal')
+    rows = manifest['rows']
+    if prefix == PREFIX:
+        labels = np.array([r['domain'] for r in rows])
+        domains = sorted(set(labels))
+        groups = [np.flatnonzero(labels == d) for d in domains]
+        cluster = components([dict(corpus_sha256=r['domain'], positive_ids=['d:' + r['docid'], 'q:' + r['qid']]) for r in rows])
+    else:
+        domains, groups = ['TimeQA'], [np.arange(len(rows))]
+        cluster = [r['docid'] for r in rows]
+    effects = np.column_stack([hit[:, 2]-hit[:, 3], hit[:, 3]-hit[:, 1]])
+    contrasts = paired_intervals(rows, groups, effects, domains, ('original_minus_visible_mask', 'visible_mask_minus_string_edit'), cluster)
+    removals = np.array(matched['removed_tokens']).reshape(-1, 2)
+    assert len(removals) == len(rows) and np.array_equal(removals[:, 0], removals[:, 1])
+    results = dict(micro=dict(zip(names, hit.mean(0).tolist(), strict=True)),
+                   macro=dict(zip(names, np.mean([hit[g].mean(0) for g in groups], axis=0).tolist(), strict=True)),
+                   max_baseline_logit_change=float(np.max(np.abs(before[:, :2]-after[:, :2]))),
+                   pairs_with_removed_visible_tokens=int((removals[:, 0] > 0).sum()),
+                   compared_pairs=len(rows), contrasts=contrasts, cost=matched['cost'], matched_scores_sha256=matched['sha256'])
+    write_json(PUBLIC / f'{prefix}_visible_mask_results.json.gz', results)
+    print(prefix, results['micro'], flush=True)
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('stage', choices=('prepare', 'score', 'grade'))
@@ -390,6 +431,8 @@ if __name__ == '__main__':
         prepare(args.root / 'experiments/grounded-time-pairs-20261202/pairs.private.jsonl.gz', work)
     elif args.stage == 'score':
         score(work, args.root / 'models/bge-reranker-v2-m3', prefix, args.matched_mask)
+    elif args.matched_mask:
+        grade_visible_mask(prefix)
     elif args.dataset == 'timeqa':
         grade_timeqa()
     else:
