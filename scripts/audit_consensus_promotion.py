@@ -38,15 +38,15 @@ def promote(order, doc, target):
     return (remaining[:target] + [doc] + remaining[target:])[:10]
 
 
-def proposals(row):
+def proposals(row, scopes=SCOPES):
     votes = [list(order) for group in row['votes'] for order in group]
     original, proof = row['current'], row['proof']
-    options = {name: [] for name in (*SCOPES, 'final')}
+    options = {name: [] for name in (*scopes, 'final')}
     for doc in sorted(proof):
         old = position(original, doc)
         for target in range(old):
             options['final'].append((doc, target, promote(original, doc, target)))
-        for name, slots in SCOPES.items():
+        for name, slots in scopes.items():
             seen = set()
             for target in range(max(position(votes[i], doc) for i in slots)):
                 edited = votes.copy()
@@ -84,27 +84,31 @@ def policies(original, actions, probabilities):
     return best
 
 
+def fit_domain(material, labels, holdout):
+    started = perf_counter()
+    fitting = [(row, docs, x) for row, docs, x in material if row['domain'] != holdout]
+    counts = Counter(row['domain'] for row, _, _ in fitting)
+    x_train, y_train, weights = [], [], []
+    for row, docs, x in fitting:
+        d, q = key(row)
+        x_train.extend(x)
+        y_train.extend(doc in labels[d][q] for doc in docs)
+        weights.extend([1/(counts[d]*len(docs))]*len(docs))
+    weights = np.asarray(weights)
+    weights *= len(weights)/weights.sum()
+    model = make_pipeline(StandardScaler(), LogisticRegression(C=1, solver='liblinear', random_state=0))
+    model.fit(x_train, y_train, standardscaler__sample_weight=weights,
+              logisticregression__sample_weight=weights)
+    return model, dict(documents=len(y_train), train_queries=len(fitting), fit_seconds=perf_counter()-started)
+
+
 def freeze(records, labels):
     material = [(row, *features(row)) for row in records]
     results, fits = [], {}
     domains = sorted(labels)
     inference_seconds = 0.
     for holdout in domains:
-        started = perf_counter()
-        counts = Counter(row['domain'] for row in records if row['domain'] != holdout)
-        fitting = [(row, docs, x) for row, docs, x in material if row['domain'] != holdout]
-        x_train, y_train, weights = [], [], []
-        for row, docs, x in fitting:
-            d, q = key(row)
-            x_train.extend(x)
-            y_train.extend(doc in labels[d][q] for doc in docs)
-            weights.extend([1/(counts[d]*len(docs))]*len(docs))
-        weights = np.asarray(weights)
-        weights *= len(weights)/weights.sum()
-        model = make_pipeline(StandardScaler(), LogisticRegression(C=1, solver='liblinear', random_state=0))
-        model.fit(x_train, y_train, standardscaler__sample_weight=weights,
-                  logisticregression__sample_weight=weights)
-        fits[holdout] = dict(documents=len(y_train), train_queries=len(fitting), fit_seconds=perf_counter()-started)
+        model, fits[holdout] = fit_domain(material, labels, holdout)
         started = perf_counter()
         for row, docs, x in material:
             if row['domain'] != holdout:
