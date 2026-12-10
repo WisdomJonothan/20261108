@@ -189,6 +189,89 @@
       "wide60.json": "3242a53709ef844a1159f2e4593893e751524e95ce249ddd905d30345067fff2",
       "reasoner14.json": "b5f0951ac9772d5dee1b016ecc9bed0b696d16330a1a964be5c4cb7b7fbc6af9",
       "pending.json": "3ef093fd769519c1d2ba655996301264ac3c863b7d9c3fcbff65d05e845bfb08"
+    },
+    "strict_validation": {
+      "file_count": 13,
+      "errors": 0,
+      "ties": 0
     }
+  },
+  "live_fixture": {
+    "query_id": "fixture-unseen-id",
+    "upstream_runs": "ID-renamed published pre-neural input runs",
+    "counts": {
+      "reference30": 30,
+      "wide60": 60,
+      "reasoner14": 14
+    },
+    "anchor": {
+      "prompts": 198,
+      "prompt_tokens": 103944,
+      "batches": 50,
+      "seconds": 18.374218800017843,
+      "seconds_total": 18.432801299990388,
+      "gpu_peak_mb": 3165.36279296875,
+      "prompts_per_s": 10.741720521888512,
+      "prompt_tokens_per_s": 5639.077767308988,
+      "resumed_queries": 0
+    },
+    "route": {
+      "prompts": 36,
+      "seconds": 4.238128400000278,
+      "peak_allocated_mib": 3098.5224609375
+    },
+    "pointwise": {
+      "temporal": {
+        "checkpoint": "qwen3-reranker-0.6b",
+        "cost": {
+          "tokens": 11993,
+          "prompts": 30,
+          "resumed_domains": 0,
+          "seconds": 2.446567099977983,
+          "peak_mib": 1199.78564453125
+        }
+      },
+      "dispersed": {
+        "checkpoint": "qwen3-reranker-0.6b",
+        "cost": {
+          "tokens": 15044,
+          "prompts": 30,
+          "resumed_domains": 0,
+          "seconds": 2.5032664999889676,
+          "peak_mib": 1220.94873046875
+        }
+      },
+      "wide-large": {
+        "checkpoint": "qwen",
+        "cost": {
+          "tokens": 29140,
+          "prompts": 60,
+          "resumed_domains": 0,
+          "seconds": 7.230079900007695,
+          "peak_mib": 3128.01513671875
+        }
+      },
+      "wide-small": {
+        "checkpoint": "qwen3-reranker-0.6b",
+        "cost": {
+          "tokens": 29020,
+          "prompts": 60,
+          "resumed_domains": 0,
+          "seconds": 4.010195799986832,
+          "peak_mib": 1220.94873046875
+        }
+      }
+    },
+    "reasoner": {
+      "checkpoint": "qwen",
+      "cost": {
+        "seconds": 56.91999600001145,
+        "pairs": 14,
+        "peak_mib": 3216.478515625
+      }
+    },
+    "qrels_present": 0,
+    "valid_output_rows": 10,
+    "output_sha256": "629ce8ac8eda74463a77a2b7c4e094e5fc3810dd9907815ed3ae5623867654b7"
   }
 }

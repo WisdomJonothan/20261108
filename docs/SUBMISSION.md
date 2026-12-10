@@ -221,3 +221,5 @@ python scripts/prepare_maintained_evidence.py complete \
 ```
 
 The label-free archive replay matches all 256 accepted and 263 fallback decisions, all 15,570 reference-candidate positions, all 31,140 wide-pool positions and all 7,266 evidence-candidate positions. The final 13 TREC files match the published development runs byte for byte across 5,190 lines. It uses the original archived model scores and performs zero neural calls. [Replay counts and file hashes](../results/analysis/maintained_pipeline_replay_20261211.json)
+
+The local live fixture starts from published upstream TREC inputs with a new query ID and an isolated corpus directory with no qrels. It scores the anchor, 36 pair-judge inputs, four pointwise views and 14 reasoner candidates on compact local checkpoints, then passes strict validation with exactly ten TREC results and no ties. This exercises the fresh path through model calls and export. The official larger checkpoints have separate model and device requirements. [Live stage counters and strict validation](../results/analysis/maintained_pipeline_replay_20261211.json)
