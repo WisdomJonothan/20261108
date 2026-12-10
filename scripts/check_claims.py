@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Historical to local BF16 exact six-action memberships", 19,
+     lambda: jload("analysis/full_ce_routing_precision_20261211.json")["summary"]["historical_to_bf16"]["results"]["full"]["six"]["exact_membership"],
+     "analysis/full_ce_routing_precision_20261211.json", False),
     ("Entire maintained archive replay byte-identical TREC rows", 5190,
      lambda: jload("analysis/maintained_pipeline_replay_20261211.json")["archive_replay"]["byte_identical_trec_rows"],
      "analysis/maintained_pipeline_replay_20261211.json", False),

@@ -129,6 +129,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ('root','archive-runs','model','work','output'):
         cli.add_argument(f'--{name}',type=Path,required=True)
+    cli.add_argument('--actions-archive',type=Path,help='Replay acceptance where the archived judge scored every new action')
     args = cli.parse_args()
     if args.output.exists():
         cli.error('Use a fresh report path')
@@ -180,9 +181,13 @@ def main():
         records.append(dict(domain=domain,qid=qid,comparisons={k:compare(data['base'][qid],data['dense'][qid],a,b)
                        for k,(a,b) in pairs.items()}))
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    write_checkpoint(args.output,dict(rows=records,summary=summarize(records), topics=len(records),
+    report = dict(rows=records,summary=summarize(records), topics=len(records),
         model_sha256=model_sha,source_sha256=lineage,costs=costs,prepare_seconds=prepare_seconds,
-        hardware=torch.cuda.get_device_name(),torch=torch.__version__,transformers=transformers_version))
+        hardware=torch.cuda.get_device_name(),torch=torch.__version__,transformers=transformers_version)
+    if args.actions_archive:
+        report['decision_replay'] = replay_decisions(records,json.loads(args.actions_archive.read_text(encoding='utf-8')))
+        report['actions_archive_sha256'] = file_sha(args.actions_archive)
+    write_checkpoint(args.output,report)
 
 
 if __name__ == '__main__':
