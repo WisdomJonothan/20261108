@@ -7,6 +7,8 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [最新研究进度（12 月 11 日）](docs/RESEARCH_PROGRESS_20261203.md) · [8B 重排计算审计](docs/ANCHOR_PREFIX_REUSE_20261211.md) · [候选与融合机制实测](docs/COMPETITIVE_RETRIEVAL_MARGIN_20261205.md) · [历次进度记录](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [复现与文档索引](docs/README.md)
 
+当前参赛系统在 519 道官方 dev 题上为 **0.40674**。12 月 11 日的新增实测集中在原版权重恢复、跨设备复验和无标签提交演练。论文、训练集隔离实验、独立数据集和推理成本均可从进度页进入。 [提交与复现手册](docs/SUBMISSION.md) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
+
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
 
