@@ -169,7 +169,7 @@ def run(args):
     if any(len(ids) != 1 for ids in options):
         raise ValueError('Expected three single-token choices')
     start = perf_counter()
-    model = AutoModelForCausalLM.from_pretrained(args.model, local_files_only=True, dtype=torch.bfloat16).to('cuda').eval()
+    model = AutoModelForCausalLM.from_pretrained(args.model, local_files_only=True, torch_dtype=torch.bfloat16).to('cuda').eval()
     torch.cuda.synchronize()
     load_seconds = perf_counter()-start
     measured = {}

@@ -82,7 +82,7 @@ def infer(args):
         raise ValueError('Pinned weights or tokenizer do not agree')
     started = perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, padding_side='left')
-    net = AutoModelForCausalLM.from_pretrained(args.model, local_files_only=True, dtype=torch.bfloat16).to('cuda').eval()
+    net = AutoModelForCausalLM.from_pretrained(args.model, local_files_only=True, torch_dtype=torch.bfloat16).to('cuda').eval()
     options = [tokenizer.encode(choice, add_special_tokens=False) for choice in 'ABC']
     if any(len(ids) != 1 for ids in options):
         raise ValueError('Expected single-token A/B/C answer choices')
