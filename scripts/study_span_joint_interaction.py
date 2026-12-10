@@ -1,0 +1,331 @@
+"""Score fixed, disjoint document spans with four position-matched attention masks."""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+from native_fixed_budget_nomination import z
+from score_query_fusion_ce import atomic_packet
+from study_ordered_window_evidence import (
+    DATASETS, PUBLIC, ROOT, archives, components, digest, judgments, ndcg_at_k,
+    paired_intervals, read_json, sha, write_json,
+)
+from eval_conditional_score_fusion import allocate
+
+
+PREFIX = 'span_joint_interaction_20261211'
+POLICIES = ('original', 'archived_max', 'constituent_max', 'joint', 'joint_plus_interaction')
+VIEWS = ('joint', 'first', 'second', 'empty')
+BATCH = 8
+
+
+def artifact(dataset, kind):
+    return PUBLIC / f'{dataset}_{PREFIX}_{kind}.json.gz'
+
+
+def private(work, dataset, kind):
+    return work / f'{dataset}-{kind}.private.json.gz'
+
+
+def sources(root, dataset, shard):
+    if dataset == 'native':
+        work = root / f'experiments/native-crossfit-20261203/fold{shard}'
+        return work / 'held-inputs.private.json.gz', root / 'data/track1_tempo'
+    if dataset == 'bright':
+        work = root / f'experiments/bright-full-pipeline-20261202/{shard}'
+        return work / 'ce-inputs.private.json.gz', work / 'data/track1_tempo'
+    work = root / 'experiments/probe-bge-confirmation-20261202/multihop_news'
+    corpus = root / 'experiments/query-data-coverage-20261130/confirmation/multihop_news/data/track1_tempo'
+    return work / 'ce-inputs.private.json.gz', corpus
+
+
+def packed(tokenizer, query, chunks, indices, lengths):
+    q = tokenizer(query, add_special_tokens=False)['input_ids']
+    both = [tokenizer(chunks[i], add_special_tokens=False)['input_ids'] for i in indices]
+    for i, span in zip(indices, both, strict=True):
+        canonical = tokenizer.build_inputs_with_special_tokens(q, span)
+        assert min(len(canonical), 510) == lengths[i]
+    a, b = both
+    sep = tokenizer.eos_token_id
+    left = [tokenizer.bos_token_id, *q, sep, sep]
+    return [*left, *a, sep, *b, sep], (len(left), len(left)+len(a)), (len(left)+len(a)+1, len(left)+len(a)+1+len(b))
+
+
+def prepare(root, work, dataset):
+    from transformers import AutoTokenizer
+    from run_chunk_rerank import windows_of
+    from train_ce import clean_query, compose_query, split_raw_query
+
+    start = perf_counter()
+    tokenizer = AutoTokenizer.from_pretrained(root / 'models/bge-reranker-v2-m3', local_files_only=True)
+    by_corpus, records, provenance = defaultdict(list), [], {}
+    for ref, raw, banks, assigned, shard in archives(root, dataset):
+        bank = banks['tuned']
+        inputs_path, corpus_root = sources(root, dataset, shard)
+        queries = {(r['domain'], r['qid']): r for r in read_json(inputs_path)['rows']}
+        provenance[str(shard)] = dict(retrieval=raw['sha256'], ranks=ref['sha256'], scores=bank['row_sha256'],
+                                      checkpoint=bank['model_sha256'], inputs=sha(inputs_path))
+        for rerank, retrieval, scores in zip(ref['rows'], raw['rows'], bank['rows'], strict=True):
+            key = retrieval['domain'], retrieval['qid']
+            assert key == (rerank['domain'], rerank['qid']) == (scores['domain'], scores['qid'])
+            assert retrieval['docs'] == scores['docs']
+            topic = queries[key]['query']
+            assert digest(topic) == scores['query_sha256']
+            if dataset == 'native':
+                assert assigned[key][0] == shard
+                pool, rank = retrieval['docs'], rerank['ranks']['tuned/fusion']
+                checkpoint = str(shard)
+            elif dataset == 'bright':
+                pool, rank = retrieval['pools']['frozen'], rerank['ranks']['frozen/tuned_fusion']
+                checkpoint = 'canonical'
+            else:
+                pool, rank = retrieval['pools']['original'], rerank['ranks']['tuned']
+                checkpoint = 'canonical'
+            index = {d: i for i, d in enumerate(retrieval['docs'])}
+            selected = [index[d] for d in pool]
+            ce = [scores['documents'][i] for i in selected]
+            base = z(np.array([retrieval['dense'][i] for i in selected])) + z(np.array([d['score'] for d in ce]))
+            order = np.argsort(-base, kind='stable')
+            assert len(order) == 100 and [pool[i] for i in order] == rank
+            choices = []
+            for pos, i in enumerate(order[:20]):
+                entry = ce[i]
+                logits = np.array(entry['window_scores'])
+                first = int(logits.argmax())
+                other = np.flatnonzero(np.abs(np.arange(len(logits))-first) >= 2)
+                if not len(other):
+                    continue
+                second = int(other[logits[other].argmax()])
+                choices.append(dict(doc=pool[i], position=pos, base=float(base[i]), best=float(logits[first]),
+                                    indices=sorted([first, second]), counts=entry['window_input_lengths']))
+            row = dict(domain=key[0], qid=key[1], component=assigned.get(key,(None,None))[1], original=rank[:20],
+                       model=checkpoint, model_sha256=bank['model_sha256'], candidates=choices if len(choices)>1 else [])
+            records.append(row)
+            if row['candidates']:
+                title, body = split_raw_query(topic)
+                query = compose_query(clean_query(title), clean_query(body), 'title', 256)
+                query = tokenizer.decode(tokenizer(query, add_special_tokens=False, truncation=True, max_length=256)['input_ids'])
+                by_corpus[corpus_root / scores['dataset'] / 'documents.jsonl'].append((row, query))
+
+    for corpus_path, domain_rows in by_corpus.items():
+        required = {d['doc'] for row, _ in domain_rows for d in row['candidates']}
+        texts = {}
+        with corpus_path.open(encoding='utf8') as stream:
+            for line in stream:
+                document = json.loads(line)
+                if document['id'] in required:
+                    texts[document['id']] = document['content']
+                    if len(texts) == len(required):
+                        break
+        assert texts.keys() == required
+        windows = {doc: windows_of(tokenizer, text, 250, 192) for doc, text in texts.items()}
+        for row, query in domain_rows:
+            for d in row['candidates']:
+                chunks = windows[d['doc']]
+                assert len(chunks) == len(d['counts'])
+                d['ids'], *d['spans'] = packed(tokenizer, query, chunks, d['indices'], d.pop('counts'))
+                assert d['spans'][0][1] < d['spans'][1][0] and len(d['ids']) < 8192
+        print(dataset, corpus_path.parent.name, len(domain_rows), 'packed', flush=True)
+
+    assert len(records) == dict(native=1211, bright=1384, multihop_news=42)[dataset]
+    inputs_sha = digest(records)
+    work.mkdir(parents=True, exist_ok=True)
+    atomic_packet(private(work, dataset, 'inputs'), dict(rows=records, input_sha256=inputs_sha, pad=tokenizer.pad_token_id))
+    public = [dict(domain=r['domain'], qid=r['qid'], original=r['original'], model=r['model'],
+                   docs=[{k: d[k] for k in ('doc','position','indices','spans')} |
+                         dict(tokens=len(d['ids']), ids_sha256=digest(d['ids'])) for d in r['candidates']]) for r in records]
+    write_json(artifact(dataset,'inputs'), dict(rows=public, input_sha256=inputs_sha, sources=provenance,
+               queries=len(public), active=sum(bool(r['docs']) for r in public), docs=sum(len(r['docs']) for r in public),
+               seconds=perf_counter()-start))
+
+
+def encode_batch(documents, pad, view, torch):
+    max_len = max(len(d['ids']) for d in documents)
+    ids = [d['ids'] + [pad]*(max_len-len(d['ids'])) for d in documents]
+    mask = np.zeros((len(documents), max_len), dtype=np.int64)
+    for i, d in enumerate(documents):
+        mask[i, :len(d['ids'])] = 1
+        for j, (begin, end) in enumerate(d['spans']):
+            if view == 'empty' or view == VIEWS[2-j]:
+                mask[i, begin:end] = 0
+    return torch.tensor(ids, device='cuda'), torch.from_numpy(mask).to('cuda')
+
+
+def load_checkpoint(root, model_key, wanted):
+    import torch
+    from transformers import AutoModelForSequenceClassification
+    from crossfit_snapshot import restore_snapshot
+
+    base = root / 'models/bge-reranker-v2-m3'
+    if model_key == 'canonical':
+        path = root / 'results/ce_ft/v2m3_pool8_e2/best'
+        assert sha(path/'model.safetensors') == wanted
+        return AutoModelForSequenceClassification.from_pretrained(path, dtype=torch.float16, local_files_only=True).to('cuda').eval()
+    model = AutoModelForSequenceClassification.from_pretrained(base, dtype=torch.bfloat16, local_files_only=True)
+    snapshot = root / f'experiments/native-crossfit-20261203/fold{model_key}/results/ce_ft/crossfit/epoch1-trainable.safetensors'
+    proof = restore_snapshot(model, sha(base/'model.safetensors'), snapshot)
+    assert proof['full_state_sha256'] == wanted
+    return model.to(device='cuda', dtype=torch.float16).eval()
+
+
+def policy_ranks(row, logits):
+    original = row['original']
+    choices = row['candidates']
+    if not choices:
+        return {policy: original[:10] for policy in POLICIES}
+    assert len(choices) == len(logits)
+    joint, first, second, empty = np.asarray(logits, dtype=float).T
+    fused = z(np.array([d['base'] for d in choices]))
+    joint_z = z(joint)
+    signals = [z(np.array([d['best'] for d in choices])), z(np.maximum(first, second)), joint_z,
+               (joint_z + z(joint-first-second+empty))/2]
+    result = {'original': original[:10]}
+    for policy, signal in zip(POLICIES[1:], signals, strict=True):
+        order = np.argsort(-(fused + signal), kind='stable')
+        prediction = original.copy()
+        for at, selected in zip(choices, order, strict=True):
+            prediction[at['position']] = choices[selected]['doc']
+        assert set(prediction) == set(original)
+        result[policy] = prediction[:10]
+    return result
+
+
+def score(root, work, dataset):
+    import torch
+    from transformers import __version__ as transformers_version
+
+    start = perf_counter()
+    packet = read_json(private(work,dataset,'inputs'))
+    manifest = read_json(artifact(dataset,'inputs'))
+    rows = packet['rows']
+    assert digest(rows) == packet['input_sha256'] == manifest['input_sha256']
+    pad = packet['pad']
+    torch.set_num_threads(4)
+    costs, result = {}, {}
+    for model_key in sorted({r['model'] for r in rows}):
+        route = [row for row in rows if row['model'] == model_key]
+        wanted = {r['model_sha256'] for r in route}
+        assert len(wanted) == 1
+        checkpoint = private(work,dataset,f'scored-{model_key}')
+        if checkpoint.exists():
+            previous = read_json(checkpoint)
+            assert previous['input_sha256'] == packet['input_sha256'] and previous['model_sha256'] == next(iter(wanted))
+            assert previous['rows_sha256'] == digest(previous['rows'])
+            result.update({(r['domain'], r['qid']): r for r in previous['rows']})
+            costs[model_key] = previous['cost']
+            continue
+        tick = perf_counter()
+        model = load_checkpoint(root, model_key, next(iter(wanted)))
+        torch.cuda.synchronize()
+        load_seconds = perf_counter()-tick
+        documents = [d for r in route for d in r['candidates']]
+        per_view = {v: dict(seconds=0., visible_tokens=0, padded_slots=0, batches=0, inputs=0) for v in VIEWS}
+        mask_error = 0.
+        scoring = np.empty((len(documents), len(VIEWS)))
+        torch.cuda.reset_peak_memory_stats()
+        with torch.inference_mode():
+            if documents:
+                ids, mask = encode_batch(documents[:BATCH], pad, 'first', torch)
+                output = model(input_ids=ids, attention_mask=mask).logits
+                substitute = ids.masked_fill((mask == 0) & (ids != pad), 17)
+                masked = model(input_ids=substitute, attention_mask=mask).logits
+                mask_error = float((output-masked).abs().max())
+                assert mask_error < .03, mask_error
+            for first in range(0,len(documents),BATCH):
+                batch = documents[first:first+BATCH]
+                for j, view in enumerate(VIEWS):
+                    t = perf_counter()
+                    ids, mask = encode_batch(batch, pad, view, torch)
+                    output = model(input_ids=ids, attention_mask=mask).logits.flatten().float().cpu().numpy()
+                    scoring[first:first+len(batch), j] = output
+                    visible = int(mask.sum().item())
+                    entry = per_view[view]
+                    entry['seconds'] += perf_counter()-t
+                    entry['visible_tokens'] += visible
+                    entry['padded_slots'] += ids.numel()
+                    entry['batches'] += 1
+                    entry['inputs'] += len(batch)
+                if first % (BATCH*100) == 0:
+                    print(dataset, model_key, 'documents', first+len(batch), '/', len(documents), flush=True)
+        cost = dict(per_view=per_view, mask_check_error=mask_error, load_seconds=load_seconds, queries=len(route),
+                    peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20, peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,
+                    device=torch.cuda.get_device_name(), torch=torch.__version__, transformers=transformers_version)
+        costs[model_key] = cost
+        predicted = []
+        offset = 0
+        for row in route:
+            size = len(row['candidates'])
+            views = scoring[offset:offset+size].tolist()
+            offset += size
+            ranks = policy_ranks(row, views)
+            item = {k: row[k] for k in ('domain','qid','component')} | dict(ranks=ranks, view_logits=views)
+            predicted.append(item)
+            result[row['domain'], row['qid']] = item
+        assert offset == len(scoring)
+        atomic_packet(checkpoint, dict(rows=predicted, rows_sha256=digest(predicted), input_sha256=packet['input_sha256'],
+                                       model_sha256=next(iter(wanted)), cost=cost))
+        del model
+        torch.cuda.empty_cache()
+    ordered = [result[r['domain'], r['qid']] for r in rows]
+    write_json(artifact(dataset,'ranking'), dict(rows=ordered, sha256=digest(ordered), input_sha256=packet['input_sha256'],
+               costs=costs, process_seconds=perf_counter()-start, views=VIEWS, batch=BATCH))
+    print(dataset, len(ordered), 'rankings ready', flush=True)
+
+
+def grade(root, _work, dataset):
+    import pytrec_eval
+
+    packet = read_json(artifact(dataset,'ranking'))
+    assert digest(packet['rows']) == packet['sha256']
+    rows = packet['rows']
+    gold, meta, _ = judgments(root,dataset,rows)
+    for r in rows:
+        key = (r['domain'], r['qid'])
+        metadata = meta.get(key, {})
+        r['positive_ids'] = sorted(gold[key])
+        r['corpus_sha256'] = metadata.get('corpus_sha256', key[0])
+        r['overlap'] = bool(metadata.get('native_exact_overlap') or metadata.get('lexical_source_overlap'))
+        r['scores'] = [ndcg_at_k(r['ranks'][p], gold[key]) for p in POLICIES]
+        r['joint_parts'] = allocate(r['ranks']['original'], r['ranks']['joint'], gold[key])
+        assert abs(sum(r['joint_parts']) - (r['scores'][3]-r['scores'][0])) < 1e-12
+    scorer = pytrec_eval.RelevanceEvaluator({str(i):dict.fromkeys(r['positive_ids'],1) for i,r in enumerate(rows)}, {'ndcg_cut.10'})
+    for j, policy in enumerate(POLICIES):
+        run = {str(i):{d:float(10-k) for k,d in enumerate(r['ranks'][policy])} for i,r in enumerate(rows)}
+        replay = scorer.evaluate(run)
+        assert len(replay) == len(rows)
+        assert max(abs(replay[str(i)]['ndcg_cut_10']-r['scores'][j]) for i,r in enumerate(rows)) < 1e-12
+    cohorts = {'all': rows}
+    if dataset == 'bright':
+        cohorts['without_known_overlap'] = [r for r in rows if not r['overlap']]
+        assert len(cohorts['without_known_overlap']) == 1377
+    out = {}
+    for name, selected in cohorts.items():
+        domains = sorted({r['domain'] for r in selected})
+        strata = [np.array([i for i,r in enumerate(selected) if r['domain'] == d]) for d in domains]
+        cluster = [r['component'] for r in selected] if dataset == 'native' else components(selected)
+        values = np.array([r['scores'] for r in selected])
+        pairs = [(3, 0), (3, 1), (3, 2), (4, 3), (4, 0)]
+        names = [f'{POLICIES[a]}_minus_{POLICIES[b]}' for a,b in pairs]
+        differences = np.column_stack([values[:,a]-values[:,b] for a,b in pairs])
+        out[name] = dict(queries=len(selected), macro=dict(zip(POLICIES,np.mean([values[i].mean(0) for i in strata],axis=0).tolist(),strict=True)),
+                         membership_and_order=np.mean([np.mean([selected[i]['joint_parts'] for i in g],axis=0) for g in strata],axis=0).tolist(),
+                         paired=paired_intervals(selected,strata,differences,domains,names,cluster))
+    for r in rows:
+        r.pop('ranks')
+        r.pop('view_logits')
+    write_json(artifact(dataset,'results'), dict(rows=rows, queries=len(rows), policies=POLICIES, cohorts=out,
+               ranking_sha256=packet['sha256'], independent_checks=len(rows)*len(POLICIES)))
+    print(dataset,out['all']['macro'],flush=True)
+
+
+if __name__ == '__main__':
+    actions = {'prepare':prepare, 'score':score, 'grade':grade}
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('stage',choices=actions)
+    cli.add_argument('dataset',choices=DATASETS)
+    cli.add_argument('--root',type=Path,default=ROOT)
+    args = cli.parse_args()
+    actions[args.stage](args.root,args.root/'experiments/span-joint-20261211',args.dataset)
