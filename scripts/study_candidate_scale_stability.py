@@ -99,8 +99,10 @@ def grade(root, dataset):
     gold, metadata, _ = judgments(root, dataset, rows)
     for r in rows:
         key = r['domain'], r['qid']
+        meta = metadata.get(key, {})
         r['positive_ids'] = sorted(gold[key])
-        r['overlap'] = bool(metadata.get(key, {}).get('native_exact_overlap') or metadata.get(key, {}).get('lexical_source_overlap'))
+        r['corpus_sha256'] = meta.get('corpus_sha256', key[0])
+        r['overlap'] = bool(meta.get('native_exact_overlap') or meta.get('lexical_source_overlap'))
         r['scores'] = {m: [ndcg_at_k(r['ranks'][m][p], gold[key]) for p in POLICIES] for m in MODES}
         r['membership_and_order'] = {m: allocate(r['ranks'][m]['equal_z'], r['ranks'][m]['mean_discount'], gold[key]) for m in MODES}
         assert all(abs(sum(r['membership_and_order'][m]) - (r['scores'][m][3] - r['scores'][m][0])) < 1e-12 for m in MODES)
