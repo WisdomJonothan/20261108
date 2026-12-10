@@ -131,10 +131,18 @@ def oracle(row, positive):
               for name, actions in options.items()}
     wider = set(original) | row['proof'].keys()
     scores['graded_plus_head'] = ndcg_at_k(sorted(positive & wider), positive)
+    matched = [promote(original, doc, position(rank, doc)) for doc, _, rank in options['coupled']]
+    scores['final_at_coupled_destinations'] = max(ndcg_at_k(rank, positive) for rank in [original, *matched])
     outsiders = (positive & row['proof'].keys()) - set(original)
-    reachable = {name: sorted({doc for doc, _, _ in actions} & outsiders) for name, actions in options.items()}
-    reachable['either_single'] = sorted(set(reachable['verified']) | set(reachable['reasoned']))
-    return scores, dict(graded_outsiders=len(outsiders), **{name: len(docs) for name, docs in reachable.items()})
+    destinations = {name: {} for name in options}
+    for name, actions in options.items():
+        for doc, _, order in actions:
+            if doc in outsiders:
+                destinations[name][doc] = min(position(order, doc)+1, destinations[name].get(doc, 11))
+    single = destinations['verified'].keys() | destinations['reasoned'].keys()
+    access = dict(graded_outsiders=len(outsiders), either_single=len(single),
+                  **{name: len(docs) for name, docs in destinations.items()})
+    return scores, access, destinations['coupled']
 
 
 def evaluate(records, labels, frozen):
@@ -151,9 +159,10 @@ def evaluate(records, labels, frozen):
             raise ValueError(f'Missing baseline ranking or train positives for {key(row)}')
         scores = {name: ndcg_at_k(order, positive) for name, order in row['rankings'].items()}
         effects = {name: discounted_changes(before, order, positive) for name, order in row['rankings'].items()}
-        ceiling, access = oracle(r, positive)
+        ceiling, access, destinations = oracle(r, positive)
         results.append({k: row[k] for k in ('domain', 'qid', 'panel')} |
-                       dict(scores=scores, effects=effects, oracle=ceiling, access=access))
+                       dict(scores=scores, effects=effects, oracle=ceiling, access=access,
+                            coupled_outsider_destinations=destinations))
     contrasts = {f'{scope}_{arm}_vs_{control}': effect(results, f'{scope}_{arm}', control)
                  for scope in SCOPES for arm, control in (('full', 'current'), ('full', f'{scope}_pair'))}
     panels = {}
@@ -177,10 +186,12 @@ def evaluate(records, labels, frozen):
                 for d, q in map(key, results)]
     primary = np.array([[r['scores']['coupled_full']-r['scores']['coupled_pair']] for r in results])
     sensitivity = paired_intervals(clusters, groups, primary, domains, ['full_vs_pair'])
+    destination_counts = Counter(rank for r in results for rank in r['coupled_outsider_destinations'].values())
     return dict(macro={arm: macro(results, arm) for arm in results[0]['scores']}, domains=domains, panels=panels,
                 contrasts=contrasts, shared_support=sensitivity, attribution=attribution,
                 oracle={arm: average('oracle', arm) for arm in results[0]['oracle']},
                 access={name: sum(r['access'][name] for r in results) for name in results[0]['access']},
+                coupled_destination_counts=dict(sorted(destination_counts.items())),
                 advance=main['point'] > 0 and main['ci95'][0] > 0 and
                 all(panel['coupled_full'] > panel['current'] for panel in panels.values()), rows=results)
 

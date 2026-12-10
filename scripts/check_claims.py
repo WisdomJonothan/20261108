@@ -43,6 +43,16 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Compact six-only execution reproduces 18-pair decisions", 24,
+     lambda: sum(row["decisions"]["bf16_six"] == row["decisions"]["bf16_full"]
+                 for row in jload("analysis/live_pair_routing_compact_20261211.json.gz")["rows"]),
+     "analysis/live_pair_routing_compact_20261211.json.gz", False),
+    ("Full-list promotion value versus pair-only value on 506 RETECO TRAIN topics", 0.00555,
+     lambda: jload("analysis/consensus_promotion_results_20261211.json.gz")["contrasts"]["coupled_full_vs_coupled_pair"]["point"],
+     "analysis/consensus_promotion_results_20261211.json.gz", False),
+    ("Evidence promotion outsiders limited to ranks nine or ten", 57,
+     lambda: sum(jload("analysis/consensus_promotion_results_20261211.json.gz")["coupled_destination_counts"][k] for k in ("9", "10")),
+     "analysis/consensus_promotion_results_20261211.json.gz", False),
     ("Conservative early rejection omits second pair prompts with the challenger first", 2305,
      lambda: jload("analysis/pair_early_stop_replay_20261211.json")["cases"]["p_rev"]["skipped_prompts"],
      "analysis/pair_early_stop_replay_20261211.json", False),

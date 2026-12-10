@@ -31,6 +31,22 @@ python scripts/audit_live_pair_routing.py run \
 
 The pinned 4B tokenizer reproduced the historical input counts on **26 of 26** questions. The six comparison pairs in both display orders total 312 prompts and **169,165 nonpadding tokens**, averaging 6,506 per question. This check completes without loading weights or running the model. `run --pinned --tokens-only` reproduces it from the same fixture and tokenizer files. [Fixture fingerprint and per-question counts](../results/analysis/live_pair_routing_tokens_20261211.json)
 
+## Compact local execution
+
+The matched local BF16 runs use Qwen2.5-1.5B-Instruct with the same checkpoint used in the [anchor schedule study](ANCHOR_PREFIX_REUSE_20261211.md). With the two full schedules, changing the CE proposal pool preserves 25 of 26 acceptance decisions. Holding the six selected pairs fixed and evaluating just those pairs preserves **24 of 26** decisions compared with extracting them from the 18-pair schedule. Both discrepancies occur in Law. One changes the accepted pair. The other changes abstention to acceptance. The full compact run on the historical candidate pool agrees with 11 of the 26 original 4B decisions. [Candidate-level confidence, decisions and clocks](../results/analysis/live_pair_routing_compact_20261211.json.gz)
+
+| RTX 4060 Laptop resident run | All 18 pairs | Six selected pairs |
+| --- | ---: | ---: |
+| Logical prompts per question | 36 | 12 |
+| Actual model forwards across 26 questions | 59 | 20 |
+| Nonpadding tokens per question | 19,945 | 6,746 |
+| Elapsed seconds per question | 15.93 | 6.49 |
+| Questions per device-second | .0628 | .1541 |
+| Device-hours per thousand at measured throughput | 4.424 | 1.803 |
+| Peak allocated MiB | 4,274 | 4,246 |
+
+These times cover the local single-pass scoring stage. The framework's peak reserved figure is 8,980 MiB for both arms. There were zero paid requests. The two observed decision changes keep the short schedule in the profiling study while the 4B reference run waits for its checkpoint.
+
 ## Early rejection under the fixed agreement rule
 
 A candidate can replace a result only if the judge prefers it in both display orders. The three choice probabilities sum to one. If its probability in the first order is strictly below one third, another choice must rank above it and there is no need to see the second score to reject the pair. The full 519-topic archive contains the challenger probability in both orders, so the replay checks both schedules without new model calls or relevance judgments.

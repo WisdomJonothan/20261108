@@ -12,3 +12,34 @@ An evidence grader can rank a useful document higher while the final consensus l
 - Record CPU fitting and inference time, allocations used by the replay, and incremental model calls and tokens. All evidence grades and ranking signals come from archived inference. Earlier model compute remains part of any deployed pipeline.
 
 The result also reports a primary-contrast sensitivity interval with training questions clustered by shared positive document or topic family within each domain. The advancement criterion above is unchanged.
+
+## Results on 506 RETECO TRAIN questions
+
+| Fixed vote edit | Paired local objective | Full output objective |
+| --- | ---: | ---: |
+| Current final rank | .28712 | .28712 |
+| Reasoned vote | .28828 | .29170 |
+| Verified vote | .28798 | .29088 |
+| Both evidence votes | .28687 | **.29242** |
+
+With both votes editable, valuing the full output improves by **+.00555** over valuing the pair, with a within-domain paired 95% interval **[+.00092, +.01215]** and a shared-positive/topic-family interval **[+.00083, +.01279]**. The change against the current final rank is **+.00530** [−.00062, +.01288]. The fixed full-list changes on the 155-, 109- and 242-question panels are **+.00334**, **−.00096** and **+.01025**. It passes the comparison against the matched pair policy and fails the prespecified requirement to improve over the current rank on all three panels.
+
+The two objectives have almost identical net contribution from positives entering and leaving the top ten, **+.00233** for the pair objective and **+.00230** for the full-list objective. The difference comes from the positions of positives that stay in the ten. That term is **−.00258** under the pair objective and **+.00299** under the full-list objective. The same calibration makes both decisions. [Frozen ranks and fit counts](../results/analysis/consensus_promotion_predictions_20261211.json.gz) · [Per-query scores, attribution and uncertainty](../results/analysis/consensus_promotion_results_20261211.json.gz)
+
+Ideal decisions on the same actions reach **.30696** with the reasoned vote, **.30665** with the verified vote, **.34152** with the two votes together, and **.45643** with a direct single-document promotion in the final list. Under the two-vote intervention, 76 of the 80 graded positives outside the final list can enter at some position, versus 42 when at most one vote can change. These ceilings use official training judgments to choose the action. Their difference measures the ranking freedom the consensus permits around its current output.
+
+After seeing that difference, we matched final-list promotions to the exact document and destination reachable through the two-vote edit, preserving the other documents' relative order. This lowers the direct-edit ceiling from .45643 to **.33651**. Rebuilding consensus at those attainable destinations gives .34152. Of the 76 entering positives, **57 reach only rank 9 or 10**, and **4 can reach ranks 1–5**. Thus the loss of opportunity in this action set comes chiefly from where the positive can enter. This follow-up is exploratory and uses the same frozen inputs. [Matched ceilings and per-document ranks](../results/analysis/consensus_promotion_results_20261211.json.gz)
+
+The 13 CPU fits total **0.83 seconds**. Replaying all six fitted policies takes **6.92 seconds** across the 506 questions, equivalent to **13.68 ms per question**, **73.10 questions per CPU-second**, or **13.68 CPU seconds per thousand questions** for the six policies together. The whole process peaks at **528 MiB** of working set. The replay adds zero neural model calls, zero input tokens, zero GPU time and zero paid API cost. It uses the precomputed evidence grades and rankings.
+
+## Reproduction
+
+```bash
+python scripts/audit_consensus_promotion.py --step predict --archive-dir results/analysis \
+    --data-root "$data" --predictions "$work/promotion-predictions.json.gz"
+python scripts/audit_consensus_promotion.py --step evaluate --archive-dir results/analysis \
+    --data-root "$data" --predictions "$work/promotion-predictions.json.gz" \
+    --output "$work/promotion-results.json.gz"
+```
+
+A separate scorer reproduced the 3,542 nDCG values and their membership-plus-position decompositions. Repeating the fit reproduced all seven rankings and decision scores for every question.
