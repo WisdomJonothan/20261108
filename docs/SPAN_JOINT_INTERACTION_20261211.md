@@ -68,4 +68,37 @@ The native run used RTX 4060 Laptop GPU and FP16. The maximum per-checkpoint all
 | Questions per device-second | 10.14 | 5.08 | 2.54 |
 | GPU-hours per 1,000 questions | .0274 | .0547 | .1094 |
 
-The BRIGHT replication has 6,225 packed document inputs across 818 active questions and 1,384 total questions. Its locked scoring run uses its separate independent candidate pool and the frozen full RETECO checkpoint. [BRIGHT input ledger](../results/analysis/bright_span_joint_interaction_20261211_inputs.json.gz)
+## Independent BRIGHT replication
+
+BRIGHT has 6,225 packed document inputs across 818 active questions and 1,384 total questions. Its scoring run uses BRIGHT's original candidate pool and the frozen full RETECO checkpoint. Its predictions were frozen in `c0ed026` before scoring. `pytrec_eval` matches all 6,920 document-ranking scores, and the public input ledger independently checks position containment and all four view counters. [Input ledger](../results/analysis/bright_span_joint_interaction_20261211_inputs.json.gz) · [Locked rankings and per-view clocks](../results/analysis/bright_span_joint_interaction_20261211_ranking.json.gz) · [BRIGHT results and paired intervals](../results/analysis/bright_span_joint_interaction_20261211_results.json.gz)
+
+| Policy | Collection-macro nDCG@10 | Excluding seven known query overlaps |
+| --- | ---: | ---: |
+| Original dense/BGE fusion | .16732 | .16769 |
+| Extra archived max weight | .16391 | .16429 |
+| Strongest constituent | .16467 | .16505 |
+| Joint score | .16699 | .16711 |
+| Joint score plus interaction | .16465 | .16501 |
+
+Joint versus strongest constituent gives +.00232 [.00005, +.00471] with all 1,384 questions, and +.00206 [−.00010, +.00443] after excluding known overlaps. Relative to the original system, it changes nDCG by −.00033 [−.00235, +.00178]. Its effect on original top-ten membership admits 24 judged positives and displaces 33. Against the strongest constituent the corresponding counts are 27 and 21. Using both spans together recovers most of the drop from separately scored spans on BRIGHT. The original fusion retains a small point advantage. Adding the interaction loses .00234 relative to the joint score [−.00461, −.00021].
+
+The BRIGHT run uses RTX 4060 Laptop GPU, FP16 and zero paid requests or generated tokens. The altered hidden tokens produce the same logits in the mask check. The four-view run takes 704.31 process seconds, with 684.23 seconds of timed scoring and transfers and 15.89 seconds of checkpoint load. The maximum allocated/reserved memory is 1,228/1,380 MiB. [Resource ledger](../results/analysis/bright_span_joint_interaction_20261211_ranking.json.gz)
+
+| Incremental BRIGHT model budget per query | Joint only | Two constituent views | Four views |
+| --- | ---: | ---: | ---: |
+| Scoring inputs / batches | 4.50 / .56 | 9.00 / 1.13 | 17.99 / 2.25 |
+| Visible input tokens | 2,839 | 3,679 | 7,359 |
+| Padded token slots evaluated | 3,153 | 6,307 | 12,614 |
+| Mean device stage seconds | .124 | .247 | .494 |
+| Questions per device-second | 8.08 | 4.04 | 2.02 |
+| GPU-hours per 1,000 questions | .0344 | .0687 | .1373 |
+
+Across the three evaluations, joint reading can improve use of a fixed span pair relative to the strongest constituent. For RETECO, the base ranking better preserves the labeled evidence roles that together answer a question. The same inputs and held token positions make the constituent comparison reproducible, and the three original baselines show how much of that comparison transfers to a strong system. The competition configuration retains its original dense/BGE policy at this stage.
+
+```bash
+python scripts/study_span_joint_interaction.py prepare native --root "$reteco_root"
+python scripts/study_span_joint_interaction.py score native --root "$reteco_root"
+python scripts/study_span_joint_interaction.py grade native --root "$reteco_root"
+```
+
+The code also accepts `multihop_news` and `bright`. Scoring saves each completed checkpoint's predictions atomically. Grading uses the `pytrec_eval_terrier` distribution for the independent score check and the frozen training-side step inventory for native evidence coverage.

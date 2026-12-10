@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Label-free upstream anchor replay positions", 51900,
+     lambda: jload("analysis/anchor_inference_replay_20261211.json")["replay_checks"]["matching_candidate_positions"],
+     "analysis/anchor_inference_replay_20261211.json", False),
+    ("Independent BRIGHT joint minus strongest constituent", 0.00232,
+     lambda: jload("analysis/bright_span_joint_interaction_20261211_results.json.gz")["cohorts"]["all"]["paired"]["estimates"]["joint_minus_constituent_max"]["point"],
+     "analysis/bright_span_joint_interaction_20261211_results.json.gz", False),
     ("Native joint disjoint-span assessment nDCG", 0.27118,
      lambda: jload("analysis/native_span_joint_interaction_20261211_results.json.gz")["cohorts"]["all"]["macro"]["joint"],
      "analysis/native_span_joint_interaction_20261211_results.json.gz", False),

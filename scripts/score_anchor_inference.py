@@ -82,6 +82,11 @@ def rank(row, scores):
     return ranked
 
 
+def prompt_source_sha(row):
+    source = json.dumps([row['query'], row['pairs']], ensure_ascii=False, sort_keys=True).encode()
+    return hashlib.sha256(source).hexdigest()
+
+
 def replay(rows, archive, frozen_archive=None):
     archived = {(r['domain'], r['qid']): r for r in archive['per_query']}
     if len(archived) != len(archive['per_query']):
@@ -146,6 +151,7 @@ def main():
         cli.error('--replay-reference-base requires --replay-anchor-scores')
 
     rows, sources = prepare(args)
+    fingerprints = [prompt_source_sha(row) for row in rows]
     inference = replay_checks = None
     if args.replay_anchor_scores:
         baseline = load(args.replay_reference_base) if args.replay_reference_base else None
@@ -158,10 +164,9 @@ def main():
     elif args.model:
         inference = production_score(args, rows)
     output = []
-    for row in rows:
+    for row, fingerprint in zip(rows, fingerprints, strict=True):
         record = {k: row[k] for k in ('domain', 'qid', 'anchor', 'pool', 'top')}
-        tokens_input = json.dumps([row['query'], row['pairs']], ensure_ascii=False, sort_keys=True).encode()
-        record['prompt_source_sha256'] = hashlib.sha256(tokens_input).hexdigest()
+        record['prompt_source_sha256'] = fingerprint
         if not args.prepare_only:
             record['scores'] = row['document_scores']
             record['blended'] = rank(row, record['scores'])
