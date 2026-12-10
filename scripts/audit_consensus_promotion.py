@@ -8,10 +8,12 @@ from statistics import mean
 from time import perf_counter
 
 import numpy as np
+import psutil
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from analyze_bright_boundary_transfer import paired_intervals
 from conditional_residual_retrieval import file_sha, load, save
 from official.scorer import load_qrels, ndcg_at_k
 from replay_anchor_fallback import discounted_changes
@@ -86,6 +88,7 @@ def freeze(records, labels):
     material = [(row, *features(row)) for row in records]
     results, fits = [], {}
     domains = sorted(labels)
+    inference_seconds = 0.
     for holdout in domains:
         started = perf_counter()
         counts = Counter(row['domain'] for row in records if row['domain'] != holdout)
@@ -102,6 +105,7 @@ def freeze(records, labels):
         model.fit(x_train, y_train, standardscaler__sample_weight=weights,
                   logisticregression__sample_weight=weights)
         fits[holdout] = dict(documents=len(y_train), train_queries=len(fitting), fit_seconds=perf_counter()-started)
+        started = perf_counter()
         for row, docs, x in material:
             if row['domain'] != holdout:
                 continue
@@ -115,7 +119,8 @@ def freeze(records, labels):
                     orders[arm] = order
                     choices[arm] = dict(predicted_gain=gain, action=action)
             results.append({k: row[k] for k in ('domain', 'qid', 'panel')} | dict(rankings=orders, choices=choices))
-    return results, fits
+        inference_seconds += perf_counter()-started
+    return results, fits, inference_seconds
 
 
 def oracle(row, positive):
@@ -166,8 +171,14 @@ def evaluate(records, labels, frozen):
                                        for d in domains)
                             for part in ('added_documents', 'removed_documents', 'retained_documents')}
     main = contrasts['coupled_full_vs_coupled_pair']
+    groups = [np.array([i for i, row in enumerate(results) if row['domain'] == d]) for d in domains]
+    clusters = [dict(corpus_sha256=d, positive_ids=['family:'+q.rsplit('_', 1)[0],
+                                                   *('doc:'+doc for doc in sorted(labels[d][q]))])
+                for d, q in map(key, results)]
+    primary = np.array([[r['scores']['coupled_full']-r['scores']['coupled_pair']] for r in results])
+    sensitivity = paired_intervals(clusters, groups, primary, domains, ['full_vs_pair'])
     return dict(macro={arm: macro(results, arm) for arm in results[0]['scores']}, domains=domains, panels=panels,
-                contrasts=contrasts, attribution=attribution,
+                contrasts=contrasts, shared_support=sensitivity, attribution=attribution,
                 oracle={arm: average('oracle', arm) for arm in results[0]['oracle']},
                 access={name: sum(r['access'][name] for r in results) for name in results[0]['access']},
                 advance=main['point'] > 0 and main['ci95'][0] > 0 and
@@ -195,9 +206,12 @@ def main():
     label_hashes = {d: file_sha(p) for d, p in label_paths.items()}
     labels = {d: load_qrels(p) for d, p in label_paths.items()}
     if args.step == 'predict':
-        rows, fits = freeze(records, labels)
+        rows, fits, inference_seconds = freeze(records, labels)
+        memory = psutil.Process().memory_info()
         result = dict(rows=rows, fits=fits, archives_sha256=archive_hashes, labels_sha256=label_hashes,
-                      seconds=perf_counter()-started, gpu_calls=0, new_model_tokens=0)
+                      seconds=perf_counter()-started, inference_seconds=inference_seconds,
+                      rss_bytes=memory.rss, peak_working_set_bytes=getattr(memory, 'peak_wset', None),
+                      gpu_calls=0, new_model_tokens=0)
     else:
         frozen = load(args.predictions)
         if frozen['archives_sha256'] != archive_hashes or frozen['labels_sha256'] != label_hashes:
