@@ -5,7 +5,7 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
-[最新研究进度（12 月 10 日）](docs/RESEARCH_PROGRESS_20261203.md) · [同年份证据定位](docs/SAME_YEAR_EVIDENCE_LOCALIZATION_20261210.md) · [候选与融合机制实测](docs/COMPETITIVE_RETRIEVAL_MARGIN_20261205.md) · [历次进度记录](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [复现与文档索引](docs/README.md)
+[最新研究进度（12 月 11 日）](docs/RESEARCH_PROGRESS_20261203.md) · [8B 重排计算审计](docs/ANCHOR_PREFIX_REUSE_20261211.md) · [候选与融合机制实测](docs/COMPETITIVE_RETRIEVAL_MARGIN_20261205.md) · [历次进度记录](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [复现与文档索引](docs/README.md)
 
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
@@ -92,7 +92,7 @@ adaptation and independent transfer.
 
 | Start here | Purpose |
 | --- | --- |
-| [Current Chinese report](docs/RESEARCH_STATUS_20261130.md) | Progress, findings and contribution development |
+| [Current Chinese report](docs/RESEARCH_PROGRESS_20261203.md) | Competition result, independent evaluations, measured cost and current experiments |
 | [Latest coverage protocol](docs/QUERY_DATA_COVERAGE_PROTOCOL_20261130.md) and [results](docs/QUERY_DATA_COVERAGE_RESULTS_20261130.md) | Match domain exposure and update budgets while expanding official training coverage |
 | [Three-seed protection / fusion study](docs/QUERY_STABILITY_AND_FUSION_RESULTS_20261130.md) | Evidence-preservation controls and complete candidate/scoring comparisons |
 | [Final-ranking objective comparison](docs/FUSION_QUERY_CORRECTION_RESULTS_20261130.md) | Registered failed gate, retained controls and training inventory |

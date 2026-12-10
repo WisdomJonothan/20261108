@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 250 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 257 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -13,7 +13,7 @@
 | — | [Reproducing the frozen system from nothing](REPRODUCE.md) | 说明 / 分析 |
 | — | [仓库导航与维护约定](REPOSITORY_GUIDE.md) | 说明 / 分析 |
 | — | [Team Name at SemEval-2027 Task 1: Multi-evidence re-ranking with a frozen first stage (4-page system description draft)](PAPER_4PAGE.md) | 说明 / 分析 |
-| 20261203 | [RETECO 研究进度（2026 年 12 月 3 日）](RESEARCH_PROGRESS_20261203.md) | 说明 / 分析 |
+| 20261203 | [RETECO 研究进度（更新至 2026 年 12 月 11 日）](RESEARCH_PROGRESS_20261203.md) | 说明 / 分析 |
 | 20261203 | [Compute used by the maintained RETECO dev system](OFFICIAL_INFERENCE_COST_20261203.md) | 说明 / 分析 |
 | 20261202 | [Active research, 2026-12-02 night](RESEARCH_STATUS_20261202_NIGHT.md) | 说明 / 分析 |
 | 20261201 | [仓库文件核查与整理记录：2026-12-01](FILE_AUDIT_20261201.md) | 说明 / 分析 |
@@ -46,6 +46,7 @@
 
 | 日期 | 文档 | 类型 |
 | --- | --- | --- |
+| 20261205 | [Does a reranker add evidence beyond the first-stage score?](CONDITIONAL_SCORE_FUSION_20261205.md) | 说明 / 分析 |
 | 20261201 | [A fixed-budget reference sample for fusion](REFERENCE_SCALE_PILOT_20261201.md) | 说明 / 分析 |
 | 20261201 | [Reference-scale confirmation on previously unused MuSiQue questions](REFERENCE_SCALE_CONFIRMATION_20261201.md) | 说明 / 分析 |
 | 20261201 | [从召回到前十：候选集合、融合尺度与固定预算验证](CANDIDATE_EVIDENCE_FLOW_RESULTS_20261201.md) | 结果 |
@@ -92,6 +93,12 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261211 | [Reuse prompt prefixes in the shared-reference judge](ANCHOR_PREFIX_REUSE_20261211.md) | 说明 / 分析 |
+| 20261210 | [Can the same-year localization effect improve document ranking?](YEAR_CONDITIONED_RANKING_20261210.md) | 说明 / 分析 |
+| 20261210 | [Locate the annotated event when both passages contain the same year](SAME_YEAR_EVIDENCE_LOCALIZATION_20261210.md) | 说明 / 分析 |
+| 20261210 | [Does the location of a second strong window help rank documents?](ORDERED_WINDOW_EVIDENCE_20261210.md) | 说明 / 分析 |
+| 20261205 | [Can agreement across training runs support safer rank changes?](UNANIMOUS_HEAD_PROMOTION_20261205.md) | 说明 / 分析 |
+| 20261205 | [How QASPER retrieval changes as candidate pools grow](QASPER_CANDIDATE_GROWTH_20261205.md) | 说明 / 分析 |
 | 20261205 | [让训练目标直接看到前百竞争边界](COMPETITIVE_RETRIEVAL_MARGIN_20261205.md) | 说明 / 分析 |
 | 20261203 | [Can adapting the document space improve absolute full-corpus retrieval?](TWO_SIDED_DENSE_PROTOCOL_20261203.md) | 协议 |
 | 20261203 | [第一阶段找到的证据不同，能解释多少迁移差异？](TRANSFER_EVIDENCE_MIX_RESULTS_20261203.md) | 结果 |
