@@ -10,7 +10,7 @@ Reuse the original 18-action judgment archive to replay the acceptance decision 
 
 ## Results on 26 topics across 13 domains
 
-| Reference → comparison | Exact CE top-ten membership | Exact 18 proposed actions | Exact six-action membership | Exact six-action order |
+| Reference → comparison | Exact CE top-ten membership | Exact 18-action membership | Exact six-action membership | Exact six-action order |
 | --- | ---: | ---: | ---: | ---: |
 | Historical 3090 BF16 → local 4060 BF16 | 17/26 | 14/26 | 19/26 | 14/26 |
 | Local 4060 BF16 → identical repeat | 26/26 | 26/26 | 26/26 | 26/26 |
@@ -20,6 +20,8 @@ Reuse the original 18-action judgment archive to replay the acceptance decision 
 The BF16 repeat reproduced all 2,600 per-document logits exactly. Between the historical and local BF16 runs, mean absolute logit drift was .01095 and the maximum was .11719. In the historical-to-local intervention, changing the CE ranks alone preserved the six actions on every topic. Changing the CE scores alone reproduced the observed six-action membership and order for all 26 topics, including the seven membership changes. The proposed pair margin therefore carries this perturbation even when candidate selection by rank stays fixed. Choosing the six highest-prior actions directly gives 21 exact memberships in the historical-to-local comparison and 21 in the local precision comparison. This counterfactual has mixed effects on list stability. [Per-topic interventions and score hashes](../results/analysis/full_ce_routing_precision_20261211.json)
 
 Across the 24 topics whose new BF16 actions are all in the original scored archive, the chosen action or abstention is exactly reproduced on every topic. The other two, one each in Genealogy and Law, each need one newly judged action. Under local FP32, 23 of the 24 replayable topics retain the historical decision and one Health and Medical Sciences topic changes from abstention to an exchange at rank one. The remaining two need fresh judgments. This distinguishes instability in the proposed work from instability in the decision using existing judgments. The audit computes no relevance scores. [Replayed decisions and missing actions](../results/analysis/full_ce_routing_precision_20261211.json)
+
+The follow-up fixes the same topics and compares fresh decisions from all eighteen proposed pairs and the six used by the ranking rule. [Registered live audit](LIVE_PAIR_ROUTING_20261211.md)
 
 ## Measured resources
 

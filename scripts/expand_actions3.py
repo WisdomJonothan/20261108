@@ -116,8 +116,7 @@ def build(root, max_actions, order, rng, ce_tag, start_tag="sub_sft_e2bc", split
     return rows
 
 
-@torch.inference_mode()
-def score(model, tok, rows, batch_size, option_ids):
+def judge_inputs(tok, rows):
     prompts, index = [], []
     for ri, row in enumerate(rows):
         for ai, act in enumerate(row["actions"]):
@@ -130,10 +129,24 @@ def score(model, tok, rows, batch_size, option_ids):
                                                tokenize=False, add_generation_prompt=True)
                 prompts.append(text)
                 index.append((ri, ai, rev))
+    return prompts, index
+
+
+@torch.inference_mode()
+def score(model, tok, rows, batch_size, option_ids, *, cost=None):
+    prompts, index = judge_inputs(tok, rows)
     out = []
     for s in range(0, len(prompts), batch_size):
         enc = tok(prompts[s:s + batch_size], padding=True,
-                  add_special_tokens=False, return_tensors="pt").to("cuda")
+                  add_special_tokens=False, return_tensors="pt")
+        if cost is not None:
+            lengths = enc.attention_mask.sum(dim=1).tolist()
+            cost['batches'] += 1
+            cost['prompt_tokens'] += sum(lengths)
+            cost['padded_tokens'] += enc.attention_mask.numel()
+            for (ri, _, _), length in zip(index[s:s + batch_size], lengths, strict=True):
+                cost['prompt_tokens_by_query'][ri] += length
+        enc = enc.to("cuda")
         logits = model(**enc, use_cache=False, logits_to_keep=1).logits[:, -1, option_ids]
         out.extend(logits.float().softmax(-1).cpu().tolist())
     for (ri, ai, rev), p in zip(index, out):
