@@ -39,4 +39,33 @@ On the RTX 4060 Laptop GPU, the mask check changed all hidden text IDs in its te
 | Questions per device-second | 2.556 | 1.277 | .638 |
 | GPU-hours per 1,000 questions | .109 | .218 | .435 |
 
-At device rate *p* per hour, the model-stage costs per thousand questions are .109 × *p*, .218 × *p* and .435 × *p* for the three budgets. The original two-encoder fusion still has its documented index and score costs. The four-view budget is necessary to calculate the registered interaction. Native scoring of all packed inputs runs with the support-disjoint fold checkpoints.
+At device rate *p* per hour, the model-stage costs per thousand questions are .109 × *p*, .218 × *p* and .435 × *p* for the three budgets. The original two-encoder fusion still has its documented index and score costs. The four-view budget is necessary to calculate the registered interaction.
+
+## Native out-of-fold outcome
+
+All three support-disjoint BGE checkpoints scored their prescribed inputs. The complete 1,211-query predictions were locked in `9663671` before they were graded. The public input ledger independently verifies all 6,055 resulting top tens for position containment and all twelve checkpoint/view token and batch counters. `pytrec_eval` reproduces all 6,055 scores. [Locked native rankings](../results/analysis/native_span_joint_interaction_20261211_ranking.json.gz) · [Native results, counts and intervals](../results/analysis/native_span_joint_interaction_20261211_results.json.gz)
+
+| Policy | Native nDCG@10 | Step coverage, 1,121 questions | Step coverage, 584 multi-document questions |
+| --- | ---: | ---: | ---: |
+| Original dense/BGE fusion | .27169 | 52.34% | 46.66% |
+| Extra archived max weight | .27174 | 51.98% | 46.22% |
+| Strongest constituent | .27197 | 52.19% | 46.27% |
+| Joint score | .27118 | 51.50% | 45.61% |
+| Joint score plus interaction | .27383 | 52.09% | 46.26% |
+
+The primary contrast, joint versus strongest constituent, is −.00079 [95% shared-evidence interval −.00379, +.00227]. Joint versus original is −.00051 [−.01050, +.00587]. Compared with the strongest constituent, the top ten changes on 262 questions, admits 15 judged positives and loses 21. Relative to the original, 29 relevant documents enter and 29 leave. The membership changes account for −.00339 nDCG, partly offset by +.00288 from repositioning retained positives. Adding the interaction to joint scores recovers .00265 [−.00297, +.01044]. Its gain of .00214 [−.00424, +.01046] over the original is a secondary comparison. The registered joint policy falls below its promotion gate.
+
+Across the 1,121 step-annotated questions, joint scoring brings back 15 released steps and drops 23 relative to the strongest constituent. Domain-macro step coverage falls by .69 percentage points [−1.33, −.15] and all-step completion falls by .77 points [−1.52, −.11]. For the 584 questions that need multiple articles, coverage falls by .66 points [−1.63, −.02]. The joint document scorer can change which article wins without preserving the combination of articles required by a question. The metric-decomposition and annotated-step outcomes provide separate observations of this tradeoff. [Per-query step additions, losses and group results](../results/analysis/native_span_joint_interaction_20261211_results.json.gz)
+
+The native run used RTX 4060 Laptop GPU and FP16. The maximum per-checkpoint allocated and reserved memory across all views was 1,204 and 1,390 MiB, respectively. The masked-token check was exact on all three checkpoint test batches. Loading the checkpoints took 58.08 seconds in total; the scoring process took 540.65 seconds. The 476.91 seconds of timed transfers and scoring include all four views and zero generated tokens or paid API calls. [Native resource ledger](../results/analysis/native_span_joint_interaction_20261211_ranking.json.gz)
+
+| Incremental native model budget per query | Joint only | Two constituent views | Four views |
+| --- | ---: | ---: | ---: |
+| Scoring inputs / batches | 5.26 / .66 | 10.51 / 1.31 | 21.02 / 2.63 |
+| Visible input tokens | 2,566 | 2,686 | 5,372 |
+| Padded token slots evaluated | 2,766 | 5,531 | 11,062 |
+| Mean device stage seconds | .099 | .197 | .394 |
+| Questions per device-second | 10.14 | 5.08 | 2.54 |
+| GPU-hours per 1,000 questions | .0274 | .0547 | .1094 |
+
+The BRIGHT replication has 6,225 packed document inputs across 818 active questions and 1,384 total questions. Its locked scoring run uses its separate independent candidate pool and the frozen full RETECO checkpoint. [BRIGHT input ledger](../results/analysis/bright_span_joint_interaction_20261211_inputs.json.gz)

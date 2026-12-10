@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native joint disjoint-span assessment nDCG", 0.27118,
+     lambda: jload("analysis/native_span_joint_interaction_20261211_results.json.gz")["cohorts"]["all"]["macro"]["joint"],
+     "analysis/native_span_joint_interaction_20261211_results.json.gz", False),
+    ("Native joint minus constituent step coverage", -0.00691,
+     lambda: jload("analysis/native_span_joint_interaction_20261211_results.json.gz")["step_coverage"]["cohorts"]["all_annotated"]["measures"]["coverage"]["paired"]["estimates"]["constituent_max"]["point"],
+     "analysis/native_span_joint_interaction_20261211_results.json.gz", False),
     ("Independent temporal news joint disjoint-span nDCG", 0.76698,
      lambda: jload("analysis/multihop_news_span_joint_interaction_20261211_results.json.gz")["cohorts"]["all"]["macro"]["joint"],
      "analysis/multihop_news_span_joint_interaction_20261211_results.json.gz", False),
