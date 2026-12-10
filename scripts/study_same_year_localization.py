@@ -147,7 +147,7 @@ def features(query, window):
             sum(1 / d for d in closest.values()) / max(len(valid), 1)]
 
 
-def score(work, model_path, prefix):
+def score(work, model_path, prefix, fixed_visible=False):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -167,11 +167,13 @@ def score(work, model_path, prefix):
     load_seconds = perf_counter() - tick
     q, d = [], []
     for r in rows:
-        for view in (r['query'], ' '.join(YEAR.sub(' ', r['query']).split())):
+        without = r['query'] if fixed_visible else ' '.join(YEAR.sub(' ', r['query']).split())
+        for view in (r['query'], without):
             for w in r['windows']:
                 q.append(view)
                 d.append(w['text'])
     outputs, tokens, batches, clipped_queries = [], 0, 0, 0
+    removed = []
     cls, sep = tokenizer.cls_token_id, tokenizer.sep_token_id
     probe_q, probe_d = 'Which event?', 'Existing event.'
     qa, db = tokenizer([probe_q, probe_d], add_special_tokens=False)['input_ids']
@@ -181,11 +183,21 @@ def score(work, model_path, prefix):
         for first in range(0, len(q), 16):
             queries = q[first:first+16]
             documents = d[first:first+16]
-            query_ids = tokenizer(queries, add_special_tokens=False)['input_ids']
+            encoded = tokenizer(queries, add_special_tokens=False, return_offsets_mapping=fixed_visible)
+            query_ids = encoded['input_ids']
             doc_ids = tokenizer(documents, add_special_tokens=False)['input_ids']
             assert max(map(len, doc_ids)) <= 251
             clipped_queries += sum(len(ids) > 256 for ids in query_ids)
-            items = [dict(input_ids=[cls, *a[:256], sep, sep, *b, sep]) for a, b in zip(query_ids, doc_ids, strict=True)]
+            items = []
+            for j, (a, b) in enumerate(zip(query_ids, doc_ids, strict=True)):
+                visible = a[:256]
+                if fixed_visible and (first + j) % 4 >= 2:
+                    years = [(m.start(), m.end()) for m in YEAR.finditer(queries[j])]
+                    filtered = [token for token, (left, right) in zip(visible, encoded['offset_mapping'][j][:256], strict=True)
+                                if not any(left < end and start < right for start, end in years)]
+                    removed.append(len(visible) - len(filtered))
+                    visible = filtered
+                items.append(dict(input_ids=[cls, *visible, sep, sep, *b, sep]))
             batch = tokenizer.pad(items, padding=True, return_tensors='pt')
             tokens += int(batch['attention_mask'].sum())
             scores = model(**batch.to('cuda')).logits.float().view(-1).cpu().tolist()
@@ -198,8 +210,9 @@ def score(work, model_path, prefix):
     cost = dict(sequences=len(q), forwards=batches, input_tokens=tokens, query_clipped_inputs=clipped_queries,
                 seconds=elapsed, setup_seconds=load_seconds, gpu=torch.cuda.get_device_name(),
                 peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20)
-    write_json(PUBLIC / f'{prefix}_scores.json.gz', dict(rows=predictions, sha256=digest(predictions), cost=cost,
-               input_manifest_sha256=manifest['sha256'], model_sha256=sha(model_path / 'model.safetensors')))
+    tag = 'visible_mask_scores' if fixed_visible else 'scores'
+    write_json(PUBLIC / f'{prefix}_{tag}.json.gz', dict(rows=predictions, sha256=digest(predictions), cost=cost,
+               input_manifest_sha256=manifest['sha256'], model_sha256=sha(model_path / 'model.safetensors'), removed_tokens=removed))
     print(cost, flush=True)
 
 
@@ -364,6 +377,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('stage', choices=('prepare', 'score', 'grade'))
     cli.add_argument('--dataset', choices=('native', 'timeqa'), default='native')
+    cli.add_argument('--matched-mask', action='store_true')
     cli.add_argument('--root', type=Path, default=ROOT)
     args = cli.parse_args()
     base = args.root / 'experiments/same-year-localization-20261210'
@@ -375,7 +389,7 @@ if __name__ == '__main__':
     elif args.stage == 'prepare':
         prepare(args.root / 'experiments/grounded-time-pairs-20261202/pairs.private.jsonl.gz', work)
     elif args.stage == 'score':
-        score(work, args.root / 'models/bge-reranker-v2-m3', prefix)
+        score(work, args.root / 'models/bge-reranker-v2-m3', prefix, args.matched_mask)
     elif args.dataset == 'timeqa':
         grade_timeqa()
     else:
