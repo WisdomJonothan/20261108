@@ -95,6 +95,19 @@
     "archive_qid": "2714_798",
     "renamed_qid": "fixture-unseen-id",
     "same_prompt_source_hash": true,
-    "qrels_in_fixture": 0
+    "qrels_in_fixture": 0,
+    "live_smoke": {
+      "checkpoint": "Qwen2.5-1.5B-Instruct",
+      "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "new_query_prompts": 198,
+      "visible_tokens": 103944,
+      "batches": 50,
+      "observed_score_seconds": 18.432801299990388,
+      "peak_allocated_mib": 3165.36279296875,
+      "rank_positions": 100,
+      "resumed_queries": 1,
+      "same_prompt_fingerprint_and_scores_and_order_after_resume": true,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
   }
 }

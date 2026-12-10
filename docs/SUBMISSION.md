@@ -160,6 +160,8 @@ The 2026-12-05 rehearsal used the archived official dev topics. All 13 files cov
 
 A query-ID replacement fixture verified prompt construction from `examples_test.jsonl` and matched TREC entries in a directory containing the corpus and no qrels. The fixture reproduced the source prompt hash from the same query content under its archived ID. On the 519 development queries, `--replay-anchor-scores` verified all published anchor top tens, and `--replay-reference-base` also reproduced all **51,900** candidate positions used by the downstream expansion. Both checks use the saved 8B score bank, with zero new model calls. [Replay counts, source hashes and fixture](../results/analysis/anchor_inference_replay_20261211.json)
 
+Live scoring of the judgment-free fixture with a local Qwen2.5-1.5B checkpoint completed 198 prompts in 50 batches, taking 18.43 seconds with 3,165 MiB peak allocation on the RTX 4060 Laptop. Restart loaded the completed query from its checkpoint and reproduced its input fingerprint, 100 scores and all 100 rank positions exactly. This measures the new inference entry point on a compact checkpoint. The competition run uses the original Qwen3-8B and its recorded settings. [Live fixture and restart audit](../results/analysis/anchor_inference_replay_20261211.json)
+
 ```bash
 python scripts/score_anchor_inference.py \
     --data-root /path/to/RETECO/data/track1_tempo \
