@@ -9,3 +9,32 @@ Run the same checkpoint on four views of one packed sequence. In the full view i
 Primary comparison is joint score versus strongest constituent. Each adds its z-normalized signal to the z-normalized original fusion on the identical eligible documents, and only permutes their original positions. Another arm adds half of the normalized joint score and half of the normalized interaction. Compare with the original ranking and with a zero-new-inference control using the archived standalone winning logit for the same eligible documents. Archive the ordered positions of both windows and exact score/rank predictions before grading. Report how many documents cross the top-ten boundary, which judged positives are kept or displaced, and whether the interaction signal adds value relative to joint scoring.
 
 On RETECO use all 1,211 official TRAIN questions and their support-disjoint out-of-fold BGE checkpoints. On independent MultiHop-RAG use all 42 existing English temporal queries and their original frozen full RETECO BGE checkpoint. Both use archived original retrieval pools. As an additional prospective replication, use BRIGHT's original candidate sets, checkpoint and independent labels after the native and temporal scoring banks are frozen. For promotion require a native joint gain of at least .005 over the original fusion and a shared-evidence paired 95% interval above zero against the strongest constituent. All held-out and independent ranking metrics use their benchmark-specific cohorts and labels. Official dev and test stay outside the experiment. Report new model inputs, physical batches, visible and processed token slots, elapsed GPU time, throughput, peaks and equivalent GPU hours per thousand questions for each view budget.
+
+## Input coverage and independent time-news outcome
+
+The input check reproduced the original candidate orders and canonical window lengths. It locked 6,365 eligible documents on 1,071 of the 1,211 native queries in 235.21 seconds. The other 140 queries keep their original ranking. This retains all 13 domains in subsequent evaluation. On the English temporal MultiHop-RAG sample all 42 queries have 20 eligible documents, for 840 packed inputs per mask. Their exact span identities and private sequence hashes were committed before scoring. The news predictions and native inputs were frozen in `177276c` before opening the independent relevance judgments. [Native inputs](../results/analysis/native_span_joint_interaction_20261211_inputs.json.gz) · [Temporal news inputs](../results/analysis/multihop_news_span_joint_interaction_20261211_inputs.json.gz) · [Temporal news predictions and model weights](../results/analysis/multihop_news_span_joint_interaction_20261211_ranking.json.gz)
+
+| 42 English temporal news questions | nDCG@10 |
+| --- | ---: |
+| Original dense/BGE fusion | .75513 |
+| Extra archived max weight, no new inference | .76494 |
+| Strongest constituent with fixed packed positions | .75258 |
+| Joint score | **.76698** |
+| Joint score plus interaction | .73934 |
+
+The joint score changes nDCG by +.01185 against the original [95% shared-source interval −.00271, +.04175], by +.01439 against the matched strongest constituent [−.01280, +.04944], and by +.00203 against extra archived max weight [−.02141, +.04436]. Joint scoring admits or displaces a top-ten document on 31 questions. Net changes in judged membership contribute +.00671 and shifts among retained positives contribute +.00513. Adding the raw interaction lowers the point estimate by .02764 relative to the joint score [−.07579, +.02872]. The sample has 20 shared-support components. `pytrec_eval` independently checks all 210 scores. [Per-query outcomes and paired intervals](../results/analysis/multihop_news_span_joint_interaction_20261211_results.json.gz)
+
+Joint scoring brings three judged positives into the top ten against the strongest constituent, with no judged positives leaving that head. Against the original fusion three enter and one leaves. On question `2367`, the relevant early account of the FTX trial pairs an opening span about the criminal proceedings with a later span explaining the underlying balance-sheet and collateral story. Under the held-token intervention, the two single-span logits were −.615 and −.624, and the joint logit was +.642. Joint ranking puts the article at rank nine, while the strongest-constituent and extra-archived-max controls place it outside the top ten. The account is one of the sources for a two-date comparison. The case shows which article and scores changed, with the remaining comparison still dependent on other retrieved material. [Window identities and all four logits](../results/analysis/multihop_news_span_joint_interaction_20261211_inputs.json.gz) · [Complete rankings](../results/analysis/multihop_news_span_joint_interaction_20261211_ranking.json.gz)
+
+On the RTX 4060 Laptop GPU, the mask check changed all hidden text IDs in its test batch and reproduced the original scores exactly. CPU input preparation for the independent cohort took 14.81 seconds, and checkpoint loading took 15.87 seconds. GPU scoring and transfers are included in the measured resident times. Forward batches group consecutive documents, so per-query timing is throughput accounting across 42 questions. Peak allocated and reserved memory across the four-view execution was 1,205 and 1,402 MiB. Output generation and paid model requests were zero. [Actual per-view clocks and token counters](../results/analysis/multihop_news_span_joint_interaction_20261211_ranking.json.gz)
+
+| Incremental model budget per query | Joint only | Two constituent views | Four views |
+| --- | ---: | ---: | ---: |
+| Scoring inputs / batches | 20 / 2.5 | 40 / 5 | 80 / 10 |
+| Visible input tokens | 11,505 | 13,059 | 26,118 |
+| Padded token slots evaluated | 11,602 | 23,205 | 46,409 |
+| Mean device stage seconds | .391 | .783 | 1.566 |
+| Questions per device-second | 2.556 | 1.277 | .638 |
+| GPU-hours per 1,000 questions | .109 | .218 | .435 |
+
+At device rate *p* per hour, the model-stage costs per thousand questions are .109 × *p*, .218 × *p* and .435 × *p* for the three budgets. The original two-encoder fusion still has its documented index and score costs. The four-view budget is necessary to calculate the registered interaction. Native scoring of all packed inputs runs with the support-disjoint fold checkpoints.

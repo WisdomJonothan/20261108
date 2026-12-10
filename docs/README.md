@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 258 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 259 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -93,6 +93,7 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261211 | [Can a reranker use two disjoint source spans together?](SPAN_JOINT_INTERACTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Integrating over candidate-dependent fusion scales](CANDIDATE_SCALE_STABILITY_20261211.md) | 说明 / 分析 |
 | 20261211 | [Reuse prompt prefixes in the shared-reference judge](ANCHOR_PREFIX_REUSE_20261211.md) | 说明 / 分析 |
 | 20261210 | [Can the same-year localization effect improve document ranking?](YEAR_CONDITIONED_RANKING_20261210.md) | 说明 / 分析 |
