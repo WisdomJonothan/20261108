@@ -95,6 +95,36 @@ def summarize(records):
     return result
 
 
+def replay_decisions(records, archive):
+    """Replay the six-action gate where every proposed action has an archived judgment."""
+    historical = {(r['domain'],r['qid']): r['actions'] for r in archive['budgets']['18']['per_query']}
+    results = {}
+    for comparison in ('historical_to_bf16','historical_to_fp32'):
+        outcomes = []
+        for row in records:
+            key = row['domain'],row['qid']
+            history = historical[key]
+            by_action = {tuple(a[k] for k in KEYS): a for a in history}
+            old = row['comparisons'][comparison]['reference']['six']
+            current = row['comparisons'][comparison]['controls']['full']['six']['proposed']
+            assert [tuple(a) for a in old] == identify(sorted(history,key=lambda a:(a['slot'],-a['prior']))[:6])
+
+            def decide(actions):
+                scored = [by_action[tuple(a)] for a in actions]
+                winner = max((a for a in scored if a['agree'] and a['mp'] > .5),key=lambda a:a['mp'],default=None)
+                return None if winner is None else tuple(winner[k] for k in KEYS)
+
+            missing = [a for a in current if tuple(a) not in by_action]
+            before = decide(old)
+            after = decide(current) if not missing else None
+            outcomes.append(dict(domain=key[0],qid=key[1],missing_actions=missing,old=before,new=after,
+                                 decision_equal=None if missing else before==after))
+        results[comparison] = dict(rows=outcomes, replayable=sum(not row['missing_actions'] for row in outcomes),
+                                   exact_decision=sum(row['decision_equal'] is True for row in outcomes),
+                                   changed_decision=sum(row['decision_equal'] is False for row in outcomes))
+    return results
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ('root','archive-runs','model','work','output'):
