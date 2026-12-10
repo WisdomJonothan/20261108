@@ -358,14 +358,37 @@ def grade(root, dataset):
     print(dataset, summaries['all']['macro'], flush=True)
 
 
+def verify(dataset):
+    import pytrec_eval
+
+    ranks = read_json(artifact(dataset, 'ranks'))
+    results = read_json(artifact(dataset, 'results'))
+    rows = results['rows']
+    assert ranks['sha256'] == results['ranks_sha256'] == digest(ranks['rows'])
+    assert [(r['domain'], r['qid']) for r in rows] == [(r['domain'], r['qid']) for r in ranks['rows']]
+    labels = {str(i): {d: 1 for d in row['positive_ids']} for i, row in enumerate(rows)}
+    scorer = pytrec_eval.RelevanceEvaluator(labels, {'ndcg_cut.10'})
+    error = 0.
+    for method in POLICIES:
+        run = {str(i): {doc: float(20-j) for j, doc in enumerate(r['ranks'][method])} for i, r in enumerate(ranks['rows'])}
+        scores = scorer.evaluate(run)
+        assert set(scores) == set(labels)
+        error = max(error, max(abs(scores[str(i)]['ndcg_cut_10'] - r['scores'][method]) for i, r in enumerate(rows)))
+    assert error < 1e-12
+    write_json(artifact(dataset, 'replay'), dict(queries=len(rows), policies=len(POLICIES), max_ndcg_error=error,
+               rankings_sha256=ranks['sha256'], result_file_sha256=sha(artifact(dataset, 'results'))))
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('stage', choices=('prepare', 'score', 'grade'))
+    cli.add_argument('stage', choices=('prepare', 'score', 'grade', 'verify'))
     cli.add_argument('dataset', choices=('native', 'timeqa'))
     cli.add_argument('--root', default=ROOT, type=Path)
     args = cli.parse_args()
     work = args.root / 'experiments/year-conditioned-ranking-20261210'
     if args.stage == 'grade':
         grade(args.root, args.dataset)
+    elif args.stage == 'verify':
+        verify(args.dataset)
     else:
         (prepare if args.stage == 'prepare' else score)(args.root, args.dataset, work)

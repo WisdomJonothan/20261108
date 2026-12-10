@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Independent TimeQA year-removal cross-group ranking effect", -0.06952,
+     lambda: jload("analysis/timeqa_year_conditioned_ranking_20261210_results.json.gz")["summaries"]["all"]["paired"]["estimates"]["across_group_effect"]["point"],
+     "analysis/timeqa_year_conditioned_ranking_20261210_results.json.gz", False),
     ("Native same-year matched visible-token ablation macro accuracy", 0.83643,
      lambda: jload("analysis/native_same_year_localization_20261210_visible_mask_results.json.gz")["macro"]["visible_token_removal"],
      "analysis/native_same_year_localization_20261210_visible_mask_results.json.gz", False),
