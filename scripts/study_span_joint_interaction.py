@@ -44,13 +44,13 @@ def sources(root, dataset, shard):
 
 def packed(tokenizer, query, chunks, indices, lengths):
     q = tokenizer(query, add_special_tokens=False)['input_ids']
-    both = [tokenizer(chunks[i], add_special_tokens=False)['input_ids'] for i in indices]
-    for i, span in zip(indices, both, strict=True):
-        canonical = tokenizer.build_inputs_with_special_tokens(q, span)
-        assert min(len(canonical), 510) == lengths[i]
-    a, b = both
     sep = tokenizer.eos_token_id
     left = [tokenizer.bos_token_id, *q, sep, sep]
+    pairs = tokenizer([query, query], [chunks[i] for i in indices], truncation=False)['input_ids']
+    for i, original in zip(indices, pairs, strict=True):
+        assert original[:len(left)] == left and original[-1] == sep
+        assert min(len(original), 510) == lengths[i]
+    a, b = (original[len(left):-1] for original in pairs)
     return [*left, *a, sep, *b, sep], (len(left), len(left)+len(a)), (len(left)+len(a)+1, len(left)+len(a)+1+len(b))
 
 
