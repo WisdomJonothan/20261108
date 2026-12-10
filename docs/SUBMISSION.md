@@ -153,3 +153,22 @@ python scripts/validate_submission.py --runs 'path/to/fresh-maintained-runs/*.tr
 ```
 
 The 2026-12-05 rehearsal used the archived official dev topics. All 13 files covered the 519 expected topics with exactly 5,190 rows, valid corpus IDs, contiguous ranks and zero score ties. The validator accessed topic IDs and corpus IDs with qrels disabled. [Rehearsal report](../results/analysis/maintained_submission_preflight_20261205.json)
+
+### Shared-reference scores from new topic files
+
+`score_anchor_inference.py` starts from a topic JSONL, an ordered dense TREC run and an ordered base-fusion TREC run per domain. It consumes the organizer corpus and works without judgments or archived candidate manifests. It selects rank five of the base fusion as the reference, uses the original lexical excerpt selector and produces 99 comparisons in both orders. The exported 100-document order uses the original 70:30 standardized score blend. `--prepare-only` checks candidate compatibility and records prompt source hashes. The live mode uses per-query checkpoints and the existing smaller-batch recovery for CUDA memory errors.
+
+A query-ID replacement fixture verified prompt construction from `examples_test.jsonl` and matched TREC entries in a directory containing the corpus and no qrels. The fixture reproduced the source prompt hash from the same query content under its archived ID. The archive replay verifies the numerical blend using the saved 8B scores. Both checks use zero new model calls.
+
+```bash
+python scripts/score_anchor_inference.py \
+    --data-root /path/to/RETECO/data/track1_tempo \
+    --topics-pattern '/path/to/test/{domain}/examples_test.jsonl' \
+    --dense-pattern '/path/to/test-runs/dense_{domain}.trec' \
+    --base-pattern '/path/to/test-runs/fused_{domain}.trec' \
+    --model /path/to/weights/Qwen3-8B \
+    --checkpoint-dir /path/to/checkpoints/anchor \
+    --output /path/to/test-runs/anchor.json
+```
+
+This command supplies the anchor score bank and ordered anchor candidates. Use the remaining candidate, evidence-view and consensus stages to produce the final submission. The organizers list January 10, 2027 as the evaluation opening and January 31 as the latest closing date. [Official RETECO schedule](https://datascienceuibk.github.io/RETECO/timeline.html)
