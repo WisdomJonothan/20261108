@@ -1,0 +1,110 @@
+{
+  "pairs": [
+    {
+      "domain": "bitcoin",
+      "source_topic_offset": 8,
+      "qid": [
+        "113938_64",
+        "114601_60"
+      ]
+    },
+    {
+      "domain": "cardano",
+      "source_topic_offset": 4,
+      "qid": [
+        "4225_128",
+        "4775_121"
+      ]
+    },
+    {
+      "domain": "economics",
+      "source_topic_offset": 22,
+      "qid": [
+        "59178_164",
+        "60545_155"
+      ]
+    },
+    {
+      "domain": "genealogy",
+      "source_topic_offset": 10,
+      "qid": [
+        "12798_282",
+        "13056_276"
+      ]
+    },
+    {
+      "domain": "history",
+      "source_topic_offset": 102,
+      "qid": [
+        "68107_426",
+        "68211_423"
+      ]
+    },
+    {
+      "domain": "hsm",
+      "source_topic_offset": 32,
+      "qid": [
+        "3035_775",
+        "3184_770"
+      ]
+    },
+    {
+      "domain": "iota",
+      "source_topic_offset": 0,
+      "qid": [
+        "2194_800",
+        "2714_798"
+      ]
+    },
+    {
+      "domain": "law",
+      "source_topic_offset": 0,
+      "qid": [
+        "101678_842",
+        "102419_841"
+      ]
+    },
+    {
+      "domain": "monero",
+      "source_topic_offset": 0,
+      "qid": [
+        "10054_872",
+        "10071_871"
+      ]
+    },
+    {
+      "domain": "politics",
+      "source_topic_offset": 40,
+      "qid": [
+        "90545_934",
+        "90821_929"
+      ]
+    },
+    {
+      "domain": "quant",
+      "source_topic_offset": 8,
+      "qid": [
+        "79564_1066",
+        "83939_1059"
+      ]
+    },
+    {
+      "domain": "travel",
+      "source_topic_offset": 2,
+      "qid": [
+        "184237_1186",
+        "184305_1185"
+      ]
+    },
+    {
+      "domain": "workplace",
+      "source_topic_offset": 4,
+      "qid": [
+        "181712_1212",
+        "181803_1211"
+      ]
+    }
+  ],
+  "source_sha256": "3242a53709ef844a1159f2e4593893e751524e95ce249ddd905d30345067fff2",
+  "reference_sha256": "5ddb44717059e73ff8b69efab3b66015d4e49d45dcb4b873687aa8813631ffc3"
+}

@@ -239,3 +239,9 @@ python scripts/score_full_ce_inference.py \
 ```
 
 On the three IOTA development topics, live RTX 4060 Laptop scoring consumed 823 windows and 287,287 visible tokens in 15.46 seconds. Comparing against the original 3090 score bank, the two environments agree at 158 of 300 CE positions and on two exact CE top tens. The maximum logit difference is .11719. Of the three six-action lists, one is identical, one changes only order, and one replaces an action. This live rerun measures how numerical variation can reach candidate routing. The 519-topic archive replay and the official-dev reference continue to use the original score bank. [Checkpoint identity, measured cost and per-topic comparison](../results/analysis/maintained_pipeline_replay_20261211.json)
+
+The cross-device and local precision comparisons are specified separately across 13 domains. [Exact six-action and acceptance-decision checks](FULL_CE_ROUTING_PRECISION_20261211.md)
+
+### Official pointwise weights and batch-aligned verification
+
+The Yuanbao stage uses revision `0101299a7937a016848d8d55b092f6e31cfa312d`. Its verification takes two consecutive archived topics per domain. Each selected pair starts at an even topic offset and provides 120 ordered inputs, so it reproduces the archive's 24-input batch boundaries. The pairing is selected by hash before live scoring. The archive's reference candidate and document order are held fixed. [Source checkpoint files](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-0.6B/tree/0101299a7937a016848d8d55b092f6e31cfa312d)
