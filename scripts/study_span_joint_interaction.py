@@ -77,17 +77,20 @@ def prepare(root, work, dataset):
             if dataset == 'native':
                 assert assigned[key][0] == shard
                 pool, rank = retrieval['docs'], rerank['ranks']['tuned/fusion']
+                dense = retrieval['dense']
                 checkpoint = str(shard)
             elif dataset == 'bright':
                 pool, rank = retrieval['pools']['frozen'], rerank['ranks']['frozen/tuned_fusion']
+                dense = retrieval['dense']['frozen']
                 checkpoint = 'canonical'
             else:
                 pool, rank = retrieval['pools']['original'], rerank['ranks']['tuned']
+                dense = retrieval['dense']
                 checkpoint = 'canonical'
             index = {d: i for i, d in enumerate(retrieval['docs'])}
             selected = [index[d] for d in pool]
             ce = [scores['documents'][i] for i in selected]
-            base = z(np.array([retrieval['dense'][i] for i in selected])) + z(np.array([d['score'] for d in ce]))
+            base = z(np.array([dense[i] for i in selected])) + z(np.array([d['score'] for d in ce]))
             order = np.argsort(-base, kind='stable')
             assert len(order) == 100 and [pool[i] for i in order] == rank
             choices = []
