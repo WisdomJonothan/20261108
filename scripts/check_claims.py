@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native mean-discount fusion minus equal-z under candidate scale perturbations", -0.00291,
+     lambda: jload("analysis/native_candidate_scale_stability_20261211_results.json.gz")["cohorts"]["all"]["modes"]["tuned"]["paired"]["estimates"]["equal_z"]["point"],
+     "analysis/native_candidate_scale_stability_20261211_results.json.gz", False),
     ("Anchor token evaluations saved by shared prefixes", 0.61686,
      lambda: 1 - (jload("analysis/anchor_prefix_reuse_20261211_workload.json.gz")["sums"]["projected_tokens"]
                   / jload("analysis/anchor_prefix_reuse_20261211_workload.json.gz")["sums"]["logical_tokens"]),
