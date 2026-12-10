@@ -1,0 +1,100 @@
+{
+  "queries": 519,
+  "domain_count": 13,
+  "source_hashes": {
+    "bitcoin": {
+      "topics": "e803d0f57f504105cb5f423f0ab2a840672fc4c444fc779e23dd8dad42e14589",
+      "dense": "c1239ca20c7c4e3eb959ff11871c7dfdd9e9612f17044a5dbf110c68656dcfc8",
+      "base": "1eeb5152d846571875ea9cc771abeb6adb349e777db8debbc5b57e2fde8731fc",
+      "corpus": "8e04403571083f1fbb92a27ca42641cff5d343782b9c1b40be86e92591952795"
+    },
+    "cardano": {
+      "topics": "f0622cf6b7dd9882f4373c90bec7bcc0f565c9a7205443deb625c83e0185f0e5",
+      "dense": "ff948bf836560c7fe601868f2ee22039000de6ad08746dbc177440df61455e30",
+      "base": "aeb511efe53fccd0c9489cca07f7f1ffa1f946eebd637fb1ea8df459cb3a6168",
+      "corpus": "2f4e2cf2716a5ddd25944e205b0c4b225ba019fb009ad5cccc0bcc608022c3b6"
+    },
+    "economics": {
+      "topics": "e1f8c5830a98a7e6217d537181bc9595af16d3ae1d96d4e65acbba8093bc1890",
+      "dense": "6a7ce4236330d5e94630fedf8d9a70d26b00c1c9bd30649226d4b84f7da65a90",
+      "base": "99c4e5a64c5ddb155c0199982213c6ba55ebbc13b6b07d46204102196d6c632f",
+      "corpus": "8c419b3de6ee54897b46f747f66e6291f308592acb14df410ca5008011cb8391"
+    },
+    "genealogy": {
+      "topics": "0a762522784fb21f6116a8a1b8302682b3848d22745bcf3089356ea024fa388f",
+      "dense": "1d2a1f43cbf09010a8d22ff5aaf5ba14c4aebde9d02d67d4000baff1e3607547",
+      "base": "3f660fa924f8227e2828337c71ae1e336bb87e1008380d384d1859fc103e90bc",
+      "corpus": "3710ec69141b6bdc7c9d85b1b669e02b24d59f6ee72236509c62c1c8106974aa"
+    },
+    "history": {
+      "topics": "271c67d31b5a56bc97936e2406cde5d5f3bbe6bf1d01e4329d7506767fb9764c",
+      "dense": "990dd9831de509178d61ba6beb2dcaab5dd7082c287bca709df282ae4f947d86",
+      "base": "cd8151bb31d800585cec3a1e00922590b484caa3e1e4ce5b374bf2ae78987542",
+      "corpus": "86b00e0b47e71398dd7f0a01dfe6bf356e5cb5b624dad8ac11612e8f1df0b416"
+    },
+    "hsm": {
+      "topics": "bcc0b34c91319b4da994a4f16f2c6271169b24b3cd02e190d3cf4a590e523045",
+      "dense": "0117697fbeee3fca069838b3d912dd316147f5c885df82d1f363c9eaadd4967c",
+      "base": "f293daddda0374177eb5c4320aa6186ebfd53e714c844bb404f9cc3e78f1f18b",
+      "corpus": "bf2df4fd504a91dea1e638c784cdb47fbbfc653416e05f6171ffeae92d1150b1"
+    },
+    "iota": {
+      "topics": "03da1c343fb2e01427d0e35cae7f27af4c98fe947b73123076ad58194384f476",
+      "dense": "28b0bec8de09308a3312bdc5b055b6fc390da399c84efdbd93f6d60c335d4ce2",
+      "base": "604366969e181f2b508a8e6a70167e9be92265394b7e798c5f45a1e0ca7122dc",
+      "corpus": "967062da495b2690df4518f8a444c3b7e6175ab83674c104904b4ec3041ce57f"
+    },
+    "law": {
+      "topics": "cba956cfb6e0c49d45b4f12e85dbe4be655b6a9bec960117c043e30e73440f88",
+      "dense": "ca54a4960653e0a86dc97820561b3e4f3b4c370923617a044a0d7a7aa59bb655",
+      "base": "a78e3aaa8812b66931ebd6b0eda2d3dfc2364b0050dd552fd530d2687a9d9d59",
+      "corpus": "be28b0505b87dc219ca88f4af520e59f2a74f98274e71f62795067a56a833a35"
+    },
+    "monero": {
+      "topics": "c5ddabe4983b5a5a02d6387f1d3bf836cf5fbf75dd7b68bb80ef7a77da16273f",
+      "dense": "21f28c2c065d23073663c97a02c38b8cf142dafad3d97ea1d54b0f04ae582700",
+      "base": "930a237039f918c77c21b8c73c4f3d67c43860ccab77ac8c15062c9afac9abb6",
+      "corpus": "d7a5ddf0d8362ae60ce64ba9cee4f8541724d4cf80549ff798938cedfc49ec82"
+    },
+    "politics": {
+      "topics": "a7dd0105f03849dc8a321220ed948a5a1b1f5018dc58aa63bf93c4ce293cd675",
+      "dense": "2d672ead8082265ace76bc80466ada634e4caceb5df83674abf0fbfac4158296",
+      "base": "5fc0a59a6fc9a4196173ec491831f70048038fd8a68e5222437e310b08f77720",
+      "corpus": "775f2e9f02d87261fe53fb39ed233df8ed9ce8c3841a374099b7b448fcaba225"
+    },
+    "quant": {
+      "topics": "7be4b25bbb685bbda91c604097bd309fb4df2c5e894f4266917dffc740634eff",
+      "dense": "92f7e77ba23a2ee98ff81e058fbb7d094fe2bb0dadd3be1154f8abc0932d8a04",
+      "base": "cfd4ae6003f6c219935c3f67cb4d15039194b1a04657c0d8724df51db5720d9b",
+      "corpus": "5a5738f73d62af6d69c81ce1626f475b11d78884c72d37b3930ddd2796f3fe59"
+    },
+    "travel": {
+      "topics": "17862a2015854a535330a1e316c912462c91dd87fb1e3f76a88f03cf14095b22",
+      "dense": "413b1968de432985a67823180478d54584f1720d03da80c8765c10634e648d08",
+      "base": "a3ecf67a3385f30926ffcb64e7aafd82ca637f413ba19940235df7c07d685d20",
+      "corpus": "33c3bb945cf768aeeb52acd837fe62d4c9e2f9a8960b23e23fb9fc1adcda36e8"
+    },
+    "workplace": {
+      "topics": "6f6a1212cddb2a4a9b13b5bc2ad2fbbc0eff417feefa74c8934cd42f80ece0b5",
+      "dense": "f671c6b6c0701c4df0411fd5c26c8b348b020ac1e8e33f4d24ee30261d166fa9",
+      "base": "64c35389f28c62dacaf8b6f27c23fc321b73e863590849a16274f2a784d0e041",
+      "corpus": "257128b495412b0fa89a2d9e3ce31741aae96f1f05d5a3dafc3858123eed1ec4"
+    }
+  },
+  "replay_checks": {
+    "score_archive_sha256": "0d6e39712f20909758055403b27ea184e3f62eb3fa3d40f8b4202fc23fcae67f",
+    "matching_top10_queries": 519,
+    "reference_base_sha256": "9ea6aa866846573ba9d3230f1d93eebe309471fbd2283881b75d41ca3a7c8ba3",
+    "matching_candidate_positions": 51900
+  },
+  "replay_sha256": "5c8915fe6904711d3da3a79efe998ddc319c8b9f53d1028ed2abedf26530ad70",
+  "new_model_calls": 0,
+  "qrels_files_read": 0,
+  "fixture": {
+    "domain": "iota",
+    "archive_qid": "2714_798",
+    "renamed_qid": "fixture-unseen-id",
+    "same_prompt_source_hash": true,
+    "qrels_in_fixture": 0
+  }
+}

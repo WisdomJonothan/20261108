@@ -82,17 +82,27 @@ def rank(row, scores):
     return ranked
 
 
-def replay(rows, archive):
+def replay(rows, archive, frozen_archive=None):
     archived = {(r['domain'], r['qid']): r for r in archive['per_query']}
     if len(archived) != len(archive['per_query']):
         raise ValueError('Duplicate identities in replay archive')
+    frozen = {(r['domain'], r['qid']): r['frozen_scores'] for r in frozen_archive['per_query']} if frozen_archive else {}
     for row in rows:
-        cached = archived[row['domain'], row['qid']]
+        key = row['domain'], row['qid']
+        cached = archived[key]
         if cached['anchor'] != row['anchor'] or cached['arms']['base']['ranking'] != row['top']:
             raise ValueError(f'Original anchor or head changed for {row["qid"]}')
         row['document_scores'] = cached['scores']
-        if rank(row, cached['scores'])[:10] != cached['arms']['base_plus_anchor30']['ranking']:
+        ranking = rank(row, cached['scores'])
+        if ranking[:10] != cached['arms']['base_plus_anchor30']['ranking']:
             raise ValueError(f'Anchor replay changed the published top ten for {row["qid"]}')
+        if frozen_archive:
+            archived_docs, archived_base = zip(*frozen[key], strict=True)
+            anchored = np.array([cached['scores'][doc] for doc in archived_docs])
+            fused = .7*z(np.array(archived_base)) + .3*z(anchored)
+            reference = [archived_docs[i] for i in np.argsort(-fused, kind='stable')]
+            if reference != ranking:
+                raise ValueError(f'Anchor replay changed the archived candidate order for {key}')
 
 
 def production_score(args, rows):
@@ -123,6 +133,7 @@ def main():
     mode.add_argument('--prepare-only', action='store_true')
     mode.add_argument('--replay-anchor-scores', type=Path)
     mode.add_argument('--model', type=Path)
+    cli.add_argument('--replay-reference-base', type=Path, help='Archived ordered baseline scores for a 100-position replay check')
     cli.add_argument('--batch-size', type=int, default=12)
     cli.add_argument('--checkpoint-dir', type=Path)
     cli.add_argument('--output', type=Path, required=True)
@@ -131,11 +142,19 @@ def main():
         cli.error('Use unique domains, a positive batch size and a fresh output')
     if args.model and not args.checkpoint_dir:
         cli.error('Live scoring requires --checkpoint-dir')
+    if args.replay_reference_base and not args.replay_anchor_scores:
+        cli.error('--replay-reference-base requires --replay-anchor-scores')
 
     rows, sources = prepare(args)
-    inference = None
+    inference = replay_checks = None
     if args.replay_anchor_scores:
-        replay(rows, load(args.replay_anchor_scores))
+        baseline = load(args.replay_reference_base) if args.replay_reference_base else None
+        replay(rows, load(args.replay_anchor_scores), baseline)
+        replay_checks = dict(score_archive_sha256=file_sha(args.replay_anchor_scores),
+                             matching_top10_queries=len(rows))
+        if baseline is not None:
+            replay_checks['reference_base_sha256'] = file_sha(args.replay_reference_base)
+            replay_checks['matching_candidate_positions'] = sum(len(row['pool']) for row in rows)
     elif args.model:
         inference = production_score(args, rows)
     output = []
@@ -149,7 +168,8 @@ def main():
         output.append(record)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_checkpoint(args.output, dict(per_query=output, sources=sources, inference=inference,
-                                      queries=len(output), prompts_per_query=198, domains=args.domains))
+                                      queries=len(output), prompts_per_query=198, domains=args.domains,
+                                      replay_checks=replay_checks))
     print(f'Wrote {len(output)} anchor records in {len(args.domains)} domains', flush=True)
 
 
