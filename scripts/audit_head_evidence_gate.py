@@ -95,7 +95,7 @@ def infer(args):
         ledger = dict(batches=0, prompt_tokens=0, padded_tokens=0, prompt_tokens_by_query=[0]*len(rows))
         ledger['prompts'] = score(net, tokenizer, rows, 16, [x[0] for x in options],
                                   cost=ledger, prompt_builder=builder)
-        if ledger['prompts'] != 180:
+        if ledger['prompts'] != 2*len(rows):
             raise ValueError('Both orders must be scored for all fixed pairs')
         ledger.update(seconds=perf_counter()-started, peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,
                       peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20)
