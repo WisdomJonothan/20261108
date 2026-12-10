@@ -255,6 +255,8 @@ def grade(root, dataset):
     manifest = read_json(artifact(dataset, 'inputs'))
     raw = prediction['rows']
     assert digest(raw) == prediction['sha256'] and manifest['sha256'] == prediction['input_sha256']
+    candidate_metadata = {(r['domain'], r['qid']): {doc: tuple(years) for doc, _, years in r['candidates']}
+                          for r in manifest['rows']}
     if dataset == 'native':
         gold = label_bank(raw, root / 'data/track1_tempo', None, 'reteco')
     else:
@@ -273,6 +275,21 @@ def grade(root, dataset):
         baseline = r['ranks']['reference']
         assert all(len(v) == len(baseline) and set(v) == set(baseline) for v in r['ranks'].values())
         metrics = {k: ndcg_at_k(v, positives) for k, v in r['ranks'].items()}
+        years = candidate_metadata[r['domain'], r['qid']]
+        initial = r['ranks']['full']
+        slots = defaultdict(list)
+        for i, doc in enumerate(initial):
+            if years[doc]:
+                slots[years[doc]].append(i)
+        oracle = initial.copy()
+        for positions in slots.values():
+            chosen = sorted((initial[i] for i in positions), key=lambda doc: doc not in positives)
+            for i, doc in zip(positions, chosen, strict=True):
+                oracle[i] = doc
+        assert all([years[d] for d in r['ranks'][k]] == [years[d] for d in initial] for k in ('group_mask', 'group_placebo'))
+        oracle_group = ndcg_at_k(oracle, positives)
+        oracle_twenty = ndcg_at_k(list(positives & set(initial)), positives)
+        assert metrics['group_mask'] <= oracle_group + 1e-12 <= oracle_twenty + 2e-12
         idcg = discount[:len(positives)].sum()
         def graded(rank):
             return {d: w / idcg for d, w in zip(rank, discount) if d in positives}
@@ -283,8 +300,11 @@ def grade(root, dataset):
         extra = {k: r[k] for k in ('page', 'previous_page') if k in r}
         rows.append(dict(domain=r['domain'], qid=r['qid'], **extra, scores=metrics, opportunity=r['opportunity'],
                          pool_recall=len(positives & set(r['pool']))/len(positives), shortlist_recall=len(positives & set(baseline))/len(positives),
-                         member_delta=members, order_delta=reorder, positive_ids=sorted(positives)))
-    cohorts = {'all': rows, 'opportunity': [r for r in rows if r['opportunity']]}
+                         member_delta=members, order_delta=reorder, positive_ids=sorted(positives),
+                         oracle_group=oracle_group, oracle_twenty=oracle_twenty,
+                         can_cross_ten=any(group[0] < 10 <= group[-1] for group in slots.values())))
+    cohorts = {'all': rows, 'opportunity': [r for r in rows if r['opportunity']],
+               'can_cross_ten': [r for r in rows if r['can_cross_ten']]}
     if dataset == 'timeqa':
         cohorts['unused_pages'] = [r for r in rows if not r['previous_page']]
     summaries = {}
@@ -306,7 +326,8 @@ def grade(root, dataset):
         summaries[name] = dict(queries=len(subset), domain_counts=dict(zip(domains, map(len, groups), strict=True)),
             macro=dict(zip(POLICIES, macro.tolist(), strict=True)), paired=inference,
             accounted={k: float(np.mean([np.mean([subset[i][k] for i in g]) for g in groups]))
-                       for k in ('pool_recall', 'shortlist_recall', 'member_delta', 'order_delta')})
+                       for k in ('pool_recall', 'shortlist_recall', 'member_delta', 'order_delta',
+                                 'oracle_group', 'oracle_twenty')})
     write_json(artifact(dataset, 'results'), dict(rows=rows, summaries=summaries, cost=prediction['cost'], ranks_sha256=prediction['sha256']))
     print(dataset, summaries['all']['macro'], flush=True)
 
