@@ -278,11 +278,86 @@ def score(root, work, dataset):
     print(dataset, len(ordered), 'rankings ready', flush=True)
 
 
+def audit_predictions(manifest, packet):
+    """Verify ranking containment and counters from the public, text-free input ledger."""
+    assert packet['input_sha256'] == manifest['input_sha256'] and packet['views'] == list(VIEWS)
+    documents = defaultdict(list)
+    for request, result in zip(manifest['rows'], packet['rows'], strict=True):
+        assert (request['domain'], request['qid']) == (result['domain'], result['qid'])
+        assert result['ranks']['original'] == request['original'][:10]
+        assert len(result['view_logits']) == len(request['docs'])
+        eligible = {d['position'] for d in request['docs']}
+        movable = {d['doc'] for d in request['docs']}
+        assert len(movable) == len(eligible) == len(request['docs'])
+        for ranked in result['ranks'].values():
+            assert len(ranked) == len(set(ranked)) == 10
+            for pos, doc in enumerate(ranked):
+                assert doc in movable if pos in eligible else doc == request['original'][pos]
+        documents[request['model']].extend(request['docs'])
+
+    for model, docs in documents.items():
+        whole = sum(d['tokens'] for d in docs)
+        first, second = (sum(d['spans'][i][1] - d['spans'][i][0] for d in docs) for i in range(2))
+        batches = [docs[i:i + packet['batch']] for i in range(0, len(docs), packet['batch'])]
+        padded = sum(len(batch) * max(d['tokens'] for d in batch) for batch in batches)
+        cost = packet['costs'][model]['per_view']
+        for view, visible in zip(VIEWS, (whole, whole-second, whole-first, whole-first-second), strict=True):
+            assert cost[view]['visible_tokens'] == visible
+            assert cost[view]['padded_slots'] == padded
+            assert cost[view]['inputs'] == len(docs) and cost[view]['batches'] == len(batches)
+    return dict(rankings=len(packet['rows'])*len(POLICIES), checked_view_counts=len(documents)*len(VIEWS))
+
+
+def grade_native_steps(rows):
+    source = PUBLIC / 'native_minimum_evidence_inventory_20261203.json.gz'
+    packet = read_json(source)
+    inventory = packet['rows']
+    assert packet['rows_sha256'] == digest(inventory)
+    assert len(inventory) == 1121 and sum(len(r['steps']) for r in inventory) == 2762
+    steps_by_query = {(r['domain'], r['qid']): r for r in inventory}
+    outcomes = []
+    for row in rows:
+        key = row['domain'], row['qid']
+        if key not in steps_by_query:
+            continue
+        annotated = steps_by_query[key]
+        assert annotated['component'] == row['component']
+        steps = [set(ids) for ids in annotated['steps']]
+        assert set.union(*steps) <= set(row['positive_ids'])
+        views = {}
+        for policy, ranks in row['ranks'].items():
+            head = set(ranks)
+            views[policy] = {i for i, step in enumerate(steps) if head & step}
+        rates = [len(views[p])/len(steps) for p in POLICIES]
+        full = [len(views[p]) == len(steps) for p in POLICIES]
+        changes = {p: [len(views['joint'] - views[p]), len(views[p] - views['joint'])]
+                   for p in ('original', 'constituent_max')}
+        outcomes.append(dict(domain=key[0], qid=key[1], component=row['component'], minimum=annotated['corpus']['minimum'],
+                             steps=len(steps), coverage=rates, completion=full, joint_added_and_lost=changes))
+    multiple = [r for r in outcomes if r['minimum'] > 1]
+    assert len(outcomes) == 1121 and len(multiple) == 584
+    report = {}
+    for name, subset in (('all_annotated', outcomes), ('multiple_documents_required', multiple)):
+        domains = sorted({r['domain'] for r in subset})
+        strata = [np.array([i for i,r in enumerate(subset) if r['domain'] == d]) for d in domains]
+        measures = {}
+        for metric in ('coverage', 'completion'):
+            values = np.array([r[metric] for r in subset], dtype=float)
+            means = np.mean([values[i].mean(0) for i in strata], axis=0)
+            columns = ('original', 'constituent_max')
+            differences = np.column_stack([values[:,3]-values[:,POLICIES.index(p)] for p in columns])
+            measures[metric] = dict(macro=dict(zip(POLICIES,means.tolist(),strict=True)),
+                paired=paired_intervals(subset,strata,differences,domains,columns,[r['component'] for r in subset]))
+        report[name] = dict(queries=len(subset), domains=domains, measures=measures)
+    return dict(rows=outcomes, cohorts=report, inventory_sha256=sha(source))
+
+
 def grade(root, _work, dataset):
     import pytrec_eval
 
     packet = read_json(artifact(dataset,'ranking'))
     assert digest(packet['rows']) == packet['sha256']
+    audit = audit_predictions(read_json(artifact(dataset,'inputs')), packet)
     rows = packet['rows']
     gold, meta, _ = judgments(root,dataset,rows)
     for r in rows:
@@ -316,11 +391,13 @@ def grade(root, _work, dataset):
         out[name] = dict(queries=len(selected), macro=dict(zip(POLICIES,np.mean([values[i].mean(0) for i in strata],axis=0).tolist(),strict=True)),
                          membership_and_order=np.mean([np.mean([selected[i]['joint_parts'] for i in g],axis=0) for g in strata],axis=0).tolist(),
                          paired=paired_intervals(selected,strata,differences,domains,names,cluster))
+    evidence = grade_native_steps(rows) if dataset == 'native' else None
     for r in rows:
         r.pop('ranks')
         r.pop('view_logits')
     write_json(artifact(dataset,'results'), dict(rows=rows, queries=len(rows), policies=POLICIES, cohorts=out,
-               ranking_sha256=packet['sha256'], independent_checks=len(rows)*len(POLICIES)))
+               ranking_sha256=packet['sha256'], independent_checks=len(rows)*len(POLICIES), audit=audit,
+               step_coverage=evidence))
     print(dataset,out['all']['macro'],flush=True)
 
 
