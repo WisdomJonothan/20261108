@@ -223,3 +223,19 @@ python scripts/prepare_maintained_evidence.py complete \
 The label-free archive replay matches all 256 accepted and 263 fallback decisions, all 15,570 reference-candidate positions, all 31,140 wide-pool positions and all 7,266 evidence-candidate positions. The final 13 TREC files match the published development runs byte for byte across 5,190 lines. It uses the original archived model scores and performs zero neural calls. [Replay counts and file hashes](../results/analysis/maintained_pipeline_replay_20261211.json)
 
 The local live fixture starts from published upstream TREC inputs with a new query ID and an isolated corpus directory with no qrels. It scores the anchor, 36 pair-judge inputs, four pointwise views and 14 reasoner candidates on compact local checkpoints, then passes strict validation with exactly ten TREC results and no ties. This exercises the fresh path through model calls and export. The official larger checkpoints have separate model and device requirements. [Live stage counters and strict validation](../results/analysis/maintained_pipeline_replay_20261211.json)
+
+### Recovered full-question CE checkpoint
+
+The original seed-17 full-question checkpoint was restored from the training server into `results/ce_ft/fusion100_full_ce_s17_20261115/best`. The weights, configuration and tokenizer files passed SHA-256 checks against the server copies. The new scoring command uses the archived BF16 inference preparation with a 256-token query cap, 250-token windows at stride 192, a 508-token paired limit and batches of four.
+
+```bash
+python scripts/score_full_ce_inference.py \
+    --topics "$topics/$domain/examples_test.jsonl" \
+    --corpus "$data/$domain/documents.jsonl" \
+    --dense "$work/dense_$domain.trec" \
+    --model "$reteco/results/ce_ft/fusion100_full_ce_s17_20261115/best" \
+    --out "$work/full_ce_$domain.trec" \
+    --audit "$work/full_ce_$domain.json"
+```
+
+On the three IOTA development topics, live RTX 4060 Laptop scoring consumed 823 windows and 287,287 visible tokens in 15.46 seconds. Comparing against the original 3090 score bank, the two environments agree at 158 of 300 CE positions and on two exact CE top tens. The maximum logit difference is .11719. Of the three six-action lists, one is identical, one changes only order, and one replaces an action. This live rerun measures how numerical variation can reach candidate routing. The 519-topic archive replay and the official-dev reference continue to use the original score bank. [Checkpoint identity, measured cost and per-topic comparison](../results/analysis/maintained_pipeline_replay_20261211.json)

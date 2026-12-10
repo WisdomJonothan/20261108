@@ -273,5 +273,63 @@
     "qrels_present": 0,
     "valid_output_rows": 10,
     "output_sha256": "629ce8ac8eda74463a77a2b7c4e094e5fc3810dd9907815ed3ae5623867654b7"
+  },
+  "recovered_full_ce": {
+    "topics": 3,
+    "windows": 823,
+    "forward_batches": 206,
+    "visible_input_tokens": 287287,
+    "padded_tokens": 317255,
+    "score_seconds": 15.46440050000092,
+    "load_and_prepare_seconds": 16.92389929998899,
+    "peak_allocated_mib": 1130.5537109375,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "hashes": {
+      "topics": "03da1c343fb2e01427d0e35cae7f27af4c98fe947b73123076ad58194384f476",
+      "dense": "28b0bec8de09308a3312bdc5b055b6fc390da399c84efdbd93f6d60c335d4ce2",
+      "corpus": "967062da495b2690df4518f8a444c3b7e6175ab83674c104904b4ec3041ce57f",
+      "weights": "b22dcfbe078d45aeac8252739387e79f27445e07ead8939ac08220d2a00d1a1e",
+      "trec": "c259c17622e9397bc29de94abd1829edeb2848cf6bed45a1dfb62b639e7f07f1"
+    },
+    "recipe": {
+      "dtype": "bfloat16",
+      "query": "full",
+      "query_tokens": 256,
+      "window": 250,
+      "stride": 192,
+      "pair_tokens": 508,
+      "batch": 4,
+      "pool": "max"
+    },
+    "reference_sha256": "3c906bb8f862288548875b6364fe43f0e3f5c67aaddd455fe2391f39eff63fe7",
+    "comparison": [
+      {
+        "qid": "2714_798",
+        "exact_candidate_positions": 57,
+        "exact_top10": false,
+        "max_absolute_logit_drift": 0.042969000000000035,
+        "same_six_action_sequence": false,
+        "same_eighteen_action_sequence": false,
+        "shared_six_actions": 5
+      },
+      {
+        "qid": "2194_800",
+        "exact_candidate_positions": 41,
+        "exact_top10": true,
+        "max_absolute_logit_drift": 0.11718699999999993,
+        "same_six_action_sequence": false,
+        "same_eighteen_action_sequence": false,
+        "shared_six_actions": 6
+      },
+      {
+        "qid": "314_806",
+        "exact_candidate_positions": 60,
+        "exact_top10": true,
+        "max_absolute_logit_drift": 0.046875,
+        "same_six_action_sequence": true,
+        "same_eighteen_action_sequence": true,
+        "shared_six_actions": 6
+      }
+    ]
   }
 }
