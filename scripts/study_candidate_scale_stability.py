@@ -47,8 +47,8 @@ def rankings(dense, ce, rng):
     subsets = np.ones((32, len(base)), dtype=bool)
     for subset in subsets:
         subset[rng.choice(base[10:], 20, replace=False)] = False
-    d_scale = np.maximum(dense[subsets].reshape(32, -1).std(axis=1), 1e-12)
-    c_scale = np.maximum(ce[subsets].reshape(32, -1).std(axis=1), 1e-12)
+    d_scale = np.maximum(np.std(np.broadcast_to(dense, subsets.shape), axis=1, where=subsets), 1e-12)
+    c_scale = np.maximum(np.std(np.broadcast_to(ce, subsets.shape), axis=1, where=subsets), 1e-12)
     weight = d_scale / (d_scale + c_scale)
     average_weight = weight.mean()
     integrated, orders = averaging(dense, ce, weight, base)
