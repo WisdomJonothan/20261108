@@ -14,7 +14,7 @@ from ir_metrics import ndcg_at_k
 from native_fixed_budget_nomination import z
 from score_query_fusion_ce import digest
 from search_two_sided_dense import PUBLIC
-from study_same_year_localization import ROOT, read_json, write_json
+from study_same_year_localization import ROOT, read_json, sha, write_json
 
 
 DATASETS = ('native', 'bright', 'multihop_news')
@@ -274,9 +274,31 @@ def grade(root, dataset):
     print(dataset, out['all']['macro'], flush=True)
 
 
+def verify(dataset):
+    import pytrec_eval
+
+    packet = read_json(artifact(dataset, 'ranks'))
+    results = read_json(artifact(dataset, 'results'))
+    rows = results['rows']
+    assert digest(packet['rows']) == packet['sha256'] == results['scores_sha256']
+    assert [(r['domain'], r['qid']) for r in rows] == [(r['domain'], r['qid']) for r in packet['rows']]
+    qrels = {str(i): {d: 1 for d in r['positive_ids']} for i, r in enumerate(rows)}
+    scorer = pytrec_eval.RelevanceEvaluator(qrels, {'ndcg_cut.10'})
+    maximum = 0.
+    for m in MODES:
+        for column, arm in enumerate(ARMS):
+            run = {str(i): {doc: float(10-j) for j, doc in enumerate(r['ranks'][m][arm])} for i, r in enumerate(packet['rows'])}
+            actual = scorer.evaluate(run)
+            assert set(actual) == set(qrels)
+            maximum = max(maximum, max(abs(actual[str(i)]['ndcg_cut_10']-r['scores'][m][column]) for i, r in enumerate(rows)))
+    assert maximum < 1e-12
+    write_json(artifact(dataset, 'replay'), dict(queries=len(rows), comparisons=len(rows)*len(MODES)*len(ARMS),
+               max_error=maximum, rank_sha256=packet['sha256'], result_file_sha256=sha(artifact(dataset, 'results'))))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('fit', 'grade'))
+    parser.add_argument('stage', choices=('fit', 'grade', 'verify'))
     parser.add_argument('--dataset', choices=DATASETS)
     parser.add_argument('--root', type=Path, default=ROOT)
     args = parser.parse_args()
@@ -285,5 +307,8 @@ if __name__ == '__main__':
             train_and_freeze(args.root)
         else:
             if args.dataset is None:
-                parser.error('--dataset is required for grade')
-            grade(args.root, args.dataset)
+                parser.error('--dataset is required for grade or verify')
+            if args.stage == 'verify':
+                verify(args.dataset)
+            else:
+                grade(args.root, args.dataset)

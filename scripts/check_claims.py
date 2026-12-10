@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Held native ordered minus permuted window score fusion", 0.00068,
+     lambda: jload("analysis/native_ordered_window_evidence_20261210_results.json.gz")["groups"]["all"]["paired"]["tuned"]["estimates"]["permutation"]["point"],
+     "analysis/native_ordered_window_evidence_20261210_results.json.gz", False),
     ("Independent TimeQA year-removal cross-group ranking effect", -0.06952,
      lambda: jload("analysis/timeqa_year_conditioned_ranking_20261210_results.json.gz")["summaries"]["all"]["paired"]["estimates"]["across_group_effect"]["point"],
      "analysis/timeqa_year_conditioned_ranking_20261210_results.json.gz", False),
