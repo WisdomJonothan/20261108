@@ -26,3 +26,24 @@ python scripts/audit_live_pair_routing.py run \
     --fixture "$work/pair-routing.private.json" --model "$qwen_4b" \
     --pinned --output "$work/pair-routing-live.json"
 ```
+
+## Input verification
+
+The pinned 4B tokenizer reproduced the historical input counts on **26 of 26** questions. The six comparison pairs in both display orders total 312 prompts and **169,165 nonpadding tokens**, averaging 6,506 per question. This check completes without loading weights or running the model. `run --pinned --tokens-only` reproduces it from the same fixture and tokenizer files. [Fixture fingerprint and per-question counts](../results/analysis/live_pair_routing_tokens_20261211.json)
+
+## Early rejection under the fixed agreement rule
+
+A candidate can replace a result only if the judge prefers it in both display orders. The three choice probabilities sum to one. If its probability in the first order is strictly below one third, another choice must rank above it and there is no need to see the second score to reject the pair. The full 519-topic archive contains the challenger probability in both orders, so the replay checks both schedules without new model calls or relevance judgments.
+
+| First display order | Second prompts omitted | Share of the 6,228 pair-stage prompts | Identical accepted pair or abstention |
+| --- | ---: | ---: | ---: |
+| Incumbent first | 1,788 | 28.71% | 519/519 |
+| Challenger first | 2,305 | 37.01% | 519/519 |
+
+The counts are conservative because a value above one third can still lose to another choice. They cover the six retained pairs. Relative to all 432 logical LLM prompts in the six-pair path, the larger observed omission covers about 1.0%. Both schedules reuse the original probabilities. The staged implementation would introduce different batches and an additional scheduling pass, so its actual time and decision agreement need live measurement. [Source hash and per-topic counts](../results/analysis/pair_early_stop_replay_20261211.json)
+
+```bash
+python scripts/audit_live_pair_routing.py replay-early-stop \
+    --archive results/replacement_v2/expanded3_fixed_dev.json \
+    --output "$work/pair-early-stop.json"
+```

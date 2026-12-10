@@ -96,6 +96,27 @@ def winner(actions, selection):
     return None if best is None else action_id(best)
 
 
+def replay_early_stop(args):
+    rows = load(args.archive)['budgets']['18']['per_query']
+    cases = {}
+    for first_score in ('p_fwd', 'p_rev'):
+        observations = []
+        for row in rows:
+            selected = sorted(row['actions'], key=lambda a: (a['slot'], -a['prior']))[:6]
+            stop = [a for a in selected if a[first_score] < 1/3]
+            keep = [a for a in selected if a[first_score] >= 1/3]
+            before = winner(selected, list(map(action_id, selected)))
+            after = winner(keep, list(map(action_id, keep)))
+            if len(selected) != 6 or any(a['agree'] for a in stop) or before != after:
+                raise ValueError(f'Archive violates algebraic stop rule for {row_id(row)}')
+            observations.append(dict(domain=row['domain'], qid=row['qid'], skip=len(stop), exact_decision=True))
+        skipped = sum(r['skip'] for r in observations)
+        cases[first_score] = dict(skipped_prompts=skipped, exact_decisions=len(observations),
+                                  queries_with_savings=sum(r['skip'] > 0 for r in observations), rows=observations)
+    write_checkpoint(args.output, dict(archive_sha256=file_sha(args.archive), topics=len(rows),
+                                       original_prompts=12*len(rows), cases=cases))
+
+
 def measured_arm(model, tokenizer, rows, options, arm):
     import torch
 
@@ -185,11 +206,14 @@ def main():
         execution.add_argument(f'--{name}', type=Path, required=True)
     execution.add_argument('--tokens-only', action='store_true')
     execution.add_argument('--pinned', action='store_true')
+    replay = modes.add_parser('replay-early-stop')
+    for name in ('archive', 'output'):
+        replay.add_argument(f'--{name}', type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a fresh output file')
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    (make_fixture if args.mode == 'prepare' else run)(args)
+    {'prepare': make_fixture, 'run': run, 'replay-early-stop': replay_early_stop}[args.mode](args)
 
 
 if __name__ == '__main__':

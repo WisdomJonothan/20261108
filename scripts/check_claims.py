@@ -43,6 +43,15 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Conservative early rejection omits second pair prompts with the challenger first", 2305,
+     lambda: jload("analysis/pair_early_stop_replay_20261211.json")["cases"]["p_rev"]["skipped_prompts"],
+     "analysis/pair_early_stop_replay_20261211.json", False),
+    ("Conservative early rejection reproduces archived decisions with the challenger first", 519,
+     lambda: jload("analysis/pair_early_stop_replay_20261211.json")["cases"]["p_rev"]["exact_decisions"],
+     "analysis/pair_early_stop_replay_20261211.json", False),
+    ("Live pair audit reproduces the historical 4B token count per topic", 26,
+     lambda: jload("analysis/live_pair_routing_tokens_20261211.json")["exact_historical_token_counts"],
+     "analysis/live_pair_routing_tokens_20261211.json", False),
     ("Recovered Yuanbao live score bank exact consensus orders", 26,
      lambda: jload("analysis/yuanbao_recovery_result_20261211.json")["exact_final_top10"],
      "analysis/yuanbao_recovery_result_20261211.json", False),
