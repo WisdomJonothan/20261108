@@ -23,4 +23,22 @@ On the 506, the generic prompt approves nine moves with three gains and one loss
 
 The original 90 moves include 59 pairs with the same binary qrel status. Ten of those moves still lose nDCG and three gain. A preference between the two first-place candidates covers a narrower comparison than the full promotion action. [Matched pair and list-level outcomes](../results/analysis/head_evidence_gate_compact_results_20261211.json.gz)
 
+The 19 archived-186 proposals comprise 13 ties and six losses. Keeping all original results is already the exact action-set ceiling on that panel. It therefore measures harmful approvals, and a gain-over-current requirement for these particular proposals has no attainable outcome. An effectiveness confirmation needs a fresh population with candidate headroom. The original registered criterion remains in the record. [Per-proposal outcomes](../results/analysis/head_evidence_gate_compact_results_20261211.json.gz)
+
 The local RTX 4060 Laptop processes 180 prompts in 12 forwards per arm. The generic and temporal arms use **136,469** and **143,669** input tokens and take **35.39** and **72.50** seconds, respectively. At those observed rates the stage takes **0.109** and **0.224 GPU-hours per thousand judged queries**. Peaks are 4,751 and 4,794 MiB allocated, with 6,652 and 8,110 MiB reserved. This is a single-pass compact run. There are zero paid requests.
+
+## Reproduction
+
+```bash
+python scripts/audit_head_evidence_gate.py prepare --data-root "$data" \
+    --prior results/analysis/crossing_gain_predictions_20261211.json.gz \
+    --fixture "$work/head-evidence.private.json" --output "$work/head-evidence-lock.json"
+python scripts/audit_head_evidence_gate.py infer --fixture "$work/head-evidence.private.json" \
+    --lock "$work/head-evidence-lock.json" --model "$qwen_4b" --pinned --output "$work/head-evidence-4b.json"
+python scripts/audit_head_evidence_gate.py evaluate --data-root "$data" \
+    --prior results/analysis/crossing_gain_predictions_20261211.json.gz \
+    --lock "$work/head-evidence-lock.json" --predictions "$work/head-evidence-4b.json" \
+    --output "$work/head-evidence-results.json.gz"
+```
+
+The private fixture contains questions and document excerpts. Inference uses the hashed fixture and the checkpoint, and the scorer is loaded separately during local evaluation. The public lock and score reports contain identifiers and probabilities.
