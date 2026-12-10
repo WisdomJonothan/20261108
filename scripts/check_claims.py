@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Pinned 4B temporal head-gate score on the 506-question TRAIN population", 0.28400,
+     lambda: jload("analysis/head_evidence_gate_4b_results_20261211.json.gz")["panels"]["506"]["scores"]["temporal"],
+     "analysis/head_evidence_gate_4b_results_20261211.json.gz", False),
     ("Pinned 4B six-pair schedule reproduces the original 18-pair decisions", 26,
      lambda: sum(row["decisions"]["bf16_six"] == row["decisions"]["bf16_full"]
                  for row in jload("analysis/live_pair_routing_4b_20261211.json.gz")["rows"]),

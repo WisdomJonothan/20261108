@@ -27,6 +27,19 @@ The 19 archived-186 proposals comprise 13 ties and six losses. Keeping all origi
 
 The local RTX 4060 Laptop processes 180 prompts in 12 forwards per arm. The generic and temporal arms use **136,469** and **143,669** input tokens and take **35.39** and **72.50** seconds, respectively. At those observed rates the stage takes **0.109** and **0.224 GPU-hours per thousand judged queries**. Peaks are 4,751 and 4,794 MiB allocated, with 6,652 and 8,110 MiB reserved. This is a single-pass compact run. There are zero paid requests.
 
+## Pinned 4B run
+
+| Policy | 506 TRAIN questions | Disjoint 186 TRAIN questions |
+| --- | ---: | ---: |
+| Keep the original ranking | .28712 | .33821 |
+| Execute all selected head moves | .28368 | .33443 |
+| Generic text approval | .28511 | .33774 |
+| Temporal text approval | .28400 | .33774 |
+
+On the 506, generic approval keeps **39** head promotions, with **8 gains and 14 losses**. Temporal approval keeps **32**, with **4 gains and 12 losses**. The temporal prompt gives a paired nDCG change of **−.00111** [−.00375, +.00112] against the generic prompt. On the 186 stress panel, the two arms approve ten and nine moves, respectively, with three losses in each. The fixed temporal rule remains on the training side. Reading the pair reduces the loss from executing every proposal. The added temporal instruction shifts which proposals pass and loses four beneficial moves on balance in the 506. [Pinned 4B probabilities and cost](../results/analysis/head_evidence_gate_4b_20261211.json) · [Full ranking scores and uncertainty](../results/analysis/head_evidence_gate_4b_results_20261211.json.gz)
+
+On the RTX 3090, the generic and temporal arms use **132,689** and **139,889** nonpadding input tokens and each makes 12 model forwards. They take **32.16** and **33.02** seconds for 90 questions, or **.357** and **.367 seconds per judged question**. Observed throughput is **2.80** and **2.73** questions per GPU-second, with **.0993** and **.1019 GPU-hours per thousand**. Peak allocations are 9,891 and 9,944 MiB, and reserved peaks are 12,532 and 14,098 MiB. Model setup takes 4.85 seconds. There are no paid requests. A separate calculation reproduces the four official-score aggregates on both panels from the frozen moves and the raw probabilities.
+
 ## Reproduction
 
 ```bash
