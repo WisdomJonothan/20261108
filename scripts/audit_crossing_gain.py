@@ -122,7 +122,7 @@ def evaluate(rows, sources, labels):
     q_to_source = {key(row): row for row in sources}
     if len(rows) != len(q_to_source) or {key(row) for row in rows} != q_to_source.keys():
         raise ValueError('Unexpected held-out population')
-    report_rows, calibration = [], defaultdict(list)
+    report_rows, calibration, selected_calibration = [], defaultdict(list), defaultdict(list)
     for row in rows:
         d, q = key(row)
         positive = labels[d][q]
@@ -144,6 +144,9 @@ def evaluate(rows, sources, labels):
                 norm = WEIGHTS[:min(10,len(positive))].sum()
                 if abs(actual/norm-(outcomes[name]-before)) > 1e-12:
                     raise ValueError(f'Crossings do not reconstruct the official score for {d}/{q}/{name}')
+                destination = 'first' if start == 0 else 'ranks_2_to_10'
+                selected_calibration[(row['panel'], name, destination)].append(
+                    (decision['predicted_dcg_gain'], actual))
         report_rows.append(dict(domain=d, qid=q, panel=row['panel'], scores=outcomes, effects=effects,
                                 first_rank={name:(ranks[0]!=original[0]) for name,ranks in row['rankings'].items()}))
     subsets = {name:[r for r in report_rows if r['panel'] == name] for name in sorted({r['panel'] for r in report_rows})}
@@ -171,7 +174,14 @@ def evaluate(rows, sources, labels):
                all(summaries[group]['scores']['context_sum'] > summaries[group]['scores']['current']
                    for group,_,_ in PANELS))
     errors = {'/'.join(key_):dict(pairs=len(values), mse=float(np.mean(values))) for key_,values in calibration.items()}
-    return dict(summary=summaries, calibration=errors, advance=advance, rows=report_rows)
+    selected = {}
+    for group, values in selected_calibration.items():
+        observed = np.asarray(values)
+        selected['/'.join(group)] = dict(edits=len(values), predicted_dcg=float(observed[:, 0].mean()),
+                                        actual_dcg=float(observed[:, 1].mean()),
+                                        positive_edits=int((observed[:, 1] > 1e-12).sum()),
+                                        negative_edits=int((observed[:, 1] < -1e-12).sum()))
+    return dict(summary=summaries, calibration=errors, selected_calibration=selected, advance=advance, rows=report_rows)
 
 
 def main():

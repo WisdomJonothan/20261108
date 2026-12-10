@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Rank-aware accumulated promotion single-position action signed DCG on 186 topics", -0.06447797,
+     lambda: jload("analysis/crossing_gain_results_20261211.json.gz")["selected_calibration"]["archived-186/context_sum/first"]["actual_dcg"],
+     "analysis/crossing_gain_results_20261211.json.gz", False),
     ("Direct promotion at matched destinations versus coupled upstream editing on 506 TRAIN topics", 0.00974,
      lambda: jload("analysis/direct_promotion_results_20261211.json.gz")["summary"]["previous_506"]["contrasts"]["estimates"]["matched_full_vs_coupled_full"]["point"],
      "analysis/direct_promotion_results_20261211.json.gz", False),
