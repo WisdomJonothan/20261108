@@ -43,6 +43,10 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Pinned 4B six-pair schedule reproduces the original 18-pair decisions", 26,
+     lambda: sum(row["decisions"]["bf16_six"] == row["decisions"]["bf16_full"]
+                 for row in jload("analysis/live_pair_routing_4b_20261211.json.gz")["rows"]),
+     "analysis/live_pair_routing_4b_20261211.json.gz", False),
     ("Rank-aware accumulated promotion single-position action signed DCG on 186 topics", -0.06447797,
      lambda: jload("analysis/crossing_gain_results_20261211.json.gz")["selected_calibration"]["archived-186/context_sum/first"]["actual_dcg"],
      "analysis/crossing_gain_results_20261211.json.gz", False),

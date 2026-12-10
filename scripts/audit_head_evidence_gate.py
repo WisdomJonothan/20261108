@@ -1,22 +1,16 @@
 """Judge frozen first-place proposals using the original candidate and incumbent texts."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 from time import perf_counter
 
-import numpy as np
-
-from analyze_bright_boundary_transfer import paired_intervals
 from audit_live_pair_routing import PINNED_WEIGHTS, TOKENIZER_SHA
+from audit_live_pair_routing import row_id as key
 from build_maintained_shortlists import read_text
-from conditional_residual_retrieval import file_sha, load as load_gzip, save
 from expand_actions3 import B, score
-from official.scorer import load_qrels, ndcg_at_k
-from replay_anchor_fallback import discounted_changes
-from replay_incumbent_evidence import key, macro
-from score_anchor_inference import load, write_checkpoint
-from score_specialist_shortlists import evidence
+from score_anchor_inference import file_sha, load, write_checkpoint
 
 
 def temporal_prompt(row, pair, contextual, reverse):
@@ -43,6 +37,9 @@ def fixed_rows(source):
 
 
 def prepare(args):
+    from conditional_residual_retrieval import load as load_gzip
+    from score_specialist_shortlists import evidence
+
     sample = fixed_rows(load_gzip(args.prior))
     private, inputs = [], {}
     for domain in sorted({row['domain'] for row in sample}):
@@ -112,7 +109,13 @@ def infer(args):
 
 
 def winners(probs):
-    return [max(probs[side], key=probs[side].get) for side in ('fwd','rev')]
+    result = []
+    for side in ('fwd', 'rev'):
+        scores = probs[side]
+        best = max(scores.values())
+        tied = [name for name, value in scores.items() if value == best]
+        result.append(tied[0] if len(tied) == 1 else 'tie')
+    return result
 
 
 def approves(probs):
@@ -120,6 +123,14 @@ def approves(probs):
 
 
 def evaluate(args):
+    import numpy as np
+
+    from analyze_bright_boundary_transfer import paired_intervals
+    from conditional_residual_retrieval import load as load_gzip, save
+    from official.scorer import load_qrels, ndcg_at_k
+    from replay_anchor_fallback import discounted_changes
+    from replay_incumbent_evidence import macro
+
     frozen = load_gzip(args.prior)
     packet, locked = load(args.predictions), load(args.lock)
     if file_sha(args.lock) != packet['lock_sha256'] or file_sha(args.prior) != locked['prior_sha256']:
@@ -161,6 +172,12 @@ def evaluate(args):
                                                        *('doc:'+v for v in sorted(labels[d][q]))]) for d,q in map(key,group)]
         values = np.array([[r['scores'][a]-r['scores'][b] for a,b in differences] for r in group])
         marked = [r for r in chosen if sum(r['pair_positive'].values()) == 1]
+        relation = Counter()
+        for r in chosen:
+            relative = (int(r['pair_positive']['challenger']) - int(r['pair_positive']['incumbent']))
+            pair = {1:'challenger_only', -1:'incumbent_only', 0:'equal_qrels'}[relative]
+            effect = 'improve' if r['change'] > 1e-12 else 'decline' if r['change'] < -1e-12 else 'tie'
+            relation[f'{pair}/{effect}'] += 1
         summary = {}
         for arm in ('generic','temporal'):
             accepted = [r for r in chosen if r['approved'][arm]]
@@ -170,7 +187,7 @@ def evaluate(args):
                                 helpful=sum(r['change']>1e-12 for r in accepted), harmful=sum(r['change'] < -1e-12 for r in accepted),
                                 retained_position_change=sum(r['effect']['retained_documents'] for r in accepted))
         report[panel] = dict(scores={name:macro(group,name) for name in group[0]['scores']}, actionable=len(chosen),
-                             exactly_one_positive=len(marked), decisions=summary,
+                             exactly_one_positive=len(marked), decisions=summary, pair_and_move=dict(relation),
                              contrasts=paired_intervals(clusters,indices,values,domains,[f'{a}_vs_{b}' for a,b in differences]))
     contrasts = [r['contrasts']['estimates'] for r in report.values()]
     advance = (packet['pinned'] and all(t[n]['point']>0 for t in contrasts for n in ('temporal_vs_current','temporal_vs_generic')) and

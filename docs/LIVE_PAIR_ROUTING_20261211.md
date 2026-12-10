@@ -45,7 +45,23 @@ The matched local BF16 runs use Qwen2.5-1.5B-Instruct with the same checkpoint u
 | Device-hours per thousand at measured throughput | 4.424 | 1.803 |
 | Peak allocated MiB | 4,274 | 4,246 |
 
-These times cover the local single-pass scoring stage. The framework's peak reserved figure is 8,980 MiB for both arms. There were zero paid requests. The two observed decision changes keep the short schedule in the profiling study while the 4B reference run waits for its checkpoint.
+These times cover the local single-pass scoring stage. The framework's peak reserved figure is 8,980 MiB for both arms. There were zero paid requests. The two observed decision changes establish sensitivity for this compact checkpoint and batch schedule.
+
+## Pinned 4B server execution
+
+The pinned Qwen3-4B-Instruct-2507 checkpoint runs on one RTX 3090 with all three weight hashes checked. The original-input arm reproduces **26/26** archived decisions. With the BF16 CE proposals, the six-pair schedule reproduces **26/26** decisions from the matched 18-pair schedule. Changing the CE proposal pool changes one Genealogy decision from acceptance to abstention in the fully live comparison. Combining the archived overlapping judgments with the new judgments gives the same change. The corresponding FP32 proposal replay switches one Health and Medical Sciences decision from abstention to acceptance. [Raw original-checkpoint results and costs](../results/analysis/live_pair_routing_4b_20261211.json.gz)
+
+| RTX 3090 resident scoring on BF16 CE proposals | All 18 pairs | Six selected pairs |
+| --- | ---: | ---: |
+| Logical prompts per question | 36 | 12 |
+| Actual model forwards across 26 questions | 59 | 20 |
+| Nonpadding tokens per question | 19,189 | 6,494 |
+| Elapsed seconds per question | 3.228 | 1.159 |
+| Questions per device-second | .3097 | .8627 |
+| Device-hours per thousand at measured throughput | .8968 | .3220 |
+| Peak allocated MiB | 9,304 | 9,270 |
+
+Both arms reach 15,424 MiB peak reserved. Checkpoint setup takes 4.52 seconds separately. The short schedule is **2.8× faster** at this stage with no paid requests. The established six-pair ranking policy uses the same two-order acceptance rule. This live verification covers the fixed topics and pair decisions.
 
 ## Early rejection under the fixed agreement rule
 
