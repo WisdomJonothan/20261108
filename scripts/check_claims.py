@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native same-year matched visible-token ablation macro accuracy", 0.83643,
+     lambda: jload("analysis/native_same_year_localization_20261210_visible_mask_results.json.gz")["macro"]["visible_token_removal"],
+     "analysis/native_same_year_localization_20261210_visible_mask_results.json.gz", False),
+    ("Independent TimeQA same-year frozen BGE localization accuracy", 0.77966,
+     lambda: jload("analysis/timeqa_same_year_localization_20261210_results.json.gz")["summaries"]["all"]["accuracy"]["BGE"],
+     "analysis/timeqa_same_year_localization_20261210_results.json.gz", False),
     ("Independent ChronoQA original-query CE-only versus equal-z gain", 0.03584,
      lambda: jload("analysis/chronoqa_conditional_score_fusion_results_20261205.json.gz")["full"]["ce_only_secondary"]["estimates"]["original/ce_minus_equal_z"]["point"],
      "analysis/chronoqa_conditional_score_fusion_results_20261205.json.gz", False),
