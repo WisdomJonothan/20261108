@@ -116,7 +116,7 @@ def build(root, max_actions, order, rng, ce_tag, start_tag="sub_sft_e2bc", split
     return rows
 
 
-def judge_inputs(tok, rows):
+def judge_inputs(tok, rows, *, prompt_builder=B.prompt):
     prompts, index = [], []
     for ri, row in enumerate(rows):
         for ai, act in enumerate(row["actions"]):
@@ -124,7 +124,7 @@ def judge_inputs(tok, rows):
                 pair = {"incumbent": act["incumbent"], "challenger": act["challenger"],
                         "incumbent_text": act["inc_text"], "challenger_text": act["ch_text"],
                         "retained": []}
-                text = B.prompt(row, pair, False, rev)
+                text = prompt_builder(row, pair, False, rev)
                 text = tok.apply_chat_template([{"role": "user", "content": text}],
                                                tokenize=False, add_generation_prompt=True)
                 prompts.append(text)
@@ -133,8 +133,8 @@ def judge_inputs(tok, rows):
 
 
 @torch.inference_mode()
-def score(model, tok, rows, batch_size, option_ids, *, cost=None):
-    prompts, index = judge_inputs(tok, rows)
+def score(model, tok, rows, batch_size, option_ids, *, cost=None, prompt_builder=B.prompt):
+    prompts, index = judge_inputs(tok, rows, prompt_builder=prompt_builder)
     out = []
     for s in range(0, len(prompts), batch_size):
         enc = tok(prompts[s:s + batch_size], padding=True,
