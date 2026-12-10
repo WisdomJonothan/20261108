@@ -42,6 +42,31 @@ def zmap(scores):
     return {d: (s - mu) / sd for d, s in scores.items()}
 
 
+def propose_actions(top, dmap, cmap, max_actions, order, rng, judge_limit=None):
+    incumbents = set(top)
+    best = {doc: (rank, 0) for doc, (rank, _) in dmap.items() if rank <= 100 and doc not in incumbents}
+    for doc, (rank, _) in cmap.items():
+        if rank <= 100 and doc not in incumbents and (doc not in best or (rank, 1) < best[doc]):
+            best[doc] = rank, 1
+    candidates = [doc for doc, _ in sorted(best.items(), key=lambda item: item[1])][:20]
+    ce_z = zmap({doc: score for doc, (_, score) in cmap.items()})
+    actions = []
+    for slot, incumbent in enumerate(top, 1):
+        dense_old = dmap.get(incumbent, (999, -9.0))[1]
+        ce_old = ce_z.get(incumbent, -3.)
+        for candidate in candidates:
+            gap = (dmap.get(candidate, (999, -9.0))[1] - dense_old) + (ce_z.get(candidate, -3.) - ce_old)
+            actions.append(dict(slot=slot, incumbent=incumbent, challenger=candidate, prior=gap / math.log2(slot + 2)))
+    if order == 'random':
+        rng.shuffle(actions)
+    else:
+        actions.sort(key=lambda action: -action['prior'])
+    actions = actions[:max_actions]
+    if order == 'head_first':
+        actions.sort(key=lambda action: (action['slot'], -action['prior']))
+    return actions[:judge_limit]
+
+
 def build(root, max_actions, order, rng, ce_tag, start_tag="sub_sft_e2bc", split="dev", qids=None,
           judge_limit=None):
     rows = []
@@ -79,37 +104,12 @@ def build(root, max_actions, order, rng, ce_tag, start_tag="sub_sft_e2bc", split
             qt = B.terms(query)
             dmap = dense.get(qid, {})
             cmap = ce.get(qid, {})
-            best = {}
-            for d, (r, _s) in dmap.items():
-                if r <= 100 and d not in set(top):
-                    best[d] = (r, 0)
-            for d, (r, _s) in cmap.items():
-                if r <= 100 and d not in set(top):
-                    if d not in best or (r, 1) < best[d]:
-                        best[d] = (r, 1)
-            cands = [d for d, _ in sorted(best.items(), key=lambda kv: kv[1])][:20]
-            cez_all = zmap({d: s for d, (_r, s) in cmap.items()})
-            cez = {d: cez_all.get(d, -3.0) for d in cmap}
-            texts = {d: B.passages(corpus.get(d, ""), qt)[0] for d in set(top) | set(cands)}
-            acts = []
-            for slot in range(1, 11):
-                inc = top[slot - 1]
-                di = dmap.get(inc, (999, -9.0))[1]
-                ci = cez.get(inc, -3.0)
-                for c in cands:
-                    gap = (dmap.get(c, (999, -9.0))[1] - di) + (cez.get(c, -3.0) - ci)
-                    acts.append({"slot": slot, "incumbent": inc, "challenger": c,
-                                 "inc_text": texts[inc], "ch_text": texts[c],
-                                 "prior": gap / math.log2(slot + 2)})
-            if order == "random":
-                rng.shuffle(acts)
-            else:
-                acts.sort(key=lambda x: -x["prior"])
-            acts = acts[:max_actions]
-            if order == "head_first":
-                acts.sort(key=lambda x: (x["slot"], -x["prior"]))
-            if judge_limit is not None:
-                acts = acts[:judge_limit]
+            acts = propose_actions(top, dmap, cmap, max_actions, order, rng, judge_limit)
+            needed = {a[k] for a in acts for k in ('incumbent', 'challenger')}
+            texts = {doc: B.passages(corpus.get(doc, ''), qt)[0] for doc in needed}
+            for action in acts:
+                action['inc_text'] = texts[action['incumbent']]
+                action['ch_text'] = texts[action['challenger']]
             g = gold.get(qid, set())
             rows.append({"domain": domain, "qid": qid, "query": query, "top": top, "gold": g,
                          "baseline": B.ndcg10(top, g), "actions": acts})

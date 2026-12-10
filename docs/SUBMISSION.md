@@ -174,3 +174,50 @@ python scripts/score_anchor_inference.py \
 ```
 
 This command supplies the anchor score bank and ordered anchor candidates. Use the remaining candidate, evidence-view and consensus stages to produce the final submission. The organizers list January 10, 2027 as the evaluation opening and January 31 as the latest closing date. [Official RETECO schedule](https://datascienceuibk.github.io/RETECO/timeline.html)
+
+### From anchor scores to a ten-document run
+
+The shortlist builder uses the full-question CE and BGE-large dense TREC files in addition to the mxbai dense and base-fusion TREC files. It proposes the original 18 comparisons by the cheap score gap and chooses among the six head-first comparisons using the two-order agreement and confidence rule. The live implementation evaluates all 18 in the original flat batch schedule. A topic with an accepted replacement uses fixed rank-one protection; the other topics use the original 34-document directional-containment policy. It forms the first 30 from this head, ten further anchor-ranked candidates and mxbai ranks 101–110. It extends this pool by 15 anchor-ranked, seven deeper mxbai and eight BGE nominees outside the original mxbai top hundred. The command reads no qrels.
+
+```bash
+python scripts/build_maintained_shortlists.py \
+    --data-root "$data" --anchor "$work/anchor.json" \
+    --topics-pattern "$topics/{domain}/examples_test.jsonl" \
+    --dense-pattern "$work/dense_{domain}.trec" \
+    --base-pattern "$work/fused_{domain}.trec" \
+    --ce-pattern "$work/full_ce_{domain}.trec" \
+    --other-pattern "$work/dense_bge_{domain}.trec" \
+    --model "$weights/Qwen3-4B-Instruct-2507" \
+    --output-dir "$work/shortlists"
+```
+
+Use `score_specialist_shortlists.py --data-root "$data"` with a separate `--checkpoint` and `--output` for each row below. `--manifest` points at the corresponding file under `$work/shortlists`.
+
+| Score source | Manifest | Checkpoint | `--evidence-mode` |
+| --- | --- | --- | --- |
+| `temporal30.json` | `reference30.json` | Qwen3-Reranker-4B | `temporal` |
+| `dispersed30.json` | `reference30.json` | Qwen3-Reranker-4B | `dispersed` |
+| `qwen60.json` | `wide60.json` | Qwen3-Reranker-8B | `dispersed` |
+| `yuanbao60.json` | `wide60.json` | Yuanbao-Reranker-0.6B | `dispersed` |
+
+The frozen reference model computes which ten documents to keep from the 30-candidate list. The two pointwise scores nominate four additional documents for evidence grading. After the reasoner scores those fourteen documents, `complete` writes the final ten-document TREC files with the maintained consensus rule. Score archive arguments accept multiple JSON shards. [Model recipes and stage profiles](OFFICIAL_INFERENCE_COST_20261203.md)
+
+```bash
+python scripts/prepare_maintained_evidence.py prepare \
+    --reference30 "$work/shortlists/reference30.json" \
+    --wide60 "$work/shortlists/wide60.json" \
+    --reference-model results/analysis/maintained_reference_model_20261203.json \
+    --temporal "$work/temporal30.json" --dispersed "$work/dispersed30.json" \
+    --pointwise-8b "$work/qwen60.json" --yuanbao "$work/yuanbao60.json" \
+    --reasoner-manifest "$work/reasoner14.json" --pending "$work/pending.json"
+
+python scripts/eval_evidence_reasoner.py score \
+    --manifest "$work/reasoner14.json" --data-root "$data" \
+    --model "$weights/Qwen3-4B-Instruct-2507" --batch-size 8 --max-new-tokens 80 \
+    --checkpoint "$work/reasoner-checkpoints" --output "$work/grades.json"
+
+python scripts/prepare_maintained_evidence.py complete \
+    --pending "$work/pending.json" --grades "$work/grades.json" --out "$work/final-trec"
+```
+
+The label-free archive replay matches all 256 accepted and 263 fallback decisions, all 15,570 reference-candidate positions, all 31,140 wide-pool positions and all 7,266 evidence-candidate positions. The final 13 TREC files match the published development runs byte for byte across 5,190 lines. It uses the original archived model scores and performs zero neural calls. [Replay counts and file hashes](../results/analysis/maintained_pipeline_replay_20261211.json)

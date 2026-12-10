@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Entire maintained archive replay byte-identical TREC rows", 5190,
+     lambda: jload("analysis/maintained_pipeline_replay_20261211.json")["archive_replay"]["byte_identical_trec_rows"],
+     "analysis/maintained_pipeline_replay_20261211.json", False),
     ("Label-free upstream anchor replay positions", 51900,
      lambda: jload("analysis/anchor_inference_replay_20261211.json")["replay_checks"]["matching_candidate_positions"],
      "analysis/anchor_inference_replay_20261211.json", False),

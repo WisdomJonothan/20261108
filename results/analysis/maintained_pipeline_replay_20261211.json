@@ -1,0 +1,194 @@
+{
+  "archive_replay": {
+    "topics": 519,
+    "domains": 13,
+    "accepted": 256,
+    "fallback": 263,
+    "exact_positions": {
+      "reference30": 15570,
+      "wide60": 31140,
+      "reasoner14": 7266
+    },
+    "byte_identical_trec_rows": 5190,
+    "files": {
+      "bitcoin.trec": {
+        "rows": 300,
+        "sha256": "8a7d177377dacbd43e9777469820ad6527e32c64a88aeb115216cea4dee72146"
+      },
+      "cardano.trec": {
+        "rows": 150,
+        "sha256": "6382d806454784e78372bb833fcb89d63c9b4a72325a73b5d33dbd9d8b774b31"
+      },
+      "economics.trec": {
+        "rows": 250,
+        "sha256": "6c273a0721f9757ac8bdb5bd283452fb551021445028067e0cbb8d8f058afeb5"
+      },
+      "genealogy.trec": {
+        "rows": 350,
+        "sha256": "740b50dfdc174ce7293a5cbd1a5329207075f9883fb9fa29ebcb65b717d330cd"
+      },
+      "history.trec": {
+        "rows": 2400,
+        "sha256": "a2843ecd77dc169d97418dc2cc5816ae55ead10779fb79ce6882bae085080bdb"
+      },
+      "hsm.trec": {
+        "rows": 450,
+        "sha256": "6cb98fc166b7d90ca010ac05fce4809827eba4fce42ea0eac24e0f6379da1631"
+      },
+      "iota.trec": {
+        "rows": 30,
+        "sha256": "b5b0c1bb012ec3698343428b76d54d9cc5be0e5288155072a832911b12b42a6e"
+      },
+      "law.trec": {
+        "rows": 110,
+        "sha256": "503f4433ac2d6f03d307e366b38b9b443fcacf6c708adb5c1cc2ea355c6ba850"
+      },
+      "monero.trec": {
+        "rows": 190,
+        "sha256": "29a0e6a7581c10f009807830def586a18a6b5836dcebe9c586c8467ccdd51747"
+      },
+      "politics.trec": {
+        "rows": 450,
+        "sha256": "b254f093f40f175774ec49f49eae1432a327fa48b4658ac67fcba3431e4b46e4"
+      },
+      "quant.trec": {
+        "rows": 100,
+        "sha256": "64ac90ae7753c2179c20b5d38521aa4a0dabbc4e0d4182d39fbc35f186a1ea8a"
+      },
+      "travel.trec": {
+        "rows": 300,
+        "sha256": "a9e8be29acfc17114b3fd16b92f5ea5cc7eacfa03ae560e3a911bf918037945f"
+      },
+      "workplace.trec": {
+        "rows": 110,
+        "sha256": "df6d4b58a70ab4fa2cc31471bb6d45a16bb0bd0ea262a6c1964ff320d871db10"
+      }
+    },
+    "qrels_reads": 0,
+    "new_model_calls": 0,
+    "arithmetic_and_corpus_preparation_seconds": 68.73532179999165,
+    "model_archive_sha256": {
+      "reasoner_candidate_official_scores_20261126.tar.gz": "5ddb44717059e73ff8b69efab3b66015d4e49d45dcb4b873687aa8813631ffc3",
+      "rerank_headroom_temporal_scores_20261125.tar.gz": "bb0c7c71c5272e3e7a21d76cc115b74f9d306a57e7ed0b080ab04b855e187c97",
+      "rerank_headroom_dispersed_scores_20261125.tar.gz": "6d5334f3d3157c389622f9fe83cad7447590578235eb40983add277ea8f2496f",
+      "evidence_reasoner_official_scores_20261126.tar.gz": "4274b38396cfc5222cac0955f521957cc95fe8eeacb04ef75e91f8cfbc910c10",
+      "maintained_reference_model_20261203.json": "6cebab2b42991d56696335b2a2282c59ce81bb8f74c59155f68d19257bb591ed",
+      "expanded3_fixed_dev.json": "93c8bdc755a7df035c194b51eeaab58109ae0076c384a8f96c9adb0795528117",
+      "position_oracle_dev_20261124.json": "45878fbbaa612049da29a12504860c74b7ee8a0789ab63fad09dfc2ee585a6b9"
+    },
+    "reasoner_reference_sha256": "03331b569888c7cad5888d10e67c834b6c4cecc08742ec82d348724894b51b92",
+    "anchor_export_sha256": "5c8915fe6904711d3da3a79efe998ddc319c8b9f53d1028ed2abedf26530ad70",
+    "input_lineage": {
+      "bitcoin": {
+        "topics": "e803d0f57f504105cb5f423f0ab2a840672fc4c444fc779e23dd8dad42e14589",
+        "dense": "c1239ca20c7c4e3eb959ff11871c7dfdd9e9612f17044a5dbf110c68656dcfc8",
+        "base": "1eeb5152d846571875ea9cc771abeb6adb349e777db8debbc5b57e2fde8731fc",
+        "ce": "48d6e01bdc00a03d2db39b0ecf5ef992174634c24709d4c65019bd5dc02900aa",
+        "other": "5aa452a09b5a368fd770cddf34b1960047638fe4c4c3913f024eb27b7fe4e5b9",
+        "corpus": "8e04403571083f1fbb92a27ca42641cff5d343782b9c1b40be86e92591952795"
+      },
+      "cardano": {
+        "topics": "f0622cf6b7dd9882f4373c90bec7bcc0f565c9a7205443deb625c83e0185f0e5",
+        "dense": "ff948bf836560c7fe601868f2ee22039000de6ad08746dbc177440df61455e30",
+        "base": "aeb511efe53fccd0c9489cca07f7f1ffa1f946eebd637fb1ea8df459cb3a6168",
+        "ce": "788e909d78396ab5152a902b8e98f2328670bb2454d6888c99485afdec4fa820",
+        "other": "87ebf882d475f9c794f11df857a48f6c4793d375658a8c907aaa699e6a99d757",
+        "corpus": "2f4e2cf2716a5ddd25944e205b0c4b225ba019fb009ad5cccc0bcc608022c3b6"
+      },
+      "economics": {
+        "topics": "e1f8c5830a98a7e6217d537181bc9595af16d3ae1d96d4e65acbba8093bc1890",
+        "dense": "6a7ce4236330d5e94630fedf8d9a70d26b00c1c9bd30649226d4b84f7da65a90",
+        "base": "99c4e5a64c5ddb155c0199982213c6ba55ebbc13b6b07d46204102196d6c632f",
+        "ce": "2257ea9311c879de69bcf83c04e595b32f441ddae07f1cfa3d68837768548667",
+        "other": "63ff726e3c7ca30ab8b84ee318dead536c10811d0fc13e5dd243a41ee76fecbe",
+        "corpus": "8c419b3de6ee54897b46f747f66e6291f308592acb14df410ca5008011cb8391"
+      },
+      "genealogy": {
+        "topics": "0a762522784fb21f6116a8a1b8302682b3848d22745bcf3089356ea024fa388f",
+        "dense": "1d2a1f43cbf09010a8d22ff5aaf5ba14c4aebde9d02d67d4000baff1e3607547",
+        "base": "3f660fa924f8227e2828337c71ae1e336bb87e1008380d384d1859fc103e90bc",
+        "ce": "48cbefa6e30536d1e1a07d64acb33877f6428b354a388d610cb5b1b456316416",
+        "other": "485541c343d189a517d27f19e6e8d8f57bc4cd92716b9a233d009b4dba178ffb",
+        "corpus": "3710ec69141b6bdc7c9d85b1b669e02b24d59f6ee72236509c62c1c8106974aa"
+      },
+      "history": {
+        "topics": "271c67d31b5a56bc97936e2406cde5d5f3bbe6bf1d01e4329d7506767fb9764c",
+        "dense": "990dd9831de509178d61ba6beb2dcaab5dd7082c287bca709df282ae4f947d86",
+        "base": "cd8151bb31d800585cec3a1e00922590b484caa3e1e4ce5b374bf2ae78987542",
+        "ce": "0614c19932a199291db0a22848f909b7c3b290e8b8e98ccd3ba6796ca25b8e7a",
+        "other": "7639eb0608b8fe96cff1bd03c459405814c89d83c6e1e3b00642a053bf1cfdfe",
+        "corpus": "86b00e0b47e71398dd7f0a01dfe6bf356e5cb5b624dad8ac11612e8f1df0b416"
+      },
+      "hsm": {
+        "topics": "bcc0b34c91319b4da994a4f16f2c6271169b24b3cd02e190d3cf4a590e523045",
+        "dense": "0117697fbeee3fca069838b3d912dd316147f5c885df82d1f363c9eaadd4967c",
+        "base": "f293daddda0374177eb5c4320aa6186ebfd53e714c844bb404f9cc3e78f1f18b",
+        "ce": "4444be5311ccbcc60cad0294a5fefeb4b5fb285bea1e2915d1ca89c93b631074",
+        "other": "7fdbc3c1c9c25d9cd182d4d06206e538ba6081ae6b86e9cf52a81c43558ce685",
+        "corpus": "bf2df4fd504a91dea1e638c784cdb47fbbfc653416e05f6171ffeae92d1150b1"
+      },
+      "iota": {
+        "topics": "03da1c343fb2e01427d0e35cae7f27af4c98fe947b73123076ad58194384f476",
+        "dense": "28b0bec8de09308a3312bdc5b055b6fc390da399c84efdbd93f6d60c335d4ce2",
+        "base": "604366969e181f2b508a8e6a70167e9be92265394b7e798c5f45a1e0ca7122dc",
+        "ce": "3c906bb8f862288548875b6364fe43f0e3f5c67aaddd455fe2391f39eff63fe7",
+        "other": "0520fda6acc54ba208be20bd87fa37fe16e5f8a0ee97dea50481e9703244459b",
+        "corpus": "967062da495b2690df4518f8a444c3b7e6175ab83674c104904b4ec3041ce57f"
+      },
+      "law": {
+        "topics": "cba956cfb6e0c49d45b4f12e85dbe4be655b6a9bec960117c043e30e73440f88",
+        "dense": "ca54a4960653e0a86dc97820561b3e4f3b4c370923617a044a0d7a7aa59bb655",
+        "base": "a78e3aaa8812b66931ebd6b0eda2d3dfc2364b0050dd552fd530d2687a9d9d59",
+        "ce": "1ebd8e6d7911e05dcad4cd8d288c17e9bd270460ab11b5f9d0c26adb73f7990c",
+        "other": "4147aaa3e349129f343ad2b07b12da4c0693d9ade961a07162adb965d899bd31",
+        "corpus": "be28b0505b87dc219ca88f4af520e59f2a74f98274e71f62795067a56a833a35"
+      },
+      "monero": {
+        "topics": "c5ddabe4983b5a5a02d6387f1d3bf836cf5fbf75dd7b68bb80ef7a77da16273f",
+        "dense": "21f28c2c065d23073663c97a02c38b8cf142dafad3d97ea1d54b0f04ae582700",
+        "base": "930a237039f918c77c21b8c73c4f3d67c43860ccab77ac8c15062c9afac9abb6",
+        "ce": "416c60389ab27a355777de64e4ec58cdb6abc60b33b4db0b0f0c73714f83a8e8",
+        "other": "3f45cbb28f998463afd1a1b452e7992e1b2bc71652ecdc33eebeb64ab6428df8",
+        "corpus": "d7a5ddf0d8362ae60ce64ba9cee4f8541724d4cf80549ff798938cedfc49ec82"
+      },
+      "politics": {
+        "topics": "a7dd0105f03849dc8a321220ed948a5a1b1f5018dc58aa63bf93c4ce293cd675",
+        "dense": "2d672ead8082265ace76bc80466ada634e4caceb5df83674abf0fbfac4158296",
+        "base": "5fc0a59a6fc9a4196173ec491831f70048038fd8a68e5222437e310b08f77720",
+        "ce": "c2f36d02c930d85d9e78707154cade67ddd99b28d1d00861a40a1905c93434dd",
+        "other": "279709c74bf449ef1aa66725bb806e847026249e1b1240bd7e155dd2df79e8c3",
+        "corpus": "775f2e9f02d87261fe53fb39ed233df8ed9ce8c3841a374099b7b448fcaba225"
+      },
+      "quant": {
+        "topics": "7be4b25bbb685bbda91c604097bd309fb4df2c5e894f4266917dffc740634eff",
+        "dense": "92f7e77ba23a2ee98ff81e058fbb7d094fe2bb0dadd3be1154f8abc0932d8a04",
+        "base": "cfd4ae6003f6c219935c3f67cb4d15039194b1a04657c0d8724df51db5720d9b",
+        "ce": "a249c6a26f84e54e38f84bcd771130c442e4de722bbc63cd75ab8f2caf0c211e",
+        "other": "0736e478a6d63a74f1c1bed614a7854baad762d53067460697d406e79d13e1a0",
+        "corpus": "5a5738f73d62af6d69c81ce1626f475b11d78884c72d37b3930ddd2796f3fe59"
+      },
+      "travel": {
+        "topics": "17862a2015854a535330a1e316c912462c91dd87fb1e3f76a88f03cf14095b22",
+        "dense": "413b1968de432985a67823180478d54584f1720d03da80c8765c10634e648d08",
+        "base": "a3ecf67a3385f30926ffcb64e7aafd82ca637f413ba19940235df7c07d685d20",
+        "ce": "da1408a0f2373b3f4f52e56bb442643dc7d230882db67acc35aab82f969eb6d7",
+        "other": "1cd0b5cbabc8d67729daf6c8798d6cd3cef5d9b1f5b071043308ecbe5b65b837",
+        "corpus": "33c3bb945cf768aeeb52acd837fe62d4c9e2f9a8960b23e23fb9fc1adcda36e8"
+      },
+      "workplace": {
+        "topics": "6f6a1212cddb2a4a9b13b5bc2ad2fbbc0eff417feefa74c8934cd42f80ece0b5",
+        "dense": "f671c6b6c0701c4df0411fd5c26c8b348b020ac1e8e33f4d24ee30261d166fa9",
+        "base": "64c35389f28c62dacaf8b6f27c23fc321b73e863590849a16274f2a784d0e041",
+        "ce": "f6d3395233c32c8d052717e59c1361d88613f9fbc375e82621e844b5bc431b93",
+        "other": "f989569d3708549eb5b41df4b8ef276ecb1ebecbce74196053c1d4c6e50ea613",
+        "corpus": "257128b495412b0fa89a2d9e3ce31741aae96f1f05d5a3dafc3858123eed1ec4"
+      }
+    },
+    "output_sha256": {
+      "reference30.json": "9ab01f2025bd8185952d1e78f3b9d8e50430472ad76b5b386fe623654b7c763c",
+      "wide60.json": "3242a53709ef844a1159f2e4593893e751524e95ce249ddd905d30345067fff2",
+      "reasoner14.json": "b5f0951ac9772d5dee1b016ecc9bed0b696d16330a1a964be5c4cb7b7fbc6af9",
+      "pending.json": "3ef093fd769519c1d2ba655996301264ac3c863b7d9c3fcbff65d05e845bfb08"
+    }
+  }
+}
