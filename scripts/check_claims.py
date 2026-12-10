@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Direct promotion at matched destinations versus coupled upstream editing on 506 TRAIN topics", 0.00974,
+     lambda: jload("analysis/direct_promotion_results_20261211.json.gz")["summary"]["previous_506"]["contrasts"]["estimates"]["matched_full_vs_coupled_full"]["point"],
+     "analysis/direct_promotion_results_20261211.json.gz", False),
+    ("Unrestricted promotion to first rank on the 506-topic panel", 180,
+     lambda: jload("analysis/direct_promotion_results_20261211.json.gz")["summary"]["previous_506"]["rank_one"]["direct_full"],
+     "analysis/direct_promotion_results_20261211.json.gz", False),
     ("Compact six-only execution reproduces 18-pair decisions", 24,
      lambda: sum(row["decisions"]["bf16_six"] == row["decisions"]["bf16_full"]
                  for row in jload("analysis/live_pair_routing_compact_20261211.json.gz")["rows"]),

@@ -1,6 +1,7 @@
 """Compare direct final-list promotions to the same reachable consensus edits."""
 
 import argparse
+from collections import Counter, defaultdict
 from pathlib import Path
 from time import perf_counter
 
@@ -97,9 +98,30 @@ def aggregate(rows, labels):
     values = np.array([[r['scores'][after]-r['scores'][before] for after, before in PRIMARY] for r in rows])
     parts = {term: float(np.mean([np.mean([rows[i]['effects'][term] for i in group]) for group in groups]))
              for term in ('added_documents', 'removed_documents', 'retained_documents')}
-    return dict(queries=len(rows), domains=domains, attribution=parts,
+    buckets = defaultdict(list)
+    for r in rows:
+        buckets[r['choice_group']].append(r)
+    counts = Counter(r['domain'] for r in rows)
+    accounting = {name: dict(queries=len(group), contribution=sum(
+        (r['scores']['direct_full']-r['scores']['matched_full'])/counts[r['domain']]/len(domains) for r in group))
+        for name, group in buckets.items()}
+    overall = macro(rows, 'direct_full') - macro(rows, 'matched_full')
+    if abs(sum(v['contribution'] for v in accounting.values()) - overall) > 1e-12:
+        raise ValueError('Choice-group contributions must sum to the domain-macro contrast')
+    rank_one = {arm: sum(r['selected_ranks'][arm] == 1 for r in rows) for arm in ('direct_full', 'matched_full')}
+    return dict(queries=len(rows), domains=domains, attribution=parts, choice_accounting=accounting, rank_one=rank_one,
                 scores={arm: macro(rows, arm) for arm in rows[0]['scores']},
                 contrasts=paired_intervals(shared, groups, values, domains, names))
+
+
+def choice_group(direct, matched):
+    if direct is None and matched is None:
+        return 'both_abstain'
+    if direct is None or matched is None:
+        return 'direct_only' if matched is None else 'matched_only'
+    if direct[0] != matched[0]:
+        return 'different_document'
+    return 'different_rank' if direct[2] != matched[2] else 'same_document_and_rank'
 
 
 def evaluate(training, transfer, frozen, labels):
@@ -115,7 +137,11 @@ def evaluate(training, transfer, frozen, labels):
         orders = row['rankings']
         outcomes = {arm: ndcg_at_k(order, gold) for arm, order in orders.items()}
         effects = discounted_changes(orders['current'], orders['direct_full'], gold)
-        results.append({k: row[k] for k in ('domain', 'qid', 'panel')} | dict(scores=outcomes, effects=effects))
+        chosen = {arm: row['choices'][arm]['action'] for arm in ('direct_full', 'matched_full')}
+        selected_ranks = {arm: None if action is None else action[2]+1 for arm, action in chosen.items()}
+        results.append({k: row[k] for k in ('domain', 'qid', 'panel')} |
+                       dict(scores=outcomes, effects=effects, selected_ranks=selected_ranks,
+                            choice_group=choice_group(chosen['direct_full'], chosen['matched_full'])))
     panels = {p: [r for r in results if r['panel'] == p] for p in sorted({r['panel'] for r in results})}
     main = [row for row in results if row['panel'] != 'archived-186']
     summary = {'previous_506': aggregate(main, labels), 'archived_186': aggregate(panels['archived-186'], labels)}
