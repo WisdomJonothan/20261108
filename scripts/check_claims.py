@@ -43,6 +43,16 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("All-domain repeated-text batches recover dense ranks and exported scores", 26000,
+     lambda: sum(min(r["variants"]["same_shape"][k] for k in ("positions", "scores")) for rows in
+                 jload("analysis/maintained_dense_batch_shape_20261211.json")["streams"].values() for r in rows.values()),
+     "analysis/maintained_dense_batch_shape_20261211.json", False),
+    ("Held-domain conditional direction AUC for unequal-label replacements", 0.71786112,
+     lambda: jload("analysis/replacement_relevance_results_20261211.json.gz")["summaries"]["reteco_train"]["fit_diagnostics"]["direction_auc"]["direction"],
+     "analysis/replacement_relevance_results_20261211.json.gz", False),
+    ("Matched-budget ideal query allocation gain at the eighth position", 0.06341943,
+     lambda: jload("analysis/replacement_relevance_results_20261211.json.gz")["summaries"]["reteco_train"]["posthoc_budget_headroom"]["matched_action_count"],
+     "analysis/replacement_relevance_results_20261211.json.gz", False),
     ("Original Bitcoin batches reproduce both dense rankings and exported scores", 60000,
      lambda: sum(stage["full_batch_summary"]["matching_position_scores"] for stage in
                  jload("analysis/maintained_dense_bitcoin_historical_batch_20261211.json")["stage"].values()),

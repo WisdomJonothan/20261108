@@ -12,3 +12,31 @@ The four-offer experiments identify useful candidates outside the current top te
 - Advance the factorized method only if native gains over the unchanged ranking reach .005, all three primary contrasts against unchanged, pointwise and three-outcome have positive shared-evidence interval lower bounds, and both external effects against unchanged have nonnegative point estimates. Report every arm and per-domain or hop-stratum scores. The older competition result remains a separate protocol.
 
 At the zero acceptance threshold, the direction-only and factorized policies have the same edit eligibility whenever disagreement probabilities are positive. Multiplication changes how the two policies order eligible entrants. Their paired score difference therefore measures candidate choice at a matched question-level action budget.
+
+Paired-comparison models have long represented ties explicitly, and LambdaRank weights pairs by their ranking impact. Here the comparison holds the incumbent and ranking action fixed, measures both events against the same released labels, and tests how predicting them affects the one document selected for admission. [Davidson's paired-comparison model with ties](https://doi.org/10.1080/01621459.1970.10481082) · [Burges on RankNet and LambdaRank](https://www.microsoft.com/en-us/research/uploads/prod/2016/02/MSR-TR-2010-82.pdf)
+
+## Results with all 90 outsiders eligible
+
+| Evaluation set | Unchanged | Pointwise | Three outcomes | Factorized | Direction only |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN, leave one domain out (1,211) | .26120 | .25997 | .26020 | .26099 | .26099 |
+| MultiHop-RAG temporal (42) | .77308 | .77308 | .77308 | .76956 | .76956 |
+| MuSiQue (192) | .71832 | .72218 | .71832 | .71910 | .71910 |
+
+The native factorized change from unchanged is **−.00020** [−.00257, +.00226], with paired uncertainty grouped by shared evidence and topic family. It gains **+.00103** [−.00071, +.00289] against pointwise scores and **+.00080** [−.00062, +.00242] against the three-outcome model. The frozen advancement gate fails. On the independent data, the corresponding factorized changes from unchanged are **−.00352** [−.00808, .00000] on temporal news and **+.00077** [−.00271, +.00407] on MuSiQue. Each independent row uses its own zero-shot starting rank, relevance files and score denominator. [Frozen predictions](../results/analysis/replacement_relevance_predictions_20261211.json.gz) · [Outcomes and intervals](../results/analysis/replacement_relevance_results_20261211.json.gz)
+
+Among **108,990** legal native replacements, **9,652** pairs have different labels and **1,335** can improve nDCG. Within the different-label pairs, the conditional direction predicts which document is relevant with **.718 AUC**, versus **.667** from pointwise marginals. Detecting whether labels differ across all pairs has **.580 AUC**. With the same **481** admitted questions, the factorized and direction-only policies choose different entrants on four native queries and achieve identical nDCG on every one. Each improves **19** queries and harms **25**. The result locates an error between pair prediction and selecting the action actually taken. [Per-query rankings and diagnostics](../results/analysis/replacement_relevance_results_20261211.json.gz)
+
+Four outsiders in existing zero-shot fusion order include a judged positive on **235** native queries and permit **+.02468** nDCG if the best valid admission is chosen with labels. The factorized offers give **203** hits and **+.02106** ideal gain. Across the full pool there are **669** repairable queries. An exploratory label-assisted allocation audit gives **+.03038** if an ideal judge chooses the best action inside the factorized policy's accepted queries and **+.06342** if the same per-domain budget of 481 acts can be assigned to other queries. Allowing any question raises the bound to **+.08306**. The measured decision contrast and this upper-bound separation motivate stronger evidence for both challenger relevance and incumbent risk.
+
+Independent arithmetic reproduces all **5,780** model choices and **7,225** nDCG values. Four calibration fits per split across 13 held domains and the pooled transfer split take **57.61 seconds** of CPU-side elapsed time. Preparing data, fitting and freezing predictions take **61.96 seconds** before writing the archive. Evaluation and intervals take **4.00 seconds** before writing. The study reuses the encoded candidate pools and BGE scores and makes zero additional model calls, prompt tokens, GPU-hours and paid API calls.
+
+## Reproduction
+
+```bash
+python scripts/audit_replacement_relevance.py freeze --archive-dir results/analysis \
+    --data-root "$data" --output "$work/replacement-predictions.json.gz"
+python scripts/audit_replacement_relevance.py score --archive-dir results/analysis \
+    --data-root "$data" --predictions "$work/replacement-predictions.json.gz" \
+    --output "$work/replacement-results.json.gz"
+```

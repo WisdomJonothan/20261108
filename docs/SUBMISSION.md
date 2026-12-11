@@ -228,6 +228,23 @@ All **1,300** exported title-CE scores match by document. The mxbai query encode
 
 Restoring the original Bitcoin query batches removes the observed dense score drift on that domain. Take all 30 Bitcoin dev topic texts in their original file order, copy only `query` and `id`, and prepend `batch-rehearsal-` to each ID. Pass that JSONL to the same mxbai and BGE `--examples` flags. Both use their original 16-query batch limit. The previously isolated query matches **1,000/1,000** positions in each stream, up from 627 and 481 when encoded alone. Over the 30 relabeled topics, both streams match all **30,000** archived ranks and scores to export precision. This identifies the query batch as a sufficient cause of the exported score differences on Bitcoin. [Bitcoin batch experiment and checks](../results/analysis/maintained_dense_bitcoin_historical_batch_20261211.json)
 
+### Isolate dense batch shape on all 13 domains
+
+Use the same one-per-domain locked topics and both local original encoders. Compare a singleton, its original batch of up to 16 queries, and a synthetic batch that repeats just the selected topic, right-padded to the original input width. Keep the target's batch row, tokenizer, checkpoint, exact vector index and search code fixed. This tests whether the neighboring topic texts contribute to the observed drift. No judgment files enter the comparison.
+
+| Dense stream | Singleton exact positions | Original batch exact positions and scores | Repeated text at original shape, exact positions and scores |
+| --- | ---: | ---: | ---: |
+| mxbai | 8,579 / 13,000 | 13,000 / 13,000 | 13,000 / 13,000 |
+| BGE | 9,271 / 13,000 | 13,000 / 13,000 | 13,000 / 13,000 |
+
+Matching the batch shape alone recovers **all 26,000** archived ranks and exported scores. The singleton variant independently reproduces the earlier 13-domain rehearsal for both streams. Across both encoders and all topics, a singleton per topic takes **2.17 seconds** of resident encoding and search, the original batches take **4.09 seconds**, and the repeated-text batches take **4.02 seconds**. The latter two both process **161,004 padded token positions**. Their nonpadding token counts are **86,052** and **61,704**. These measurements cover the matched dense stages on the local RTX 4060 Laptop. [Exact rankings and resource traces](../results/analysis/maintained_dense_batch_shape_20261211.json)
+
+```bash
+python scripts/audit_dense_batch_context.py --root "$reteco" \
+    --analysis results/analysis --archive-runs runs \
+    --output "$work/dense-batch-shape.json"
+```
+
 ### BGE dense candidates from new topic files
 
 Use the organizer corpus in its original document order and the matching document index. For each domain, set `domain` to its corpus directory name. With `--require-cache`, a missing index stops the run before creating a replacement.

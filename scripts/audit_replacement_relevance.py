@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from math import log2
 from pathlib import Path
 from time import perf_counter
 
@@ -193,8 +194,12 @@ def evaluate_panel(rows, labels, steps, corpus_hash):
                             'admitted': int(order != base[:10])}
         if effects['direction']['admitted'] != effects['factorized']['admitted']:
             raise ValueError(f'Factorization changed the question-level action budget for {d}/{q}')
+        possible = 1 in label_delta
+        gain = (1/log2(SLOT+2)) / sum(1/log2(i+2) for i in range(min(10,len(gold)))) if possible else 0.
         records.append(dict(domain=d,qid=q,ndcg=n,hit4=hit,oracle4=bound,edits=effects,
-                            possible=1 in label_delta, relevant_outside=len(set(base[10:])&gold)))
+                            possible=possible, oracle_gain=gain,
+                            changed_entrant=row['rankings']['direction'] != row['rankings']['factorized'],
+                            relevant_outside=len(set(base[10:])&gold)))
         clusters.append(dict(corpus_sha256=corpus_hash or d,
                              positive_ids=sorted(gold) if corpus_hash else ['family:'+q.rsplit('_',1)[0],
                                                                           *('doc:'+doc for doc in sorted(gold))]))
@@ -221,6 +226,15 @@ def evaluate_panel(rows, labels, steps, corpus_hash):
                            disagreement_auc={a: roc_auc_score(different,probs[a]) for a in ('disagreement','three_way_disagreement')},
                            direction_auc={a: roc_auc_score(deltas[different]>0,probs[a][different]) for a in METHODS},
                            signed_gain_mse={a: float(np.mean((deltas-probs[a])**2)) for a in METHODS})
+    fixed_questions = macro([r['oracle_gain'] * r['edits']['factorized']['admitted'] for r in records])
+    budget_bound = []
+    for indices in groups:
+        count = sum(records[i]['edits']['factorized']['admitted'] for i in indices)
+        gains = sorted((records[i]['oracle_gain'] for i in indices), reverse=True)
+        budget_bound.append(sum(gains[:count])/len(indices))
+    headroom = dict(chosen_queries=fixed_questions, matched_action_count=float(np.mean(budget_bound)),
+                    unrestricted=macro([r['oracle_gain'] for r in records]),
+                    changed_entrants=sum(r['changed_entrant'] for r in records))
     summary = dict(questions=len(records), scores=scores, paired=paired, fit_diagnostics=fit_diagnostics,
                    edit_counts={a:{m: sum(r['edits'][a][m] for r in records) for m in ('admitted','gained','lost')} |
                                   {'beneficial':sum(r['ndcg'][a]>r['ndcg']['current']+1e-12 for r in records),
@@ -229,7 +243,7 @@ def evaluate_panel(rows, labels, steps, corpus_hash):
                    raw_hits4={a:sum(r['hit4'][a] for r in records) for a in rows[0]['offers']},
                    oracle4={a:macro([r['oracle4'][a] for r in records]) for a in rows[0]['offers']},
                    by_domain={d:{a: float(np.mean([records[i]['ndcg'][a] for i in per_domain[d]])) for a in arms} for d in domains},
-                   repairable_queries=sum(r['possible'] for r in records))
+                   repairable_queries=sum(r['possible'] for r in records), posthoc_budget_headroom=headroom)
     return summary, records
 
 
