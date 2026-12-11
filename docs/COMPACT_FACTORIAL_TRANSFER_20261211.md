@@ -32,6 +32,24 @@ The first completed mapping covers all 242 topics in that TRAIN reserve. It exec
 
 The token ledger preserves the exact four input lengths per offer. It rechecks both prompt hashes for every panel and uses the frozen extra-read IDs to calculate actual nonpadding token requirements of the simulated ten-call policies. At batch size eight, the locked prompts occupy **6,601,024** padded positions, 12.2% above the unpadded token count. The reporting step checks those totals against the completed GPU run and reports its actual clocks separately. [Per-offer token lengths](../results/analysis/compact_factorial_transfer_token_lengths_20261211.json.gz)
 
+## First completed pilot cohort
+
+Both mappings are complete for the 242 RETECO TRAIN questions. Across its 968 pairs, moving the challenger to the first position raises its challenger-versus-incumbent log odds in **966** pairs. The median main effect is **+1.44 logit units**. Assigning answer A instead of B lowers its log odds in **all 968** pairs, with median **−2.19**. The two effects pull in opposite directions for the diagonal that couples first position to A. The median absolute fully balanced evidence preference is .0625. Its AUC among the 101 pairs with differing judged relevance is .667. These measurements describe this checkpoint and prompt mapping on the fixed offer bank. [Conditional evidence and ranking results](../results/analysis/compact_factorial_transfer_242_scored_20261211.json.gz)
+
+| Compact policy at 10 fixed edits | Logical prompts / question | Domain-macro nDCG@10 |
+| --- | ---: | ---: |
+| Strict diagonal or mean-pooled diagonal | 8 | .27935 |
+| Exchange passage position with answer A held fixed | 8 | .28268 |
+| Exchange answer letter with the challenger held second | 8 | .27935 |
+| Two extra calls selected by boundary and disagreement | 10 | .27935 |
+| Two extra calls selected by disagreement or hash | 10 | .27935 |
+| Two extra calls selected by boundary alone | 10 | .27828 |
+| All four layouts | 16 | .27935 |
+
+Holding the letter fixed finds two helpful replacements, one in Monero and one in Quant, for **+.00333** nDCG@10 with paired shared-support 95% interval [0, +.00885]. All other arms use the same 10 edits distributed identically across the 13 domains. The unchanged ranking also scores .27935. Both the 10-call combined rule and the 16-call complete rule have zero realized change on this cohort. The 109-question reserve and the two independent datasets are still running under the existing frozen protocol. [Ranks frozen before qrels](../results/analysis/compact_factorial_transfer_242_frozen_20261211.json.gz) · [Paired effects and realized edits](../results/analysis/compact_factorial_transfer_242_scored_20261211.json.gz)
+
+The two executed mappings total **2,570.84 GPU seconds**, or **10.62 seconds per query**, at **0.09413 queries/GPU-second** and **2.95 GPU-hours per thousand**. Peak memory is 4,042 MiB allocated and 7,860 MiB reserved. At the same frozen decisions, the 8-, 10- and 16-call paths use 5,896, 7,411 and 11,793 unpadded tokens per query, respectively. Only the full four-layout clock was measured for this comparison. An independent calculation reproduces all 2,420 query-policy nDCG scores and checks matching per-domain edit quotas. [Exact policy token accounting](../results/analysis/compact_factorial_transfer_242_costs_20261211.json.gz)
+
 ## Reproduction
 
 Use the earlier native rank-eight fixture and its source lock, and the independent preflight fixture from the joint evidence study. The same private text inputs are reused without newly sampled questions. External scoring reuses the published relevance IDs from the earlier independent study and verifies the complete identity set and unchanged top ten in each external cohort.

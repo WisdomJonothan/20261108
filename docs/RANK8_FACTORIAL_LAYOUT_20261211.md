@@ -15,6 +15,22 @@ The original 4B tokenizer renders **5,616** inputs across the 351 questions. Bot
 
 The compact smoke run on RTX 4060 Laptop completes **32** inputs on two frozen questions. Its two mappings each use 7,799 input tokens. Synchronized inference takes **4.29** seconds across four batches, with **3,268 MiB** peak allocation and **3,750 MiB** peak reservation. All output distributions contain the same three document-aligned options. These measurements describe the small local execution. [Smoke cost and hashes](../results/analysis/rank8_factorial_layout_smoke_20261211.json)
 
+## Original 4B results
+
+Across all 1,404 pairs, the median main effect on challenger-versus-incumbent log odds is **+4.44** for first versus second position and **+2.50** for answer A versus B. The positive position effect occurs on 1,302 pairs, the positive letter effect on 1,167. These effects can be compared with a median absolute fully balanced evidence preference of .875. The 242-topic native overlap gives a direct same-pair comparison with the compact checkpoint. The two models agree on a positive first-position effect for **904 of 968** pairs. The 4B model favors A and the compact model favors B on **805 of those 968**. This separates a broadly shared first-position preference from a letter effect that reverses across these two checkpoints under identical prompt wording and text. [Original 4B effects](../results/analysis/rank8_factorial_layout_scored_20261211.json.gz) · [Compact comparison](COMPACT_FACTORIAL_TRANSFER_20261211.md#first-completed-pilot-cohort)
+
+| Policy at the original 107 edits | 109 TRAIN topics | 242 TRAIN topics | Pooled domain-macro nDCG@10 | Helpful / harmful edits |
+| --- | ---: | ---: | ---: | ---: |
+| Archived two-order gate | .29458 | .28077 | .27401 | 7 / 2 |
+| New two-layout diagonal | .29273 | .27846 | .27179 | 7 / 8 |
+| Fixed answer A, exchange position | .29469 | .27830 | .27166 | 8 / 7 |
+| Fixed second position, exchange letter | .29335 | .27977 | .27262 | 7 / 5 |
+| All four layouts, mean probabilities | .29335 | .27839 | .27182 | 7 / 8 |
+
+All four layouts change pooled nDCG@10 by **+.00002** [−.00014, +.00022] relative to the new diagonal. Relative to the archived gate, the change is **−.00219** [−.00508, −.00017]. The new diagonal also falls by .00222 relative to that gate. This comparison includes the new answer instructions and quota-based action selection. The comparison against the new diagonal isolates adding both missing layouts under that selection rule. One previously missed one-order opportunity now enters the ten, and six more harmful edits offset gains elsewhere. The registered advancement criterion fails. The competition configuration keeps its previously validated ranking rule. [Frozen rankings](../results/analysis/rank8_factorial_layout_frozen_20261211.json.gz) · [Paired effects and outcomes](../results/analysis/rank8_factorial_layout_scored_20261211.json.gz)
+
+The executed four-layout run uses 5,616 prompts and 4,051,946 input tokens. The synchronized RTX 3090 time is **708.81 seconds**, with 702 forwards, 16 logical evaluations and 11,544 input tokens per question. This is **2.02 seconds per question**, **0.49520 questions/GPU-second** and **.561 GPU-hours per thousand**. Peak allocated memory is 9,046 MiB and peak reserved memory is 14,110 MiB. The two-layout conditions reuse subsets of these prompts for scoring. The run uses zero paid API calls. An independent calculation verifies 1,755 intervention nDCG values and all per-domain edit quotas. [Stage counters and per-cohort results](../results/analysis/rank8_factorial_layout_scored_20261211.json.gz)
+
 ## Reproduction
 
 Use the original fixed candidate fixture and source lock from the rank-eight comparisons. Apply the fixed script, original 4B tokenizer and original weights for the primary run. Freeze the resulting ranks before applying TRAIN judgments.
