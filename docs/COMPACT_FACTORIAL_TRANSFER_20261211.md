@@ -28,6 +28,10 @@ Pairwise Ranking Prompting already uses reversed document comparisons. Prior wor
 
 The RTX 4060 Laptop inference has started. Prompt counts and input-token totals are exactly equal for the two mappings within each panel. The longest rendered prompt contains 2,089 tokens. The larger pinned 4B run retains its existing server slot and protocol. [Input fingerprints and token counts](../results/analysis/compact_factorial_transfer_lock_20261211.json)
 
+The first completed mapping covers all 242 topics in that TRAIN reserve. It executes **1,936** logical prompts in 242 batches, with exactly **1,426,923** visible tokens and **1,609,496** padded positions. Synchronized inference takes **1,286.81 seconds** (5.32 seconds per topic), with 4,042 MiB peak allocated and 7,860 MiB peak reserved. This is the cost of the first mapping on the 242-topic reserve. The paired ranking comparison will use both mappings. [Measured first-stage cost](../results/analysis/compact_factorial_transfer_first_cost_20261211.json)
+
+The token ledger preserves the exact four input lengths per offer. It rechecks both prompt hashes for every panel and uses the frozen extra-read IDs to calculate actual nonpadding token requirements of the simulated ten-call policies. At batch size eight, the locked prompts occupy **6,601,024** padded positions, 12.2% above the unpadded token count. The reporting step checks those totals against the completed GPU run and reports its actual clocks separately. [Per-offer token lengths](../results/analysis/compact_factorial_transfer_token_lengths_20261211.json.gz)
+
 ## Reproduction
 
 Use the earlier native rank-eight fixture and its source lock, and the independent preflight fixture from the joint evidence study. The same private text inputs are reused without newly sampled questions. External scoring reuses the published relevance IDs from the earlier independent study and verifies the complete identity set and unchanged top ten in each external cohort.
@@ -43,4 +47,7 @@ python scripts/score_compact_rank8_layout.py freeze --live "$WORK/predictions.js
   --lock "$WORK/lock.json" --output "$WORK/frozen.json.gz"
 python scripts/score_compact_rank8_layout.py score --predictions "$WORK/frozen.json.gz" \
   --data-root "$DATA_ROOT" --archive results/analysis --output "$WORK/results.json.gz"
+python scripts/audit_compact_layout_token_cost.py score \
+  --tokens results/analysis/compact_factorial_transfer_token_lengths_20261211.json.gz \
+  --predictions "$WORK/frozen.json.gz" --output "$WORK/token-cost.json.gz"
 ```

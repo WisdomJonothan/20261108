@@ -77,7 +77,8 @@ def freeze(args):
         raise ValueError('Expected the same locked compact layout run')
     save(args.output, dict(panels={p:freeze_panel(x) for p,x in live['panels'].items()},
                            input_sha256=file_sha(args.live), lock_sha256=file_sha(args.lock),
-                           model_setup_seconds=live['setup_seconds'], hardware=live['identity']['device']))
+                           model_setup_seconds=live['setup_seconds'], hardware=live['identity']['device'],
+                           batch_size=live['identity']['batch_size']))
 
 
 def labels_for(rows, panel, args):

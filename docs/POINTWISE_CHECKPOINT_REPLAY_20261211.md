@@ -25,11 +25,13 @@ Both original 4B weight shards match their release fingerprints. The RTX 3090 re
 | Temporal | 390 | 52 | 160,591 / 181,126 | 26.97 | 8,251 |
 | Dispersed | 390 | 52 | 186,305 / 238,246 | 35.41 | 8,408 |
 
-Together the two views use **60 prompts**, **8 batched forwards** and **26,684 input tokens per query**, with **4.80 measured seconds per query**, **0.208 queries per GPU-second**, **1.33 GPU-hours per thousand**, and **11,764 MiB** peak reserved memory. Model setup takes 4.90 seconds. The run uses zero paid API calls. The 8B pointwise replay remains queued while its checkpoint is staged.
+Together the two views use **60 prompts**, **8 batched forwards** and **26,684 input tokens per query**, with **4.80 measured seconds per query**, **0.208 queries per GPU-second**, **1.33 GPU-hours per thousand**, and **11,764 MiB** peak reserved memory. Model setup takes 4.90 seconds. The run uses zero paid API calls.
 
 ## Original 8B shards verified
 
-The complete five-shard Qwen3-Reranker-8B checkpoint passes the published file-size and SHA-256 checks. The server has written the pinned revision's private checkpoint manifest. The queued 1,560-prompt numerical replay waits for an available device. [Expected checkpoint fingerprints](../results/analysis/maintained_pointwise_checkpoint_lock_20261211.json) · [Locked replay inputs](../results/analysis/pointwise_8b_input_lock_20261211.json)
+The complete five-shard Qwen3-Reranker-8B checkpoint passes the published file-size and SHA-256 checks. The verified manifest matches all ten required files, including 16,377,142,272 bytes across the model shards. It also records three official tokenizer assets. [Observed recovery manifest](../results/analysis/maintained_pointwise_8b_weights_verified_20261211.json) · [Expected checkpoint fingerprints](../results/analysis/maintained_pointwise_checkpoint_lock_20261211.json) · [Locked replay inputs](../results/analysis/pointwise_8b_input_lock_20261211.json)
+
+The first 8B launch and the direct-reader confirmation acquired the same RTX 3090 during a slot transition. The 8B launch exited with a CUDA out-of-memory error before producing its comparison file. The retry starts on a separate RTX 3090 with the same verified checkpoint, token IDs, BF16 precision and batches of six. The 242-question reader continues on its original device.
 
 ## Reproduction
 

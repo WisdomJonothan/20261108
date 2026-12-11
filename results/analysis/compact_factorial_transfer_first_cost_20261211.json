@@ -1,0 +1,18 @@
+{
+  "queries": 242,
+  "panel": "reserve-242",
+  "mapping": "normal",
+  "cost": {
+    "batches": 242,
+    "prompt_tokens": 1426923,
+    "padded_tokens": 1609496,
+    "prompts": 1936,
+    "seconds": 1286.8149774999765,
+    "peak_allocated_mib": 4041.83349609375,
+    "peak_reserved_mib": 7860.0
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "lock_sha256": "da0f00d21681b8bf7f6556049112c233000b3a562d5f6a31bec576bbce67e305",
+  "source_sha256": "be6747ae5f8c30c17ac0cc72dac3459ce1d4a323e7567810f244c86a4224e75a",
+  "paid_api_calls": 0
+}

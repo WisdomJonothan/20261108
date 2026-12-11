@@ -60,6 +60,9 @@ CLAIMS = [
      lambda: sum(v["changed_logits"] for r in jload("analysis/maintained_pointwise_4b_replay_20261211.json")["agreement"]
                  for v in r["views"].values()),
      "analysis/maintained_pointwise_4b_replay_20261211.json", False),
+    ("Pinned 8B pointwise weight shards verified on the server", 5,
+     lambda: jload("analysis/maintained_pointwise_8b_weights_verified_20261211.json")["model_shards"],
+     "analysis/maintained_pointwise_8b_weights_verified_20261211.json", False),
     ("Judged-positive rank-eight challengers with a visible grounded event", 28,
      lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
      "analysis/rank8_excerpt_visibility_20261211.json.gz", False),
@@ -93,6 +96,14 @@ CLAIMS = [
     ("Compact layout-pilot nonpadding tokens across frozen cohorts", 5882552,
      lambda: sum(x["input_tokens"] for p in jload("analysis/compact_factorial_transfer_lock_20261211.json")["panels"].values() for x in p.values()),
      "analysis/compact_factorial_transfer_lock_20261211.json", False),
+    ("Compact layout-pilot padded input count under the locked batch-eight schedule", 6601024,
+     lambda: 8*sum(max(view[f"{mapping}_{side}"] for view in row["tokens"].values() for side in ("fwd","rev"))
+                   for rows in jload("analysis/compact_factorial_transfer_token_lengths_20261211.json.gz")["panels"].values()
+                   for row in rows for mapping in ("normal","swapped")),
+     "analysis/compact_factorial_transfer_token_lengths_20261211.json.gz", False),
+    ("Compact layout-pilot first 242-topic mapping inference seconds", 1286.81497750,
+     lambda: jload("analysis/compact_factorial_transfer_first_cost_20261211.json")["cost"]["seconds"],
+     "analysis/compact_factorial_transfer_first_cost_20261211.json", False),
     ("Joint evidence label comparison frozen model prompt count", 8424,
      lambda: sum(arm["prompts"] for arm in jload("analysis/joint_evidence_labels_lock_20261211.json")["arms"].values()),
      "analysis/joint_evidence_labels_lock_20261211.json", False),
