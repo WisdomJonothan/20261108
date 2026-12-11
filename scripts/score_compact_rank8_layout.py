@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from hashlib import sha256
 from pathlib import Path
 from statistics import mean
 
@@ -19,26 +20,50 @@ from score_anchor_inference import load
 from score_rank8_factorial_layout import LAYOUTS, effects, mechanism, offer_margin
 
 
-POLICIES = ('current', 'strict_diagonal', *LAYOUTS)
+PARTIAL = ('boundary_and_disagreement', 'boundary_only', 'disagreement_only', 'hash_control')
+POLICIES = ('current', 'strict_diagonal', *LAYOUTS, *PARTIAL)
 CONTRASTS = (('diagonal', 'strict_diagonal'), ('fixed_letter_a', 'diagonal'),
-             ('fixed_second_position', 'diagonal'), ('full', 'diagonal'))
+             ('fixed_second_position', 'diagonal'), ('full', 'diagonal'),
+             *((arm, 'diagonal') for arm in PARTIAL),
+             (PARTIAL[0], 'hash_control'), (PARTIAL[0], 'full'))
+
+
+def additional_pair_choices(row):
+    diagonal = LAYOUTS['diagonal']
+    count = len(row['offers'])
+    margins = [offer_margin(row, i, diagonal) for i in range(count)]
+    first = [offer_margin(row, i, diagonal[:1]) for i in range(count)]
+    second = [offer_margin(row, i, diagonal[1:]) for i in range(count)]
+    disagreement = [abs(a-b)/2 for a,b in zip(first, second, strict=True)]
+    gap = [abs(m - max(0., *margins[:i], *margins[i+1:])) for i, m in enumerate(margins)]
+    domain, qid = key(row)
+    hash_keys = [sha256(f'{domain}|{qid}|{doc}'.encode()).digest() for doc in row['offers']]
+    return dict(boundary_and_disagreement=max(range(count), key=lambda i: disagreement[i]-gap[i]),
+                boundary_only=min(range(count), key=gap.__getitem__),
+                disagreement_only=max(range(count), key=disagreement.__getitem__),
+                hash_control=min(range(count), key=hash_keys.__getitem__))
 
 
 def freeze_panel(payload):
     frozen, strata = [], defaultdict(list)
     for row in payload['rows']:
-        if any(len(row[m])!=len(row['offers']) for m in ('normal','swapped')):
+        if len(row['offers']) != 4 or any(len(row[m]) != 4 for m in ('normal', 'swapped')):
             raise ValueError(f'Missing rendered candidates for {key(row)}')
         evaluated = dict(domain=row['domain'], qid=row['qid'], offers=row['offers'],
                          effects=[effects(a, b) for a,b in zip(row['normal'],row['swapped'],strict=True)],
                          rankings=dict(current=row['current'], strict_diagonal=decide(row,'normal',approves)))
-        options = {arm: max(((offer_margin(row, i, views), doc) for i,doc in enumerate(row['offers'])),
-                            key=lambda p:p[0]) for arm,views in LAYOUTS.items()}
+        margins = {arm:[offer_margin(row, i, views) for i in range(len(row['offers']))] for arm,views in LAYOUTS.items()}
+        selected = additional_pair_choices(row)
+        for arm,i in selected.items():
+            margins[arm] = margins['diagonal'].copy()
+            margins[arm][i] = margins['full'][i]
+        options = {arm:max(zip(values,row['offers'],strict=True), key=lambda p:p[0]) for arm,values in margins.items()}
+        evaluated['extra_pair'] = {arm:row['offers'][i] for arm,i in selected.items()}
         frozen.append(evaluated)
         strata[row['domain']].append((evaluated,options))
     for group in strata.values():
         quota = sum(r['rankings']['current']!=r['rankings']['strict_diagonal'] for r,_ in group)
-        for arm in LAYOUTS:
+        for arm in (*LAYOUTS,*PARTIAL):
             ranked = sorted(group, key=lambda pair:pair[1][arm][0], reverse=True)
             for i,(r,options) in enumerate(ranked):
                 base = r['rankings']['current']
@@ -99,11 +124,15 @@ def score_panel(payload, panel, args):
     cost = list(payload['costs'].values())
     seconds = sum(c['seconds'] for c in cost)
     n = len(rows)
+    calls = dict(current=0, full=16)
+    calls.update(dict.fromkeys(('strict_diagonal', 'diagonal', 'fixed_letter_a', 'fixed_second_position'), 8))
+    calls.update(dict.fromkeys(PARTIAL, 10))
     return dict(queries=n, strata=strata, label_sha256=fingerprints,
                 effects=mechanism(banks), conditional_pairs=len(discrimination),
                 conditional_auc=roc_auc_score(labels_list,margins) if len(set(labels_list))==2 else None,
                 scores={a:mean(float(s[g].mean()) for g in indices) for a,s in scores.items()},
                 actions=actions, intervals=intervals, per_query_scores={a:s.tolist() for a,s in scores.items()},
+                simulated_prompts_per_query=calls,
                 cost=dict(seconds=seconds, seconds_per_query=seconds/n, gpu_hours_per_1000=seconds/n/3.6,
                           throughput=n/seconds, logical_prompts_per_query=sum(c['prompts'] for c in cost)/n,
                           batches_per_query=sum(c['batches'] for c in cost)/n,
