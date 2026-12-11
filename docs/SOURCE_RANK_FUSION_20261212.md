@@ -1,0 +1,29 @@
+# Preserve native retrieval ranks for newly admitted candidates
+
+The previous RETECO comparison gave each new retrieval candidate one of slots 81–100 before reranking. Two known relevant candidates climbed to CE ranks 4 and 6, then fell to fused ranks 25 and 26. A presentation slot is bookkeeping for a candidate budget. The source retrieval rank records where the new document was found. This follow-up fixes candidate membership and CE scores to measure the effect of using the original retrieval evidence. [Observed failure](OFFICIAL_QUERY_GUIDANCE_RETRIEVAL_20261212.md#reranking-results-on-183-train-questions)
+
+## Registered comparison
+
+- Start with the frozen raw-question top 100 and the frozen matched-token **both-prefix** guidance search from the earlier component experiment. Preserve the raw-query first 80 and use the archived alternate tail of 20. Keep exactly 100 documents in each pool. Freeze the actual source rank for every novel tail document. Model input is the original query capped at 256 tokens and the first 250 document tokens. Rerank the deduplicated union so both candidate pools share each common document score.
+- Compare equal slot-based RRF, CE-only, half-weight slot-based RRF, best rank across the two retrieval sources for all documents, native rank for all new tail documents when better than their slot, and the proposed conditional rule. The conditional rule restores the strong native vote only for newly added documents in the CE top ten. All other documents retain their original fusion inputs. Use RRF constant 60, CE top ten as the fixed support threshold, and deterministic document-ID tie breaks. Also report slot-RRF on the unchanged raw-query pool for system context.
+- Treat the prior 183 topics as discovery. The 1,022 remaining eligible TRAIN topics form a separate confirmation, with all 13 domains. Exclude every held-out question in the same positive-text or shared-positive connected component, or the same topic family, as one of the 183. These questions were part of retrieval-only comparisons. The fusion rankings use three existing BGE checkpoints, each restored for its own held-out fold. Their fits exclude positive evidence labels and query texts for the corresponding fold. Two IOTA topics remain. Report leave-one-domain-out effects. [Frozen out-of-fold BGE training](NATIVE_SUPPORT_DISJOINT_CROSSFIT_PROTOCOL_20261203.md) · [Candidate and checkpoint lock](../results/analysis/source_rank_fusion_lock_20261212.json.gz)
+- Primary comparison is conditional source-rank fusion against equal slot RRF on identical candidates. A competition follow-up requires at least +.005 domain-macro nDCG@10, a positive paired shared-support 95% lower bound, positive results after omitting any one domain and a higher point estimate than the four simple controls and original-pool RRF. Record true-positive admissions and departures and evidence acquired by the alternate retriever. Grade only after freezing rankings for the claimed roster. Historical dev and hidden test are reserved.
+- Measure actual union cost per run separately from each 100-document logical budget. The fusion variants themselves require zero additional model inputs. The 183-topic replay may reuse exact single-window BGE scores when they match the previous frozen measurement. No paid API calls.
+
+## Reproduction
+
+```bash
+# See the prepare CLI for paths to the frozen retrieval, discovery and fold archives.
+python scripts/eval_source_rank_fusion.py prepare --help
+
+python scripts/score_query_fusion_ce.py --inputs "$WORK/fold0-inputs.private.json.gz" \
+  --data-root "$DATA_ROOT" --model "$BASE_BGE" --single-window-full-query --stream-domains \
+  --trainable-snapshot "$FOLD0_BF16_SNAPSHOT" --checkpoint "$WORK/fold0-checkpoint.private.json.gz" \
+  --output "$WORK/fold0-measured.private.json.gz"
+
+# Replay equivalent score commands on fold1 and fold2 with their own immutable snapshots.
+python scripts/eval_source_rank_fusion.py predict --lock "$LOCK" --work "$WORK" \
+  --panels fold0 fold1 fold2 --output "$WORK/confirmation-predictions.json.gz"
+python scripts/eval_source_rank_fusion.py score --data-root "$DATA_ROOT" \
+  --predictions "$WORK/confirmation-predictions.json.gz" --output "$WORK/confirmation-results.json.gz"
+```

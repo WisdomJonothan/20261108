@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 308 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 309 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -48,6 +48,7 @@
 
 | 日期 | 文档 | 类型 |
 | --- | --- | --- |
+| 20261212 | [Preserve native retrieval ranks for newly admitted candidates](SOURCE_RANK_FUSION_20261212.md) | 说明 / 分析 |
 | 20261211 | [Distinguish unread documents from documents ranked below the cutoff](UNREAD_EVIDENCE_FUSION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Compare majority fusion at two reader budgets on independent corpora](PAIRWISE_FUSION_READ_BUDGET_20261211.md) | 说明 / 分析 |
 | 20261205 | [Does a reranker add evidence beyond the first-stage score?](CONDITIONAL_SCORE_FUSION_20261205.md) | 说明 / 分析 |
