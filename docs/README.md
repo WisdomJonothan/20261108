@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 289 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 290 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -106,6 +106,7 @@
 | 20261211 | [Learn which proposed replacements can change retrieval relevance](REPLACEMENT_RELEVANCE_20261211.md) | 说明 / 分析 |
 | 20261211 | [Separate stable evidence preference from the combined layout effect](RANK8_ORDER_AND_LABEL_20261211.md) | 说明 / 分析 |
 | 20261211 | [Trace relevant candidates through the rank-eight judge](RANK8_JUDGE_DECISION_PATH_20261211.md) | 说明 / 分析 |
+| 20261211 | [Cross document placement and answer letters in rank-eight judging](RANK8_FACTORIAL_LAYOUT_20261211.md) | 说明 / 分析 |
 | 20261211 | [Which annotated events reach the replacement judge?](RANK8_EXCERPT_VISIBILITY_20261211.md) | 说明 / 分析 |
 | 20261211 | [How far should an approved document move?](PROMOTION_LANDING_20261211.md) | 说明 / 分析 |
 | 20261211 | [Where does one-document promotion lose its headroom?](PROMOTION_CANDIDATE_SCOPE_20261211.md) | 说明 / 分析 |

@@ -1,0 +1,20 @@
+{
+  "queries": 2,
+  "logical_prompts": 32,
+  "batches": 4,
+  "input_tokens": 15598,
+  "seconds": 4.28520660000504,
+  "seconds_per_query": 2.14260330000252,
+  "throughput_queries_per_gpu_second": 0.4667219545488537,
+  "gpu_hours_per_1000": 0.5951675833340333,
+  "peak_allocated_mib": 3267.60009765625,
+  "peak_reserved_mib": 3750.0,
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "model_sha256": {
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+  },
+  "model_load_seconds": 23.97899309999775,
+  "output_sha256": "44272c406d447698bd06d4b7b89d3cac878b6dcd442ec1d0c265b4404a6423ad",
+  "lock_sha256": "1f1238ca3c9b62f279e9ee42cdec1da64f52b34be357c022ba364e19b2724883",
+  "paid_api_calls": 0
+}

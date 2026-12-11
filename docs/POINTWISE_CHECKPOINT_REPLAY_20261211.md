@@ -27,6 +27,10 @@ Both original 4B weight shards match their release fingerprints. The RTX 3090 re
 
 Together the two views use **60 prompts**, **8 batched forwards** and **26,684 input tokens per query**, with **4.80 measured seconds per query**, **0.208 queries per GPU-second**, **1.33 GPU-hours per thousand**, and **11,764 MiB** peak reserved memory. Model setup takes 4.90 seconds. The run uses zero paid API calls. The 8B pointwise replay remains queued while its checkpoint is staged.
 
+## Original 8B shards verified
+
+The complete five-shard Qwen3-Reranker-8B checkpoint passes the published file-size and SHA-256 checks. The server has written the pinned revision's private checkpoint manifest. The queued 1,560-prompt numerical replay waits for an available device. [Expected checkpoint fingerprints](../results/analysis/maintained_pointwise_checkpoint_lock_20261211.json) · [Locked replay inputs](../results/analysis/pointwise_8b_input_lock_20261211.json)
+
 ## Reproduction
 
 The private paths below refer to the retained reference-clock input packet and the original maintained evidence manifest. Run preparation once per stage and use the matching verified model directory for inference.
