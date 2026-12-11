@@ -9,6 +9,7 @@ import numpy as np
 
 from analyze_bright_boundary_transfer import paired_intervals
 from audit_evidence_reading_width import WIDTHS, indexed, measurements, movements
+from audit_pinned_pointwise_models import read
 from audit_swap_step_coverage import coverage
 from conditional_residual_retrieval import file_sha, load, save
 from coverage_cf_bound import read_steps
@@ -48,7 +49,7 @@ def freeze(args):
     start = perf_counter()
     lock = load(args.lock)
     published = load(args.small_predictions)
-    weight_lock = load(args.large_model_lock)['checkpoint']
+    weight_lock = read(args.large_model_lock)['checkpoint']
     if (lock['panel'] != 'reserve-109' or len(indexed(lock['rows'])) != 109 or weight_lock['revision'] != LARGE_REVISION
             or published['lock_sha256'] != file_sha(args.lock) or not published['direct_only']):
         raise ValueError('Expected the pinned 109-question reader comparison')
