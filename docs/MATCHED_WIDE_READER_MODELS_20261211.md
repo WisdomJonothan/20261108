@@ -33,3 +33,24 @@ python scripts/audit_matched_wide_reader_models.py freeze \
 python scripts/audit_matched_wide_reader_models.py score --predictions "$WORK/matched-readers-ranks.json.gz" \
   --data-root "$DATA_ROOT" --output "$WORK/matched-readers-results.json.gz"
 ```
+
+## Results on all 109 questions
+
+The 8B completed all 6,540 direct document judgments. The frozen 4B baseline reproduces all 327 width-specific ranks exactly. The table uses equal weight across the four domains of this TRAIN reserve.
+
+| Documents read | 4B twice | 8B twice | One vote from each | Average scores first |
+| --- | ---: | ---: | ---: | ---: |
+| 14 | .28516 | .28755 | .29028 | .28551 |
+| 30 | .28958 | .28661 | .29065 | .28189 |
+| 60 | .28630 | .29026 | .29131 | .28192 |
+
+At 60 reads the registered mixed branch gains **+.00500** [−.00481, +.01664] over two 4B votes. The leave-one-domain-out point estimates range from +.00009 to +.00818. The mixed result is **+.00938** [−.00007, +.02105] above averaging the scores. The higher point estimate when keeping the two ballots separate survives all four single-domain omissions. The primary comparison falls short of the effect and confidence thresholds. Five judged positives enter and six depart in the mixed branch. Discounted positive membership contributes **+.00413**, and retained positions contribute **+.00087**. See the per-query results for all branches and step counts. [Frozen scores and ranks](../results/analysis/matched_wide_reader_predictions_20261211.json.gz) · [Paired results](../results/analysis/matched_wide_reader_results_20261211.json.gz)
+
+Of 82 newly visible positives, the 4B and 8B pure-grade ballots select 20 and 23. The corresponding position-aware ballots select seven and eight. The final 8B-only consensus returns seven versus three for 4B. The mixed consensus also returns three such positives. These counts describe the mechanism of the two reader banks. The mixed point gain involves the full distribution of judged-positive positions, including candidates in the original fourteen.
+
+| Physical direct reader, sixty documents | Calls / query | Input tokens / query | GPU seconds / query | Queries / GPU second | Peak allocated / reserved (MiB) | GPU hours / 1,000 queries |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pinned 4B | 60 | 40,750 | 16.01 | .06245 | 8,925 / 14,334 | 4.45 |
+| Pinned 8B | 60 | 40,990 | 12.73 | .07853 | 17,226 / 23,338 | 3.54 |
+
+The 8B completes 819 batches and the four domain clocks sum to 1,387.98 seconds. The two physical jobs use the same accelerator class and separate run windows under shared server load. The measured time summarizes those executions. The mixed path has **120** direct judgments and approximately **81,739** input tokens per query, with 7.98 summed GPU-hours per thousand queries if using both measured clocks. The two readers can run on separate GPUs. Paid API calls are zero. The reproducibility records specify the checkpoint revision and hashes, excerpt rule, batch size and measured GPU counters. An independent binary nDCG calculation reproduces all 1,308 per-query scores.

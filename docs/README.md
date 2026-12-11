@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 298 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 299 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -102,6 +102,7 @@
 | 20261211 | [Admit the same documents while preserving absolute ranks](VACATED_RANK_PLACEMENT_20261211.md) | 说明 / 分析 |
 | 20261211 | [Separate presence and rank position in four-vote retrieval fusion](TRUNCATED_RRF_CUTOFF_20261211.md) | 说明 / 分析 |
 | 20261211 | [Can a reranker use two disjoint source spans together?](SPAN_JOINT_INTERACTION_20261211.md) | 说明 / 分析 |
+| 20261211 | [Allocate fourteen explanations by their possible effect on the final ten](SELECTIVE_EXPLANATION_REPLAY_20261211.md) | 说明 / 分析 |
 | 20261211 | [Does visible retained evidence improve one-document decisions?](RETAINED_EVIDENCE_PAIR_20261211.md) | 说明 / 分析 |
 | 20261211 | [Selecting two retained documents for a rank-eight judgment](RETAINED_CONTEXT_SELECTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Trade depth for breadth at the same retained-context budget](RETAINED_CONTEXT_BREADTH_20261211.md) | 说明 / 分析 |
