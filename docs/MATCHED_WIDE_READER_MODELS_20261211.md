@@ -48,6 +48,21 @@ At 60 reads the registered mixed branch gains **+.00500** [−.00481, +.01664] o
 
 Of 82 newly visible positives, the 4B and 8B pure-grade ballots select 20 and 23. The corresponding position-aware ballots select seven and eight. The final 8B-only consensus returns seven versus three for 4B. The mixed consensus also returns three such positives. These counts describe the mechanism of the two reader banks. The mixed point gain involves the full distribution of judged-positive positions, including candidates in the original fourteen.
 
+## Where the 8B-only admissions disappeared
+
+Follow the 62 newly read judged positives absent from both the 4B grade-only and position-aware top tens. Intersect the frozen reader predictions with the exact-excerpt event audit. Reconstruct all 327 ten-document consensus lists from the original upstream and pointwise ballots and the matched reader ballots. [Exact-excerpt audit](WIDE_READER_EVENT_VISIBILITY_20261211.md) · [Per-document vote trace](../results/analysis/matched_wide_reader_exposure_20261211.json.gz)
+
+| Event annotation in the 4B/8B excerpt | Positives missed by 4B | 8B raw top ten | 8B position-aware vote | 8B twice, final ten | One each, final ten |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Event span already displayed | 43 | 7 | 2 | 2 | 0 |
+| Event span in an alternative window | 10 | 2 | 1 | 1 | 0 |
+| No grounded event annotation | 9 | 1 | 1 | 0 | 0 |
+| Total | 62 | 10 | 4 | 3 | 0 |
+
+Each of the three 8B-only admissions loses exactly one vote in the mixed arm. Two fall from two votes to one, below the mixed top ten's two-vote cutoff. The third falls from three votes to two and loses within the cutoff's vote-count group. All three additional positives returned by the mixed arm in the 82-document exposure audit come from the 20 already recognized by a 4B ballot. The trace gives two distinct tests for a follow-up: measure which separately scored documents can cross the vote-count cutoff, and then compare the actual displaced documents at the same budget. The replay uses the archived predictions and takes zero additional model calls. [RRF cutoff derivation](TRUNCATED_RRF_CUTOFF_20261211.md) · [Replay script](../scripts/audit_matched_reader_exposure.py)
+
+## Physical inference cost
+
 | Physical direct reader, sixty documents | Calls / query | Input tokens / query | GPU seconds / query | Queries / GPU second | Peak allocated / reserved (MiB) | GPU hours / 1,000 queries |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Pinned 4B | 60 | 40,750 | 16.01 | .06245 | 8,925 / 14,334 | 4.45 |
