@@ -1,0 +1,354 @@
+{
+  "qrels_read": false,
+  "sample_topic_id": "112979_68",
+  "batch_topic_count": 30,
+  "stage": {
+    "mxbai": {
+      "comparison": {
+        "positions": 1000,
+        "matched_positions": 1000,
+        "matched_top10_members": 10,
+        "shared_documents": 1000,
+        "matched_exported_scores": 1000,
+        "max_score_difference": 0.0,
+        "archived_sha256": "c1239ca20c7c4e3eb959ff11871c7dfdd9e9612f17044a5dbf110c68656dcfc8",
+        "new_sha256": "055832f51f19f2ab722320096a98e663a4b31a21de8d3365afc957d8b482119d"
+      },
+      "cost": {
+        "elapsed_seconds": 19.556956099986564,
+        "peak_allocated_mib": 948.353515625,
+        "peak_reserved_mib": 1188.0
+      },
+      "full_batch_checks": [
+        {
+          "archived_topic_id": "126111_0",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "124603_8",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "124510_9",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "123461_13",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "123234_16",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "122143_23",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "122022_24",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "122013_25",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "121089_32",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "120273_40",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "120027_46",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "119507_50",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "119010_55",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "118421_57",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "118364_58",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "114601_60",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "113938_64",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "113500_66",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112979_68",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112929_69",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112862_71",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112359_73",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112193_74",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112021_76",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "110742_80",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "97236_86",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "97179_88",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "97135_89",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "93368_97",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "93150_99",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        }
+      ],
+      "full_batch_summary": {
+        "matching_positions": 30000,
+        "matching_position_scores": 30000
+      }
+    },
+    "bge": {
+      "comparison": {
+        "positions": 1000,
+        "matched_positions": 1000,
+        "matched_top10_members": 10,
+        "shared_documents": 1000,
+        "matched_exported_scores": 1000,
+        "max_score_difference": 0.0,
+        "archived_sha256": "5aa452a09b5a368fd770cddf34b1960047638fe4c4c3913f024eb27b7fe4e5b9",
+        "new_sha256": "03879463cdb20ea5e034a10598bb46d26f8fe37b8e9f2a3180ee20356dc5cf83"
+      },
+      "cost": {
+        "elapsed_seconds": 4.421231900021667,
+        "peak_allocated_mib": 471.189453125,
+        "peak_reserved_mib": 790.0
+      },
+      "full_batch_checks": [
+        {
+          "archived_topic_id": "126111_0",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "124603_8",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "124510_9",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "123461_13",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "123234_16",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "122143_23",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "122022_24",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "122013_25",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "121089_32",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "120273_40",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "120027_46",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "119507_50",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "119010_55",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "118421_57",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "118364_58",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "114601_60",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "113938_64",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "113500_66",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112979_68",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112929_69",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112862_71",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112359_73",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112193_74",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "112021_76",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "110742_80",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "97236_86",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "97179_88",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "97135_89",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "93368_97",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        },
+        {
+          "archived_topic_id": "93150_99",
+          "matching_positions": 1000,
+          "matching_position_scores": 1000
+        }
+      ],
+      "full_batch_summary": {
+        "matching_positions": 30000,
+        "matching_position_scores": 30000
+      }
+    }
+  },
+  "fresh_topics_sha256": "1cf7db1618aab7df222e33585a25257e652f8c58ea3a60e8d53b9a7daa7dd328"
+}

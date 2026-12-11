@@ -43,6 +43,10 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Original Bitcoin batches reproduce both dense rankings and exported scores", 60000,
+     lambda: sum(stage["full_batch_summary"]["matching_position_scores"] for stage in
+                 jload("analysis/maintained_dense_bitcoin_historical_batch_20261211.json")["stage"].values()),
+     "analysis/maintained_dense_bitcoin_historical_batch_20261211.json", False),
     ("Fresh-ID upstream sample retains all mxbai top-100 memberships", 13,
      lambda: jload("analysis/maintained_upstream_all_domains_20261211.json")["summary"]["same_pool_memberships"],
      "analysis/maintained_upstream_all_domains_20261211.json", False),
