@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 300 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 301 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -106,6 +106,7 @@
 | 20261211 | [Does visible retained evidence improve one-document decisions?](RETAINED_EVIDENCE_PAIR_20261211.md) | 说明 / 分析 |
 | 20261211 | [Selecting two retained documents for a rank-eight judgment](RETAINED_CONTEXT_SELECTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Trade depth for breadth at the same retained-context budget](RETAINED_CONTEXT_BREADTH_20261211.md) | 说明 / 分析 |
+| 20261211 | [Spend four evidence reads on still-uncovered requirements](RESIDUAL_READ_BUDGET_20261211.md) | 说明 / 分析 |
 | 20261211 | [Reserve two of four evidence reads for individual rankers](RESERVE_EVIDENCE_SLOTS_20261211.md) | 说明 / 分析 |
 | 20261211 | [Learn which proposed replacements can change retrieval relevance](REPLACEMENT_RELEVANCE_20261211.md) | 说明 / 分析 |
 | 20261211 | [Test a protected tenth-slot challenge from a reader-specific vote](READER_VOTE_CHALLENGE_20261211.md) | 说明 / 分析 |

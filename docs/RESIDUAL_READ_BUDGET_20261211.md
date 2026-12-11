@@ -2,6 +2,21 @@
 
 The maintained reader spends fourteen assessments on the reference ten and four alternatives. Widening all reads to sixty on an earlier reserve adds little final nDCG and incurs four times the physical time. A more useful shortlist should show evidence that the first ten documents fail to represent. Test this at the original fourteen-read budget, building on the prior experiment that selected representative context among retained documents. Here the selected documents are outside the reference ten and may change the final retrieval ranking. [Measured widening](EVIDENCE_READING_WIDTH_20261211.md#completed-109-query-three-pass-comparison) · [Earlier context selection](RETAINED_CONTEXT_SELECTION_20261211.md)
 
+## Discovery results
+
+The four policies read the same ten leading documents and four alternatives on each of 109 TRAIN queries across four domains. The common-ten score scale and the grades from the same physical sixty-document run apply to every arm. The original fourteen replay at .29728 under this common scale, and the original fourteen in the separate width experiment score .29578 under the original scale. The 109 predictions and the 242 nominations were frozen in `3f6f687` before scoring the new comparisons. [109 predictions](../results/analysis/residual_read_budget_109_predictions_20261211.json.gz) · [109 scores](../results/analysis/residual_read_budget_109_results_20261211.json.gz) · [242 nominations](../results/analysis/residual_read_budget_242_nominations_20261211.json.gz)
+
+| Four outsider reads | Positive outsiders read | Annotated steps read | Annotated steps in final ten | Ideal nDCG@10 on read set | Final nDCG@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original prefix | 23 | 185 | 173 | .51377 | .29728 |
+| Mean pointwise rank | 23 | 187 | 174 | .51517 | .29879 |
+| Standalone fragment score | 27 | 191 | 173 | .52682 | .29776 |
+| Residual fragment score | 25 | 187 | 173 | .51789 | .29847 |
+
+The residual rule changes 153 of 436 outsider slots, reads two additional judged positives, brings two judged positives into the final ten and displaces two. The final change is **+.00119** [−.00140, +.00451] against the prefix, and **−.00032** [−.00175, +.00073] against mean pointwise rank. The standalone fragment rule reads four extra positives and six extra annotated steps. Its assessed-set ideal gain is **+.01305** [−.00030, +.02808], with **+.00048** [−.00259, +.00412] in the final ranking. Four judged positives enter and six leave. Conditional allocation improves the point estimate over independent fragment scoring, while the simplest two-ranker shortlist has the highest point estimate. These are comparisons on the reused discovery reserve. The 242-question check will use the four already frozen selections.
+
+All arms account for **42 logical evaluations per question**. Input tokens per question, computed from the selected measured scores, are 29,446 for the original prefix, 29,441 for mean rank, 30,110 for standalone fragments and 29,674 for residual fragments. Selection runs in 14.17 CPU-side seconds for the 109 questions and 25.42 seconds for the 242, including archive reads, corpus verification and excerpt construction. Ranking and scoring the 109 take .18 and .29 seconds. Extra model calls, GPU time and paid API charges are zero. The restricted token counts describe the cache replay. Physical timing and peak memory at fourteen are covered by the existing original schedule. An independent computation reproduced all 872 final and ideal nDCG values. [Physical fourteen-document timing](EVIDENCE_READING_WIDTH_20261211.md#three-pass-timing-at-fourteen-documents)
+
 ## Frozen comparison
 
 - Use the locked 109- and 242-question official TRAIN reserves and their sixty-document shortlists. Preserve their first ten ordered documents. Select four further documents before inspecting their evidence-reader grades or relevance judgments. Use the two archived frozen pointwise rankers for the sixty documents and the same dispersed excerpt used by the evidence reader. The original fourteen is the reference. The rank control takes the best four outsiders by mean rank in the two frozen lists. Native official dev and test remain outside the experiment.
