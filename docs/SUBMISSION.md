@@ -8,7 +8,7 @@ Use this sequence for a fresh Track 1a topic file. The maintained system exports
 2. Score the shared-reference comparisons with Qwen3-8B, then build the narrow reference and wide evidence candidate pools. [Shared-reference scoring](#shared-reference-scores-from-new-topic-files) · [Candidate pools and scorer commands](#from-anchor-scores-to-a-ten-document-run)
 3. Use the frozen reference model, four specialist score files and fourteen evidence grades per query. Export the 13 domain files and validate against the organizer's topic and corpus IDs. [Evidence grading and export](#from-anchor-scores-to-a-ten-document-run) · [Frozen model and validation](#maintained-consensus-reference-on-a-new-query)
 
-An archive replay reconstructs all 5,190 released dev results. To rehearse with new topic IDs, follow the same sequence using the provided corpus and the pinned weights. Submission takes place in the organizer's evaluation window. [Release evidence and replay](EVIDENCE_REASONER_20261125.md#rebuild-the-maintained-public-dev-trec-files) · [Organizer schedule](https://datascienceuibk.github.io/RETECO/timeline.html)
+An archive replay reconstructs all 5,190 released dev results. To rehearse with new topic IDs, follow the same sequence using the provided corpus and the pinned weights. A separate 26-topic test combines the original live scoring stages on the same locked shortlist inputs. Submission takes place in the organizer's evaluation window. [Release evidence and replay](EVIDENCE_REASONER_20261125.md#rebuild-the-maintained-public-dev-trec-files) · [Joint live rehearsal](LIVE_CONSENSUS_CHAIN_20261211.md) · [Organizer schedule](https://datascienceuibk.github.io/RETECO/timeline.html)
 
 ## Earlier 0.35810 dense and cross-encoder configuration
 
