@@ -1,0 +1,47 @@
+{
+  "candidate_documents": 1526,
+  "cost": {
+    "api_cost": 0,
+    "batches": 193,
+    "by_domain": {
+      "genealogy": {
+        "batches": 6,
+        "peak_allocated_mib": 10129.76904296875,
+        "peak_reserved_mib": 12300.0,
+        "seconds": 76.4884434560081
+      },
+      "history": {
+        "batches": 105,
+        "peak_allocated_mib": 10796.11669921875,
+        "peak_reserved_mib": 16808.0,
+        "seconds": 1321.1018494029995
+      },
+      "hsm": {
+        "batches": 41,
+        "peak_allocated_mib": 10767.56103515625,
+        "peak_reserved_mib": 16808.0,
+        "seconds": 536.1174263099674
+      },
+      "politics": {
+        "batches": 41,
+        "peak_allocated_mib": 10801.61474609375,
+        "peak_reserved_mib": 16808.0,
+        "seconds": 559.267546892981
+      }
+    },
+    "decisions_per_query": 42,
+    "gpu_hours_per_1000": 6.3531479767124255,
+    "input_tokens_per_query": 29445.018348623853,
+    "peak_allocated_mib": 10801.61474609375,
+    "peak_reserved_mib": 16808.0,
+    "queries": 109,
+    "query_throughput": 0.043722856573776815,
+    "seconds": 2492.975266061956,
+    "seconds_per_query": 22.871332716164734
+  },
+  "device": "NVIDIA GeForce RTX 3090",
+  "documents_per_query": 14,
+  "grade_mode": "three_pass",
+  "input_lock_sha256": "a8e1286c313403c1e10046f90d5e7a3f2aa2bc1252a78703887284f0b055cb7a",
+  "run_sha256": "85ba716f7bd177da4e8c54e9716efa2ff72f89cc8ae0397100598d017fa0f90a"
+}
