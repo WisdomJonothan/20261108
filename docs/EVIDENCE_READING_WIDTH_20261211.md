@@ -41,3 +41,19 @@ python scripts/audit_evidence_reading_width.py evaluate --data-root "$DATA_ROOT"
 ```
 
 For the direct-only comparison, replace the full measurements with `direct-60.json` and omit the narrow measurements in `predict`. The code retains the document-grade values and ranked document IDs without publishing query or document text. [109-question candidate lock](../results/analysis/evidence_reading_width_109_lock_20261211.json.gz) · [242-question confirmation candidate lock](../results/analysis/evidence_reading_width_242_lock_20261211.json.gz)
+
+## Direct grades on the 109-question reserve
+
+The pinned 4B completed all 6,540 direct document grades. The physical run reads sixty documents per question. The fourteen- and thirty-document comparisons use exact prefixes of the same measured grade bank and the same calibration statistics. Result macro-averages the four domains within this TRAIN reserve equally. The archived three-pass pipeline on these questions scores .29703. The following paired effects compare direct-rating configurations.
+
+| Candidates read | Final consensus nDCG@10 | Ideal nDCG@10 from the read set | Previously unread judged positives available → on an evidence ballot → in the final ten |
+| ---: | ---: | ---: | --- |
+| 14 | .28516 | .51377 | Reference |
+| 30 | .28958 | .58655 | 36 → 5 → 3 |
+| 60 | .28630 | .64073 | 82 → 7 → 3 |
+
+Reading thirty instead of fourteen adds **+.00442** [+.00103, +.00931]. Four judged positives enter and none depart. Two newly covered steps appear in the resulting top ten. The sixty-versus-fourteen change is **+.00115** [−.00587, +.00767]. Compared with thirty, sixty adds no further judged positives to the final ten and loses two. Both intervals cluster by shared positive document or query family. The thirty-document contrast is secondary. The primary three-pass comparison and the crossed evidence ballots use the pending generated evidence scores.
+
+The larger read set contains 42 previously uncovered evidence-step instances across the reserve. Six are supported by a newly read document in an evidence ballot, and one makes it to the final ten via a newly read document. The count of seven nominated judged positives includes four which fusion leaves out. The grade-plus-position ballots leave the other 75 judged positives unselected. In total, four judged positives enter the final ten relative to the fourteen-document final ranking. Three of those positives come from the newly read set. This locates the largest measured loss at the step from reading to ballot selection. The ballot combines ordinal grades with a position prior, so the count reflects their joint decision. [Frozen direct grades and rankings](../results/analysis/evidence_reading_width_109_direct_predictions_20261211.json.gz) · [Paired effectiveness and evidence paths](../results/analysis/evidence_reading_width_109_direct_results_20261211.json.gz)
+
+The RTX 3090 run averages **60 logical judgments** in **7.51 forward batches**, **40,750 input tokens**, **16.01 inference seconds per question**, and **0.06245 questions per GPU-second**. Peak allocated and reserved memory are **8,925 and 14,334 MiB**. The synchronized inference workload is **4.45 GPU hours per thousand questions**. Multiply this figure by the GPU-hour rate to estimate compute cost. Paid API cost is zero. The fourteen- and thirty-document prefixes contain 9,532 and 20,289 average input tokens, respectively. The wall-clock and memory measurements describe the live sixty-document schedule. [Measured clocks and counters](../results/analysis/evidence_reading_width_109_direct_results_20261211.json.gz)
