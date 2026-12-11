@@ -13,7 +13,15 @@ The two reference views match the recorded number of input tokens separately on 
 
 The live 8B output has arrived. Its 1,560 logits and all 26 candidate orders exactly reproduce the archived wide-list scores. This clears the external scoring dependency for the joined rehearsal. [Original 8B replay](POINTWISE_CHECKPOINT_REPLAY_20261211.md#original-8b-replay-completed)
 
-The server verified the input files by SHA-256 and queued the combined run. It waits for the completed live 8B results and will use a GPU separate from the 242-question TRAIN confirmation if that job is still active. The cached-input software check reproduced all 260 expected final positions before the live run.
+The server verified the input files by SHA-256. The cached-input software check reproduced all 260 expected final positions before the live run.
+
+## Live result
+
+The live rehearsal exports **260 ranked positions for 26 questions across all 13 domains**, with zero format errors and relevance judgments disabled. It reproduces the full reference order on **17/26** topics, the fourteen-document read set on **24/26**, the final ten-document set on **20/26**, and the final order on **14/26**. The live and archived rankings agree at **213/260** individual positions. Six final orders change despite identical evidence IDs and read order, and three of those changes alter final membership. [Live comparison and costs](../results/analysis/live_consensus_chain_comparison_20261211.json) · [Format audit](../results/analysis/live_consensus_chain_format_20261211.json)
+
+Across 780 reference scores per view, 474 temporal and 466 dispersed logits differ from the archive. Their largest absolute changes are 0.4375 and 0.3125. The separate 8B wide-list output exactly matches the archive on the same questions. The final rank counts therefore record variability under the joined original-checkpoint run. This rehearsal starts at the locked shortlist boundary and compares ranked outputs without relevance judgments. [Independent stage and counter verification](../results/analysis/live_consensus_chain_verified_20261211.json)
+
+The measured shortlist-to-export stages account for **222 logical evaluations**, **126,605 input tokens** and **33.67 summed GPU seconds per question**, equivalent to **0.02970 questions/GPU-second** and **9.35 GPU-hours per thousand**. Peak allocated and reported reserved memory are 16,649 MiB and 19,194 MiB. These costs sum the component clocks, including the separately run 8B and Yuanbao outputs on these same questions. Local inference incurs zero paid API calls. [Verified hardware ledger](../results/analysis/live_consensus_chain_verified_20261211.json)
 
 ## Reproduction
 

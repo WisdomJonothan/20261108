@@ -1,0 +1,55 @@
+{
+  "topics": 26,
+  "domains": 13,
+  "trec_rows": 260,
+  "format_errors": 0,
+  "qrels_enabled": false,
+  "totals": {
+    "exact_reference": 17,
+    "exact_evidence_order": 17,
+    "exact_evidence_set": 24,
+    "exact_final_order": 14,
+    "exact_final_set": 20
+  },
+  "positions": {
+    "identical_final_positions": 213,
+    "new_final_documents": 6,
+    "changed_final_order_with_same_evidence_order": 6,
+    "changed_final_set_with_same_evidence_order": 3
+  },
+  "reference_drift": {
+    "temporal": {
+      "changed_logits": 474,
+      "max_logit_delta": 0.4375,
+      "exact_ballot_top10": 10
+    },
+    "dispersed": {
+      "changed_logits": 466,
+      "max_logit_delta": 0.3125,
+      "exact_ballot_top10": 7
+    }
+  },
+  "cost": {
+    "logical_evaluations": 5772,
+    "input_tokens": 3291733,
+    "evidence_reader_tokens": 688387,
+    "summed_stage_gpu_seconds": 875.5410535249684,
+    "summed_stage_gpu_seconds_per_question": 33.67465590480648,
+    "throughput": 0.029695923332575678,
+    "gpu_hours_per_thousand": 9.354071084668465,
+    "peak_allocated_mib": 16649.07080078125,
+    "peak_reported_reserved_mib": 19194.0,
+    "paid_api_calls": 0
+  },
+  "sources": {
+    "reference": "ebe4062a315b24a0bf7ccf67c0737bc1c69c18ab1582672f25f2195d21c43fbc",
+    "grades": "8bdb1f51d685ff0458de9035518e3f1379d813c3d907048a6eff25b9b94a167e",
+    "wide": "dd65cfa2a123e169ced166bd49819fd70378ca740e62f10edf4ab5b7782c8406",
+    "junior": "427e051b7cce6d5f51a5301d14d3b3f5df501560d4fa8bee2511691f69d5b298",
+    "archive": "c47c4f5203a2b8451d2c491234a45e854148bdbcb130c2a8bac40e071060f717",
+    "pending": "b82f6645a0ce49ecfc445ca42a925d0cafb57e293a3058af71a3cb62d7484636",
+    "format": "7f8d63a79a4b694be18f6c57279fb7526800d60a08363d5f3638d633936ce858",
+    "comparison": "ed3e2cdebe4a076cb4a441e13ccf831585ae8f2412f0a585fe0d1b7373beb7e3",
+    "lock": "f50edaea26d93c3213e9baef52bb7eb70e691da9faf112641258f84418feacd5"
+  }
+}

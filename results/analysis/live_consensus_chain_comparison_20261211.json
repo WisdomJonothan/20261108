@@ -1,0 +1,999 @@
+{
+  "scope": "live final inference from the frozen shortlist inputs, no relevance judgments",
+  "queries": 26,
+  "totals": {
+    "exact_reference": 17,
+    "exact_evidence_order": 17,
+    "exact_evidence_set": 24,
+    "exact_final_order": 14,
+    "exact_final_set": 20
+  },
+  "rows": [
+    {
+      "domain": "bitcoin",
+      "qid": "113938_64",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "bitcoin/112929_83eedd1ec4c2aba4_0.txt",
+        "bitcoin/7c45abf9_144999.txt",
+        "bitcoin/cdc41aa0_147644.txt",
+        "bitcoin/c2bec425_144280.txt",
+        "bitcoin/2c1cdc5d_144265.txt",
+        "bitcoin/dd9c6358_4766.txt",
+        "bitcoin/d41809ca_15123.txt",
+        "bitcoin/4faa84b8_144995.txt",
+        "bitcoin/a10675e5_145526.txt",
+        "bitcoin/fe04ed28_145112.txt"
+      ],
+      "original_final": [
+        "bitcoin/112929_83eedd1ec4c2aba4_0.txt",
+        "bitcoin/7c45abf9_144999.txt",
+        "bitcoin/cdc41aa0_147644.txt",
+        "bitcoin/c2bec425_144280.txt",
+        "bitcoin/2c1cdc5d_144265.txt",
+        "bitcoin/dd9c6358_4766.txt",
+        "bitcoin/d41809ca_15123.txt",
+        "bitcoin/4faa84b8_144995.txt",
+        "bitcoin/a10675e5_145526.txt",
+        "bitcoin/fe04ed28_145112.txt"
+      ]
+    },
+    {
+      "domain": "bitcoin",
+      "qid": "114601_60",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": false,
+      "final": [
+        "bitcoin/32a3dc86_11909.txt",
+        "bitcoin/112905_26cf9d766a3e4d4e_11.txt",
+        "bitcoin/5255f5d9_14235.txt",
+        "bitcoin/63f05627_18745.txt",
+        "bitcoin/28db6d54_14236.txt",
+        "bitcoin/2de9e8c7_151643.txt",
+        "bitcoin/85dac3a6_14985.txt",
+        "bitcoin/5c6cb89a_151561.txt",
+        "bitcoin/9d674fcf_9450.txt",
+        "bitcoin/fcb9a44b_143747.txt"
+      ],
+      "original_final": [
+        "bitcoin/32a3dc86_11909.txt",
+        "bitcoin/112905_26cf9d766a3e4d4e_11.txt",
+        "bitcoin/5255f5d9_14235.txt",
+        "bitcoin/63f05627_18745.txt",
+        "bitcoin/2de9e8c7_151643.txt",
+        "bitcoin/85dac3a6_14985.txt",
+        "bitcoin/5c6cb89a_151561.txt",
+        "bitcoin/9d674fcf_9450.txt",
+        "bitcoin/28db6d54_14236.txt",
+        "bitcoin/4120c3d1_11660.txt"
+      ]
+    },
+    {
+      "domain": "cardano",
+      "qid": "4225_128",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "cardano/1ecf8fd4_2653.txt",
+        "cardano/413ff2cf_1823.txt",
+        "cardano/8c8d56e6_3787.txt",
+        "cardano/2850006d_85375.txt",
+        "cardano/b30b801f_1829.txt",
+        "cardano/7c471e17_5339.txt",
+        "cardano/ecb434af_2652.txt",
+        "cardano/f751c898_1824.txt",
+        "cardano/a640d623_85370.txt",
+        "cardano/732da61c_86195.txt"
+      ],
+      "original_final": [
+        "cardano/1ecf8fd4_2653.txt",
+        "cardano/413ff2cf_1823.txt",
+        "cardano/8c8d56e6_3787.txt",
+        "cardano/2850006d_85375.txt",
+        "cardano/b30b801f_1829.txt",
+        "cardano/7c471e17_5339.txt",
+        "cardano/ecb434af_2652.txt",
+        "cardano/f751c898_1824.txt",
+        "cardano/a640d623_85370.txt",
+        "cardano/732da61c_86195.txt"
+      ]
+    },
+    {
+      "domain": "cardano",
+      "qid": "4775_121",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "cardano/7adcde93_4899.txt",
+        "cardano/4775_7ec111e06a57de51_1.txt",
+        "cardano/4423ed97_4458.txt",
+        "cardano/ea6661c3_2615.txt",
+        "cardano/cfef627d_2616.txt",
+        "cardano/432faa2d_4142.txt",
+        "cardano/4589_eb6433f34a99f9b0_4.txt",
+        "cardano/e6230f01_4936.txt",
+        "cardano/6a02e031_86930.txt",
+        "cardano/f0d99b7f_9186.txt"
+      ],
+      "original_final": [
+        "cardano/7adcde93_4899.txt",
+        "cardano/4775_7ec111e06a57de51_1.txt",
+        "cardano/4423ed97_4458.txt",
+        "cardano/ea6661c3_2615.txt",
+        "cardano/cfef627d_2616.txt",
+        "cardano/432faa2d_4142.txt",
+        "cardano/4589_eb6433f34a99f9b0_4.txt",
+        "cardano/e6230f01_4936.txt",
+        "cardano/6a02e031_86930.txt",
+        "cardano/f0d99b7f_9186.txt"
+      ]
+    },
+    {
+      "domain": "economics",
+      "qid": "59178_164",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": true,
+      "final": [
+        "economics/56750_318a8997591a4b79_0.txt",
+        "economics/43853_08f1976e72e281ca_44.txt",
+        "economics/56372_eab9de9c786ddfb9_126.txt",
+        "economics/eb7a81e4_2103.txt",
+        "economics/0f6e7274_82657.txt",
+        "economics/2805313d_82644.txt",
+        "economics/52071_2312d81cd6d18367_24.txt",
+        "economics/43853_08f1976e72e281ca_9.txt",
+        "economics/606ea990_82679.txt",
+        "economics/8abb6d20_82671.txt"
+      ],
+      "original_final": [
+        "economics/43853_08f1976e72e281ca_44.txt",
+        "economics/56750_318a8997591a4b79_0.txt",
+        "economics/56372_eab9de9c786ddfb9_126.txt",
+        "economics/eb7a81e4_2103.txt",
+        "economics/2805313d_82644.txt",
+        "economics/606ea990_82679.txt",
+        "economics/52071_2312d81cd6d18367_24.txt",
+        "economics/43853_08f1976e72e281ca_9.txt",
+        "economics/0f6e7274_82657.txt",
+        "economics/8abb6d20_82671.txt"
+      ]
+    },
+    {
+      "domain": "economics",
+      "qid": "60545_155",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "economics/8981654d_0367.txt",
+        "economics/48501_981dc2b019cb48a5_670.txt",
+        "economics/48013_f18aaec433909a9c_562.txt",
+        "economics/47148_ad42e8c5750baf00_230.txt",
+        "economics/47148_ad42e8c5750baf00_121.txt",
+        "economics/47148_ad42e8c5750baf00_53.txt",
+        "economics/48501_981dc2b019cb48a5_77.txt",
+        "economics/006b65bc_0361.txt",
+        "economics/48013_f18aaec433909a9c_209.txt",
+        "economics/56372_131ebebc030a7c33_215.txt"
+      ],
+      "original_final": [
+        "economics/8981654d_0367.txt",
+        "economics/48501_981dc2b019cb48a5_670.txt",
+        "economics/48013_f18aaec433909a9c_562.txt",
+        "economics/47148_ad42e8c5750baf00_230.txt",
+        "economics/47148_ad42e8c5750baf00_121.txt",
+        "economics/47148_ad42e8c5750baf00_53.txt",
+        "economics/48501_981dc2b019cb48a5_77.txt",
+        "economics/006b65bc_0361.txt",
+        "economics/48013_f18aaec433909a9c_209.txt",
+        "economics/56372_131ebebc030a7c33_215.txt"
+      ]
+    },
+    {
+      "domain": "genealogy",
+      "qid": "12798_282",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": true,
+      "final": [
+        "genealogy/f86da47d_4721.txt",
+        "genealogy/b5e319de_153665.txt",
+        "genealogy/15332_21ac2c214cfc26c2_477.txt",
+        "genealogy/dc3825c4_153667.txt",
+        "genealogy/13056_af6fb8ad8aebd4e9_0.txt",
+        "genealogy/aa320158_4877.txt",
+        "genealogy/13899_dbe6e5ba79523cc4_26.txt",
+        "genealogy/39287701_155259.txt",
+        "genealogy/88c8de00_155267.txt",
+        "genealogy/2975_650076e34d019b40_89.txt"
+      ],
+      "original_final": [
+        "genealogy/f86da47d_4721.txt",
+        "genealogy/b5e319de_153665.txt",
+        "genealogy/15332_21ac2c214cfc26c2_477.txt",
+        "genealogy/dc3825c4_153667.txt",
+        "genealogy/aa320158_4877.txt",
+        "genealogy/13899_dbe6e5ba79523cc4_26.txt",
+        "genealogy/13056_af6fb8ad8aebd4e9_0.txt",
+        "genealogy/39287701_155259.txt",
+        "genealogy/88c8de00_155267.txt",
+        "genealogy/2975_650076e34d019b40_89.txt"
+      ]
+    },
+    {
+      "domain": "genealogy",
+      "qid": "13056_276",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": false,
+      "final": [
+        "genealogy/4e8aebb6_4047.txt",
+        "genealogy/f2ecf14c_4046.txt",
+        "genealogy/11998_bd54a4f7e499d019_188.txt",
+        "genealogy/e74a9301_4044.txt",
+        "genealogy/e709f05a_4045.txt",
+        "genealogy/12798_90ee33b564bdec48_13.txt",
+        "genealogy/13899_4d71aee13fe7a13c_2.txt",
+        "genealogy/674ae237_152212.txt",
+        "genealogy/28b31c57_3045.txt",
+        "genealogy/79d9b767_2013.txt"
+      ],
+      "original_final": [
+        "genealogy/4e8aebb6_4047.txt",
+        "genealogy/f2ecf14c_4046.txt",
+        "genealogy/11998_bd54a4f7e499d019_188.txt",
+        "genealogy/e74a9301_4044.txt",
+        "genealogy/e709f05a_4045.txt",
+        "genealogy/12798_90ee33b564bdec48_13.txt",
+        "genealogy/13899_4d71aee13fe7a13c_2.txt",
+        "genealogy/674ae237_152212.txt",
+        "genealogy/f22e0484_153484.txt",
+        "genealogy/79d9b767_2013.txt"
+      ]
+    },
+    {
+      "domain": "history",
+      "qid": "68107_426",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": true,
+      "final": [
+        "history/4e1e1e34_266297.txt",
+        "history/839faf98_57262.txt",
+        "history/fa0a9b3c_266269.txt",
+        "history/001f0898_57191.txt",
+        "history/16abae5c_266390.txt",
+        "history/ebee6ba1_266403.txt",
+        "history/fac76048_266358.txt",
+        "history/e1cd707e_20532.txt",
+        "history/6c09b601_266313.txt",
+        "history/00dcf000_64220.txt"
+      ],
+      "original_final": [
+        "history/4e1e1e34_266297.txt",
+        "history/fa0a9b3c_266269.txt",
+        "history/001f0898_57191.txt",
+        "history/16abae5c_266390.txt",
+        "history/ebee6ba1_266403.txt",
+        "history/fac76048_266358.txt",
+        "history/e1cd707e_20532.txt",
+        "history/6c09b601_266313.txt",
+        "history/839faf98_57262.txt",
+        "history/00dcf000_64220.txt"
+      ]
+    },
+    {
+      "domain": "history",
+      "qid": "68211_423",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": false,
+      "exact_final_order": false,
+      "exact_final_set": true,
+      "final": [
+        "history/66001117_56406.txt",
+        "history/c2a76bfa_264688.txt",
+        "history/b23f832c_264694.txt",
+        "history/53ed581a_56370.txt",
+        "history/8d87d68e_298246.txt",
+        "history/76955a73_298265.txt",
+        "history/10fc9199_298340.txt",
+        "history/f5b86e79_38490.txt",
+        "history/51fa2ce2_87435.txt",
+        "history/2c086ee1_87429.txt"
+      ],
+      "original_final": [
+        "history/66001117_56406.txt",
+        "history/c2a76bfa_264688.txt",
+        "history/b23f832c_264694.txt",
+        "history/8d87d68e_298246.txt",
+        "history/53ed581a_56370.txt",
+        "history/76955a73_298265.txt",
+        "history/10fc9199_298340.txt",
+        "history/51fa2ce2_87435.txt",
+        "history/2c086ee1_87429.txt",
+        "history/f5b86e79_38490.txt"
+      ]
+    },
+    {
+      "domain": "hsm",
+      "qid": "3035_775",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "hsm/7d07d07c_18236.txt",
+        "hsm/d93cb5a6_18202.txt",
+        "hsm/2694_c65f3a4c728113d1_601.txt",
+        "hsm/2678_4110672abb5ab748_15.txt",
+        "hsm/92cc8266_5937.txt",
+        "hsm/17543_94c08a9872027b6b_671.txt",
+        "hsm/2035_0d317fab8607af48_302.txt",
+        "hsm/2694_c65f3a4c728113d1_195.txt",
+        "hsm/14467_d89dff81592334b6_36.txt",
+        "hsm/17543_ce743a6e6e359862_132.txt"
+      ],
+      "original_final": [
+        "hsm/7d07d07c_18236.txt",
+        "hsm/d93cb5a6_18202.txt",
+        "hsm/2694_c65f3a4c728113d1_601.txt",
+        "hsm/2678_4110672abb5ab748_15.txt",
+        "hsm/92cc8266_5937.txt",
+        "hsm/17543_94c08a9872027b6b_671.txt",
+        "hsm/2035_0d317fab8607af48_302.txt",
+        "hsm/2694_c65f3a4c728113d1_195.txt",
+        "hsm/14467_d89dff81592334b6_36.txt",
+        "hsm/17543_ce743a6e6e359862_132.txt"
+      ]
+    },
+    {
+      "domain": "hsm",
+      "qid": "3184_770",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": false,
+      "exact_final_order": false,
+      "exact_final_set": false,
+      "final": [
+        "hsm/28739373_3588.txt",
+        "hsm/d11dd324_3508.txt",
+        "hsm/1a5b301a_17256.txt",
+        "hsm/17996_ad35618f85598495_14.txt",
+        "hsm/1c33d52e_3495.txt",
+        "hsm/c3db4724_3554.txt",
+        "hsm/14388_a99b5a2798782e0f_485.txt",
+        "hsm/17996_a46087f1be92b562_19.txt",
+        "hsm/17996_a46087f1be92b562_11.txt",
+        "hsm/17996_a46087f1be92b562_8.txt"
+      ],
+      "original_final": [
+        "hsm/28739373_3588.txt",
+        "hsm/d11dd324_3508.txt",
+        "hsm/17996_ad35618f85598495_14.txt",
+        "hsm/1a5b301a_17256.txt",
+        "hsm/1c33d52e_3495.txt",
+        "hsm/c3db4724_3554.txt",
+        "hsm/14388_a99b5a2798782e0f_485.txt",
+        "hsm/17996_a46087f1be92b562_19.txt",
+        "hsm/17996_a46087f1be92b562_8.txt",
+        "hsm/13038_228fe3e139acebff_141.txt"
+      ]
+    },
+    {
+      "domain": "iota",
+      "qid": "2194_800",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": true,
+      "final": [
+        "iota/3395fae7_0175.txt",
+        "iota/2194_51fca9c1ace76471_9.txt",
+        "iota/2194_8ee53355cdd453a0_167.txt",
+        "iota/9817a96c_0176.txt",
+        "iota/febb2089_0177.txt",
+        "iota/2194_8ee53355cdd453a0_41.txt",
+        "iota/2194_8ee53355cdd453a0_169.txt",
+        "iota/1822d984_0174.txt",
+        "iota/311_27038cf3b633068a_390.txt",
+        "iota/2194_8ee53355cdd453a0_171.txt"
+      ],
+      "original_final": [
+        "iota/3395fae7_0175.txt",
+        "iota/2194_51fca9c1ace76471_9.txt",
+        "iota/2194_8ee53355cdd453a0_167.txt",
+        "iota/febb2089_0177.txt",
+        "iota/9817a96c_0176.txt",
+        "iota/2194_8ee53355cdd453a0_41.txt",
+        "iota/2194_8ee53355cdd453a0_169.txt",
+        "iota/1822d984_0174.txt",
+        "iota/311_27038cf3b633068a_390.txt",
+        "iota/2194_8ee53355cdd453a0_171.txt"
+      ]
+    },
+    {
+      "domain": "iota",
+      "qid": "2714_798",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": false,
+      "final": [
+        "iota/c5cc10bf_0004.txt",
+        "iota/f3fa954e_0228.txt",
+        "iota/e9f2d8f5_0001.txt",
+        "iota/9bdacafc_0227.txt",
+        "iota/2688d1c2_0003.txt",
+        "iota/99cdc60d_10205.txt",
+        "iota/9fa9b5bb_0385.txt",
+        "iota/26112e7b_9603.txt",
+        "iota/2a9c68c6_0384.txt",
+        "iota/73d9cce1_0386.txt"
+      ],
+      "original_final": [
+        "iota/c5cc10bf_0004.txt",
+        "iota/f3fa954e_0228.txt",
+        "iota/e9f2d8f5_0001.txt",
+        "iota/9bdacafc_0227.txt",
+        "iota/2688d1c2_0003.txt",
+        "iota/99cdc60d_10205.txt",
+        "iota/9fa9b5bb_0385.txt",
+        "iota/4fc3a90e_10357.txt",
+        "iota/26112e7b_9603.txt",
+        "iota/2a9c68c6_0384.txt"
+      ]
+    },
+    {
+      "domain": "law",
+      "qid": "101678_842",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "law/15c7d77d_8434.txt",
+        "law/4e0dd1ae_43181.txt",
+        "law/7538e21e_43075.txt",
+        "law/54a541b2_43081.txt",
+        "law/2e437c16_43173.txt",
+        "law/49dc914c_43172.txt",
+        "law/890af61b_43283.txt",
+        "law/ef2acbab_43073.txt",
+        "law/9301ada3_43174.txt",
+        "law/56498e4b_43265.txt"
+      ],
+      "original_final": [
+        "law/15c7d77d_8434.txt",
+        "law/4e0dd1ae_43181.txt",
+        "law/7538e21e_43075.txt",
+        "law/54a541b2_43081.txt",
+        "law/2e437c16_43173.txt",
+        "law/49dc914c_43172.txt",
+        "law/890af61b_43283.txt",
+        "law/ef2acbab_43073.txt",
+        "law/9301ada3_43174.txt",
+        "law/56498e4b_43265.txt"
+      ]
+    },
+    {
+      "domain": "law",
+      "qid": "102419_841",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": true,
+      "final": [
+        "law/102419_0d451e9755c3ebea_0.txt",
+        "law/585ac7ab_8431.txt",
+        "law/103498_dbb6c21a428e9cf9_9.txt",
+        "law/af18cfb8_8432.txt",
+        "law/505f30c9_6142.txt",
+        "law/2f96d9a0_6140.txt",
+        "law/110238_38913c9b8f34cb14_28.txt",
+        "law/111149_e94e0d0390af38f7_126.txt",
+        "law/103498_dbb6c21a428e9cf9_10.txt",
+        "law/103394_2fece98c7ca0ba1b_51.txt"
+      ],
+      "original_final": [
+        "law/102419_0d451e9755c3ebea_0.txt",
+        "law/585ac7ab_8431.txt",
+        "law/103498_dbb6c21a428e9cf9_9.txt",
+        "law/af18cfb8_8432.txt",
+        "law/505f30c9_6142.txt",
+        "law/2f96d9a0_6140.txt",
+        "law/110238_38913c9b8f34cb14_28.txt",
+        "law/111149_e94e0d0390af38f7_126.txt",
+        "law/103394_2fece98c7ca0ba1b_51.txt",
+        "law/103498_dbb6c21a428e9cf9_10.txt"
+      ]
+    },
+    {
+      "domain": "monero",
+      "qid": "10054_872",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": false,
+      "final": [
+        "monero/5fd862e2_82518.txt",
+        "monero/13093_5221ba6b311fa32a_90.txt",
+        "monero/a5cfcb15_6087.txt",
+        "monero/60ee5b39_6032.txt",
+        "monero/c574328a_82541.txt",
+        "monero/7de56b33_6103.txt",
+        "monero/3262_e4ab806c61688ece_63.txt",
+        "monero/10054_dbba14dc4cbb17b4_0.txt",
+        "monero/c47313ec_6208.txt",
+        "monero/86d07bd0_82537.txt"
+      ],
+      "original_final": [
+        "monero/5fd862e2_82518.txt",
+        "monero/13093_5221ba6b311fa32a_90.txt",
+        "monero/a5cfcb15_6087.txt",
+        "monero/60ee5b39_6032.txt",
+        "monero/c574328a_82541.txt",
+        "monero/86d07bd0_82537.txt",
+        "monero/3262_e4ab806c61688ece_63.txt",
+        "monero/10054_dbba14dc4cbb17b4_0.txt",
+        "monero/c47313ec_6208.txt",
+        "monero/0f3261b0_6031.txt"
+      ]
+    },
+    {
+      "domain": "monero",
+      "qid": "10071_871",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "monero/3262_42a810b2333993b7_1.txt",
+        "monero/f1607c43_1486.txt",
+        "monero/3262_42a810b2333993b7_0.txt",
+        "monero/3262_de6b9fb6399eeab7_0.txt",
+        "monero/b06e99de_14270.txt",
+        "monero/f4a37f0a_14273.txt",
+        "monero/e5bb4289_14268.txt",
+        "monero/3262_7bc588f909d83a7c_0.txt",
+        "monero/a2761ddc_14272.txt",
+        "monero/c2e058bf_83371.txt"
+      ],
+      "original_final": [
+        "monero/3262_42a810b2333993b7_1.txt",
+        "monero/f1607c43_1486.txt",
+        "monero/3262_42a810b2333993b7_0.txt",
+        "monero/3262_de6b9fb6399eeab7_0.txt",
+        "monero/b06e99de_14270.txt",
+        "monero/f4a37f0a_14273.txt",
+        "monero/e5bb4289_14268.txt",
+        "monero/3262_7bc588f909d83a7c_0.txt",
+        "monero/a2761ddc_14272.txt",
+        "monero/c2e058bf_83371.txt"
+      ]
+    },
+    {
+      "domain": "politics",
+      "qid": "90545_934",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "politics/fa03b8fb_6893.txt",
+        "politics/6ce31eb4_179861.txt",
+        "politics/32c99764_6894.txt",
+        "politics/0a9ae539_5867.txt",
+        "politics/78079_8658e7bd01acc48e_48.txt",
+        "politics/a5b3e809_5865.txt",
+        "politics/75045_381498afc4127337_16.txt",
+        "politics/75045_381498afc4127337_15.txt",
+        "politics/6dd20589_27442.txt",
+        "politics/7227062b_10009.txt"
+      ],
+      "original_final": [
+        "politics/fa03b8fb_6893.txt",
+        "politics/6ce31eb4_179861.txt",
+        "politics/32c99764_6894.txt",
+        "politics/0a9ae539_5867.txt",
+        "politics/78079_8658e7bd01acc48e_48.txt",
+        "politics/a5b3e809_5865.txt",
+        "politics/75045_381498afc4127337_16.txt",
+        "politics/75045_381498afc4127337_15.txt",
+        "politics/6dd20589_27442.txt",
+        "politics/7227062b_10009.txt"
+      ]
+    },
+    {
+      "domain": "politics",
+      "qid": "90821_929",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "politics/741384df_5492.txt",
+        "politics/573c5c52_5778.txt",
+        "politics/49ba6203_12836.txt",
+        "politics/913daf86_179702.txt",
+        "politics/0c62b13e_179700.txt",
+        "politics/0bd2f234_179675.txt",
+        "politics/8f010ea4_179699.txt",
+        "politics/54f20eb9_5493.txt",
+        "politics/a5bd5aec_179673.txt",
+        "politics/89b5efef_179672.txt"
+      ],
+      "original_final": [
+        "politics/741384df_5492.txt",
+        "politics/573c5c52_5778.txt",
+        "politics/49ba6203_12836.txt",
+        "politics/913daf86_179702.txt",
+        "politics/0c62b13e_179700.txt",
+        "politics/0bd2f234_179675.txt",
+        "politics/8f010ea4_179699.txt",
+        "politics/54f20eb9_5493.txt",
+        "politics/a5bd5aec_179673.txt",
+        "politics/89b5efef_179672.txt"
+      ]
+    },
+    {
+      "domain": "quant",
+      "qid": "79564_1066",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "quant/1fe82242_1682.txt",
+        "quant/07c60ea8_1808.txt",
+        "quant/79564_11556e41a88b752a_1.txt",
+        "quant/b248837f_1363.txt",
+        "quant/f77013c4_1351.txt",
+        "quant/79564_11556e41a88b752a_0.txt",
+        "quant/79564_11556e41a88b752a_2.txt",
+        "quant/5203d392_1372.txt",
+        "quant/9b31918e_1688.txt",
+        "quant/79564_334fe8433965b15b_6.txt"
+      ],
+      "original_final": [
+        "quant/1fe82242_1682.txt",
+        "quant/07c60ea8_1808.txt",
+        "quant/79564_11556e41a88b752a_1.txt",
+        "quant/b248837f_1363.txt",
+        "quant/f77013c4_1351.txt",
+        "quant/79564_11556e41a88b752a_0.txt",
+        "quant/79564_11556e41a88b752a_2.txt",
+        "quant/5203d392_1372.txt",
+        "quant/9b31918e_1688.txt",
+        "quant/79564_334fe8433965b15b_6.txt"
+      ]
+    },
+    {
+      "domain": "quant",
+      "qid": "83939_1059",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "quant/517f1f38_0566.txt",
+        "quant/f85bb72d_0565.txt",
+        "quant/72044_1ddff46f4b24d0a1_6.txt",
+        "quant/7134a55f_0567.txt",
+        "quant/06c5a94d_3585.txt",
+        "quant/e5444096_0563.txt",
+        "quant/1a60e899_1898.txt",
+        "quant/80694_dbc012f7105416c5_22.txt",
+        "quant/6bd22aaf_1897.txt",
+        "quant/77873_fca3ad72fa0bf9d1_421.txt"
+      ],
+      "original_final": [
+        "quant/517f1f38_0566.txt",
+        "quant/f85bb72d_0565.txt",
+        "quant/72044_1ddff46f4b24d0a1_6.txt",
+        "quant/7134a55f_0567.txt",
+        "quant/06c5a94d_3585.txt",
+        "quant/e5444096_0563.txt",
+        "quant/1a60e899_1898.txt",
+        "quant/80694_dbc012f7105416c5_22.txt",
+        "quant/6bd22aaf_1897.txt",
+        "quant/77873_fca3ad72fa0bf9d1_421.txt"
+      ]
+    },
+    {
+      "domain": "travel",
+      "qid": "184237_1186",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "travel/7055c1a0_23753.txt",
+        "travel/b8bc354c_23888.txt",
+        "travel/a5cf39f2_23755.txt",
+        "travel/1b08c375_23754.txt",
+        "travel/99116cc9_177223.txt",
+        "travel/e6e23adf_4581.txt",
+        "travel/f1b21ea8_2397.txt",
+        "travel/dd79fb98_177257.txt",
+        "travel/638e50d0_7599.txt",
+        "travel/e678ba68_177235.txt"
+      ],
+      "original_final": [
+        "travel/7055c1a0_23753.txt",
+        "travel/b8bc354c_23888.txt",
+        "travel/a5cf39f2_23755.txt",
+        "travel/1b08c375_23754.txt",
+        "travel/99116cc9_177223.txt",
+        "travel/e6e23adf_4581.txt",
+        "travel/f1b21ea8_2397.txt",
+        "travel/dd79fb98_177257.txt",
+        "travel/638e50d0_7599.txt",
+        "travel/e678ba68_177235.txt"
+      ]
+    },
+    {
+      "domain": "travel",
+      "qid": "184305_1185",
+      "exact_reference": true,
+      "exact_evidence_order": true,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "travel/5031c757_23751.txt",
+        "travel/7db1db13_23634.txt",
+        "travel/8e797ea7_23635.txt",
+        "travel/efa23780_177198.txt",
+        "travel/49070467_177197.txt",
+        "travel/112ae482_177195.txt",
+        "travel/fdcd1fd5_177196.txt",
+        "travel/271be87f_177199.txt",
+        "travel/54b4943c_11099.txt",
+        "travel/f16ec902_177205.txt"
+      ],
+      "original_final": [
+        "travel/5031c757_23751.txt",
+        "travel/7db1db13_23634.txt",
+        "travel/8e797ea7_23635.txt",
+        "travel/efa23780_177198.txt",
+        "travel/49070467_177197.txt",
+        "travel/112ae482_177195.txt",
+        "travel/fdcd1fd5_177196.txt",
+        "travel/271be87f_177199.txt",
+        "travel/54b4943c_11099.txt",
+        "travel/f16ec902_177205.txt"
+      ]
+    },
+    {
+      "domain": "workplace",
+      "qid": "181712_1212",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": true,
+      "exact_final_order": false,
+      "exact_final_set": false,
+      "final": [
+        "workplace/12192665_7100.txt",
+        "workplace/df7b220b_7101.txt",
+        "workplace/193475_8cee5f4437bd5f8d_24.txt",
+        "workplace/379a07ac_64505.txt",
+        "workplace/181803_c6b1c8b9b9cf661a_1.txt",
+        "workplace/193475_8cee5f4437bd5f8d_30.txt",
+        "workplace/ee34b7b5_6910.txt",
+        "workplace/863c0a38_1057.txt",
+        "workplace/169903_65fda8b070365d66_36.txt",
+        "workplace/2bcc9638_62277.txt"
+      ],
+      "original_final": [
+        "workplace/12192665_7100.txt",
+        "workplace/df7b220b_7101.txt",
+        "workplace/193475_8cee5f4437bd5f8d_24.txt",
+        "workplace/379a07ac_64505.txt",
+        "workplace/d28ca16a_62216.txt",
+        "workplace/863c0a38_1057.txt",
+        "workplace/169903_65fda8b070365d66_36.txt",
+        "workplace/193475_8cee5f4437bd5f8d_30.txt",
+        "workplace/181803_c6b1c8b9b9cf661a_1.txt",
+        "workplace/ee34b7b5_6910.txt"
+      ]
+    },
+    {
+      "domain": "workplace",
+      "qid": "181803_1211",
+      "exact_reference": false,
+      "exact_evidence_order": false,
+      "exact_evidence_set": true,
+      "exact_final_order": true,
+      "exact_final_set": true,
+      "final": [
+        "workplace/181803_c6b1c8b9b9cf661a_0.txt",
+        "workplace/ee34b7b5_6910.txt",
+        "workplace/0fd2a0a4_64461.txt",
+        "workplace/f5803706_6708.txt",
+        "workplace/d87dc045_6363.txt",
+        "workplace/b00a1e0f_0579.txt",
+        "workplace/5abe9672_0554.txt",
+        "workplace/75746c11_11894.txt",
+        "workplace/93304aa3_11895.txt",
+        "workplace/d5ed6252_0558.txt"
+      ],
+      "original_final": [
+        "workplace/181803_c6b1c8b9b9cf661a_0.txt",
+        "workplace/ee34b7b5_6910.txt",
+        "workplace/0fd2a0a4_64461.txt",
+        "workplace/f5803706_6708.txt",
+        "workplace/d87dc045_6363.txt",
+        "workplace/b00a1e0f_0579.txt",
+        "workplace/5abe9672_0554.txt",
+        "workplace/75746c11_11894.txt",
+        "workplace/93304aa3_11895.txt",
+        "workplace/d5ed6252_0558.txt"
+      ]
+    }
+  ],
+  "lock_sha256": "f50edaea26d93c3213e9baef52bb7eb70e691da9faf112641258f84418feacd5",
+  "score_sha256": {
+    "reference": "ebe4062a315b24a0bf7ccf67c0737bc1c69c18ab1582672f25f2195d21c43fbc",
+    "wide": "dd65cfa2a123e169ced166bd49819fd70378ca740e62f10edf4ab5b7782c8406",
+    "junior": "427e051b7cce6d5f51a5301d14d3b3f5df501560d4fa8bee2511691f69d5b298",
+    "grades": "8bdb1f51d685ff0458de9035518e3f1379d813c3d907048a6eff25b9b94a167e"
+  },
+  "costs": {
+    "reference_4b": {
+      "temporal": {
+        "prompts": 780,
+        "tokens": 383706,
+        "padded_tokens": 434788,
+        "batches": 104,
+        "seconds": 65.63519503199495,
+        "peak_allocated_mib": 8630.68505859375,
+        "peak_reserved_mib": 11114.0
+      },
+      "dispersed": {
+        "prompts": 780,
+        "tokens": 445686,
+        "padded_tokens": 559692,
+        "batches": 104,
+        "seconds": 84.7908157039783,
+        "peak_allocated_mib": 8732.89306640625,
+        "peak_reserved_mib": 13220.0
+      }
+    },
+    "wide_8b": {
+      "dispersed": {
+        "prompts": 1560,
+        "tokens": 886977,
+        "padded_tokens": 1065588,
+        "batches": 260,
+        "seconds": 267.3571433729958,
+        "peak_allocated_mib": 16649.07080078125,
+        "peak_reserved_mib": 19194.0
+      }
+    },
+    "yuanbao": {
+      "tokens": 886977,
+      "prompts": 1560,
+      "resumed_domains": 0,
+      "seconds": 167.71926750001148,
+      "peak_mib": 2327.2578125
+    },
+    "evidence_reader": {
+      "bitcoin": {
+        "seconds": 20.862935983983334,
+        "peak_allocated_mib": 8925.68798828125,
+        "peak_reserved_mib": 9764.0,
+        "batches": 4
+      },
+      "cardano": {
+        "seconds": 16.628612747997977,
+        "peak_allocated_mib": 8693.41162109375,
+        "peak_reserved_mib": 9764.0,
+        "batches": 4
+      },
+      "economics": {
+        "seconds": 20.404742592014372,
+        "peak_allocated_mib": 9097.521484375,
+        "peak_reserved_mib": 10502.0,
+        "batches": 4
+      },
+      "genealogy": {
+        "seconds": 28.30185484897811,
+        "peak_allocated_mib": 10326.9599609375,
+        "peak_reserved_mib": 12230.0,
+        "batches": 4
+      },
+      "history": {
+        "seconds": 22.833540338964667,
+        "peak_allocated_mib": 9567.95703125,
+        "peak_reserved_mib": 12230.0,
+        "batches": 4
+      },
+      "hsm": {
+        "seconds": 20.517301510029938,
+        "peak_allocated_mib": 8989.05615234375,
+        "peak_reserved_mib": 12230.0,
+        "batches": 4
+      },
+      "iota": {
+        "seconds": 21.45747834298527,
+        "peak_allocated_mib": 9136.40380859375,
+        "peak_reserved_mib": 12230.0,
+        "batches": 4
+      },
+      "law": {
+        "seconds": 32.11299184401287,
+        "peak_allocated_mib": 10540.830078125,
+        "peak_reserved_mib": 14438.0,
+        "batches": 4
+      },
+      "monero": {
+        "seconds": 18.526474056998268,
+        "peak_allocated_mib": 8838.19384765625,
+        "peak_reserved_mib": 14438.0,
+        "batches": 4
+      },
+      "politics": {
+        "seconds": 24.522985153016634,
+        "peak_allocated_mib": 9338.54150390625,
+        "peak_reserved_mib": 14438.0,
+        "batches": 4
+      },
+      "quant": {
+        "seconds": 24.57732061704155,
+        "peak_allocated_mib": 9660.60791015625,
+        "peak_reserved_mib": 14438.0,
+        "batches": 4
+      },
+      "travel": {
+        "seconds": 19.757839619996957,
+        "peak_allocated_mib": 8834.689453125,
+        "peak_reserved_mib": 14438.0,
+        "batches": 4
+      },
+      "workplace": {
+        "seconds": 19.53455425996799,
+        "peak_allocated_mib": 9044.99072265625,
+        "peak_reserved_mib": 14438.0,
+        "batches": 4
+      }
+    }
+  },
+  "paid_api_cost": 0
+}
