@@ -149,10 +149,14 @@ def votes_for_width(row, grades, width, direct_only):
         raw = [r['direct'] if direct_only else value(r, view) for r in observed.values()]
         combined = prior + shared_prefix_scale(raw)
         ballots.append([docs[i] for i in np.argsort(-combined, kind='stable')[:10]])
+    return consensus(row, observed, ballots, direct_only), ballots[0], ballots[1]
+
+
+def consensus(row, grades, ballots, direct_only):
     order = reciprocal([row['upstream'], *ballots, row['pointwise']], 60)
     if not direct_only:
-        order = head(order, row['pointwise'], observed, True, .5)
-    return order, ballots[0], ballots[1]
+        order = head(order, row['pointwise'], grades, True, .5)
+    return order
 
 
 def predict(args):
@@ -173,9 +177,15 @@ def predict(args):
             order, reasoned, verified = votes_for_width(row, full[q], width, direct_only)
             orders.update({f'consensus_{width}': order, f'reasoned_{width}': reasoned, f'verified_{width}': verified})
             tokens[str(width)] = sum(sum(full[q][doc]['input_tokens']) for doc in row['docs'][:width])
+        if not direct_only:
+            orders['wide_reasoned_narrow_verified'] = consensus(row, full[q],
+                (orders['reasoned_60'], orders['verified_14']), False)
+            orders['narrow_reasoned_wide_verified'] = consensus(row, full[q],
+                (orders['reasoned_14'], orders['verified_60']), False)
         if narrow is not None:
             orders['physical_14'], _, _ = votes_for_width(row, narrow[q], WIDTHS[0], direct_only)
         rows.append({'domain': q[0], 'qid': q[1], 'rankings': orders, 'docs': row['docs'],
+                     'original_votes': [row['upstream'], row['pointwise']],
                      'tokens_by_width': tokens, 'grades': full[q], 'narrow_grades': narrow[q] if narrow else None})
     save(args.output, {'panel': frozen['panel'], 'lock_sha256': file_sha(args.lock), 'rows': rows,
                        'measurement_sha256': {path.name: file_sha(path) for path in (args.full,args.narrow) if path},
@@ -194,6 +204,37 @@ def movements(before, after, positive):
             'retained_ndcg': fsum(gains[d]-prior[d] for d in kept)/norm}
 
 
+def admitted_evidence(row, positive, steps):
+    """Trace previously unread positives and missing steps to ballots and final results."""
+    ranks = row['rankings']
+    starting = set(ranks['consensus_14'])
+    original_votes = set().union(*row['original_votes'])
+    result = {}
+    for width in WIDTHS[1:]:
+        final = set(ranks[f'consensus_{width}'])
+        first, second = (set(ranks[f'{v}_{width}']) for v in ('reasoned', 'verified'))
+        added = set(row['docs'][WIDTHS[0]:width]) - starting
+        offered = (first | second) & added
+        available_steps = coverage(added, steps) - coverage(starting, steps)
+        cells = []
+        for doc in sorted(added & positive):
+            votes = int(doc in first) + int(doc in second)
+            returned = doc in final
+            upstream = doc in original_votes
+            if returned and votes == 0 and not upstream:
+                raise ValueError(f'Unexpected unvoted positive in final rankings for {key(row)}')
+            cells.append({'doc': doc, 'evidence_votes': votes, 'original_support': upstream, 'returned': returned})
+        result[str(width)] = {'exposed': len(cells), 'nominated': sum(cell['evidence_votes']>0 for cell in cells),
+                              'nominated_missed': sum(cell['evidence_votes']>0 and not cell['returned'] for cell in cells),
+                              'returned': sum(cell['returned'] for cell in cells),
+                              'returned_original_only': sum(cell['returned'] and cell['evidence_votes']==0 for cell in cells),
+                              'available_steps': len(available_steps),
+                              'nominated_steps': len(coverage(offered, steps) & available_steps),
+                              'returned_steps': len(coverage(added & final, steps) & available_steps),
+                              'positives': cells}
+    return result
+
+
 def evaluate(args):
     prediction = load(args.predictions)
     domains = sorted({r['domain'] for r in prediction['rows']})
@@ -202,6 +243,9 @@ def evaluate(args):
     annotated = {d: read_steps(p[1]) for d,p in paths.items()}
     contrasts = [('consensus_60', 'consensus_14'), ('consensus_30', 'consensus_14'),
                  ('consensus_60', 'consensus_30'), ('consensus_60', 'archived'), ('verified_60', 'verified_14')]
+    if not prediction['direct_only']:
+        contrasts.extend((a,b) for a in ('wide_reasoned_narrow_verified','narrow_reasoned_wide_verified')
+                         for b in ('consensus_14','consensus_60'))
     if prediction['narrow_cost']:
         contrasts.extend([('consensus_60', 'physical_14'), ('consensus_14', 'physical_14')])
     measures = [f'{a}_vs_{b}' for a,b in contrasts]
@@ -221,7 +265,8 @@ def evaluate(args):
                 raise ValueError(f'Decomposed nDCG does not match {name} for {q}')
             before, after = coverage(rankings[b], steps), coverage(rankings[a], steps)
             observed.update(steps_gained=len(after-before), steps_lost=len(before-after))
-        outcomes.append({'domain': d, 'qid': q, 'scores': scores, 'oracle': oracle, 'moves': moves})
+        outcomes.append({'domain': d, 'qid': q, 'scores': scores, 'oracle': oracle, 'moves': moves,
+                         'evidence_path': admitted_evidence(row, gold, steps)})
         clusters.append({'corpus_sha256': d, 'positive_ids': ['family:'+q.rsplit('_',1)[0], *('doc:'+x for x in sorted(gold))]})
         effects.append(values)
     by_domain = [np.array([i for i, row in enumerate(outcomes) if row['domain'] == d]) for d in domains]
@@ -234,13 +279,19 @@ def evaluate(args):
     advance = not prediction['direct_only'] and primary['point'] >= .010 and primary['shared_support_ci95'][0] > 0
     cost = {k: prediction[k] for k in ('direct_only', 'full_cost', 'narrow_cost')}
     cost['nested_input_tokens_per_query'] = {str(w): mean(row['tokens_by_width'][str(w)] for row in prediction['rows']) for w in WIDTHS}
+    decisions_per_document = 1 if prediction['direct_only'] else 3
+    cost['nested_logical_decisions_per_query'] = {str(w): w*decisions_per_document for w in WIDTHS}
     score_macro = {name: macro([r['scores'][name] for r in outcomes]) for name in outcomes[0]['scores']}
     oracle_macro = {name: macro([r['oracle'][name] for r in outcomes]) for name in outcomes[0]['oracle']}
     move_macro = {name: {k: macro([r['moves'][name][k] for r in outcomes]) if k.endswith('_ndcg')
                          else sum(r['moves'][name][k] for r in outcomes) for k in outcomes[0]['moves'][name]}
                   for name in measures}
+    evidence_path = {width: {k: sum(r['evidence_path'][width][k] for r in outcomes)
+                             for k in entry if k != 'positives'}
+                     for width,entry in outcomes[0]['evidence_path'].items()}
     save(args.output, {'panel': prediction['panel'], 'domains': domains, 'scores': score_macro, 'oracle': oracle_macro,
-                       'intervals': intervals, 'cost': cost, 'moves': move_macro, 'advance': advance, 'rows': outcomes,
+                       'intervals': intervals, 'cost': cost, 'moves': move_macro, 'evidence_path': evidence_path,
+                       'advance': advance, 'rows': outcomes,
                        'prediction_sha256': file_sha(args.predictions),
                        'label_sha256': {f'{d}/{p.name}': file_sha(p) for d, ps in paths.items() for p in ps}})
     print(json.dumps({'scores': score_macro, 'oracle': oracle_macro, 'primary': primary, 'advance': advance}), flush=True)
