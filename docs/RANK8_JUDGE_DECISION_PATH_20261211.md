@@ -24,6 +24,8 @@ In domain-macro nDCG units, the **.01259** fixed-offer ceiling for direct releva
 
 An independent recomputation from the official TRAIN qrels and raw probabilities checks 1,053 rank-eight choices across the three prompts. The archive replay takes .20 CPU seconds and adds zero model calls, input tokens, GPU time or paid API charges.
 
+The subsequent layout audit finds a preference for passage A among pairs that reverse their decision. Pooling both log scores under matched edit counts changes the choice among already approved candidates, with opposite effects on the two reserves. [Two-order outcomes and matched replay](RANK8_ORDER_AND_LABEL_20261211.md)
+
 ## Reproduction
 
 ```bash
