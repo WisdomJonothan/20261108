@@ -5,7 +5,7 @@ Research code, ranked runs, experiment records and a draft system paper for
 answer a reasoning-oriented query while satisfying its temporal conditions.
 The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
-[当前进度（12 月 11 日）](docs/CURRENT_PROGRESS_20261211.md) · [研究进度详录](docs/RESEARCH_PROGRESS_20261203.md) · [当前系统论文工作稿](docs/PAPER_SYSTEM_REVISION_20261211.md) · [提交与复现手册](docs/SUBMISSION.md) · [复现与文档索引](docs/README.md)
+[当前进度（12 月 11 日）](docs/CURRENT_PROGRESS_20261211.md) · [研究进度详录](docs/RESEARCH_PROGRESS_20261203.md) · [当前系统论文 PDF](paper/system_revision_20261211.pdf) · [论文源稿](docs/PAPER_SYSTEM_REVISION_20261211.md) · [提交与复现手册](docs/SUBMISSION.md) · [复现与文档索引](docs/README.md)
 
 当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比初版高 **0.04864**。最新训练侧实验跟踪多读到的相关文档能否进前十，以及进榜后如何影响原有相关文档的名次。覆盖 13 域的 242 题确认已锁定，正式 test 排序待生成。 [结果与队列](docs/CURRENT_PROGRESS_20261211.md) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
 
