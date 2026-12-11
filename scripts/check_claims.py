@@ -43,6 +43,16 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Changed logits across both views in the pinned pointwise 4B replay", 0,
+     lambda: sum(v["changed_logits"] for r in jload("analysis/maintained_pointwise_4b_replay_20261211.json")["agreement"]
+                 for v in r["views"].values()),
+     "analysis/maintained_pointwise_4b_replay_20261211.json", False),
+    ("Judged-positive rank-eight challengers with a visible grounded event", 28,
+     lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
+     "analysis/rank8_excerpt_visibility_20261211.json.gz", False),
+    ("Joint evidence label comparison frozen model prompt count", 8424,
+     lambda: sum(arm["prompts"] for arm in jload("analysis/joint_evidence_labels_lock_20261211.json")["arms"].values()),
+     "analysis/joint_evidence_labels_lock_20261211.json", False),
     ("All-domain repeated-text batches recover dense ranks and exported scores", 26000,
      lambda: sum(min(r["variants"]["same_shape"][k] for k in ("positions", "scores")) for rows in
                  jload("analysis/maintained_dense_batch_shape_20261211.json")["streams"].values() for r in rows.values()),

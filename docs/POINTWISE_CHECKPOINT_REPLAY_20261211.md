@@ -14,7 +14,18 @@ The 4B packet reuses the exact saved input IDs from the 13-query RTX 3090 benchm
 
 The server restores the checkpoints in temporary memory-backed storage. Inference checks the full public inventory again, uses BF16 and left padding, and measures model load time, resident elapsed time, physical batches, actual and padded tokens and peak memory. The 4B uses the benchmark's batch of eight. The 8B uses batches of six, as in the recovered wide-shard procedure, keeping each 120-prompt same-domain sample together. Report logit drift and order agreement on the fixed candidate pool. The 8B archive includes multiple original execution schedules, so compare the observed ranks directly.
 
-A compact Qwen3-Reranker-0.6B check exercised the replay and reporting path on one question, completing both 30-prompt views in eight forwards on the RTX 4060 Laptop. The GPU runs for the original checkpoints are queued behind weight verification.
+A compact Qwen3-Reranker-0.6B check exercised the replay and reporting path on one question, completing both 30-prompt views in eight forwards on the RTX 4060 Laptop.
+
+## Original 4B replay completed
+
+Both original 4B weight shards match their release fingerprints. The RTX 3090 replay reproduces **all 780 archived logits exactly**. The ordered top ten matches on **13/13** queries for both the temporal and dispersed views. The run reuses exact saved input token IDs and the original batch-eight shape. The independent check compares every new raw logit with the private archived logit bank and verifies both input fingerprints. [Verified raw replay and clocks](../results/analysis/maintained_pointwise_4b_replay_20261211.json)
+
+| Per-view cost across 13 topics | Logical prompts | Batches | Visible / padded tokens | GPU seconds | Peak allocated MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Temporal | 390 | 52 | 160,591 / 181,126 | 26.97 | 8,251 |
+| Dispersed | 390 | 52 | 186,305 / 238,246 | 35.41 | 8,408 |
+
+Together the two views use **60 prompts**, **8 batched forwards** and **26,684 input tokens per query**, with **4.80 measured seconds per query**, **0.208 queries per GPU-second**, **1.33 GPU-hours per thousand**, and **11,764 MiB** peak reserved memory. Model setup takes 4.90 seconds. The run uses zero paid API calls. The 8B pointwise replay remains queued while its checkpoint is staged.
 
 ## Reproduction
 
