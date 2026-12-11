@@ -64,3 +64,21 @@ python scripts/eval_bright_source_rank_fusion.py score --work "$BRIGHT_WORK" \
 **Costs and verification.** Each RETECO discovery arm spent one window on each of 100 documents. The original and alternate pools used **35,197** and **35,361** input tokens per question. Reusing exact logits reduced fresh work to **578** inputs, **226,534** input tokens and **166** forwards across 183 questions. This was **3.16** new inputs and **1,238** new tokens per question. Scoring took **13.82** seconds and the end-to-end replay took **107.67** seconds, or **.0755** and **.588** seconds per question respectively. Scoring-phase throughput was **13.24 questions/second**, peak memory was **1.25 GiB** allocated and **1.50 GiB** reserved on the RTX 4060, and scoring-phase device time was **.0210 GPU-hours per thousand questions**. API cost was zero. The nDCG movements sum to each contrast and every top-ten result is a subset of its locked candidate pool.
 
 The BRIGHT replay took **9.54** seconds elapsed and **8.50** CPU seconds, or **6.89 ms/question** and **145.1 questions/second**. It used zero new model calls, prompt tokens, GPU memory or GPU time. Each alternate-pool question reused **186.41** CE window calls and **65,004** input tokens from the original scorer. The archived source pipeline has its own measured GPU bill. A separate `pytrec_eval` check reproduced **9,688** arm-question nDCG scores with maximum absolute error **2.22 × 10⁻¹⁶**. [Archived BRIGHT inference budget](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md#measured-cost)
+
+## Cross top-ten membership and ordering
+
+Earlier movements attribute each ranked relevance change to admissions, removals or retained positions. This fixed-score replay directly intervenes on ranking output. For each challenger, construct two extra runs:
+
+1. Use the challenger’s top-ten membership. Keep every document retained from the baseline in its original slot. Put the challenger's entrants into the newly vacated slots in their challenger order.
+2. Keep the baseline’s ten documents. Sort only those documents using the challenger’s complete 100-document ranking.
+
+Compare both with slot RRF and with the full challenger. For each query the residual interaction is full gain minus the two isolated gains. The two factor contributions divide this residual equally, so they add to the full gain. This keeps an actual policy replay separate from a bookkeeping decomposition of nDCG.
+
+Replay the three fixed challengers from the preceding tables: half-weight slot RRF, best source rank for all documents, and conditional restoration for CE-supported novel documents. Use the 183-question discovery roster and all 1,384 BRIGHT questions, with the existing 1,377-question BRIGHT sensitivity population. The two most informative diagnostics are half-weight slot RRF on BRIGHT and best-source RRF on RETECO, identified by the earlier observed results. Treat the analysis as retrospective on them. Reconstruct their full scores before opening the judgment files. Use the same design on the full 1,022-question RETECO roster once the three already-fixed score banks finish. Preserve the published confirmation gate for the main source-rank experiment. No new model calls or tokens.
+
+```bash
+python scripts/cross_source_rank_roles.py freeze --dataset "$DATASET" \
+  --source "$FROZEN_SOURCE_RANK_PREDICTIONS" --work "$SCORE_BANK_ROOT" --output "$WORK/roles-predictions.json.gz"
+python scripts/cross_source_rank_roles.py score --predictions "$WORK/roles-predictions.json.gz" \
+  --data-root "$JUDGMENT_ROOT" --archive results/analysis --output "$WORK/roles-results.json.gz"
+```

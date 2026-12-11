@@ -97,7 +97,7 @@ def prepare(args):
         print(panel,len(packet['rows']),sum(len(r['docs']) for r in packet['rows']),flush=True)
 
 
-def order_pool(docs, scores, alternative, original):
+def order_pool(docs, scores, alternative, original, *, limit=10):
     ce = sorted(docs,key=lambda doc:(-scores[doc],doc))
     slots = {doc: i for i,doc in enumerate(docs,1)}
     ce_rank = {doc: i for i,doc in enumerate(ce,1)}
@@ -115,10 +115,10 @@ def order_pool(docs, scores, alternative, original):
         weight = .5 if method == 'half_slot_rrf' else 1.
         return weight/(RRF_K+slot)
 
-    ranks = {'ce':ce[:10]}
+    ranks = {'ce':ce[:limit]}
     for method in METHODS:
         if method != 'ce':
-            ranks[method] = sorted(docs, key=lambda d:(-(vote(d,method)+1/(RRF_K+ce_rank[d])),d))[:10]
+            ranks[method] = sorted(docs, key=lambda d:(-(vote(d,method)+1/(RRF_K+ce_rank[d])),d))[:limit]
     return ranks
 
 
