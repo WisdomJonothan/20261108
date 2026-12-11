@@ -142,6 +142,9 @@ CLAIMS = [
      lambda: sum(r["stage"]=="missed_both" and r["event_state"]=="alternative_window"
                  for r in jload("analysis/wide_reader_event_visibility_20261211.json.gz")["rows"]),
      "analysis/wide_reader_event_visibility_20261211.json.gz", False),
+    ("Protected ideal admission gain for wide-reader misses with an alternative event window", 0.01388554,
+     lambda: jload("analysis/wide_reader_visibility_headroom_20261211.json.gz")["macro"]["8"]["alternative_window"],
+     "analysis/wide_reader_visibility_headroom_20261211.json.gz", False),
     ("Judged-positive rank-eight challengers with a visible grounded event", 28,
      lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
      "analysis/rank8_excerpt_visibility_20261211.json.gz", False),
