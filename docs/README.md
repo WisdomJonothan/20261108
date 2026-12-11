@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 290 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 291 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -124,6 +124,7 @@
 | 20261211 | [Estimate what a promotion costs each overtaken result](CROSSING_GAIN_20261211.md) | 说明 / 分析 |
 | 20261211 | [Test one prior-free evidence vote with the maintained three-pass reader](CROSSED_BALLOTS_THREE_PASS_20261211.md) | 说明 / 分析 |
 | 20261211 | [Does an evidence score change survive consensus?](CONSENSUS_PROMOTION_20261211.md) | 说明 / 分析 |
+| 20261211 | [Compare the same four layouts on native and independent evidence pairs](COMPACT_FACTORIAL_TRANSFER_20261211.md) | 说明 / 分析 |
 | 20261211 | [Integrating over candidate-dependent fusion scales](CANDIDATE_SCALE_STABILITY_20261211.md) | 说明 / 分析 |
 | 20261211 | [Reuse prompt prefixes in the shared-reference judge](ANCHOR_PREFIX_REUSE_20261211.md) | 说明 / 分析 |
 | 20261211 | [Pinned Qwen3-8B anchor replay](ANCHOR_CHECKPOINT_REPLAY_20261211.md) | 说明 / 分析 |

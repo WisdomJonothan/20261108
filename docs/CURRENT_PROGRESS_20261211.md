@@ -44,5 +44,6 @@
 - **242 题直接评分确认。** 与 109 题组互斥，覆盖全部 13 域。输入已核验，等待服务器 GPU 空位。晋级线为域宏 nDCG@10 至少 **+.010**、配对区间下界为正，且成绩达到归档的三阶段评分基线。 [确认协议](WIDE_READER_POSITION_PRIOR_20261211.md#direct-only-confirmation)
 - **参赛联调。** 逐文档 8B 权重的五个分片均已通过 SHA-256 校验，等待显卡空位复验分数。随后在 26 道固定样题上统一核验两路 4B、8B、Yuanbao、引文评分和 TREC 导出。归档输入演练已复现这 26 题的 260 个最终名次。 [模型权重复验](POINTWISE_CHECKPOINT_REPLAY_20261211.md) · [同题联调](LIVE_CONSENSUS_CHAIN_20261211.md)
 - **交叉测试位置和答案字母。** 固定同样的 351 道 TRAIN 题，把文档顺序和答案字母各自交换。服务器已核对 **5,616** 个提示的哈希和 token 数。小模型在本地完成 32 个硬件试跑提示，正式 4B 在参赛联调后有空位时启动。 [交叉实验与试跑成本](RANK8_FACTORIAL_LAYOUT_20261211.md)
+- **本机小模型对照。** 1.5B 模型在 RTX 4060 Laptop 上已启动，沿用四种交叉提示同时验证 RETECO 的 351 题、MuSiQue 的 192 题和 MultiHop-RAG 的 42 道时间题。三套数据分别算分。已核验 **9,360** 个提示，共 **5,882,552** 个输入 token。 [独立候选、协议与工作量](COMPACT_FACTORIAL_TRANSFER_20261211.md)
 
 [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [完整文档索引](README.md) · [分数复核脚本](../scripts/check_claims.py)

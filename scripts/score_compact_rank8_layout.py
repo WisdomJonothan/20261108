@@ -1,0 +1,136 @@
+"""Freeze compact layout policies and score each retrieval collection independently."""
+
+import argparse
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
+
+import numpy as np
+from sklearn.metrics import roc_auc_score
+
+from analyze_bright_boundary_transfer import paired_intervals
+from audit_head_evidence_gate import approves
+from audit_retained_evidence_pair import decide, key
+from conditional_residual_retrieval import file_sha, load as load_gzip, save
+from ir_metrics import ndcg_at_k
+from official.scorer import load_qrels
+from run_compact_rank8_layout import PANELS
+from score_anchor_inference import load
+from score_rank8_factorial_layout import LAYOUTS, effects, mechanism, offer_margin
+
+
+POLICIES = ('current', 'strict_diagonal', *LAYOUTS)
+CONTRASTS = (('diagonal', 'strict_diagonal'), ('fixed_letter_a', 'diagonal'),
+             ('fixed_second_position', 'diagonal'), ('full', 'diagonal'))
+
+
+def freeze_panel(payload):
+    frozen, strata = [], defaultdict(list)
+    for row in payload['rows']:
+        if any(len(row[m])!=len(row['offers']) for m in ('normal','swapped')):
+            raise ValueError(f'Missing rendered candidates for {key(row)}')
+        evaluated = dict(domain=row['domain'], qid=row['qid'], offers=row['offers'],
+                         effects=[effects(a, b) for a,b in zip(row['normal'],row['swapped'],strict=True)],
+                         rankings=dict(current=row['current'], strict_diagonal=decide(row,'normal',approves)))
+        options = {arm: max(((offer_margin(row, i, views), doc) for i,doc in enumerate(row['offers'])),
+                            key=lambda p:p[0]) for arm,views in LAYOUTS.items()}
+        frozen.append(evaluated)
+        strata[row['domain']].append((evaluated,options))
+    for group in strata.values():
+        quota = sum(r['rankings']['current']!=r['rankings']['strict_diagonal'] for r,_ in group)
+        for arm in LAYOUTS:
+            ranked = sorted(group, key=lambda pair:pair[1][arm][0], reverse=True)
+            for i,(r,options) in enumerate(ranked):
+                base = r['rankings']['current']
+                r['rankings'][arm] = [*base[:7], options[arm][1], *base[8:]] if i<quota else base
+    return dict(rows=frozen, costs=payload['costs'])
+
+
+def freeze(args):
+    live = load(args.live)
+    if live['identity']['lock_sha256']!=file_sha(args.lock) or {p:len(x['rows']) for p,x in live['panels'].items()}!=PANELS:
+        raise ValueError('Expected the same locked compact layout run')
+    save(args.output, dict(panels={p:freeze_panel(x) for p,x in live['panels'].items()},
+                           input_sha256=file_sha(args.live), lock_sha256=file_sha(args.lock),
+                           model_setup_seconds=live['setup_seconds'], hardware=live['identity']['device']))
+
+
+def labels_for(rows, panel, args):
+    if panel in ('musique','multihop_news'):
+        path = args.archive/f'{panel}_external_head_transfer_results_20261211.json.gz'
+        previous = {key(r):r for r in load_gzip(path)['rows']}
+        if previous.keys()!={key(r) for r in rows} or any(previous[key(r)]['ranks']['current']!=r['rankings']['current'] for r in rows):
+            raise ValueError(f'Label coverage or external starting ranks differ on {panel}')
+        return {q:set(r['positive_ids']) for q,r in previous.items()}, {q:r['corpus_sha256'] for q,r in previous.items()}, {path.name:file_sha(path)}
+    paths = {r['domain']:args.data_root/r['domain']/'qrels_train.txt' for r in rows}
+    labels = {d:load_qrels(path) for d,path in paths.items()}
+    return {(d,q):labels[d][q] for d,q in map(key,rows)}, {key(r):r['domain'] for r in rows}, {
+        f'{d}/qrels_train.txt':file_sha(path) for d,path in paths.items()}
+
+
+def score_panel(payload, panel, args):
+    rows = payload['rows']
+    labels, corpora, fingerprints = labels_for(rows,panel,args)
+    strata = sorted({r['domain'] for r in rows})
+    indices = [np.array([i for i,r in enumerate(rows) if r['domain']==name]) for name in strata]
+    support, scores, discrimination, banks = [], defaultdict(list), [], []
+    for row in rows:
+        d,q = key(row)
+        relevant = labels[d,q]
+        family = [f'family:{q.rsplit("_",1)[0]}'] if panel.startswith('reserve-') else []
+        support.append(dict(corpus_sha256=corpora[d,q],positive_ids=[*family,*('doc:'+doc for doc in sorted(relevant))]))
+        for arm in POLICIES:
+            scores[arm].append(ndcg_at_k(row['rankings'][arm],relevant))
+        incumbent = row['rankings']['current'][7] in relevant
+        banks.extend(row['effects'])
+        for doc,factors in zip(row['offers'],row['effects'],strict=True):
+            challenger = doc in relevant
+            if challenger!=incumbent:
+                discrimination.append((int(challenger),factors['preference']))
+    scores = {a:np.array(values) for a,values in scores.items()}
+    intervals = paired_intervals(support,indices,np.column_stack([scores[a]-scores[b] for a,b in CONTRASTS]),
+                                 strata,[f'{a}_vs_{b}' for a,b in CONTRASTS])
+    actions = {a:dict(edits=sum(r['rankings'][a]!=r['rankings']['current'] for r in rows),
+                      helpful=int(np.sum(scores[a]>scores['current'])),
+                      harmful=int(np.sum(scores[a]<scores['current']))) for a in POLICIES[1:]}
+    if len({v['edits'] for v in actions.values()})!=1:
+        raise ValueError('Expected matched edit budgets')
+    labels_list, margins = zip(*discrimination,strict=True) if discrimination else ([],[])
+    cost = list(payload['costs'].values())
+    seconds = sum(c['seconds'] for c in cost)
+    n = len(rows)
+    return dict(queries=n, strata=strata, label_sha256=fingerprints,
+                effects=mechanism(banks), conditional_pairs=len(discrimination),
+                conditional_auc=roc_auc_score(labels_list,margins) if len(set(labels_list))==2 else None,
+                scores={a:mean(float(s[g].mean()) for g in indices) for a,s in scores.items()},
+                actions=actions, intervals=intervals, per_query_scores={a:s.tolist() for a,s in scores.items()},
+                cost=dict(seconds=seconds, seconds_per_query=seconds/n, gpu_hours_per_1000=seconds/n/3.6,
+                          throughput=n/seconds, logical_prompts_per_query=sum(c['prompts'] for c in cost)/n,
+                          batches_per_query=sum(c['batches'] for c in cost)/n,
+                          input_tokens_per_query=sum(c['prompt_tokens'] for c in cost)/n,
+                          peak_allocated_mib=max(c['peak_allocated_mib'] for c in cost),
+                          peak_reserved_mib=max(c['peak_reserved_mib'] for c in cost)))
+
+
+def score(args):
+    predictions = load_gzip(args.predictions)
+    results = {panel:score_panel(data,panel,args) for panel,data in predictions['panels'].items()}
+    save(args.output, dict(panels=results, predictions_sha256=file_sha(args.predictions),
+                           hardware=predictions['hardware'], setup_seconds=predictions['model_setup_seconds'],paid_api_calls=0))
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    stages = cli.add_subparsers(dest='stage', required=True)
+    for name,required in (('freeze',('live','lock')),('score',('predictions','data-root','archive'))):
+        sub = stages.add_parser(name)
+        for option in (*required,'output'):
+            sub.add_argument('--'+option,type=Path,required=True)
+    args = cli.parse_args()
+    if args.output.exists():
+        cli.error('Use a new output path')
+    (freeze if args.stage=='freeze' else score)(args)
+
+
+if __name__ == '__main__':
+    main()
