@@ -33,6 +33,12 @@ The complete five-shard Qwen3-Reranker-8B checkpoint passes the published file-s
 
 The first 8B launch and the direct-reader confirmation acquired the same RTX 3090 during a slot transition. The 8B launch exited with a CUDA out-of-memory error before producing its comparison file. The retry starts on a separate RTX 3090 with the same verified checkpoint, token IDs, BF16 precision and batches of six. The 242-question reader continues on its original device.
 
+## Original 8B replay completed
+
+The retry reproduces **all 1,560 archived logits exactly**. All 26 topics preserve the complete ordering of their 60 candidates. The verifier rechecks the saved input fingerprints, independently recomputes all score differences and rankings, and reconstructs the batch padding counts from the saved input IDs. [Observed scores and hardware counters](../results/analysis/maintained_pointwise_8b_replay_20261211.json) · [Independent verification](../results/analysis/maintained_pointwise_8b_replay_verification_20261211.json)
+
+The RTX 3090 processed 886,977 input tokens in 260 forwards (1,065,588 padded positions). Per question, this is **60 logical scores**, **10 forwards**, **34,115 input tokens** and **10.28 GPU seconds**. Throughput is **0.09725 questions/GPU-second**, equivalent to **2.86 GPU-hours per thousand** for this stage. Peak allocated and reserved memory are **16,649 MiB** and **19,194 MiB**. Setup takes 9.82 seconds. The replay uses local weights and zero paid API calls. The joined rehearsal now has the original live 8B inputs. [Shared-sample joined rehearsal](LIVE_CONSENSUS_CHAIN_20261211.md)
+
 ## Reproduction
 
 The private paths below refer to the retained reference-clock input packet and the original maintained evidence manifest. Run preparation once per stage and use the matching verified model directory for inference.

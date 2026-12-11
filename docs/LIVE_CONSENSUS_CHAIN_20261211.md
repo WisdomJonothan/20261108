@@ -11,6 +11,8 @@ The maintained RETECO dev ranks already replay with archived neural scores. Indi
 
 The two reference views match the recorded number of input tokens separately on all 26 topics. The temporal view has 780 prompts and 383,706 input tokens. The dispersed view has 780 prompts and 445,686 input tokens. The original narrow and wide candidate lists reconstruct, and the archive replay produces the expected evidence inputs and final rankings for all 26 topics. The original 8B replay supplies the remaining live wide scores. [Input and output hashes](../results/analysis/live_consensus_chain_lock_20261211.json)
 
+The live 8B output has arrived. Its 1,560 logits and all 26 candidate orders exactly reproduce the archived wide-list scores. This clears the external scoring dependency for the joined rehearsal. [Original 8B replay](POINTWISE_CHECKPOINT_REPLAY_20261211.md#original-8b-replay-completed)
+
 The server verified the input files by SHA-256 and queued the combined run. It waits for the completed live 8B results and will use a GPU separate from the 242-question TRAIN confirmation if that job is still active. The cached-input software check reproduced all 260 expected final positions before the live run.
 
 ## Reproduction

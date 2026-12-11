@@ -1,0 +1,276 @@
+{
+  "variant": "8b",
+  "model_revision": "77d193c791ed757ca307ee72715aa132723da912",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "model_load_seconds": 9.82130568404682,
+  "topics": 26,
+  "views": {
+    "dispersed": {
+      "logits": 1560,
+      "changed_logits": 0,
+      "mae": 0.0,
+      "max_abs_delta": 0.0,
+      "agreement": {
+        "exact_top1": 26,
+        "exact_top10": 26,
+        "same_top10_members": 26,
+        "exact_full_order": 26
+      },
+      "per_topic": [
+        {
+          "domain": "bitcoin",
+          "qid": "113938_64",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "bitcoin",
+          "qid": "114601_60",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "cardano",
+          "qid": "4225_128",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "cardano",
+          "qid": "4775_121",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "economics",
+          "qid": "59178_164",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "economics",
+          "qid": "60545_155",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "genealogy",
+          "qid": "12798_282",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "genealogy",
+          "qid": "13056_276",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "history",
+          "qid": "68107_426",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "history",
+          "qid": "68211_423",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "hsm",
+          "qid": "3035_775",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "hsm",
+          "qid": "3184_770",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "iota",
+          "qid": "2194_800",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "iota",
+          "qid": "2714_798",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "law",
+          "qid": "101678_842",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "law",
+          "qid": "102419_841",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "monero",
+          "qid": "10054_872",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "monero",
+          "qid": "10071_871",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "politics",
+          "qid": "90545_934",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "politics",
+          "qid": "90821_929",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "quant",
+          "qid": "79564_1066",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "quant",
+          "qid": "83939_1059",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "travel",
+          "qid": "184237_1186",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "travel",
+          "qid": "184305_1185",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "workplace",
+          "qid": "181712_1212",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        },
+        {
+          "domain": "workplace",
+          "qid": "181803_1211",
+          "changed_logits": 0,
+          "exact_top1": true,
+          "exact_top10": true,
+          "same_top10_members": true,
+          "exact_full_order": true
+        }
+      ],
+      "cost": {
+        "prompts": 1560,
+        "tokens": 886977,
+        "padded_tokens": 1065588,
+        "batches": 260,
+        "seconds": 267.3571433729958,
+        "peak_allocated_mib": 16649.07080078125,
+        "peak_reserved_mib": 19194.0
+      }
+    }
+  },
+  "aggregate": {
+    "seconds_per_query": 10.28296705280753,
+    "throughput_queries_per_gpu_second": 0.09724819644608049,
+    "gpu_hours_per_thousand": 2.8563797368909807,
+    "max_allocated_mib": 16649.07080078125,
+    "max_reserved_mib": 19194.0,
+    "paid_api_calls": 0
+  },
+  "replay_sha256": "dd65cfa2a123e169ced166bd49819fd70378ca740e62f10edf4ab5b7782c8406",
+  "input_lock_sha256": "63c9d640fc17decb07a1ebda1046bfaff0298ffaa656a534c12eec47e02eb18a"
+}
