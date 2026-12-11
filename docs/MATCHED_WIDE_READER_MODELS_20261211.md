@@ -18,3 +18,18 @@ python scripts/eval_evidence_reasoner.py score --manifest "$WORK/width-60.json" 
   --data-root "$WORK/corpus" --model "$PINNED_QWEN8B" --batch-size 8 --max-new-tokens 80 \
   --track-cost --direct-only --checkpoint "$WORK/direct-8b-checkpoints" --output "$WORK/direct-8b.json"
 ```
+
+## Freeze and score
+
+The frozen 4B archive provides the exact baseline check at all three widths. The 8B run must provide an ordered, direct-only grade with token counts for every locked document before the ranking freeze can proceed.
+
+```bash
+python scripts/audit_matched_wide_reader_models.py freeze \
+  --lock results/analysis/evidence_reading_width_109_lock_20261211.json.gz \
+  --small-predictions results/analysis/evidence_reading_width_109_direct_predictions_20261211.json.gz \
+  --small-scores "$WORK/direct-60.json" --large-scores "$WORK/direct-8b.json" \
+  --large-model-lock results/analysis/anchor_pinned_8b_input_lock_20261211.json \
+  --output "$WORK/matched-readers-ranks.json.gz"
+python scripts/audit_matched_wide_reader_models.py score --predictions "$WORK/matched-readers-ranks.json.gz" \
+  --data-root "$DATA_ROOT" --output "$WORK/matched-readers-results.json.gz"
+```

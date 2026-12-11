@@ -106,10 +106,10 @@ def prepare(args):
     print(f'Frozen {len(rows)} topics and {sum(len(r["docs"]) for r in rows)} evidence candidates', flush=True)
 
 
-def measurements(path, inputs, width):
+def measurements(path, inputs, width, *, model_name='Qwen3-4B-Instruct-2507-cdbee75'):
     actual = read_json(path)
     if (actual['model'], actual['instruction'], actual['evidence_mode']) != (
-            'Qwen3-4B-Instruct-2507-cdbee75', INSTRUCTION, 'dispersed'):
+            model_name, INSTRUCTION, 'dispersed'):
         raise ValueError('Unexpected evidence model, prompt or excerpt selector')
     by_query = indexed(actual['per_query'])
     if by_query.keys() != {key(r) for r in inputs}:
