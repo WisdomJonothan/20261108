@@ -161,9 +161,17 @@ def score(args):
     omitted = None if native_task else report([r for r in scored if not r['overlap']],False)
     if omitted is not None and omitted['n'] != 1377:
         raise ValueError('The locked BRIGHT overlap screen has changed')
+    primary = full['paired']['estimates']['all_source_rrf/order_only_gain']
+    comparator = full['paired']['estimates']['all_source_rrf/full_gain']
+    decision = {}
+    if native_task and full['n']==1022:
+        decision['confirmation_gate'] = (
+            primary['point'] >= .005 and primary['shared_support_ci95'][0] > 0
+            and min(primary['leave_one_collection_out'].values()) > 0
+            and primary['point'] >= comparator['point']-.001)
     save(args.output,dict(dataset=frozen['dataset'],full=full,overlap_removed=omitted,
                           prediction_sha256=file_sha(args.predictions),cost=frozen['cost'],
-                          rows=[{k:v for k,v in r.items() if k!='positive_ids'} for r in scored]))
+                          rows=[{k:v for k,v in r.items() if k!='positive_ids'} for r in scored]) | decision)
     print(frozen['dataset'],full['n'],{a:full['paired']['estimates'][a]['point'] for a in (
         'half_slot_rrf/order_only_gain','half_slot_rrf/members_only_gain',
         'all_source_rrf/order_only_gain','all_source_rrf/members_only_gain')},flush=True)

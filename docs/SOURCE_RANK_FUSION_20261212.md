@@ -82,3 +82,24 @@ python scripts/cross_source_rank_roles.py freeze --dataset "$DATASET" \
 python scripts/cross_source_rank_roles.py score --predictions "$WORK/roles-predictions.json.gz" \
   --data-root "$JUDGMENT_ROOT" --archive results/analysis --output "$WORK/roles-results.json.gz"
 ```
+
+### Matched membership and order results
+
+All changes below are relative to slot RRF. The membership-only arm preserves exact retained positions. The order-only arm uses exactly the ten baseline documents.
+
+| Dataset and challenger | Membership only | Order only | Full challenger | Interaction |
+| --- | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 183, half-weight slots | −.00566 | +.00576 | +.00023 | +.00013 |
+| RETECO TRAIN 183, best source rank | +.00041 | +.00576 | +.00593 | −.00024 |
+| RETECO TRAIN 183, conditional source rank | +.00148 | .00000 | +.00110 | −.00038 |
+| BRIGHT 1,384, half-weight slots | +.00210 | +.00153 | +.00371 | +.00009 |
+| BRIGHT 1,384, best source rank | −.00030 | +.00230 | +.00214 | +.00014 |
+| BRIGHT 1,384, conditional source rank | −.00038 | .00000 | −.00041 | −.00003 |
+
+On RETECO the half-weight challenger alone was almost flat. Its order-only and membership-only effects nearly cancel, with shared-support 95% intervals **[−.00077, +.01305]** and **[−.01546, +.00324]**, respectively. Best-source ranking gave an order-only effect of **+.00576 [−.00070, +.01301]**. On BRIGHT its order-only effect was **+.00230 [+.00013, +.00466]**, compared with **−.00030 [−.00250, +.00203]** for immediate membership replacement. Excluding the seven overlap-audit queries left the order-only change at **+.00227 [+.00005, +.00475]**. These comparisons give the same direction for best-source ordering across both benchmarks. They show a distinct cause for the different full results of half-weight fusion across the two populations. The BRIGHT half-weight run had positive point estimates for both components.
+
+The conditional rule changes only votes for documents outside the baseline top ten on these two cohorts, so its order-only effect is exactly zero. It can change rankings only by introducing or removing documents and by the remaining displacement interaction. This verifies the intended scope of the rule on the observed data.
+
+A separate replay verified unchanged membership in every order-only run, exact retained positions in each membership-only run, and exact reproduction of every earlier full gain. The full baseline and each component used the same score bank and no additional model calls. Prediction CPU wall time was **0.418 seconds** for native discovery, or **2.28 ms per question**, and **6.10 seconds** for BRIGHT, or **4.41 ms per question**. Incremental model inputs, prompt tokens, GPU time and API cost were all zero. [RETECO frozen crossing](../results/analysis/reteco_source_rank_roles_discovery_predictions_20261212.json.gz) · [RETECO role scores](../results/analysis/reteco_source_rank_roles_discovery_results_20261212.json.gz) · [BRIGHT frozen crossing](../results/analysis/bright_source_rank_roles_predictions_20261212.json.gz) · [BRIGHT role scores](../results/analysis/bright_source_rank_roles_results_20261212.json.gz)
+
+For the already-running 1,022-question confirmation, designate best-source **order only** as the primary contrast for this separate ranking-role follow-up. Freeze every crossing on the complete roster, then compare it with slot RRF and the full best-source challenger. Advance the order-only rule to a locked competition-system comparison if it gains at least +.005 against slot RRF, the shared-support lower bound is positive, the effect remains positive when omitting any collection, and its point estimate stays within .001 of the full best-source challenger or exceeds it. This choice uses the retrospective role results above. The earlier primary comparison for conditional source rank is unchanged.
