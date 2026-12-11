@@ -50,6 +50,28 @@ Holding the letter fixed finds two helpful replacements, one in Monero and one i
 
 The two executed mappings total **2,570.84 GPU seconds**, or **10.62 seconds per query**, at **0.09413 queries/GPU-second** and **2.95 GPU-hours per thousand**. Peak memory is 4,042 MiB allocated and 7,860 MiB reserved. At the same frozen decisions, the 8-, 10- and 16-call paths use 5,896, 7,411 and 11,793 unpadded tokens per query, respectively. Only the full four-layout clock was measured for this comparison. An independent calculation reproduces all 2,420 query-policy nDCG scores and checks matching per-domain edit quotas. [Exact policy token accounting](../results/analysis/compact_factorial_transfer_242_costs_20261211.json.gz)
 
+## Completed transfer and matched decision budgets
+
+All 585 questions and 9,360 calls are complete. Predictions for both RETECO reserves and both independent datasets were committed before final scoring. The full replay reproduces the first cohort's ranking metrics, edit counts, prompt effects and intervals exactly. Across the 2,340 matched pairs, first position raises the challenger log odds in **2,334** pairs and answer A lowers them in **all 2,340**. The direction transfers across the three data sources with this checkpoint. The original 4B checkpoint favors a different answer assignment on the same native candidates. [Frozen rankings](../results/analysis/compact_factorial_transfer_full_frozen_20261211.json.gz) · [Original 4B factorial](RANK8_FACTORIAL_LAYOUT_20261211.md#original-4b-results)
+
+| Corpus and frozen evaluation panel | Equalized edits | nDCG@10, 8-call diagonal | Fixed letter A, paired delta and shared-support 95% interval | 10-call targeted extra read, delta | 16-call full crossing, delta |
+| --- | ---: | ---: | --- | ---: | ---: |
+| RETECO TRAIN 242, domain macro | 10 | .27935 | +.00333 [0, +.00885] | .00000 | .00000 |
+| RETECO TRAIN 109, domain macro | 8 | .29703 | −.00062 [−.00198, 0] | .00000 | .00000 |
+| MultiHop-RAG temporal 42 | 10 | .75513 | +.00352 [0, +.00871] | .00000 | .00000 |
+| MuSiQue 192, hop macro | 5 | .68863 | .00000 [0, 0] | .00000 | .00000 |
+
+Fixed A makes two helpful edits in RETECO TRAIN 242, one harmful edit in RETECO TRAIN 109, one helpful edit in MultiHop-RAG and no score-changing edits in MuSiQue. Both extra-reading policies yield identical per-query nDCG to the eight-call diagonal on all four panels. The strict diagonal abstention rule is a separate baseline and is slightly stronger on MuSiQue (+.00077). The finding that transfers is sensitivity to passage position and answer letters. The fixed-letter improvement varies by example and dataset. The current competition ranking rule is retained. [Separate nDCG tables and decisions](../results/analysis/compact_factorial_transfer_full_scored_20261211.json.gz)
+
+| Panel | Calls / q | Input tokens / q | GPU seconds / q | Queries / GPU second | Peak allocated / reserved (MiB) | GPU hours / 1,000 q |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 242 | 16 | 11,793 | 10.62 | .0941 | 4,042 / 7,860 | 2.95 |
+| RETECO TRAIN 109 | 16 | 12,074 | 8.28 | .1208 | 3,848 / 7,860 | 2.30 |
+| MultiHop-RAG temporal 42 | 16 | 12,456 | 2.01 | .4981 | 3,419 / 7,860 | .56 |
+| MuSiQue 192 | 16 | 6,195 | 1.07 | .9374 | 3,319 / 7,860 | .30 |
+
+These are measured clocks for the four-layout workload, at two batches per query on the RTX 4060 Laptop. The eight- and ten-call paths use subsets of the frozen output, with their exact nonpadding token counts recorded separately. No paid API was used. The device cost per thousand questions is the panel's GPU hours multiplied by the device-hour rate. [Per-policy token ledger](../results/analysis/compact_factorial_transfer_full_costs_20261211.json.gz)
+
 ## Reproduction
 
 Use the earlier native rank-eight fixture and its source lock, and the independent preflight fixture from the joint evidence study. The same private text inputs are reused without newly sampled questions. External scoring reuses the published relevance IDs from the earlier independent study and verifies the complete identity set and unchanged top ten in each external cohort.

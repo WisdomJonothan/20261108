@@ -140,6 +140,19 @@ CLAIMS = [
     ("Compact 242-topic candidate pairs with a positive first-position effect", 966,
      lambda: jload("analysis/compact_factorial_transfer_242_scored_20261211.json.gz")["panels"]["reserve-242"]["effects"]["first_minus_second"]["positive"],
      "analysis/compact_factorial_transfer_242_scored_20261211.json.gz", False),
+    ("Compact comparisons favoring the first position across all four panels", 2334,
+     lambda: sum(p["effects"]["first_minus_second"]["positive"] for p in
+                 jload("analysis/compact_factorial_transfer_full_scored_20261211.json.gz")["panels"].values()),
+     "analysis/compact_factorial_transfer_full_scored_20261211.json.gz", False),
+    ("Compact comparisons where assigning answer A decreases the challenger score", 2340,
+     lambda: sum(e["a_minus_b"] < 0 for p in jload("analysis/compact_factorial_transfer_full_frozen_20261211.json.gz")["panels"].values()
+                 for r in p["rows"] for e in r["effects"]),
+     "analysis/compact_factorial_transfer_full_frozen_20261211.json.gz", False),
+    ("Query scores changed by targeted extra reading or the full crossing", 0,
+     lambda: sum(a != b for p in jload("analysis/compact_factorial_transfer_full_scored_20261211.json.gz")["panels"].values()
+                 for arm in ("boundary_and_disagreement", "full")
+                 for a, b in zip(p["per_query_scores"][arm], p["per_query_scores"]["diagonal"], strict=True)),
+     "analysis/compact_factorial_transfer_full_scored_20261211.json.gz", False),
     ("Joint evidence label comparison frozen model prompt count", 8424,
      lambda: sum(arm["prompts"] for arm in jload("analysis/joint_evidence_labels_lock_20261211.json")["arms"].values()),
      "analysis/joint_evidence_labels_lock_20261211.json", False),
