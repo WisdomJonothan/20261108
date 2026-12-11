@@ -25,3 +25,14 @@ python scripts/audit_maintained_head_impact.py \
   --train results/analysis/evidence_consensus_head_holdout_20261126.json \
   --data-root "$DATA_ROOT" --output "$WORK/maintained-head-impact.json.gz"
 ```
+
+## Where a useful first-place swap is still available
+
+Replay every original eligibility filter on the existing ten results and archive the candidate IDs before scoring. Verify exact reproduction of the published policy on both cohorts. The nested comparison allows any of ranks two through ten, then restricts to ranks two through five, then intersects with the 8B pointwise top five, requires verified evidence and an incumbent grade, requires grade at least two, and finally a margin of at least 0.5. For every nested candidate set, score an optimistic single swap using the released relevance judgments and include retaining the incumbent as an option. Report both the domain-macro gain and the number of queries with a strictly useful candidate. The gap between the final eligibility ceiling and the actual gain separates missed useful choices from edits that displaced an existing judged positive. These are retrospective diagnostic upper bounds; the archived system makes its actual choice from inference scores.
+
+```bash
+python scripts/audit_head_gate_opportunities.py freeze --archive results/analysis \
+  --output "$WORK/eligibility-predictions.json.gz"
+python scripts/audit_head_gate_opportunities.py score --data-root "$DATA_ROOT" \
+  --predictions "$WORK/eligibility-predictions.json.gz" --output "$WORK/eligibility-results.json.gz"
+```
