@@ -23,9 +23,11 @@ from replay_marginal_fusion_weights import prepare
 EXTERNAL = {'musique': 192, 'multihop_news': 42}
 ARMS = ('rrf60','centered','rrf2','borda')
 CONTRASTS = (('centered','rrf60'), ('rrf2','rrf60'), ('borda','rrf60'), ('centered','rrf2'), ('centered','borda'))
+CROSSED_CONTRASTS = (('rrf_membership_centered_order','rrf60'), ('centered','centered_membership_rrf_order'),
+                     ('centered_membership_rrf_order','rrf60'), ('centered','rrf_membership_centered_order'))
 
 
-def orders(lists):
+def orders(lists, crossed=False):
     positions, scores = {}, {}
     for ballot in lists:
         if len(ballot) != 10 or len(set(ballot)) != 10:
@@ -42,14 +44,18 @@ def orders(lists):
         if [d for d in baseline if counts[d]==c] != [d for d in centered if counts[d]==c]:
             raise ValueError('Cutoff centering must preserve the order among equal-count documents')
     borda = sorted(positions, key=lambda d: -sum(11-rank for rank in positions[d]))
-    variants = dict(rrf60=baseline,centered=centered,rrf2=reciprocal(lists,2,top_k=None),borda=borda)
-    return {name: rank[:10] for name, rank in variants.items()}, counts
+    variants = dict(rrf60=baseline[:10],centered=centered[:10],rrf2=reciprocal(lists,2),borda=borda[:10])
+    if crossed:
+        first, second = set(baseline[:10]), set(centered[:10])
+        variants.update(rrf_membership_centered_order=[doc for doc in centered if doc in first],
+                        centered_membership_rrf_order=[doc for doc in baseline if doc in second])
+    return variants, counts
 
 
-def native_data(source):
+def native_data(source, crossed=False):
     for row in prepare(source):
         ballots = [list(ranks) for group in row['votes'] for ranks in group]
-        ranks, counts = orders(ballots)
+        ranks, counts = orders(ballots, crossed)
         for name, rank in ranks.items():
             ranks[name] = head(rank, row['pointwise'], row['proof'], True, .5)
         if ranks['rrf60'] != row['current']:
@@ -57,7 +63,7 @@ def native_data(source):
         yield {k: row[k] for k in ('domain','qid','panel')} | dict(rankings=ranks,counts=counts)
 
 
-def external_data(path, dataset):
+def external_data(path, dataset, crossed=False):
     rows = load(path)['rows']
     if len(indexed(rows)) != EXTERNAL[dataset]:
         raise ValueError(f'Unexpected question count for {dataset}')
@@ -65,20 +71,34 @@ def external_data(path, dataset):
         dense, tuned, zero = row['dense'],row['ranks']['tuned'],row['ranks']['zero']
         if not set(dense)==set(tuned)==set(zero) or len(set(dense)) != 100:
             raise ValueError(f'External paths must share their top hundred for {key(row)}')
-        ranks, counts = orders([dense[:10], tuned[:10], zero[:10]])
+        ranks, counts = orders([dense[:10], tuned[:10], zero[:10]], crossed)
         yield dict(domain=row['domain'],qid=row['qid'],panel=dataset,rankings=ranks,counts=counts)
 
 
-def freeze(source, output):
+def freeze(source, output, original=None):
     native_paths = ['paired-membership-20261127.tar.gz', 'temporal_conflict_disjoint_confirmation_20261126.tar.gz',
                     'near-adapter-reserve-20261126.tar.gz', 'locked-local-vote-reserve-242-20261126.tar.gz']
     paths = {d: source/f'boundary_replication_{d}_rankings_20261203.json.gz' for d in EXTERNAL}
     checksums = {p.name: file_sha(p) for p in [*paths.values(), *(source/name for name in native_paths)]}
     start = perf_counter()
-    datasets = {'native': list(native_data(source))}
+    datasets = {'native': list(native_data(source, original is not None))}
     for coll, path in paths.items():
-        datasets[coll] = list(external_data(path, coll))
-    save(output, dict(datasets=datasets,sources=checksums,cpu_replay_seconds=perf_counter()-start))
+        datasets[coll] = list(external_data(path, coll, original is not None))
+    frozen = dict(datasets=datasets,sources=checksums,cpu_replay_seconds=perf_counter()-start)
+    if original is not None:
+        original_frozen = load(original)
+        if checksums != original_frozen['sources']:
+            raise ValueError('The follow-up must use the same votes as the original comparison')
+        for name, rows in datasets.items():
+            for row, prior in zip(rows, original_frozen['datasets'][name], strict=True):
+                if key(row)!=key(prior) or row['counts']!=prior['counts'] or any(row['rankings'][a]!=prior['rankings'][a] for a in ARMS):
+                    raise ValueError(f'The original rankings changed for {key(row)}')
+                r = row['rankings']
+                if (set(r['rrf_membership_centered_order']) != set(r['rrf60']) or
+                        set(r['centered_membership_rrf_order']) != set(r['centered'])):
+                    raise ValueError('Crossing rank order must preserve its assigned membership')
+        frozen['original_prediction_sha256'] = file_sha(original)
+    save(output, frozen)
 
 
 def macro(rows, name):
@@ -86,7 +106,7 @@ def macro(rows, name):
     return mean(mean(r['scores'][name] for r in rows if r['domain']==d) for d in domains)
 
 
-def evaluate(rows, judgment):
+def evaluate(rows, judgment, crossed):
     outcomes, clusters = [], []
     for row in rows:
         d, q = key(row)
@@ -111,14 +131,20 @@ def evaluate(rows, judgment):
         clusters.append(dict(corpus_sha256=d,positive_ids=['family:'+q.rsplit('_',1)[0],*('doc:'+x for x in sorted(positive))]))
     domains = sorted({r['domain'] for r in outcomes})
     groups = [np.array([i for i,r in enumerate(outcomes) if r['domain']==d]) for d in domains]
-    values = np.array([[r['scores'][a]-r['scores'][b] for a,b in CONTRASTS] for r in outcomes])
-    names = [f'{a}_vs_{b}' for a,b in CONTRASTS]
+    arms = tuple(outcomes[0]['scores'])
+    contrasts = (*CONTRASTS, *CROSSED_CONTRASTS) if crossed else CONTRASTS
+    values = np.array([[r['scores'][a]-r['scores'][b] for a,b in contrasts] for r in outcomes])
+    names = [f'{a}_vs_{b}' for a,b in contrasts]
+    if crossed:
+        order_effects = values[:, len(CONTRASTS):len(CONTRASTS)+2]
+        names.append('membership_by_order_interaction')
+        values = np.column_stack((values, order_effects[:, 1]-order_effects[:, 0]))
     effects = {arm: {name: mean(mean(outcomes[i]['changes'][arm][name] for i in g) for g in groups)
                      if name.endswith('_ndcg') else sum(r['changes'][arm][name] for r in outcomes)
-                     for name in outcomes[0]['changes'][arm]} for arm in ARMS}
+                     for name in outcomes[0]['changes'][arm]} for arm in arms}
     panels = {p: [r for r in outcomes if r['panel']==p] for p in sorted({r['panel'] for r in outcomes})}
-    return dict(queries=len(outcomes),domains=domains,scores={a:macro(outcomes,a) for a in ARMS},
-                by_panel={p:{a:macro(records,a) for a in ARMS} for p,records in panels.items()},
+    return dict(queries=len(outcomes),domains=domains,scores={a:macro(outcomes,a) for a in arms},
+                by_panel={p:{a:macro(records,a) for a in arms} for p,records in panels.items()},
                 paired=paired_intervals(clusters,groups,values,domains,names), effects=effects,rows=outcomes)
 
 
@@ -143,7 +169,7 @@ def score(source, data, predictions, output):
             label_hashes[col] = {path.name:file_sha(path)}
         if labels.keys() != {key(r) for r in rows}:
             raise ValueError(f'Judgment and prediction identities differ for {col}')
-        results[col] = evaluate(rows, labels)
+        results[col] = evaluate(rows, labels, 'original_prediction_sha256' in frozen)
     native = results['native']['paired']['estimates']['centered_vs_rrf60']
     transfer = any(r['scores']['centered']>max(r['scores']['rrf2'],r['scores']['borda']) for k,r in results.items() if k!='native')
     advance = native['point']>=.010 and native['shared_support_ci95'][0]>0 and transfer
@@ -159,11 +185,12 @@ def main():
         cli.add_argument(f'--{name}',type=Path,required=True)
     cli.add_argument('--data-root',type=Path)
     cli.add_argument('--predictions',type=Path)
+    cli.add_argument('--original',type=Path,help='Freeze the post-hoc membership-by-order crossing against these predictions')
     args=cli.parse_args()
     if args.output.exists():
         cli.error('Use a fresh output path')
     if args.stage=='freeze':
-        freeze(args.archive_dir,args.output)
+        freeze(args.archive_dir,args.output,args.original)
     else:
         if args.data_root is None or args.predictions is None:
             cli.error('Scoring needs DATA_ROOT and the frozen predictions')
