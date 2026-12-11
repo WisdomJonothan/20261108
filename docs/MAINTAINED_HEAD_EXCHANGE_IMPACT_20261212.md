@@ -36,3 +36,22 @@ python scripts/audit_head_gate_opportunities.py freeze --archive results/analysi
 python scripts/audit_head_gate_opportunities.py score --data-root "$DATA_ROOT" \
   --predictions "$WORK/eligibility-predictions.json.gz" --output "$WORK/eligibility-results.json.gz"
 ```
+
+### Archived eligibility results
+
+| Candidate rule | Official dev queries with useful edits | Official dev ideal gain | Historical TRAIN holdout queries with useful edits | TRAIN ideal gain |
+| --- | ---: | ---: | ---: | ---: |
+| Any of positions 2 through 10 | 234 | .12547 | 81 | .13427 |
+| Positions 2 through 5 | 176 | .07688 | 60 | .08402 |
+| In the 8B pointwise top five | 159 | .07087 | 52 | .07304 |
+| Verified evidence and incumbent grade | 119 | .05350 | 44 | .06166 |
+| Challenger grade at least 2 | 112 | .05279 | 44 | .06166 |
+| Challenger advantage at least 0.5 | 22 | .00940 | 8 | .01125 |
+
+The 0.5 margin removes **.04340 [+.03111, +.05711]** ideal nDCG improvement on dev and **.05042 [+.03493, +.06747]** on historical TRAIN. On that TRAIN cohort it is the largest individual loss among the filters, slightly larger than restricting the proposal to positions 2 through 5, at **.05025**. For the remaining eligible candidates, the realized beneficial swaps on TRAIN contribute **+.00771**, compared with **.00353** additional unconverted headroom. Harmful swaps cost **.00758**. Each ceiling lets the qrel oracle retain the original first document when a swap would hurt. The audit identified the remaining opportunity and harm separately. The freeze and score steps used **0.44** and **1.88 CPU wall seconds** with zero additional scoring calls. [Frozen gate inputs](../results/analysis/maintained_head_gate_opportunities_predictions_20261212.json.gz) · [Oracle comparisons and uncertainty](../results/analysis/maintained_head_gate_opportunities_results_20261212.json.gz)
+
+## Small-margin release with an independent pointwise check
+
+Freeze a single follow-up comparison motivated by the historical margin audit. Run the original rule first. If it leaves the original first document in place, allow the same verified reasoner to nominate a head challenger with a nonnegative grade difference. Keep the existing grade-at-least-two and candidate-range constraints. Compare accepting every such nomination with accepting the identical nomination only when the pointwise list ranks the challenger ahead of the incumbent. Both policies keep every swap already produced by the original rule. Pointwise candidates absent from the archived truncated ballot rank below its available candidates.
+
+Evaluate on the 109-topic and 239-topic TRAIN panels, excluding the three 242-panel questions that share evidence with the 186-query gate-audit panel. Matching also excludes shared normalized questions and families. The 239-question disjoint panel contains twelve domains. Report the 42 temporal MultiHop-RAG questions separately using the frozen 14-document replay. On that dataset the independent pointwise list is the frozen zero-shot CE fusion already used in its width experiment. The primary comparison is the guarded rule against the original 0.5-margin rule on those 239 TRAIN questions. Its advancement threshold is +.005 with positive paired lower bound and positive leave-one-domain-out changes. The other TRAIN panel and outside news data are secondary transfers. All comparisons use existing grades and no new model inputs.
