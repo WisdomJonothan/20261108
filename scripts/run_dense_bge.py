@@ -19,7 +19,7 @@ import numpy as np
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-from lib_reteco import load_corpus, load_examples, write_trec_run
+from lib_reteco import load_corpus, load_examples, read_jsonl, write_trec_run
 
 Q_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 
@@ -53,6 +53,8 @@ def main():
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--meta", required=True)
+    ap.add_argument("--examples", help="use a topics JSONL file in place of examples_<split>.jsonl")
+    ap.add_argument("--require-cache", action="store_true", help="use an existing document index without rebuilding it")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--topk", type=int, default=1000)
@@ -74,13 +76,23 @@ def main():
     if os.path.isfile(doc_cache):
         print(f"[dense] reusing cached doc embeddings {doc_cache}")
         doc_emb = np.load(doc_cache)
+        expected_shape = (len(doc_ids), model.config.hidden_size)
+        if doc_emb.shape != expected_shape:
+            raise ValueError(f"document index has shape {doc_emb.shape}; expected {expected_shape}")
+    elif args.require_cache:
+        raise FileNotFoundError(f"required document index not found: {doc_cache}")
     else:
         t0 = time.perf_counter()
         doc_emb = encode(texts, model, tok, device, args.batch_size, args.max_length, "docs")
         print(f"[dense] encoded {len(doc_ids)} docs in {time.perf_counter()-t0:.1f}s")
         np.save(doc_cache, doc_emb)
 
-    qids, queries = load_examples(args.index_data, args.split)
+    if args.examples:
+        examples = read_jsonl(args.examples)
+        qids = [row["id"] for row in examples]
+        queries = [row["query"] for row in examples]
+    else:
+        qids, queries = load_examples(args.index_data, args.split)
     q_texts = [Q_INSTRUCTION + q for q in queries]
     t0 = time.perf_counter()
     q_emb = encode(q_texts, model, tok, device, 16, args.max_length, "queries")
@@ -126,6 +138,8 @@ def main():
     }
     if device == "cuda":
         meta["peak_gpu_mem_mb"] = torch.cuda.max_memory_allocated() / 1024 ** 2
+    if args.examples:
+        meta["examples"] = os.path.abspath(args.examples)
     with open(args.meta, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
     print(f"[dense] {len(qids)} queries, latency mean "

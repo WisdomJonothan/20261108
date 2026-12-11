@@ -1,0 +1,71 @@
+{
+  "purpose": "Live BGE candidate retrieval on three known IOTA queries under fresh IDs, without relevance judgments",
+  "device": "RTX 4060 Laptop",
+  "dtype": "float16",
+  "model": "BAAI/bge-base-en-v1.5",
+  "embedding_dim": 768,
+  "corpus_documents": 9680,
+  "query_instruction": "Represent this sentence for searching relevant passages: ",
+  "max_length": 512,
+  "historical_domain_metadata_sha256": {
+    "dense_bge_bitcoin_dev.meta.json": "f3105cb8d75838e248f8fb329a7b9de3154b789daf750efc57a8e1b19d803b8e",
+    "dense_bge_cardano_dev.meta.json": "7256cb0ee919fe26e491d5792c49265361b8d6c0e5a663b66907e8c5d7afaeb0",
+    "dense_bge_economics_dev.meta.json": "0b6a913d45fb05f381b502283348d248ffb3a1160fd9b8eb462a295c0bb851e0",
+    "dense_bge_genealogy_dev.meta.json": "a0e84579496910681488ad39321f52c12f3963ab516744c98236488fbb8d4767",
+    "dense_bge_history_dev.meta.json": "bb32715b418ee40d693a598e20b7fdddc9c9eb8d91f531b8d73ebb1cd4a60b89",
+    "dense_bge_hsm_dev.meta.json": "bde76905bbe758cd2c1e6cf90fcad2bc6a58a0d33a1cdbe55d9fa0f5c2783811",
+    "dense_bge_iota_dev.meta.json": "00b4ce26de6bf5836405d02cf75927ad1fec4c37f6da06bb6269b1fbaa36dc89",
+    "dense_bge_law_dev.meta.json": "f0a57893d25fd4d9705a38162b90c272e354f8aea51ad37a6a67f2988ad51706",
+    "dense_bge_monero_dev.meta.json": "1994c55b47078b7241b909651a6b867264001947891d90f800cf2169803c1c49",
+    "dense_bge_politics_dev.meta.json": "8477ac9ed3dce949bc39455b2980e43085cd5d6c7d44af34c5f4668bb4738931",
+    "dense_bge_quant_dev.meta.json": "a8de784f7117d089c239cadf34a8d1cc3a4ace697bad9de6434a7a30c9ac68c7",
+    "dense_bge_travel_dev.meta.json": "494ce46b170240cb547799f64a6ff627b7f29e08ca62bae048b894a8a3e240c8",
+    "dense_bge_workplace_dev.meta.json": "ccec948201fc231a784fc9cce16e09acbf7b79ea1f1106ef0ab75183c6e883ce"
+  },
+  "sha256": {
+    "checkpoint": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7",
+    "tokenizer": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "input_topics": "c8cb2b0ad05f6369eb6efe77c0c1726e1740b59953256c1e7408c855e74c01eb",
+    "corpus": "967062da495b2690df4518f8a444c3b7e6175ab83674c104904b4ec3041ce57f",
+    "cached_index": "3b430d2c3297de5c3a470b5ccbacae33f26a86b9489d42ba183701b8457fe37d",
+    "archived_trec": "0520fda6acc54ba208be20bd87fa37fe16e5f8a0ee97dea50481e9703244459b",
+    "live_trec": "e151abc6b43673259ff0429f187b1fc266868b5286cf885c341c14518831a372"
+  },
+  "queries": [
+    {
+      "fixture_id": "fresh-iota-001",
+      "equal_rank_positions": 1000,
+      "top_10_same_order": true,
+      "top_100_same_members": true,
+      "top_1000_common_members": 1000,
+      "max_common_cosine_delta": 0.0
+    },
+    {
+      "fixture_id": "fresh-iota-002",
+      "equal_rank_positions": 1000,
+      "top_10_same_order": true,
+      "top_100_same_members": true,
+      "top_1000_common_members": 1000,
+      "max_common_cosine_delta": 0.0
+    },
+    {
+      "fixture_id": "fresh-iota-003",
+      "equal_rank_positions": 1000,
+      "top_10_same_order": true,
+      "top_100_same_members": true,
+      "top_1000_common_members": 1000,
+      "max_common_cosine_delta": 0.0
+    }
+  ],
+  "cost": {
+    "query_encode_seconds": 1.4038722999976017,
+    "queries": 3,
+    "logical_encoder_inputs": 3,
+    "batch_forwards": 1,
+    "input_tokens": 491,
+    "cli_wall_seconds_including_setup_and_export": 38.6627575,
+    "peak_allocated_mib": 463.439453125
+  },
+  "torch_version": "2.7.0+cu126",
+  "transformers_version": "5.22.2"
+}

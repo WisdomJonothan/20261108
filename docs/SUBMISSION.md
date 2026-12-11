@@ -175,9 +175,22 @@ python scripts/score_anchor_inference.py \
 
 This command supplies the anchor score bank and ordered anchor candidates. Use the remaining candidate, evidence-view and consensus stages to produce the final submission. The organizers list January 10, 2027 as the evaluation opening and January 31 as the latest closing date. [Official RETECO schedule](https://datascienceuibk.github.io/RETECO/timeline.html)
 
+### BGE dense candidates from new topic files
+
+Use the organizer corpus in its original document order and the matching document index. For each domain, set `domain` to its corpus directory name. With `--require-cache`, a missing index stops the run before creating a replacement.
+
+```bash
+python scripts/run_dense_bge.py --index-data "$data/$domain" --split test \
+    --examples "$topics/$domain/examples_test.jsonl" \
+    --model "$weights/bge-base-en-v1.5" --work "$emb" --require-cache \
+    --out "$work/dense_bge_$domain.trec" --meta "$work/dense_bge_$domain.meta.json"
+```
+
+The IOTA smoke test took the three archived development questions, kept their text and supplied new topic IDs in an isolated directory containing only the topic file and corpus. On the RTX 4060 Laptop, the command reproduced all **3,000** document positions and exported cosine scores. One encoder forward processed 491 input tokens in 1.40 seconds with peak allocation of 463.44 MiB. The command took 38.66 seconds including setup, corpus reading, retrieval and export. [Smoke test, per-query comparisons and hashes](../results/analysis/maintained_bge_fresh_topics_20261211.json)
+
 ### From anchor scores to a ten-document run
 
-The shortlist builder uses the full-question CE and BGE-large dense TREC files in addition to the mxbai dense and base-fusion TREC files. It proposes the original 18 comparisons by the cheap score gap and chooses among the six head-first comparisons using the two-order agreement and confidence rule. The live implementation evaluates all 18 in the original flat batch schedule. A topic with an accepted replacement uses fixed rank-one protection; the other topics use the original 34-document directional-containment policy. It forms the first 30 from this head, ten further anchor-ranked candidates and mxbai ranks 101–110. It extends this pool by 15 anchor-ranked, seven deeper mxbai and eight BGE nominees outside the original mxbai top hundred. The command reads no qrels.
+The shortlist builder uses the full-question CE and `BAAI/bge-base-en-v1.5` dense TREC files in addition to the mxbai dense and base-fusion TREC files. All 13 archived BGE run records use 768-dimensional embeddings. It proposes the original 18 comparisons by the cheap score gap and chooses among the six head-first comparisons using the two-order agreement and confidence rule. The live implementation evaluates all 18 in the original flat batch schedule. A topic with an accepted replacement uses fixed rank-one protection; the other topics use the original 34-document directional-containment policy. It forms the first 30 from this head, ten further anchor-ranked candidates and mxbai ranks 101–110. It extends this pool by 15 anchor-ranked, seven deeper mxbai and eight BGE nominees outside the original mxbai top hundred. The command reads no qrels.
 
 ```bash
 python scripts/build_maintained_shortlists.py \
