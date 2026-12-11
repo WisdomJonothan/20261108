@@ -16,6 +16,18 @@ The frozen news input has 42 queries, 471 distinct articles and 2,520 query-docu
 
 ## Reproduction
 
+Freeze and score each completed corpus in its own packet. The second command verifies the frozen rankings before opening the corresponding original benchmark judgments. The resulting report carries its own dataset identity, paired metrics, and timing ledger.
+
+```bash
+python scripts/score_reading_confirmations.py freeze-external \
+  --lock "$WORK.lock.json.gz" --measurement "$WORK/reasoned-60.json" --output "$WORK/frozen"
+python scripts/score_reading_confirmations.py score-external --lock "$WORK.lock.json.gz" \
+  --frozen "$WORK/frozen" --archive-dir results/analysis --external "$EXTERNAL_LABEL_ROOT" \
+  --output "$WORK/scored"
+```
+
+The individual materialization, inference and scoring commands are also available below.
+
 ```bash
 python scripts/eval_external_evidence_width.py prepare --dataset "$DATASET" \
   --archive-dir results/analysis --queries "$RESERVED_QUERIES" --corpus "$CORPUS" \

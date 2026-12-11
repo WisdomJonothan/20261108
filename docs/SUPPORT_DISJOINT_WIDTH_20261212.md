@@ -26,6 +26,16 @@ python scripts/audit_support_disjoint_width.py materialize \
   --data-root "$DATA_ROOT" --work "$WORK"
 ```
 
+Once the complete physical score export is available, freeze all four registered comparisons in a single packet. The separate scoring phase verifies the topic lock and every ranking hash before reading labels. It emits the four decisions and the underlying reports. Failed phases leave the destination absent so the same verified inputs can be tried again.
+
+```bash
+python scripts/score_reading_confirmations.py freeze-native \
+  --lock "$WORK.lock.json.gz" --measurement "$WORK/reasoned-60.json" \
+  --fit results/analysis/expected_membership_width_fit_20261212.json.gz --output "$WORK/frozen"
+python scripts/score_reading_confirmations.py score-native --lock "$WORK.lock.json.gz" \
+  --frozen "$WORK/frozen" --data-root "$DATA_ROOT" --output "$WORK/scored"
+```
+
 With the archived inputs available, the `prepare` command below rebuilds the original lock from source. Run the scoring commands after either input construction path, setting the lock path accordingly.
 
 ```bash
