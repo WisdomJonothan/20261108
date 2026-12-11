@@ -26,6 +26,8 @@ Dropping position credit from the reasoned vote changes the original score by **
 
 Removing both position terms admits six judged positives and displaces two on the 186. Discounted membership contributes **+.00154**, and changes to retained positives contribute **−.00481**. On the 155 the corresponding changes are +.00024 and −.00091. The inherited position term helps preserve the older ordering when the proof reader assesses fourteen documents. The direct-only wide-reader signal motivates its separate same-width confirmation.
 
+A follow-up fixes the same admitted documents and holds survivors in their original absolute positions. The improvement over the challenger comes predominantly from keeping the survivors in position. The grade-informed ceiling for reordering those entrants among the vacated positions is small on both cohorts. [Matched placement results](VACATED_RANK_PLACEMENT_20261211.md)
+
 The CPU replay, including the archive integrity checks, takes 0.55 seconds. The scoring and resampling step takes 1.61 seconds including its own file checks. The current comparison adds zero model calls, input tokens, GPU time or paid API charges. A separate calculation reproduced 2,436 nDCG values, including the 65-question subset, and verified the exclusion of both reading-width cohorts. [Original proof-reader costs](OFFICIAL_INFERENCE_COST_20261203.md)
 
 ## Reproduction
