@@ -87,3 +87,25 @@ python scripts/audit_evidence_width_batch_context.py --work "$WORK" \
 python scripts/score_evidence_width_batch_context.py --frozen "$WORK/shared-direct-grades.json.gz" \
   --data-root "$DATA_ROOT" --output "$WORK/shared-direct-effectiveness.json.gz"
 ```
+
+## Completed 109-query three-pass comparison
+
+The original pinned 4B finishes all 6,540 wide document assessments. The ranked fourteen- and thirty-document prefixes come from that same run. The separate fourteen-document run supplies a physical timing comparison. The table uses four-domain macro nDCG@10, with every question retained.
+
+| Scoring configuration | Final nDCG@10 | Ideal nDCG@10 from the read set | Added relevant documents visible → nominated → returned |
+| --- | ---: | ---: | --- |
+| Archived system on this reserve | .29703 | — | — |
+| 14, three-pass prefix | .29578 | .51377 | Reference |
+| 30, three-pass prefix | .29670 | .58655 | 36 → 10 → 4 |
+| 60, three-pass physical run | .29650 | .64073 | 82 → 10 → 4 |
+
+The registered sixty-versus-fourteen contrast gains **+.00072** [−.00401, +.00503]. The thirty-versus-fourteen change is **+.00093** [−.00375, +.00512], and the sixty-versus-thirty change is **−.00020** [−.00074, +.00023]. Both wider settings return the same four newly read judged positives. The reader nominates two of the **46** positives beyond document thirty. Both stay outside the final ten. In the primary contrast, four judged positives enter and four leave. The discounted membership term is **−.00036**, the retained-positive order term is **+.00108**, and step coverage gains one and loses two annotated steps. The preregistered criterion for a wider three-pass confirmation fails. [Frozen ranks and document grades](../results/analysis/evidence_reading_width_109_three_pass_predictions_20261211.json.gz) · [Scores and evidence paths](../results/analysis/evidence_reading_width_109_three_pass_results_20261211.json.gz)
+
+Using the wide reasoned ballot and narrow verified ballot scores .29727, a change of **+.00149** [−.00030, +.00395] versus the fourteen-document prefix. The reciprocal configuration scores .29686. Relative to the separately run fourteen, the sixty-document result changes **+.00109** [−.00746, +.00944]. These paired controls keep the same model and upstream rankings. An independent discount calculation reproduces all 1,417 query-policy scores.
+
+| Physical inference setting on RTX 3090 | Logical calls / question | Input tokens / question | Inference seconds / question | Questions / GPU second | Peak allocated / reserved (MiB) | GPU hours / 1,000 questions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 14, three pass | 42 | 29,445 | 22.87 | .04372 | 10,802 / 16,808 | 6.35 |
+| 60, three pass | 180 | 125,393 | 92.00 | .01087 | 11,050 / 17,198 | 25.56 |
+
+The three-pass sixty-document inference takes 10,028.10 synchronized seconds and 819 document batches across 109 questions. The thirty-document prefix accounts for 90 logical calls and 62,522 input tokens per query within that archive. The scope comparison uses the original models on RETECO TRAIN. It records four times the measured inference work for a small observed ranking change and separates that result from the 4B-versus-8B direct reader experiment. Paid API calls are zero. [Matched model comparison](MATCHED_WIDE_READER_MODELS_20261211.md)
