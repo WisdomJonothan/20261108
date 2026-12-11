@@ -1,0 +1,27 @@
+# Transfer the evidence-reading width experiment to two independent benchmarks
+
+MultiHop-RAG supplies English news questions with known supporting articles. MuSiQue supplies connected multihop questions with annotated supporting paragraphs. Use the previously reserved 42 temporal MultiHop-RAG questions and 192 MuSiQue questions to test the same evidence reader and fusion intervention as on RETECO. These are retrieval experiments on the existing frozen external candidate pools. The questions and judgments have appeared in earlier transfer studies. [MultiHop-RAG source](https://arxiv.org/abs/2401.15391) · [MuSiQue source](https://aclanthology.org/2022.tacl-1.31/) · [Prior external retrieval pools](EXTERNAL_HEAD_TRANSFER_20261211.md)
+
+## Frozen design
+
+- Start from the existing shared hundred-document pools with dense, zero-shot fused and RETECO-tuned fused rankings. Keep the tuned and zero-shot top tens as the two fixed upstream ballots. Include both in the sixty-document shortlist and fill the remaining slots in original dense order. Order the sixty by their original dense ranks. Keep the tuned top ten at the beginning of the reader's list. Add two alternatives from each half of the sixty by the maintained per-tier selection rule, with the negated ranks of the two frozen fused lists as its pointwise signals. Append the remaining documents in dense order. Freeze the ordered document IDs and prompt hashes before inference. Use the corpus and question manifests identified by the earlier independent benchmark lock.
+- Score all sixty using the same pinned Qwen3-4B-Instruct-2507 revision and prompts, dispersed excerpts, batch size eight, BF16, and all three scoring stages. Replay the 14, 30 and 60 prefixes from the same bank with the original position term and the same common-14 normalization. Use the maintained reasoned and verified votes, RRF60 and the original verified head rule. The fixed zero-shot fused top ten supplies the second upstream vote and the top-five condition for the head rule on both external corpora. The frozen tuned top ten provides a direct effectiveness reference. All depth arms use the same upstream inputs.
+- Evaluate each dataset with its own evidence labels. Use mean nDCG@10 on temporal MultiHop-RAG and equal hop-stratum nDCG@10 on MuSiQue, matching the established project splits. Report evidence recall, all-support success, admitted and dropped judged positives, retained position change and qrel-informed candidate headroom. Quantify paired shared-positive-document intervals. Freeze each ranking result before loading judgments for this comparison and verify the original label join against the established benchmark artifacts.
+- The primary contrast is sixty versus fourteen within each dataset. Check separately whether each change is at least +.005 with a positive paired 95% lower bound and exceeds the tuned-only reference. Report thirty, the deeper incremental read and the two tuned-only contrasts as secondary. Keep the settings and thresholds fixed across datasets. Neither result enters the official RETECO dev or test metric or any competition training inputs.
+- Capture physical GPU time, input tokens, model calls, peak allocated and reserved memory, throughput and GPU-hours per thousand questions. Shorter prefixes reuse the recorded scores. Physical timing is measured on the full schedule. Paid API calls are zero. A separate server job waits for one idle device with sufficient free memory, and runs the temporal news questions first.
+
+## Reproduction
+
+```bash
+python scripts/eval_external_evidence_width.py prepare --dataset "$DATASET" \
+  --archive-dir results/analysis --queries "$RESERVED_QUERIES" --corpus "$CORPUS" \
+  --work "$WORK" --output "$WORK.lock.json.gz"
+python scripts/eval_evidence_reasoner.py score --manifest "$WORK/width-60.json" \
+  --data-root "$WORK/corpus" --model "$PINNED_4B" --batch-size 8 --max-new-tokens 80 \
+  --track-cost --checkpoint "$WORK/checkpoint-60" --output "$WORK/reasoned-60.json"
+python scripts/eval_external_evidence_width.py predict --lock "$WORK.lock.json.gz" \
+  --measurement "$WORK/reasoned-60.json" --output "$WORK/predictions.json.gz"
+python scripts/eval_external_evidence_width.py score --lock "$WORK.lock.json.gz" \
+  --archive-dir results/analysis --external "$EXTERNAL_LABEL_ROOT" \
+  --predictions "$WORK/predictions.json.gz" --output "$WORK/results.json.gz"
+```

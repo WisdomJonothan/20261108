@@ -113,7 +113,7 @@ def prepare(args):
     write_inputs(args, rows, DOMAIN_COUNTS[args.panel], dict(archive_sha256=file_sha(archive), archive=archive.name))
 
 
-def measurements(path, inputs, width, *, model_name='Qwen3-4B-Instruct-2507-cdbee75'):
+def measurements(path, inputs, width, *, model_name='Qwen3-4B-Instruct-2507-cdbee75', split='train'):
     actual = read_json(path)
     if (actual['model'], actual['instruction'], actual['evidence_mode']) != (
             model_name, INSTRUCTION, 'dispersed'):
@@ -127,7 +127,7 @@ def measurements(path, inputs, width, *, model_name='Qwen3-4B-Instruct-2507-cdbe
     for row in inputs:
         q = key(row)
         obs = by_query[q]['observations']
-        if by_query[q]['split'] != 'train' or list(obs) != row['docs'][:width]:
+        if by_query[q]['split'] != split or list(obs) != row['docs'][:width]:
             raise ValueError(f'Unexpected documents or split for {q}')
         bank[q] = {doc: {field: grades[field] for field in fields} for doc, grades in obs.items()}
         if any(len(o['input_tokens']) != per_assessment or min(o['input_tokens']) < 1 for o in bank[q].values()):
