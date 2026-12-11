@@ -1133,7 +1133,9 @@ def check_current_paper():
     """Check the current draft's headline, mechanism and cost figures at printed precision."""
     paper = CURRENT_PAPER.read_text(encoding="utf-8")
     dev = jload("analysis/maintained_dev_run_validation_20261203.json")
-    stages = jload("analysis/evidence_consensus_head_official_dev_20261126.json")["dev"]
+    consensus = jload("analysis/evidence_consensus_head_official_dev_20261126.json")
+    stages = consensus["dev"]
+    step_coverage = consensus["diagnostics"]["step_coverage"]
     released = jload("analysis/released_dev_score_attribution_20261203.json.gz")
     gain = released["contrasts"]["paper_to_maintained"]["inference"]["estimates"]
     access = jload("analysis/promotion_candidate_scope_results_20261211.json.gz")["panels"]
@@ -1154,6 +1156,8 @@ def check_current_paper():
         ("Pre-consensus score", ".39589", stages["current"]["score"]),
         ("Consensus score", ".40400", stages["candidate"]["score"]),
         ("Current dev score", "0.40674", dev["domain_macro_ndcg10"]),
+        ("Pre-consensus coverage percent", "65.65", 100 * step_coverage["current"]),
+        ("Maintained coverage percent", "66.99", 100 * step_coverage["selected"]),
         ("Released total gain", "0.04864", gain["total"]["point"]),
         ("Released net membership gain", "0.03167", gain["net_membership"]["point"]),
         ("Released within-head gain", "+.01697", gain["survivor_reordering"]["point"]),
