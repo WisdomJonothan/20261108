@@ -19,7 +19,7 @@ CURRENT = {
     'REPOSITORY_GUIDE.md', 'FILE_AUDIT_20261201.md', 'RESEARCH_STATUS_20261130.md',
     'PAPER_VERSION_NOTE_20261130.md', 'REPRODUCE.md', 'PAPER_4PAGE.md',
     'RESEARCH_STATUS_20261202_NIGHT.md', 'OFFICIAL_INFERENCE_COST_20261203.md',
-    'RESEARCH_PROGRESS_20261203.md', 'PAPER_SYSTEM_REVISION_20261211.md',
+    'CURRENT_PROGRESS_20261211.md', 'RESEARCH_PROGRESS_20261203.md', 'PAPER_SYSTEM_REVISION_20261211.md',
 }
 
 
@@ -63,7 +63,7 @@ def main():
         sections[category(relative)].append((date, relative.as_posix(), title, kind))
     lines = ['# 研究文档目录', '',
              '由 `python scripts/build_repository_index.py` 生成。原文档路径保持不变；日期是文件名中的阶段标识，当前状态从中文汇报进入。', '',
-             '[仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · '
+             '[仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · '
              '[仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · '
              '[完整历史首页](../README_HISTORY.md)', '',
              f"本目录收录 {sum(map(len, sections.values()))} 份文档。另有[历史便签说明](archive/README.md)。", '']
