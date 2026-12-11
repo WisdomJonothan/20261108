@@ -1484,6 +1484,12 @@ def check_current_paper():
     cutoff_order = "rrf_membership_centered_order_vs_rrf60"
     musique = jload("analysis/musique_external_head_transfer_results_20261211.json.gz")["intervals"]["estimates"]
     qasper = jload("analysis/qasper_candidate_growth_results_20261205.json.gz")["paired"]["estimates"]
+    native_head = jload("analysis/reteco_source_top_position_discovery_results_20261212.json.gz")["full"]
+    native_influence = jload("analysis/reteco_source_rank_influence_discovery_20261212.json.gz")["full"]
+    bright_roles = jload("analysis/bright_source_rank_roles_results_20261212.json.gz")
+    bright_influence = jload("analysis/bright_source_rank_influence_20261212.json.gz")["full"]
+    order_effect = "all_source_rrf/order_only_gain"
+
     llm = jload("analysis/official_llm_path_cost_20261203.json")
     encoders = jload("analysis/official_source_encoder_cost_20261203.json")["totals"]
     full = llm["archived_full_score_banks"]
@@ -1517,6 +1523,14 @@ def check_current_paper():
         ("Temporal-news fixed-membership cutoff effect", "+.00815", cutoff["multihop_news"]["paired"]["estimates"][cutoff_order]["point"]),
         ("MuSiQue fixed-nominee placement effect", "+.01188", musique["generic_3_vs_generic_1_ndcg"]["point"]),
         ("QASPER matched candidate-source interaction", "+.00611", qasper["topical_minus_broad_512"]["point"]),
+        ("Native best-source fixed-membership ordering", "+.00576", native_influence["macro_delta"]),
+        ("Native rank-one cutoff contribution", "+.00528", native_influence["cutoff_macro"]["first"]),
+        ("Native first-position exchange", "+.00577", native_head["intervals"]["estimates"]["swap_first_vs_baseline"]["point"]),
+        ("BRIGHT fixed-membership source ordering", "+.00230", bright_influence["macro_delta"]),
+        ("Overlap-removed BRIGHT source ordering", "+.00227",
+         bright_roles["overlap_removed"]["paired"]["estimates"][order_effect]["point"]),
+        ("BRIGHT rank-one cutoff contribution", "+.00119", bright_influence["cutoff_macro"]["first"]),
+
         ("Full LLM decisions per query", "456", full["llm_logical_calls_per_query"]),
         ("Full LLM input tokens per query", "257,305", full["llm_input_tokens_per_query"]),
         ("Six-comparison LLM decisions per query", "432", llm["released_policy"]["llm_logical_calls_per_query"]),

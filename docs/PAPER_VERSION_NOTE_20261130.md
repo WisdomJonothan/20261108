@@ -2,20 +2,20 @@
 
 The maintained `docs/PAPER_4PAGE.md` and `paper/main.pdf` describe the frozen 0.3581 system and its fusion analysis. They remain a manuscript snapshot with that experimental scope. Later system research has a separately verified official-dev reference of 0.40674178096988606, recorded in the README and the evidence-consensus result artifacts.
 
-The current working manuscript describes the 0.40674 configuration. The four-page ACL preprint rendering uses the current Markdown and its numbered references. Its evidence links point to the frozen `d5a1e24` repository revision. The PDF is a December 2026 working draft with an author line reserved for the eventual manuscript. [Current PDF](../paper/system_revision_20261211.pdf) · [Markdown source](PAPER_SYSTEM_REVISION_20261211.md) · [Generated LaTeX](../paper/system_revision_20261211.tex)
+The current working manuscript describes the 0.40674 configuration. The four-page ACL preprint rendering uses the current Markdown and its numbered references. Its evidence links point to the frozen `8bc06a6` repository revision. The PDF is a December 2026 working draft with an author line reserved for the eventual manuscript. [Current PDF](../paper/system_revision_20261211.pdf) · [Markdown source](PAPER_SYSTEM_REVISION_20261211.md) · [Generated LaTeX](../paper/system_revision_20261211.tex)
 
 Regenerate the working draft from the repository root with the existing ACL style and `pdflatex`.
 
 ```bash
 python scripts/md2tex.py docs/PAPER_SYSTEM_REVISION_20261211.md paper/system_revision_20261211.tex \
   --working-draft \
-  --source-url https://github.com/WisdomJonothan/20261108/blob/d5a1e24519559455d3894786dac78b771c408467/docs/PAPER_SYSTEM_REVISION_20261211.md
+  --source-url https://github.com/WisdomJonothan/20261108/blob/8bc06a63c671d1ac05866fde864c01fd8e5ec421/docs/PAPER_SYSTEM_REVISION_20261211.md
 cd paper
 pdflatex -halt-on-error -interaction=nonstopmode system_revision_20261211.tex
 pdflatex -halt-on-error -interaction=nonstopmode system_revision_20261211.tex
 ```
 
-The December 11 working manuscript describes the maintained system and controlled experiments on candidate exposure, top-ten membership and within-ten position. It also reports the independent QASPER, MuSiQue and MultiHop-RAG evaluations and the measured cost of the maintained pipeline. [Current working manuscript](PAPER_SYSTEM_REVISION_20261211.md)
+The December 11 working manuscript describes the maintained system and controlled experiments on candidate exposure, top-ten membership and within-ten position. It also reports the independent QASPER, MuSiQue, MultiHop-RAG and BRIGHT evaluations and the measured cost of the maintained pipeline. [Current working manuscript](PAPER_SYSTEM_REVISION_20261211.md)
 
 The 2026-11-30 query-adaptation studies are first-stage retrieval experiments, accompanied by independent MuSiQue and temporal-news tables. Their scores belong to the corresponding diagnostic panels and corpora. They are documented in the new reports rather than inserted as a replacement official-system score in the older manuscript. The Chinese entry point is [the current research report](RESEARCH_STATUS_20261130.md).
 
