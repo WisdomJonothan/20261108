@@ -1395,6 +1395,10 @@ def check_current_paper():
     released = jload("analysis/released_dev_score_attribution_20261203.json.gz")
     gain = released["contrasts"]["paper_to_maintained"]["inference"]["estimates"]
     access = jload("analysis/promotion_candidate_scope_results_20261211.json.gz")["panels"]
+    width109 = jload("analysis/evidence_reading_width_109_three_pass_results_20261211.json.gz")
+    width242 = jload("analysis/evidence_reading_width_242_three_pass_results_20261212.json.gz")
+    budget242 = jload("analysis/residual_read_budget_242_results_20261212.json.gz")
+    width_contrast = "consensus_60_vs_consensus_14"
     cutoff = jload("analysis/truncated_rrf_order_crossing_results_20261211.json.gz")["datasets"]
     cutoff_order = "rrf_membership_centered_order_vs_rrf60"
     musique = jload("analysis/musique_external_head_transfer_results_20261211.json.gz")["intervals"]["estimates"]
@@ -1419,6 +1423,14 @@ def check_current_paper():
         ("Released within-head gain", "+.01697", gain["survivor_reordering"]["point"]),
         ("Wide shortlist protected admission ceiling gain", "0.10024",
          access["reteco_reserves_351"]["increments"]["estimates"]["wide60_vs_proof_admit_2"]["point"]),
+        ("Matched width gain on 109 queries", "+.00072", width109["intervals"]["estimates"][width_contrast]["point"]),
+        ("Matched width gain on 242 queries", "+.01267", width242["intervals"]["estimates"][width_contrast]["point"]),
+        ("Matched 242-query width gain without IOTA", "+.00577",
+         width242["intervals"]["estimates"][width_contrast]["leave_one_collection_out"]["iota"]),
+        ("Matched 242-query width net membership contribution", "+.01312",
+         width242["moves"][width_contrast]["admission_ndcg"]+width242["moves"][width_contrast]["departure_ndcg"]),
+        ("Residual clause allocation score", ".27891", budget242["macro"]["residual_clause"]["ndcg"]),
+        ("Mean-rank fixed-budget allocation score", ".28065", budget242["macro"]["mean_rank"]["ndcg"]),
         ("Native fixed-membership cutoff effect", "+.00068", cutoff["native"]["paired"]["estimates"][cutoff_order]["point"]),
         ("MuSiQue fixed-membership cutoff effect", "+.00427", cutoff["musique"]["paired"]["estimates"][cutoff_order]["point"]),
         ("Temporal-news fixed-membership cutoff effect", "+.00815", cutoff["multihop_news"]["paired"]["estimates"][cutoff_order]["point"]),

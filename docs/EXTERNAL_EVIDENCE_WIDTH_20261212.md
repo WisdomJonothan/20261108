@@ -10,6 +10,10 @@ MultiHop-RAG supplies English news questions with known supporting articles. MuS
 - The primary contrast is sixty versus fourteen within each dataset. Check separately whether each change is at least +.005 with a positive paired 95% lower bound and exceeds the tuned-only reference. Report thirty, the deeper incremental read and the two tuned-only contrasts as secondary. Keep the settings and thresholds fixed across datasets. Neither result enters the official RETECO dev or test metric or any competition training inputs.
 - Capture physical GPU time, input tokens, model calls, peak allocated and reserved memory, throughput and GPU-hours per thousand questions. Shorter prefixes reuse the recorded scores. Physical timing is measured on the full schedule. Paid API calls are zero. A separate server job waits for one idle device with sufficient free memory, and runs the temporal news questions first.
 
+## Input checks and server queue
+
+The frozen news input has 42 queries, 471 distinct articles and 2,520 query-document assessments. The MuSiQue input has 192 queries, 6,570 distinct paragraphs and 11,520 assessments. The maximum prompt prefix lengths are 641 and 687 tokens, respectively, before generation. Each of the five private input files passed the server-side hash check. The job has queued on the research server and waits for an idle RTX 3090. All archived candidate lists reproduce exactly. Two synthetic grading exports validate the complete 14/30/60 prediction paths and rankings without opening the external relevance judgments. [Locked news input](../results/analysis/external_evidence_width_multihop_news_lock_20261212.json.gz) · [Locked MuSiQue input](../results/analysis/external_evidence_width_musique_lock_20261212.json.gz)
+
 ## Reproduction
 
 ```bash
