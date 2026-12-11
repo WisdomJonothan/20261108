@@ -37,13 +37,25 @@ def dcg_sensitivity(base, possible):
     return sum(abs(after.get(doc,0.)-base.get(doc,0.)) for doc in sorted(after.keys() | base.keys()))/2
 
 
+def rank_with_explanations(docs, prior, upstream, specialist, direct, explained):
+    inferred = [explained[d]['reasoned'] if d in explained else direct[d] for d in docs]
+    verified = [explained[d]['reasoned'] if d in explained and explained[d]['verified'] else direct[d] for d in docs]
+    votes = []
+    for values in (inferred,verified):
+        scores = prior+shared_prefix_scale(values)
+        votes.append([docs[i] for i in np.argsort(-scores,kind='stable')[:10]])
+    merged = reciprocal([upstream,*votes,specialist],60)
+    return head(merged,specialist,explained,True,.5)
+
+
 def replay(row):
     docs, by_doc = row['docs'], row['grades']
     if len(docs) != 60 or list(by_doc) != docs or any(len(o['input_tokens'])!=3 for o in by_doc.values()):
         raise ValueError(f'Expected the complete three-stage bank for {key(row)}')
     upstream, specialist = row['original_votes']
     prior = shared_prefix_scale(1/np.log2(np.arange(len(docs))+2))
-    direct = np.asarray([by_doc[d]['direct'] for d in docs])
+    direct_by_doc = {d:by_doc[d]['direct'] for d in docs}
+    direct = np.asarray([direct_by_doc[d] for d in docs])
     normalized = prior + shared_prefix_scale(direct)
     grade_scale = max(float(direct[:BUDGET].std()),1e-8)
 
@@ -75,11 +87,7 @@ def replay(row):
 
     def final(read):
         measured = {doc:by_doc[doc] for doc in read}
-        inferred = [measured[d]['reasoned'] if d in measured else by_doc[d]['direct'] for d in docs]
-        verified = [measured[d]['reasoned'] if d in measured and measured[d]['verified'] else by_doc[d]['direct']
-                    for d in docs]
-        votes = [ballot(prior+shared_prefix_scale(values)) for values in (inferred,verified)]
-        return head(fuse(*votes), specialist, measured, True, .5)
+        return rank_with_explanations(docs,prior,upstream,specialist,direct_by_doc,measured)
 
     rankings = {a:final(selection) for a,selection in selected.items()}
     if rankings['all_direct']!=baseline or rankings['all_explained']!=row['rankings']['consensus_60']:
