@@ -90,10 +90,15 @@ def predict(args):
         if len(found) != len(domain_rows)*len(ENCODED):
             raise ValueError('Search failed to return every input view')
         for i, (r, (_, token_counts)) in enumerate(zip(domain_rows, controls, strict=True)):
+            start_view = i*len(ENCODED)
+            views = dict(zip(ENCODED, found[start_view:start_view+len(ENCODED)], strict=True))
             pools = {'original': r['pools']['original'], 'existing_flat': r['pools']['flat_guidance']}
-            pools.update({arm: take_tail(pools['original'], found[i*len(ENCODED)+j])
-                          for j,arm in enumerate(ENCODED)})
-            rows.append(dict(domain=domain,qid=r['qid'],pools=pools,view_token_counts=token_counts))
+            pools.update({arm: take_tail(pools['original'], ranking) for arm,ranking in views.items()})
+            union = set().union(*pools.values())
+            source_ranks = {arm: {doc: rank for rank,doc in enumerate(ranking,1) if doc in union}
+                            for arm,ranking in views.items()}
+            rows.append(dict(domain=domain,qid=r['qid'],pools=pools,view_token_counts=token_counts,
+                             source_ranks=source_ranks))
         cost[domain] = dict(queries=len(domain_rows), encoding=encoder_stats, search=search_stats)
         print(domain,len(rows),encoder_stats['model_calls'],flush=True)
     if len(rows) != 1211 or len(cost) != 13:
