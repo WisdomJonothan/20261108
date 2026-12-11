@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 260 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 279 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -93,13 +93,29 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
-| 20261211 | [相同四个名额下，模型分歧能找到遗漏证据吗？](RESERVE_EVIDENCE_SLOTS_20261211.md) | 结果 |
-| 20261211 | [新增候补的提分空间在哪一阶段？](PROMOTION_CANDIDATE_SCOPE_20261211.md) | 结果 |
-| 20261211 | [已经获准的文档应该提到第几名？](PROMOTION_LANDING_20261211.md) | 结果 |
 | 20261211 | [Can a reranker use two disjoint source spans together?](SPAN_JOINT_INTERACTION_20261211.md) | 说明 / 分析 |
+| 20261211 | [Does visible retained evidence improve one-document decisions?](RETAINED_EVIDENCE_PAIR_20261211.md) | 说明 / 分析 |
+| 20261211 | [Selecting two retained documents for a rank-eight judgment](RETAINED_CONTEXT_SELECTION_20261211.md) | 说明 / 分析 |
+| 20261211 | [Trade depth for breadth at the same retained-context budget](RETAINED_CONTEXT_BREADTH_20261211.md) | 说明 / 分析 |
+| 20261211 | [Reserve two of four evidence reads for individual rankers](RESERVE_EVIDENCE_SLOTS_20261211.md) | 说明 / 分析 |
+| 20261211 | [Learn which proposed replacements can change retrieval relevance](REPLACEMENT_RELEVANCE_20261211.md) | 说明 / 分析 |
+| 20261211 | [Which annotated events reach the replacement judge?](RANK8_EXCERPT_VISIBILITY_20261211.md) | 说明 / 分析 |
+| 20261211 | [How far should an approved document move?](PROMOTION_LANDING_20261211.md) | 说明 / 分析 |
+| 20261211 | [Where does one-document promotion lose its headroom?](PROMOTION_CANDIDATE_SCOPE_20261211.md) | 说明 / 分析 |
+| 20261211 | [Verify the original pointwise rerankers](POINTWISE_CHECKPOINT_REPLAY_20261211.md) | 说明 / 分析 |
+| 20261211 | [Does a changed set of comparisons alter the replacement decision?](LIVE_PAIR_ROUTING_20261211.md) | 说明 / 分析 |
+| 20261211 | [Distinguish shared evidence from complementary evidence in a replacement](JOINT_EVIDENCE_LABELS_20261211.md) | 说明 / 分析 |
+| 20261211 | [Read the evidence before committing a first-place promotion](HEAD_EVIDENCE_GATE_20261211.md) | 说明 / 分析 |
+| 20261211 | [Read two more outsiders while preserving the original results as fallbacks](GRADE_BUDGET_REALLOCATION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Does full-question CE precision change which pairs are judged?](FULL_CE_ROUTING_PRECISION_20261211.md) | 说明 / 分析 |
+| 20261211 | [Text-gated promotions on held-out retrieval collections](EXTERNAL_HEAD_TRANSFER_20261211.md) | 说明 / 分析 |
+| 20261211 | [Keep the entrant fixed and vary which old result leaves](DISPLACED_EVIDENCE_20261211.md) | 说明 / 分析 |
+| 20261211 | [Choosing a final position for one document](DIRECT_PROMOTION_20261211.md) | 说明 / 分析 |
+| 20261211 | [Estimate what a promotion costs each overtaken result](CROSSING_GAIN_20261211.md) | 说明 / 分析 |
+| 20261211 | [Does an evidence score change survive consensus?](CONSENSUS_PROMOTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Integrating over candidate-dependent fusion scales](CANDIDATE_SCALE_STABILITY_20261211.md) | 说明 / 分析 |
 | 20261211 | [Reuse prompt prefixes in the shared-reference judge](ANCHOR_PREFIX_REUSE_20261211.md) | 说明 / 分析 |
+| 20261211 | [Pinned Qwen3-8B anchor replay](ANCHOR_CHECKPOINT_REPLAY_20261211.md) | 说明 / 分析 |
 | 20261210 | [Can the same-year localization effect improve document ranking?](YEAR_CONDITIONED_RANKING_20261210.md) | 说明 / 分析 |
 | 20261210 | [Locate the annotated event when both passages contain the same year](SAME_YEAR_EVIDENCE_LOCALIZATION_20261210.md) | 说明 / 分析 |
 | 20261210 | [Does the location of a second strong window help rank documents?](ORDERED_WINDOW_EVIDENCE_20261210.md) | 说明 / 分析 |

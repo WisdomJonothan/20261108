@@ -13,3 +13,36 @@ The maintained evidence grader spends ten of fourteen assessments on documents a
 ## Same-question source crossing
 
 After observing different fallback effects on the two cohorts, freeze a diagnostic on the same 186 holdout questions. Replace just the two additional within-tier documents with the first two of the four archived DiVeR offers. All have existing scores from the same proof grader. Keep the old fourteen candidates, calibration set, upstream score votes and ungraded tail identities fixed. Measure the retain-minus-filter effect with each pair of extras and their paired interaction. This comparison isolates the source plus document identities of the two extra reads on the original holdout questions. It is an exploratory comparison on previously used questions. [Original DiVeR contender archives](TEMPORAL_CONFLICT_RERANKING_20261126.md)
+
+## Fixed-budget results
+
+All scores are 13-domain macro nDCG@10 on RETECO TRAIN partitions. The archived order replayed exactly for all 341 questions. The original-allocation control scores the original 14 documents under the shared calibration and expanded eligibility used by the other arms. The oracle gives every judged relevant candidate the best possible rank within the indicated pool.
+
+| Partition | Archived ranking | Original allocation | Reallocate from tail | Reallocate by agreement | Reallocate from tail and filter | Oracle over eligible pool |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 186 holdout | .33821 | .33903 | .34093 | .34101 | .33363 | .58485 |
+| 155 disjoint confirmation | .32381 | .32254 | .32183 | .32344 | .32651 | .53180 |
+| 65 with the exact archived reference model, diagnostic subset of the 186 | .33558 | .33717 | .34470 | .34608 | .33749 | .57495 |
+
+The primary agreement rule gained **+.00197** on the 186 and **+.00090** on the 155 compared with the original allocation. Shared-support paired 95% intervals were [−.00399, +.00877] and [−.00477, +.00740], respectively. The rule stayed below the frozen advancement threshold. The 65-question subset was +.00891 [−.00186, +.02286]. Moving two grades from the tail to outsiders reduced the 14-graded-document oracle from .55238 to .53974 and from .52618 to .51679. The assessed set lost some judged positives when it traded incumbent reads for outsider reads.
+
+Keeping the two ungraded incumbents eligible, compared with filtering the same documents after fusion, was **+.00729** [+.00075, +.01451] on the 186 and **−.00468** [−.00924, −.00037] on the 155. On the 186, relative to the archived ranking, allowing fallback reduced judged-positive departures from 22 to nine. On the 155, filtering brought in nine positives versus four with fallback, with five versus four departures. These are individual contrast intervals. The simultaneous 95% intervals include zero for both cohorts.
+
+## Same-question results
+
+On the same 186 questions, keeping the ungraded incumbents yielded **+.00767** [+.00068, +.01528] with DiVeR additions, close to **+.00729** with the original tier additions. The paired tier-minus-DiVeR interaction was **−.00037** [−.00328, +.00254]. The two extra candidates contained 13 judged positives for the original tiers and 11 for DiVeR. Changing the source and identity of the two extra reads on these questions left the fallback effect broadly similar. This points toward testing the quality of the incumbents and their alternatives on the same question when deciding whether to keep or replace a result. The across-cohort reversal remains an empirical difference between the two populations.
+
+## Reproduction and cost
+
+The two replays used cached judgments and added zero inference calls, prompt tokens, GPU time or API charges. Freeze and scoring wall times in one local CPU run were 0.59 and 1.09 seconds for the budget comparison and 0.50 and 0.45 seconds for the source crossing. The deployable comparison holds the number of assessments at 14 per question, with one direct grade, one generation and one grade after generation per assessed document. See the existing [competition inference cost ledger](OFFICIAL_INFERENCE_COST_20261203.md) for measured historical usage, throughput and memory.
+
+Set `DATA_ROOT` to the official corpus directory using the shell and run from the repository root. Use fresh output paths for a reproduction. The frozen rankings and paired results are linked below.
+
+```bash
+python scripts/audit_grade_budget_reallocation.py freeze --archive-dir results/analysis --output /tmp/reallocation-predictions.json.gz
+python scripts/audit_grade_budget_reallocation.py score --archive-dir results/analysis --data-root "$DATA_ROOT" --predictions /tmp/reallocation-predictions.json.gz --output /tmp/reallocation-results.json.gz
+python scripts/audit_grade_budget_reallocation.py freeze-source-crossing --archive-dir results/analysis --predictions /tmp/reallocation-predictions.json.gz --output /tmp/source-crossing-predictions.json.gz
+python scripts/audit_grade_budget_reallocation.py score-source-crossing --archive-dir results/analysis --data-root "$DATA_ROOT" --predictions /tmp/source-crossing-predictions.json.gz --output /tmp/source-crossing-results.json.gz
+```
+
+[Budget predictions](../results/analysis/grade_budget_reallocation_predictions_20261211.json.gz) · [Budget results](../results/analysis/grade_budget_reallocation_results_20261211.json.gz) · [Source crossing predictions](../results/analysis/grade_budget_source_crossing_predictions_20261211.json.gz) · [Source crossing results](../results/analysis/grade_budget_source_crossing_results_20261211.json.gz)
