@@ -2,6 +2,8 @@
 
 The previous RETECO comparison gave each new retrieval candidate one of slots 81–100 before reranking. Two known relevant candidates climbed to CE ranks 4 and 6, then fell to fused ranks 25 and 26. A presentation slot is bookkeeping for a candidate budget. The source retrieval rank records where the new document was found. This follow-up fixes candidate membership and CE scores to measure the effect of using the original retrieval evidence. [Observed failure](OFFICIAL_QUERY_GUIDANCE_RETRIEVAL_20261212.md#reranking-results-on-183-train-questions)
 
+RRF combines ranks from the input retrieval lists. Prior work analyzes the behavior of rank fusion and conventional score mixing in hybrid retrieval. Here the experiment compares source-list rank and reserved candidate slot for the same document, while the candidate set and the independent CE judgment stay fixed. [Original RRF](https://doi.org/10.1145/1571941.1572114) · [Hybrid fusion analysis](https://doi.org/10.1145/3596512)
+
 ## Registered comparison
 
 - Start with the frozen raw-question top 100 and the frozen matched-token **both-prefix** guidance search from the earlier component experiment. Preserve the raw-query first 80 and use the archived alternate tail of 20. Keep exactly 100 documents in each pool. Freeze the actual source rank for every novel tail document. Model input is the original query capped at 256 tokens and the first 250 document tokens. Rerank the deduplicated union so both candidate pools share each common document score.
@@ -41,3 +43,24 @@ python scripts/eval_bright_source_rank_fusion.py predict --work "$BRIGHT_WORK" \
 python scripts/eval_bright_source_rank_fusion.py score --work "$BRIGHT_WORK" \
   --archive results/analysis --predictions "$WORK/bright-predictions.json.gz" --output "$WORK/bright-results.json.gz"
 ```
+
+
+## Completed fixed-budget comparisons
+
+| Fusion method | RETECO discovery, 183 TRAIN questions | Independent BRIGHT, 1,384 questions |
+| --- | ---: | ---: |
+| Equal RRF using candidate slots | .23287 | .16297 |
+| CE only | .20892 | .15035 |
+| Half-weight slot RRF | .23311 | .16668 |
+| Best source rank for all documents | .23880 | .16511 |
+| Restore source rank for every newly added document | .23405 | .16246 |
+| Restore source rank for newly added documents supported by CE | .23398 | .16255 |
+| Original-pool RRF | .23094 | .16306 |
+
+**RETECO discovery.** With a fixed pool and fixed single-window zero-shot BGE scores, conditional restoration moved nDCG@10 by **+.00110**, with shared-support 95% interval **[−.00112, +.00491]**. It admitted one of the 11 novel labeled positives and displaced zero previously top-ten positives. Restoring all novel ranks admitted two positives and displaced one. Giving every document its best source rank produced **+.00593 [−.00360, +.01547]**, mostly from **+.00500** in repositioning retained positives. The 1,022-topic out-of-fold confirmation is running on the locked inputs. [Frozen discovery rankings](../results/analysis/source_rank_fusion_discovery_predictions_20261212.json.gz) · [Discovery scores](../results/analysis/source_rank_fusion_discovery_results_20261212.json.gz)
+
+**Independent BRIGHT.** The conditional rule admitted four of 124 novel labeled positives and displaced seven previously top-ten positives. nDCG@10 changed **−.00041 [−.00112, +.00025]**, below the transfer gate. Removing seven questions identified by the preexisting overlap audit yields **−.00042 [−.00112, +.00027]**. The strongest point estimate used the half-weight slot control, **+.00371 [+.00004, +.00768]** on all questions and **+.00375 [−.00006, +.00764]** after overlap removal. Its 100 positive admissions and 76 departures included two novel positives. The positive gain mostly came from changes involving documents already available to the original retriever. Giving every document its best source rank reached **+.00214 [−.00122, +.00574]**. These independent results retain their own BRIGHT collection-macro metric. [Frozen BRIGHT ranks](../results/analysis/bright_source_rank_fusion_predictions_20261212.json.gz) · [BRIGHT metrics and cost](../results/analysis/bright_source_rank_fusion_results_20261212.json.gz)
+
+**Costs and verification.** Each RETECO discovery arm spent one window on each of 100 documents. The original and alternate pools used **35,197** and **35,361** input tokens per question. Reusing exact logits reduced fresh work to **578** inputs, **226,534** input tokens and **166** forwards across 183 questions. This was **3.16** new inputs and **1,238** new tokens per question. Scoring took **13.82** seconds and the end-to-end replay took **107.67** seconds, or **.0755** and **.588** seconds per question respectively. Scoring-phase throughput was **13.24 questions/second**, peak memory was **1.25 GiB** allocated and **1.50 GiB** reserved on the RTX 4060, and scoring-phase device time was **.0210 GPU-hours per thousand questions**. API cost was zero. The nDCG movements sum to each contrast and every top-ten result is a subset of its locked candidate pool.
+
+The BRIGHT replay took **9.54** seconds elapsed and **8.50** CPU seconds, or **6.89 ms/question** and **145.1 questions/second**. It used zero new model calls, prompt tokens, GPU memory or GPU time. Each alternate-pool question reused **186.41** CE window calls and **65,004** input tokens from the original scorer. The archived source pipeline has its own measured GPU bill. A separate `pytrec_eval` check reproduced **9,688** arm-question nDCG scores with maximum absolute error **2.22 × 10⁻¹⁶**. [Archived BRIGHT inference budget](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md#measured-cost)
