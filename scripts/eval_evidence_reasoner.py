@@ -104,7 +104,9 @@ def score(args):
     if config.model_type == 'qwen3_5':
         from transformers import AutoModelForImageTextToText
         loader = AutoModelForImageTextToText
-    model = loader.from_pretrained(args.model, dtype=torch.bfloat16,
+    profiled = args.track_cost or args.direct_only
+    precision = {'torch_dtype' if profiled else 'dtype': torch.bfloat16}
+    model = loader.from_pretrained(args.model, **precision,
                                    local_files_only=True).to('cuda').eval()
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True, padding_side='left')
     choices = [tokenizer.encode(d, add_special_tokens=False) for d in ('0', '1', '2', '3')]
@@ -117,18 +119,22 @@ def score(args):
         groups[row['domain']].append(row)
     args.checkpoint.mkdir(parents=True, exist_ok=True)
     model_files = [(p.name, p.stat().st_size) for p in sorted(args.model.iterdir()) if p.is_file()]
-    output, started = [], time.perf_counter()
+    output, costs, started = [], {}, time.perf_counter()
     for domain, rows in sorted(groups.items()):
         path = args.checkpoint / f'{domain}.json'
         config = [rows, INSTRUCTION, args.batch_size, args.max_new_tokens, model_files]
         if args.evidence_mode != 'dispersed':
             config.append(args.evidence_mode)
+        if profiled:
+            config.append({'track_cost': args.track_cost, 'direct_only': args.direct_only})
         fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
         if path.exists():
             saved = load(path)
             if saved['fingerprint'] != fingerprint:
                 raise ValueError(f'Changed reasoner inputs for {domain}')
             output.extend(saved['rows'])
+            if profiled:
+                costs[domain] = saved['cost']
             continue
         texts = read_documents(args.data_root / domain / 'documents.jsonl', {d for row in rows for d in row['docs']})
         prompts, excerpts = [], []
@@ -144,6 +150,10 @@ def score(args):
                                                             enable_thinking=False))
                 excerpts.append(passage)
         observations = []
+        if profiled:
+            torch.cuda.synchronize()
+            torch.cuda.reset_peak_memory_stats()
+            began = time.perf_counter()
         with torch.inference_mode():
             for start in range(0, len(prompts), args.batch_size):
                 texts = prompts[start:start+args.batch_size]
@@ -154,6 +164,12 @@ def score(args):
                                           return_tensors='pt').to(model.device)
                 direct_logits = model(**direct_tokens, use_cache=False, logits_to_keep=1).logits[:, -1, ids].float()
                 direct = (direct_logits.softmax(-1) @ tiers).cpu().tolist()
+                if profiled:
+                    direct_counts = direct_tokens.attention_mask.sum(dim=1).tolist()
+                if args.direct_only:
+                    observations.extend({'direct': rating, 'input_tokens': [tokens]}
+                                        for rating, tokens in zip(direct, direct_counts, strict=True))
+                    continue
                 generated = model.generate(**initial, max_new_tokens=args.max_new_tokens, do_sample=False,
                                            top_k=None, top_p=None, temperature=None, pad_token_id=tokenizer.pad_token_id)
                 replies = tokenizer.batch_decode(generated[:, initial.input_ids.shape[-1]:], skip_special_tokens=True)
@@ -165,6 +181,17 @@ def score(args):
                 for text, initial_grade, grade, passage in zip(replies, direct, grades, batch_excerpts, strict=True):
                     observations.append({'direct': initial_grade, 'reasoned': grade,
                                          'verified': verified(text, passage), 'response': text})
+                if profiled:
+                    counts = zip(direct_counts, initial.attention_mask.sum(dim=1).tolist(),
+                                 judged.attention_mask.sum(dim=1).tolist(), strict=True)
+                    for row, count in zip(observations[-len(texts):], counts, strict=True):
+                        row['input_tokens'] = list(count)
+        if profiled:
+            torch.cuda.synchronize()
+            costs[domain] = {'seconds': time.perf_counter()-began,
+                             'peak_allocated_mib': torch.cuda.max_memory_allocated()/2**20,
+                             'peak_reserved_mib': torch.cuda.max_memory_reserved()/2**20,
+                             'batches': (len(observations)+args.batch_size-1)//args.batch_size}
         scored = []
         offset = 0
         for row in rows:
@@ -175,14 +202,20 @@ def score(args):
             offset = end
         if offset != len(observations):
             raise ValueError(f'Unexpected number of observations for {domain}')
-        write_checkpoint(path, {'fingerprint': fingerprint, 'rows': scored})
+        saved = {'fingerprint': fingerprint, 'rows': scored}
+        if profiled:
+            saved['cost'] = costs[domain]
+        write_checkpoint(path, saved)
         output.extend(scored)
         print(domain, len(output), '/', len(source), 'queries', round(time.perf_counter()-started), flush=True)
-    return {'per_query': output, 'model': args.model.name, 'instruction': INSTRUCTION,
+    result = {'per_query': output, 'model': args.model.name, 'instruction': INSTRUCTION,
             'evidence_mode': args.evidence_mode,
             'inference': {'seconds': time.perf_counter()-started,
                           'pairs': sum(len(r['observations']) for r in output),
                           'peak_mib': torch.cuda.max_memory_allocated()/2**20}}
+    if profiled:
+        result.update(direct_only=args.direct_only, by_domain_cost=costs)
+    return result
 
 
 def one_edit(docs, observations, use_reasoning, require_quote):
@@ -300,6 +333,8 @@ def main():
     scoring.add_argument('--batch-size', type=int, default=8)
     scoring.add_argument('--max-new-tokens', type=int, default=80)
     scoring.add_argument('--evidence-mode', choices=('dispersed', 'clause'), default='dispersed')
+    scoring.add_argument('--direct-only', action='store_true')
+    scoring.add_argument('--track-cost', action='store_true')
     evaluation.add_argument('--scores', type=Path, nargs='+', required=True)
     evaluation.add_argument('--selection', type=Path)
     evaluation.add_argument('--data-root', type=Path, required=True)
