@@ -110,8 +110,11 @@ def infer(args):
     tokenizer_sha = file_sha(args.model/'tokenizer.json')
     if args.pinned and (weights != PINNED_WEIGHTS or tokenizer_sha != TOKENIZER_SHA):
         raise ValueError('Pinned 4B checkpoint identity differs')
+    arms = args.arms
+    if len(set(arms)) != len(arms):
+        raise ValueError('Use distinct prompt arms')
     identity = dict(lock_sha256=file_sha(args.lock), model_sha256=weights, tokenizer_sha256=tokenizer_sha,
-                    batch=args.batch, pinned=args.pinned, arms=list(ARMS),
+                    batch=args.batch, pinned=args.pinned, arms=list(arms),
                     prompt_code_sha256=file_sha(Path(__file__)), hardware=torch.cuda.get_device_name(),
                     torch=torch.__version__, transformers=__version__)
     t0 = perf_counter()
@@ -129,7 +132,7 @@ def infer(args):
     costs, resumed = defaultdict(dict), 0
     for domain, group in sorted(groups.items()):
         inputs = [row for _, row in group]
-        for arm in ARMS:
+        for arm in arms:
             path = args.checkpoint/f'{domain}-{arm}.json'
             if path.is_file():
                 record = load(path)
@@ -229,6 +232,7 @@ def main():
     prepare_cli.add_argument('--smoke', action='store_true')
     infer_cli.add_argument('--pinned', action='store_true')
     infer_cli.add_argument('--batch', type=int, default=8)
+    infer_cli.add_argument('--arms', choices=ARMS, nargs='+', default=ARMS)
     args = cli.parse_args()
     if args.output.exists() or args.stage=='prepare' and args.fixture.exists():
         cli.error('Use fresh output paths')
