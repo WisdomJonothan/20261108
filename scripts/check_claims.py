@@ -6,16 +6,19 @@ passes when it rounds to the paper's 4-decimal value (or is within 2e-4, for
 aggregations that differ by a rounding step). Claims with in_paper=True are
 additionally checked against the current `docs/PAPER_4PAGE.md`, so a stale
 paper fails the gate instead of silently disagreeing with the artefacts.
+The current-system draft also has a check for its main numerical results.
 Exits non-zero if any claim fails.
 """
 import gzip
 import json
 import os
+from pathlib import Path
 import sys
 
 R = "results/"
 PAPER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                      "docs", "PAPER_4PAGE.md")
+CURRENT_PAPER = Path(PAPER).with_name("PAPER_SYSTEM_REVISION_20261211.md")
 
 
 def jload(p):
@@ -1126,6 +1129,61 @@ CLAIMS = [
 ]
 
 
+def check_current_paper():
+    """Check the current draft's headline, mechanism and cost figures at printed precision."""
+    paper = CURRENT_PAPER.read_text(encoding="utf-8")
+    dev = jload("analysis/maintained_dev_run_validation_20261203.json")
+    stages = jload("analysis/evidence_consensus_head_official_dev_20261126.json")["dev"]
+    released = jload("analysis/released_dev_score_attribution_20261203.json.gz")
+    gain = released["contrasts"]["paper_to_maintained"]["inference"]["estimates"]
+    access = jload("analysis/promotion_candidate_scope_results_20261211.json.gz")["panels"]
+    cutoff = jload("analysis/truncated_rrf_order_crossing_results_20261211.json.gz")["datasets"]
+    cutoff_order = "rrf_membership_centered_order_vs_rrf60"
+    musique = jload("analysis/musique_external_head_transfer_results_20261211.json.gz")["intervals"]["estimates"]
+    qasper = jload("analysis/qasper_candidate_growth_results_20261205.json.gz")["paired"]["estimates"]
+    llm = jload("analysis/official_llm_path_cost_20261203.json")
+    encoders = jload("analysis/official_source_encoder_cost_20261203.json")["totals"]
+    full = llm["archived_full_score_banks"]
+    seconds_per_query = (full["device_seconds_lower_bound"] + encoders["title_ce"]["seconds"]
+                         + encoders["full_ce"]["sequential_run_file_interval_seconds"]
+                         + encoders["bge"]["query_encode_seconds"]) / dev["queries"]
+    rows = (
+        ("Official dense score", ".29428", released["domain_macro"]["dense"]),
+        ("Official zero-shot score", ".32491", released["domain_macro"]["zero"]),
+        ("Initial paper score", "0.35810", released["domain_macro"]["paper"]),
+        ("Pre-consensus score", ".39589", stages["current"]["score"]),
+        ("Consensus score", ".40400", stages["candidate"]["score"]),
+        ("Current dev score", "0.40674", dev["domain_macro_ndcg10"]),
+        ("Released total gain", "0.04864", gain["total"]["point"]),
+        ("Released net membership gain", "0.03167", gain["net_membership"]["point"]),
+        ("Released within-head gain", "+.01697", gain["survivor_reordering"]["point"]),
+        ("Wide shortlist protected admission ceiling gain", "0.10024",
+         access["reteco_reserves_351"]["increments"]["estimates"]["wide60_vs_proof_admit_2"]["point"]),
+        ("Native fixed-membership cutoff effect", "+.00068", cutoff["native"]["paired"]["estimates"][cutoff_order]["point"]),
+        ("MuSiQue fixed-membership cutoff effect", "+.00427", cutoff["musique"]["paired"]["estimates"][cutoff_order]["point"]),
+        ("Temporal-news fixed-membership cutoff effect", "+.00815", cutoff["multihop_news"]["paired"]["estimates"][cutoff_order]["point"]),
+        ("MuSiQue fixed-nominee placement effect", "+.01188", musique["generic_3_vs_generic_1_ndcg"]["point"]),
+        ("QASPER matched candidate-source interaction", "+.00611", qasper["topical_minus_broad_512"]["point"]),
+        ("Full LLM decisions per query", "456", full["llm_logical_calls_per_query"]),
+        ("Full LLM input tokens per query", "257,305", full["llm_input_tokens_per_query"]),
+        ("Six-comparison LLM decisions per query", "432", llm["released_policy"]["llm_logical_calls_per_query"]),
+        ("Six-comparison LLM input tokens per query", "243,569", llm["released_policy"]["llm_input_tokens_per_query"]),
+        ("Historical device seconds per query", "88.20", seconds_per_query),
+        ("Historical device hours per 1,000 queries", "24.50", seconds_per_query/3.6),
+        ("Peak single-device allocation in GiB", "21.45", full["max_observed_single_device_allocated_mib"]/1024),
+    )
+    ok = True
+    for label, printed, measured in rows:
+        expected = printed.replace(",", "")
+        precision = len(expected.partition(".")[2])
+        if printed not in paper or round(float(measured), precision) != float(expected):
+            print(f"Current draft MISMATCH {label}: draft {printed}, artefact {measured}")
+            ok = False
+    if ok:
+        print(f"Current draft: {len(rows)} headline values match their artefacts")
+    return ok
+
+
 def main():
     paper = open(PAPER, encoding="utf-8").read() if os.path.isfile(PAPER) else ""
     ok = True
@@ -1150,6 +1208,7 @@ def main():
     for label, expected, got, src, status in rows:
         g = "n/a" if got is None else "%.4f" % got
         print("%-*s paper %.4f  artefact %s  %-9s %s" % (w, label, expected, g, status, src))
+    ok = check_current_paper() and ok
     print("\nRESULT:", "all claims traceable" if ok else "CLAIM MISMATCH")
     return 0 if ok else 1
 

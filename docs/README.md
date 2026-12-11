@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 281 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 282 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -13,6 +13,7 @@
 | — | [Reproducing the frozen system from nothing](REPRODUCE.md) | 说明 / 分析 |
 | — | [仓库导航与维护约定](REPOSITORY_GUIDE.md) | 说明 / 分析 |
 | — | [Team Name at SemEval-2027 Task 1: Multi-evidence re-ranking with a frozen first stage (4-page system description draft)](PAPER_4PAGE.md) | 说明 / 分析 |
+| 20261211 | [From Candidate Evidence to the Final Top Ten in RETECO Track 1a](PAPER_SYSTEM_REVISION_20261211.md) | 说明 / 分析 |
 | 20261203 | [RETECO 研究进度（更新至 2026 年 12 月 11 日）](RESEARCH_PROGRESS_20261203.md) | 说明 / 分析 |
 | 20261203 | [Compute used by the maintained RETECO dev system](OFFICIAL_INFERENCE_COST_20261203.md) | 说明 / 分析 |
 | 20261202 | [Active research, 2026-12-02 night](RESEARCH_STATUS_20261202_NIGHT.md) | 说明 / 分析 |

@@ -1,7 +1,18 @@
 # Submission pipeline
 
-`scripts/make_submission.py` turns any query file into a submission-ready TREC
-run with the configuration this project settled on:
+## Current 0.40674 configuration
+
+Use this sequence for a fresh Track 1a topic file. The maintained system exports ten ordered documents per query using the organizer's corpus. The complete pipeline requires the original pinned neural checkpoints.
+
+1. Generate primary dense, title-fusion and full-question CE scores. Generate the secondary BGE candidates over the same domain corpus. [Primary retrieval and CE](#primary-dense-retrieval-and-title-fusion-from-new-topic-files) · [Secondary candidates](#bge-dense-candidates-from-new-topic-files)
+2. Score the shared-reference comparisons with Qwen3-8B, then build the narrow reference and wide evidence candidate pools. [Shared-reference scoring](#shared-reference-scores-from-new-topic-files) · [Candidate pools and scorer commands](#from-anchor-scores-to-a-ten-document-run)
+3. Use the frozen reference model, four specialist score files and fourteen evidence grades per query. Export the 13 domain files and validate against the organizer's topic and corpus IDs. [Evidence grading and export](#from-anchor-scores-to-a-ten-document-run) · [Frozen model and validation](#maintained-consensus-reference-on-a-new-query)
+
+An archive replay reconstructs all 5,190 released dev results. To rehearse with new topic IDs, follow the same sequence using the provided corpus and the pinned weights. Submission takes place in the organizer's evaluation window. [Release evidence and replay](EVIDENCE_REASONER_20261125.md#rebuild-the-maintained-public-dev-trec-files) · [Organizer schedule](https://datascienceuibk.github.io/RETECO/timeline.html)
+
+## Earlier 0.35810 dense and cross-encoder configuration
+
+`scripts/make_submission.py` exports rankings for the initial dense and cross-encoder system and serves as a reproducible fallback.
 
 ```
 mxbai-embed-large-v1 dense top-1000
@@ -95,7 +106,7 @@ python scripts/official/format_checker.py submissions/iota.trec \
   this script; `scripts/test_mode_dryrun.sh` is the script that fabricates a test
   split from dev and exercises this path end to end.
 
-## Test phase runbook (January 2027)
+## Earlier configuration test-mode rehearsal
 
 1. Drop the released `examples_test.jsonl` into `data/track1_tempo/<domain>/`.
 2. Per domain:
@@ -111,7 +122,7 @@ Runtime on IOTA (9,680 docs): dense encode ~2 min on the RTX 4060, CE rerank of
 encoding is ~1 h at ~46 doc/s; reranking adds ~2 s/query at 250-token windows,
 more for long documents (history averages ~30 s/query on dev).
 
-## Packaging all test domains (January)
+## Packaging all domains with the earlier configuration
 
 ```bash
 DOMAINS="iota law quant" bash ops/submit_all.sh /path/to/test_queries     results/ce_ft/v2m3_pool8_e2/best results/submission_pkg
