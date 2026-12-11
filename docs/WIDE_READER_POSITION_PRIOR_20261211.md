@@ -30,7 +30,13 @@ Advance the crossed arm only if its paired 13-domain macro gain against the orig
 
 The support audit finds one History query in each cohort that shares a positive-document component. The 242-question analysis will also report results after excluding that component, and separately for the four common domains and nine newly covered domains. On the discovery data, removing the shared-support query preserves the point estimate to within .00027. Omitting Genealogy lowers it to .00475. [Support and domain sensitivity](EVIDENCE_COHORT_OVERLAP_20261211.md)
 
-The scorer inputs for all 14,520 confirmation decisions passed tokenizer preflight with a maximum prefill length of 2,284 tokens. The private manifest and corpus subset passed server-side SHA-256 checks. Inference is queued on a separate idle device, with capacity reserved for the maintained system's 8B replay.
+The scorer inputs for all 14,520 confirmation decisions passed tokenizer preflight with a maximum prefill length of 2,284 tokens. The private manifest and corpus subset passed server-side SHA-256 checks.
+
+### Verification of the physical scoring mode
+
+Inspection of the active job and its first completed domain found that the launch command omitted `--direct-only`. It runs the same direct ordinal forward pass before generating and grading an explanation in each batch. Preserve the complete run and evaluate the frozen direct-grade candidate using only the first score and its token count. Run `audit_evidence_reading_width.py predict --reuse-direct-stage` against the measured artifact. The candidate lock, direct score formula, vote rules, contrasts and advancement threshold are those above. Report the physical execution as three passes, and report its realized cost separately from the logical direct-only rankings.
+
+On the 109-question reserve, all **6,540** first-pass grades and their input lengths match across two separate sixty-document physical runs, one direct-only and one three-pass, with the same batching. Projecting the direct stage reproduces all 327 consensus ranks from the direct-only bank. This control uses no relevance judgments and adds zero neural calls. [Parity artifact](../results/analysis/evidence_width_direct_stage_parity_20261211.json)
 
 ## Reproduction
 

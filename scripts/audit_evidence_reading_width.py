@@ -163,6 +163,12 @@ def predict(args):
     frozen = load(args.lock)
     inputs = frozen['rows']
     full, direct_only, cost = measurements(args.full, inputs, WIDTHS[-1])
+    if args.reuse_direct_stage:
+        if direct_only or args.narrow:
+            raise ValueError('Direct-stage reuse requires one measured full three-pass run')
+        full = {q: {doc: {'direct': grade['direct'], 'input_tokens': grade['input_tokens'][:1]}
+                    for doc, grade in bank.items()} for q, bank in full.items()}
+        direct_only = True
     narrow, narrow_cost = None, None
     if args.narrow:
         narrow, narrow_direct_only, narrow_cost = measurements(args.narrow, inputs, WIDTHS[0])
@@ -187,9 +193,10 @@ def predict(args):
         rows.append({'domain': q[0], 'qid': q[1], 'rankings': orders, 'docs': row['docs'],
                      'original_votes': [row['upstream'], row['pointwise']],
                      'tokens_by_width': tokens, 'grades': full[q], 'narrow_grades': narrow[q] if narrow else None})
+    physical_mode = {'measurement_mode': 'three_pass'} if args.reuse_direct_stage else {}
     save(args.output, {'panel': frozen['panel'], 'lock_sha256': file_sha(args.lock), 'rows': rows,
                        'measurement_sha256': {path.name: file_sha(path) for path in (args.full,args.narrow) if path},
-                       'direct_only': direct_only, 'full_cost': cost, 'narrow_cost': narrow_cost})
+                       'direct_only': direct_only, 'full_cost': cost, 'narrow_cost': narrow_cost} | physical_mode)
 
 
 def movements(before, after, positive):
@@ -277,7 +284,7 @@ def evaluate(args):
     intervals = paired_intervals(clusters, by_domain, np.array(effects), domains, measures)
     primary = intervals['estimates'][measures[0]]
     advance = not prediction['direct_only'] and primary['point'] >= .010 and primary['shared_support_ci95'][0] > 0
-    cost = {k: prediction[k] for k in ('direct_only', 'full_cost', 'narrow_cost')}
+    cost = {k: prediction[k] for k in ('direct_only', 'full_cost', 'narrow_cost', 'measurement_mode') if k in prediction}
     cost['nested_input_tokens_per_query'] = {str(w): mean(row['tokens_by_width'][str(w)] for row in prediction['rows']) for w in WIDTHS}
     decisions_per_document = 1 if prediction['direct_only'] else 3
     cost['nested_logical_decisions_per_query'] = {str(w): w*decisions_per_document for w in WIDTHS}
@@ -304,9 +311,13 @@ def main():
         cli.add_argument(f'--{name}', type=Path)
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--panel', choices=tuple(RESERVES))
+    cli.add_argument('--reuse-direct-stage', action='store_true',
+                     help='Replay only the first stage of a measured three-pass bank and retain its physical cost')
     args = cli.parse_args()
     if args.output.exists():
         cli.error('Use a fresh output path')
+    if args.reuse_direct_stage and args.stage != 'predict':
+        cli.error('--reuse-direct-stage applies only to predict')
     required = {'prepare': ('archive_dir','data_root','work','panel'), 'predict': ('lock','full'),
                 'evaluate': ('predictions','data_root')}
     for name in required[args.stage]:

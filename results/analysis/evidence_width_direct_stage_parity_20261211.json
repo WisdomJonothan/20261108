@@ -1,0 +1,22 @@
+{
+  "queries": 109,
+  "matched_direct_grades": 6540,
+  "graded_pairs_by_domain": {
+    "genealogy": 180,
+    "history": 3600,
+    "hsm": 1380,
+    "politics": 1380
+  },
+  "matched_consensus_lists": 327,
+  "matched_all_rankings": 1090,
+  "sources": {
+    "evidence_reading_width_109_direct_predictions_20261211.json.gz": "92654b2f4b2ec17ab05a4d7968ddbae4dfd467a20136645cfc3f502e33d5f045",
+    "evidence_reading_width_109_three_pass_predictions_20261211.json.gz": "086245eca6d21eeb57bd5195bd9906e1a9e24105b93741d0c3e54d790a3f7ab1"
+  },
+  "physical_direct_calls_per_query": 60,
+  "physical_three_pass_calls_per_query": 180,
+  "incremental_model_calls": 0,
+  "incremental_prompt_tokens": 0,
+  "incremental_gpu_seconds": 0,
+  "paid_api_calls": 0
+}
