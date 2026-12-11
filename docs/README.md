@@ -93,6 +93,9 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261211 | [相同四个名额下，模型分歧能找到遗漏证据吗？](RESERVE_EVIDENCE_SLOTS_20261211.md) | 结果 |
+| 20261211 | [新增候补的提分空间在哪一阶段？](PROMOTION_CANDIDATE_SCOPE_20261211.md) | 结果 |
+| 20261211 | [已经获准的文档应该提到第几名？](PROMOTION_LANDING_20261211.md) | 结果 |
 | 20261211 | [Can a reranker use two disjoint source spans together?](SPAN_JOINT_INTERACTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Does full-question CE precision change which pairs are judged?](FULL_CE_ROUTING_PRECISION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Integrating over candidate-dependent fusion scales](CANDIDATE_SCALE_STABILITY_20261211.md) | 说明 / 分析 |
