@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Matched-budget nine excerpts minus two on the 351 TRAIN queries", -0.003498095,
+     lambda: jload("analysis/retained_context_breadth_results_20261211.json.gz")["panels"]["pooled"]["paired"]["estimates"]["breadth_vs_first_two"]["point"],
+     "analysis/retained_context_breadth_results_20261211.json.gz", False),
+    ("Matched-budget nine-excerpt actual input tokens", 2904477,
+     lambda: sum(row["prompt_tokens"] for row in jload("analysis/retained_context_breadth_results_20261211.json.gz")["costs"].values()),
+     "analysis/retained_context_breadth_results_20261211.json.gz", False),
     ("Pinned Qwen3-8B reproduces saved anchor token sequences", 2574,
      lambda: jload("analysis/anchor_pinned_8b_input_lock_20261211.json")["exact_sample_prompt_sequences"],
      "analysis/anchor_pinned_8b_input_lock_20261211.json", False),

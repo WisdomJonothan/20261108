@@ -1,4 +1,4 @@
-"""Measure how much retained step evidence a two-document prompt can represent."""
+"""Audit retained evidence and step coverage after a fixed rank-eight replacement."""
 
 import argparse
 from collections import defaultdict
@@ -64,7 +64,11 @@ def summary(records, clusters):
                  gains_original_step=sum(bool(a['added_to_original']) for a in attempted),
                  loses_original_step=sum(bool(a['lost_from_original']) for a in attempted))
     if 'outcomes' in records[0]:
-        comparisons = (('contribution','context'),('contribution','current'),('context','direct'))
+        arms = records[0]['outcomes']
+        if 'breadth' in arms:
+            comparisons = (('breadth','first_two'),('breadth','current'))
+        else:
+            comparisons = (('contribution','context'),('contribution','current'),('context','direct'))
         values = np.asarray([[r['outcomes'][a]['fraction']-r['outcomes'][b]['fraction'] for a,b in comparisons] for r in records])
         stats['paired'] = paired_intervals(clusters,groups,values,domains,[f'{a}_vs_{b}' for a,b in comparisons])
         stats['step_edits'] = {arm: {field:sum(r['outcomes'][arm][field] for r in records) for field in ('gained','lost')}
