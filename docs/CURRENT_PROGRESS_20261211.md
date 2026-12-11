@@ -4,9 +4,11 @@
 
 当前参赛配置在官方 519 道 dev 题、13 域等权的 nDCG@10 上得 **0.40674**，比初版 **0.35810** 提高 **0.04864**，配对 95% 区间为 **[+0.03001, +0.06839]**，13 域均有提升。提升中，**+0.03167** 来自相关文档进出前十的净收益，**+0.01697** 来自仍在前十的相关文档排得更靠前。正式 test 排序待生成。 [官方 dev 复算](../results/analysis/evidence_consensus_head_official_dev_20261126.json) · [逐查询归因](PAPER_VERSION_NOTE_20261130.md#where-the-released-official-dev-score-came-from-december-3)
 
-已用归档分数逐位复现 **5,190** 条 dev 排名。原版 Qwen3-8B 共享参照模型另在 13 道锁定样题上复现 **1,300** 个模型分数和前百顺序，原版 Qwen3-Reranker-4B 复现两种阅读视角的 **780** 个分数。还有一个单独的 8B 逐文档重排模型正在恢复权重。 [提交运行手册](SUBMISSION.md) · [8B 共享参照复验](ANCHOR_CHECKPOINT_REPLAY_20261211.md#original-8b-replay-completed) · [4B 逐文档复验](POINTWISE_CHECKPOINT_REPLAY_20261211.md#original-4b-replay-completed)
+已用归档分数逐位复现 **5,190** 条 dev 排名。原版 Qwen3-8B 共享参照模型另在 13 道锁定样题上复现 **1,300** 个模型分数和前百顺序，原版 Qwen3-Reranker-4B 复现两种阅读视角的 **780** 个分数。另一个原版 8B 逐文档重排模型的 5 个权重分片已验证，26 道联调题的 **1,560** 个打分与归档完全一致。 [提交运行手册](SUBMISSION.md) · [8B 共享参照复验](ANCHOR_CHECKPOINT_REPLAY_20261211.md#original-8b-replay-completed) · [逐文档复验](POINTWISE_CHECKPOINT_REPLAY_20261211.md)
 
 ## 最新研究结果
+
+**定位联调差异来自哪类评分。** 26 题联调通过 13 域格式检查，前十集合复现 **20/26**，前十顺序复现 **14/26**。参考排序和精读文档顺序相同的 17 题中，6 题的前十顺序发生变化。只换回根据生成解释作出的评分，就恢复其中 **4** 题；只换回直接评分恢复 **1** 题。复算沿用比赛配置，使用归档和实跑评分，新增模型调用为零。 [联调结果](LIVE_CONSENSUS_CHAIN_20261211.md#live-result) · [逐题评分替换对照](LIVE_CHAIN_SCORE_ATTRIBUTION_20261211.md)
 
 **多读到的正例在哪一步丢失。** 109 道官方 TRAIN 留出题上，同一个 4B 模型直接评分，精读 14、30、60 篇的融合得分分别为 **.28516、.28958、.28630**。读至 60 篇新增可见的 82 篇标注正例中，7 篇被证据排序纳入前十，3 篇进入最终前十。固定所有模型评分，其中一路证据排序改为只按评分排列后，60 篇设置到 **.30077**，增幅 **+.01447**，配对 95% 区间 **[−.00730, +.04149]**。这一探索结果触发了 242 题复验。 [阅读宽度](EVIDENCE_READING_WIDTH_20261211.md#direct-grades-on-the-109-question-reserve) · [固定评分的融合对照](WIDE_READER_POSITION_PRIOR_20261211.md)
 
@@ -24,6 +26,7 @@
 
 | 独立任务 | 控制变量与实测结果 |
 | --- | --- |
+| BRIGHT 全库检索 | 冻结召回排名，在 1,384 题和 12 套语料上，RETECO 微调后的重排器将融合 nDCG@10 从 **.15212** 提到 **.16732**。 [全库迁移与成本](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) |
 | MuSiQue 多跳检索 | 保持获准提拔的 18 篇文档相同，放到第三名相对放到第一名提高 **.01188** nDCG@10，95% 区间 **[+.00514, +.01979]**。 [对照结果](EXTERNAL_HEAD_TRANSFER_20261211.md) |
 | MultiHop-RAG 时间新闻子集 | 固定前十文档集合，只调整顺序，42 题提高 **.00815** nDCG@10，95% 区间 **[−.00035, +.03234]**。 [对照结果](TRUNCATED_RRF_CUTOFF_20261211.md#follow-up-crossing-membership-and-order) |
 | QASPER 论文段落检索 | 每题同样新增 512 段时，改变新增候选的主题相关性，查询适配相对底座的 nDCG@10 收益改变 **.00611**，95% 区间 **[+.00118, +.01120]**。 [同题扩库结果](QASPER_CANDIDATE_GROWTH_20261205.md) |
@@ -40,13 +43,12 @@
 
 参赛配置按阶段累加 GPU 时间，实际采用的六对路径对应每题 432 次逻辑判断和 243,569 个输入 token。60 篇直接评分平均每题 7.51 次批量前向。各项均使用本地模型，付费 API 成本为零。每千题的设备费用等于表中 GPU 小时乘设备小时单价。 [参赛分阶段账本](OFFICIAL_INFERENCE_COST_20261203.md) · [直接评分实测](EVIDENCE_READING_WIDTH_20261211.md#direct-grades-on-the-109-question-reserve) · [三阶段引文评分实测](EVIDENCE_READING_WIDTH_20261211.md#three-pass-timing-at-fourteen-documents)
 
-## 正在执行
+## 正在执行与最近完成
 
 - **109 题引文评分。** 14 篇组全部完成，60 篇组已启动。主比较采用同一模型、同一评分尺度和冻结的候选，等两组预测齐全后统一打分。 [主实验协议](EVIDENCE_READING_WIDTH_20261211.md)
 - **242 题直接评分确认。** 与 109 题组无重复题，覆盖全部 13 域。输入已核验，已在服务器启动。晋级线为域宏 nDCG@10 至少 **+.010**、配对区间下界为正，且成绩达到归档的三阶段评分基线。 [确认协议](WIDE_READER_POSITION_PRIOR_20261211.md#direct-only-confirmation)
-- **参赛联调。** 8B 逐条复现 1,560 个模型分数。26 题用原版模型重新执行候选之后的流程，13 域均通过 TREC 格式检查。历史前十集合复现 **20/26**，完整前十顺序复现 **14/26**。6 道题的精读文档和顺序都一致，最终前十仍有变化。 [原版 8B 分数与成本](POINTWISE_CHECKPOINT_REPLAY_20261211.md#original-8b-replay-completed) · [同题联调结果](LIVE_CONSENSUS_CHAIN_20261211.md#live-result)
 - **交叉测试位置和答案字母。** 正式 4B 完成了 351 题的 **5,616** 次调用。第一位置提高候补分数，答案 A 也提高候补分数。和 1.5B 比较，同样的 968 对候补中，904 对都偏向第一位置，805 对的字母偏好方向相反。四种布局合并后，相对同模板的两布局排序变化 **+.00002**，比既有的第八名比较规则低 **.00219**。 [正式 4B 逐题结果与成本](RANK8_FACTORIAL_LAYOUT_20261211.md#original-4b-results)
-- **本机小模型对照。** 1.5B 模型沿用四种交叉提示分别验证 RETECO、MuSiQue 和 MultiHop-RAG。242 题的两种映射均已完成，另外 109 道 TRAIN 题和两套独立集仍在运行。 [独立候选、协议与实测成本](COMPACT_FACTORIAL_TRANSFER_20261211.md)
+- **本机小模型对照。** 1.5B 模型沿用四种交叉提示分别验证 RETECO、MuSiQue 和 MultiHop-RAG。两批共 351 道 RETECO TRAIN 题和 MultiHop-RAG 42 题均完成推理，MuSiQue 192 题在运行。 [独立候选、协议与实测成本](COMPACT_FACTORIAL_TRANSFER_20261211.md)
 - **本机 242 题初步结果。** 第一位置提高候补相对分数，答案 A 则降低相对分数。在同样 10 次替换、每题 8 次调用下，固定答案 A 并交换文档位置，比原两顺序方案高 **+.00333**，来自门罗和量化各一道题。16 次完整读取和预算限定的 10 次读取均与原方案持平。其余训练侧和独立题目仍按冻结协议运行。 [逐题分数、对照与成本](COMPACT_FACTORIAL_TRANSFER_20261211.md#first-completed-pilot-cohort)
 
 [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [完整文档索引](README.md) · [分数复核脚本](../scripts/check_claims.py)

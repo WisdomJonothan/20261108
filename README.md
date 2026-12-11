@@ -7,7 +7,7 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [当前进度（12 月 11 日）](docs/CURRENT_PROGRESS_20261211.md) · [研究进度详录](docs/RESEARCH_PROGRESS_20261203.md) · [当前系统论文 PDF](paper/system_revision_20261211.pdf) · [论文源稿](docs/PAPER_SYSTEM_REVISION_20261211.md) · [提交与复现手册](docs/SUBMISSION.md) · [复现与文档索引](docs/README.md)
 
-当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比初版高 **0.04864**。最新训练侧实验跟踪多读到的相关文档能否进前十，以及进榜后如何影响原有相关文档的名次。覆盖 13 域的 242 题确认已锁定，正式 test 排序待生成。 [结果与队列](docs/CURRENT_PROGRESS_20261211.md) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
+当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比初版高 **0.04864**。训练侧实验追踪多读到的相关文档能否进前十，并在 13 域的 242 题上复验。26 题联调已定位到根据生成解释作出的评分是排名变动的主要来源。正式 test 排序待生成。 [结果与队列](docs/CURRENT_PROGRESS_20261211.md) · [联调复算](docs/LIVE_CHAIN_SCORE_ATTRIBUTION_20261211.md) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
 
 <details>
 <summary>展开历次实验、机制分析与协议</summary>

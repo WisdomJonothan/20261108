@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 292 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 293 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -113,6 +113,7 @@
 | 20261211 | [Verify the original pointwise rerankers](POINTWISE_CHECKPOINT_REPLAY_20261211.md) | 说明 / 分析 |
 | 20261211 | [Does a changed set of comparisons alter the replacement decision?](LIVE_PAIR_ROUTING_20261211.md) | 说明 / 分析 |
 | 20261211 | [Verify the original consensus on the same 26 topics end to end from shortlists](LIVE_CONSENSUS_CHAIN_20261211.md) | 说明 / 分析 |
+| 20261211 | [Trace final-rank variation to the evidence reader and ranking inputs](LIVE_CHAIN_SCORE_ATTRIBUTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Distinguish shared evidence from complementary evidence in a replacement](JOINT_EVIDENCE_LABELS_20261211.md) | 说明 / 分析 |
 | 20261211 | [Read the evidence before committing a first-place promotion](HEAD_EVIDENCE_GATE_20261211.md) | 说明 / 分析 |
 | 20261211 | [Read two more outsiders while preserving the original results as fallbacks](GRADE_BUDGET_REALLOCATION_20261211.md) | 说明 / 分析 |

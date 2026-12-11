@@ -21,6 +21,8 @@ The live rehearsal exports **260 ranked positions for 26 questions across all 13
 
 Across 780 reference scores per view, 474 temporal and 466 dispersed logits differ from the archive. Their largest absolute changes are 0.4375 and 0.3125. The separate 8B wide-list output exactly matches the archive on the same questions. The final rank counts therefore record variability under the joined original-checkpoint run. This rehearsal starts at the locked shortlist boundary and compares ranked outputs without relevance judgments. [Independent stage and counter verification](../results/analysis/live_consensus_chain_verified_20261211.json)
 
+Replaying the six changed orders on identical evidence inputs restores four original orders by substituting the archived explanation-based grades alone. Restoring only the direct grades restores one. [Crossed score and rank audit](LIVE_CHAIN_SCORE_ATTRIBUTION_20261211.md)
+
 The measured shortlist-to-export stages account for **222 logical evaluations**, **126,605 input tokens** and **33.67 summed GPU seconds per question**, equivalent to **0.02970 questions/GPU-second** and **9.35 GPU-hours per thousand**. Peak allocated and reported reserved memory are 16,649 MiB and 19,194 MiB. These costs sum the component clocks, including the separately run 8B and Yuanbao outputs on these same questions. Local inference incurs zero paid API calls. [Verified hardware ledger](../results/analysis/live_consensus_chain_verified_20261211.json)
 
 ## Reproduction

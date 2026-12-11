@@ -75,6 +75,15 @@ CLAIMS = [
     ("Exact final top-ten member sets in the joined 26-topic live rehearsal", 20,
      lambda: jload("analysis/live_consensus_chain_verified_20261211.json")["totals"]["exact_final_set"],
      "analysis/live_consensus_chain_verified_20261211.json", False),
+    ("Changed top-ten orders from replacing only evidence grades on shared document sets", 7,
+     lambda: sum(r["equal_evidence_set"] and r["crossed"]["archive_context_live_grades"]["final"] != r["ends"]["archive"]["final"]
+                 for r in jload("analysis/live_consensus_chain_score_attribution_20261211.json.gz")["rows"]),
+     "analysis/live_consensus_chain_score_attribution_20261211.json.gz", False),
+    ("Top-ten orders restored by substituting only archived explanation-based grades", 4,
+     lambda: sum(r["equal_inputs"] and r["ends"]["live"]["final"] != r["ends"]["archive"]["final"]
+                 and r["factorial"]["live_archive_live"]["final"] == r["ends"]["archive"]["final"]
+                 for r in jload("analysis/live_consensus_chain_score_attribution_20261211.json.gz")["rows"]),
+     "analysis/live_consensus_chain_score_attribution_20261211.json.gz", False),
     ("Judged-positive rank-eight challengers with a visible grounded event", 28,
      lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
      "analysis/rank8_excerpt_visibility_20261211.json.gz", False),
