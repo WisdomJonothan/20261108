@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [最新研究进度](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 284 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 285 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -117,6 +117,7 @@
 | 20261211 | [Keep the entrant fixed and vary which old result leaves](DISPLACED_EVIDENCE_20261211.md) | 说明 / 分析 |
 | 20261211 | [Choosing a final position for one document](DIRECT_PROMOTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Estimate what a promotion costs each overtaken result](CROSSING_GAIN_20261211.md) | 说明 / 分析 |
+| 20261211 | [Test one prior-free evidence vote with the maintained three-pass reader](CROSSED_BALLOTS_THREE_PASS_20261211.md) | 说明 / 分析 |
 | 20261211 | [Does an evidence score change survive consensus?](CONSENSUS_PROMOTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Integrating over candidate-dependent fusion scales](CANDIDATE_SCALE_STABILITY_20261211.md) | 说明 / 分析 |
 | 20261211 | [Reuse prompt prefixes in the shared-reference judge](ANCHOR_PREFIX_REUSE_20261211.md) | 说明 / 分析 |
