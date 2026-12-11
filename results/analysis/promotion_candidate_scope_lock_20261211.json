@@ -1,0 +1,41 @@
+{
+  "sources": {
+    "archives": {
+      "promotion_landing_predictions_20261211.json.gz": "71dcc820638aa8cb77774450cf779461d69ac25dca272ce9b7c9cc0b84f4936d",
+      "crossing_gain_predictions_20261211.json.gz": "49693e328b372bf317bd61dab9f7a51161dd46a2748268bf137c339583336045",
+      "paired-membership-20261127.tar.gz": "876e28b21015d4e897b57488cb186e0e261effb9903614746b3a893ab1f6ac15",
+      "evidence_consensus_head_holdout_20261126.json": "e6fed5506f9ef983ecebe45442c383a205c42b7a5d8e67d1bfd41d4f9f5dba28",
+      "evidence_ranking_consensus_20261126.tar.gz": "99686560db6675c593a8be8db069279b6d7ca3a4b26f2e8c31d581c75297cae8",
+      "evidence_reasoner_holdout_scores_20261125.tar.gz": "c8f9acf3e25d708aecb7378a005b488970223a1d4dfa2128e1b6c1ba486c3eb3",
+      "temporal_conflict_disjoint_confirmation_20261126.tar.gz": "0b0d51403f87b5e09f5a364ef4d55b2a4dc2d47d976a5145f7af305d39280d1c",
+      "near-adapter-reserve-20261126.tar.gz": "9056a7904c17298139b5be4d16deb10c9566bd77efb902e9bd18808f9298c515",
+      "locked-local-vote-reserve-242-20261126.tar.gz": "f1a7b576186b557118e271a60ef36c65268ad90a9b0d994330e8994443cfd468",
+      "boundary_replication_multihop_news_rankings_20261203.json.gz": "a2f129a808f60e03f9c77757d8188b8fb9d8c55271e42fca0998c4a1f09a36bc",
+      "multihop_news_external_head_transfer_lock_20261211.json": "87a1a1c04b3de8763d4d3b5d4592f0d1fa7041618f6076dcaa1a3854dcc0fa81",
+      "boundary_replication_musique_rankings_20261203.json.gz": "12bc0823095f0d2d4b3ca92622efdb575ae831f6660cb051419e7e94f5285859",
+      "musique_external_head_transfer_lock_20261211.json": "98ca3ee34901e84b4f4f51db1708d511319c4cbd88513ceb303800e2cdb85a46"
+    },
+    "train_retrieval_runs": {
+      "dense_mxbai_bitcoin_train.trec": "2402f1fff2d082cfa119abc21cf81eb6178f275e44ef58ce755b2aa5b22588ce",
+      "dense_mxbai_cardano_train.trec": "ffe90f4508aada2d161c5a079a8d4177e469a9cf345cbb2761a57a1468f2fc31",
+      "dense_mxbai_economics_train.trec": "d39a4bd154932b2b479bd6c193c5ad08584abdabbc7a2c2ad25ccb8150b5fa6e",
+      "dense_mxbai_genealogy_train.trec": "31cd25c5a13d2513e4521d103a0485d39d6d04478fecd04e67b314a7e99f4641",
+      "dense_mxbai_history_train.trec": "5b6b757328593bff08c2acaca5b4d3bf9960ccccc76469bba0f11c3789fc44ff",
+      "dense_mxbai_hsm_train.trec": "7fb4d0fc30e050d36c09e657898b0a0153363302a0044c4b7d083c96eae8a81a",
+      "dense_mxbai_iota_train.trec": "47239b1f59ba6387ea16694dcf549c599040624e85f27365a820983f574bd36e",
+      "dense_mxbai_law_train.trec": "615e0171f892fa3efa80e0219e1d61b4888afe8b54aca696eb5b4fedfe37ffa5",
+      "dense_mxbai_monero_train.trec": "13a2445ad8f3f5c1eb2d1f37a75bbbe9480c2334647b90277a3042755f2246ab",
+      "dense_mxbai_politics_train.trec": "add53f1373dd39891a77134e93aaf899594d0f221cd5eadeffe4231422e5db8e",
+      "dense_mxbai_quant_train.trec": "7d1b5fd6ad9fd5569e884f017f3563fda8c2f529dc8c78ee1e664c00983af252",
+      "dense_mxbai_travel_train.trec": "85f3cd44fed99174d78a8cd93a5ccd4e68a425dad37f9e57440685270c61563c",
+      "dense_mxbai_workplace_train.trec": "5badc49b985d9ab5869f8b7a4e5cbf85787250714f2867c5d9e861103ce5de35"
+    }
+  },
+  "query_counts": {
+    "reteco_506": 506,
+    "reteco_186": 186,
+    "multihop_news": 42,
+    "musique": 192
+  },
+  "ordered_candidate_sha256": "8cede8da1c194586b588c95200a42892cd9a668386a6a0084e28e7e4ac32ba2b"
+}
