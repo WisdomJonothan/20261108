@@ -4,15 +4,27 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+from math import fsum, log2
 from pathlib import Path
+from statistics import mean
 
+import numpy as np
+
+from analyze_bright_boundary_transfer import paired_intervals
+from audit_grade_budget_reallocation import value, verify_original
 from audit_rejected_swap_evidence import read_documents
+from audit_swap_step_coverage import coverage
+from compare_anchor_reference import load as read_json
 from conditional_residual_retrieval import file_sha, load, save
+from coverage_cf_bound import read_steps
 from eval_anchor_reranker import write_checkpoint
-from eval_evidence_reasoner import INSTRUCTION
+from eval_evidence_reasoner import INSTRUCTION, shared_prefix_scale
+from ir_metrics import ndcg_at_k
 from lib_reteco import load_examples
+from official.scorer import load_qrels
+from replay_consensus_head import head
+from replay_evidence_ranking_consensus import reciprocal
 from replay_incumbent_evidence import PANELS, key, read_parts
-from audit_grade_budget_reallocation import verify_original
 
 
 WIDTHS = (14, 30, 60)
@@ -94,17 +106,162 @@ def prepare(args):
     print(f'Frozen {len(rows)} topics and {sum(len(r["docs"]) for r in rows)} evidence candidates', flush=True)
 
 
+def measurements(path, inputs, width):
+    actual = read_json(path)
+    if (actual['model'], actual['instruction'], actual['evidence_mode']) != (
+            'Qwen3-4B-Instruct-2507-cdbee75', INSTRUCTION, 'dispersed'):
+        raise ValueError('Unexpected evidence model, prompt or excerpt selector')
+    by_query = indexed(actual['per_query'])
+    if by_query.keys() != {key(r) for r in inputs}:
+        raise ValueError('Every locked query needs one measurement')
+    fields = ('direct', 'input_tokens') if actual['direct_only'] else ('direct', 'reasoned', 'verified', 'input_tokens')
+    per_assessment = 1 if actual['direct_only'] else 3
+    bank = {}
+    for row in inputs:
+        q = key(row)
+        obs = by_query[q]['observations']
+        if by_query[q]['split'] != 'train' or list(obs) != row['docs'][:width]:
+            raise ValueError(f'Unexpected documents or split for {q}')
+        bank[q] = {doc: {field: grades[field] for field in fields} for doc, grades in obs.items()}
+        if any(len(o['input_tokens']) != per_assessment or min(o['input_tokens']) < 1 for o in bank[q].values()):
+            raise ValueError(f'Incomplete token accounting for {q}')
+    costs = actual['by_domain_cost']
+    if costs.keys() != {r['domain'] for r in inputs}:
+        raise ValueError('Missing execution cost by domain')
+    seconds = fsum(c['seconds'] for c in costs.values())
+    count = len(inputs)
+    cost = {'queries': count, 'seconds': seconds, 'seconds_per_query': seconds/count,
+            'query_throughput': count/seconds, 'gpu_hours_per_1000': seconds/count/3.6,
+            'decisions_per_query': per_assessment*width,
+            'input_tokens_per_query': mean(sum(sum(o['input_tokens']) for o in row.values()) for row in bank.values()),
+            'peak_allocated_mib': max(c['peak_allocated_mib'] for c in costs.values()),
+            'peak_reserved_mib': max(c['peak_reserved_mib'] for c in costs.values()),
+            'batches': sum(c['batches'] for c in costs.values()), 'api_cost': 0, 'by_domain': costs}
+    return bank, actual['direct_only'], cost
+
+
+def votes_for_width(row, grades, width, direct_only):
+    docs = row['docs'][:width]
+    observed = {doc: grades[doc] for doc in docs}
+    prior = shared_prefix_scale(1 / np.log2(np.arange(width) + 2))
+    ballots = []
+    for view in ('reasoned', 'verified'):
+        raw = [r['direct'] if direct_only else value(r, view) for r in observed.values()]
+        combined = prior + shared_prefix_scale(raw)
+        ballots.append([docs[i] for i in np.argsort(-combined, kind='stable')[:10]])
+    order = reciprocal([row['upstream'], *ballots, row['pointwise']], 60)
+    if not direct_only:
+        order = head(order, row['pointwise'], observed, True, .5)
+    return order, ballots[0], ballots[1]
+
+
+def predict(args):
+    frozen = load(args.lock)
+    inputs = frozen['rows']
+    full, direct_only, cost = measurements(args.full, inputs, WIDTHS[-1])
+    narrow, narrow_cost = None, None
+    if args.narrow:
+        narrow, narrow_direct_only, narrow_cost = measurements(args.narrow, inputs, WIDTHS[0])
+        if narrow_direct_only != direct_only:
+            raise ValueError('Physical narrow and full runs must use the same grading mode')
+    rows = []
+    for row in inputs:
+        q = key(row)
+        orders = {'archived': row['archived']}
+        tokens = {}
+        for width in WIDTHS:
+            order, reasoned, verified = votes_for_width(row, full[q], width, direct_only)
+            orders.update({f'consensus_{width}': order, f'reasoned_{width}': reasoned, f'verified_{width}': verified})
+            tokens[str(width)] = sum(sum(full[q][doc]['input_tokens']) for doc in row['docs'][:width])
+        if narrow is not None:
+            orders['physical_14'], _, _ = votes_for_width(row, narrow[q], WIDTHS[0], direct_only)
+        rows.append({'domain': q[0], 'qid': q[1], 'rankings': orders, 'docs': row['docs'],
+                     'tokens_by_width': tokens, 'grades': full[q], 'narrow_grades': narrow[q] if narrow else None})
+    save(args.output, {'panel': frozen['panel'], 'lock_sha256': file_sha(args.lock), 'rows': rows,
+                       'measurement_sha256': {path.name: file_sha(path) for path in (args.full,args.narrow) if path},
+                       'direct_only': direct_only, 'full_cost': cost, 'narrow_cost': narrow_cost})
+
+
+def movements(before, after, positive):
+    # Attribute the change to entrants, departures and the movement of positives kept in both lists.
+    gains = {doc: 1/log2(i+2) for i, doc in enumerate(after) if doc in positive}
+    prior = {doc: 1/log2(i+2) for i, doc in enumerate(before) if doc in positive}
+    norm = fsum(1/log2(i+2) for i in range(min(len(positive), 10))) or 1.
+    joined, left, kept = gains.keys() - prior.keys(), prior.keys() - gains.keys(), prior.keys() & gains.keys()
+    return {'entrants': len(joined), 'departures': len(left),
+            'admission_ndcg': fsum(gains[d] for d in joined)/norm,
+            'departure_ndcg': -fsum(prior[d] for d in left)/norm,
+            'retained_ndcg': fsum(gains[d]-prior[d] for d in kept)/norm}
+
+
+def evaluate(args):
+    prediction = load(args.predictions)
+    domains = sorted({r['domain'] for r in prediction['rows']})
+    paths = {d: (args.data_root / d / 'qrels_train.txt', args.data_root / d / 'qrels_steps_train.txt') for d in domains}
+    labels = {d: load_qrels(p[0]) for d,p in paths.items()}
+    annotated = {d: read_steps(p[1]) for d,p in paths.items()}
+    contrasts = [('consensus_60', 'consensus_14'), ('consensus_30', 'consensus_14'),
+                 ('consensus_60', 'consensus_30'), ('consensus_60', 'archived'), ('verified_60', 'verified_14')]
+    if prediction['narrow_cost']:
+        contrasts.extend([('consensus_60', 'physical_14'), ('consensus_14', 'physical_14')])
+    measures = [f'{a}_vs_{b}' for a,b in contrasts]
+    outcomes, clusters, effects = [], [], []
+    for row in prediction['rows']:
+        d, q = key(row)
+        gold = labels[d][q]
+        steps = annotated[d].get(q, {})
+        rankings = row['rankings']
+        scores = {name: ndcg_at_k(order, gold) for name, order in rankings.items()}
+        oracle = {str(width): ndcg_at_k(sorted(set(row['docs'][:width]) & gold), gold) for width in WIDTHS}
+        moves = {name: movements(rankings[b], rankings[a], gold) for name,(a,b) in zip(measures, contrasts, strict=True)}
+        values = [scores[a]-scores[b] for a,b in contrasts]
+        for name, (a,b), delta in zip(measures, contrasts, values, strict=True):
+            observed = moves[name]
+            if abs(sum(observed[f'{move}_ndcg'] for move in ('admission','departure','retained'))-delta) > 1e-12:
+                raise ValueError(f'Decomposed nDCG does not match {name} for {q}')
+            before, after = coverage(rankings[b], steps), coverage(rankings[a], steps)
+            observed.update(steps_gained=len(after-before), steps_lost=len(before-after))
+        outcomes.append({'domain': d, 'qid': q, 'scores': scores, 'oracle': oracle, 'moves': moves})
+        clusters.append({'corpus_sha256': d, 'positive_ids': ['family:'+q.rsplit('_',1)[0], *('doc:'+x for x in sorted(gold))]})
+        effects.append(values)
+    by_domain = [np.array([i for i, row in enumerate(outcomes) if row['domain'] == d]) for d in domains]
+
+    def macro(values):
+        return float(mean(mean(values[idx] for idx in group) for group in by_domain))
+
+    intervals = paired_intervals(clusters, by_domain, np.array(effects), domains, measures)
+    primary = intervals['estimates'][measures[0]]
+    advance = not prediction['direct_only'] and primary['point'] >= .010 and primary['shared_support_ci95'][0] > 0
+    cost = {k: prediction[k] for k in ('direct_only', 'full_cost', 'narrow_cost')}
+    cost['nested_input_tokens_per_query'] = {str(w): mean(row['tokens_by_width'][str(w)] for row in prediction['rows']) for w in WIDTHS}
+    score_macro = {name: macro([r['scores'][name] for r in outcomes]) for name in outcomes[0]['scores']}
+    oracle_macro = {name: macro([r['oracle'][name] for r in outcomes]) for name in outcomes[0]['oracle']}
+    move_macro = {name: {k: macro([r['moves'][name][k] for r in outcomes]) if k.endswith('_ndcg')
+                         else sum(r['moves'][name][k] for r in outcomes) for k in outcomes[0]['moves'][name]}
+                  for name in measures}
+    save(args.output, {'panel': prediction['panel'], 'domains': domains, 'scores': score_macro, 'oracle': oracle_macro,
+                       'intervals': intervals, 'cost': cost, 'moves': move_macro, 'advance': advance, 'rows': outcomes,
+                       'prediction_sha256': file_sha(args.predictions),
+                       'label_sha256': {f'{d}/{p.name}': file_sha(p) for d, ps in paths.items() for p in ps}})
+    print(json.dumps({'scores': score_macro, 'oracle': oracle_macro, 'primary': primary, 'advance': advance}), flush=True)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--archive-dir', type=Path, required=True)
-    cli.add_argument('--data-root', type=Path, required=True)
-    cli.add_argument('--work', type=Path, required=True)
+    cli.add_argument('stage', nargs='?', default='prepare', choices=('prepare','predict','evaluate'))
+    for name in ('archive-dir','data-root','work','lock','full','narrow','predictions'):
+        cli.add_argument(f'--{name}', type=Path)
     cli.add_argument('--output', type=Path, required=True)
-    cli.add_argument('--panel', choices=tuple(RESERVES), required=True)
+    cli.add_argument('--panel', choices=tuple(RESERVES))
     args = cli.parse_args()
     if args.output.exists():
         cli.error('Use a fresh output path')
-    prepare(args)
+    required = {'prepare': ('archive_dir','data_root','work','panel'), 'predict': ('lock','full'),
+                'evaluate': ('predictions','data_root')}
+    for name in required[args.stage]:
+        if getattr(args, name) is None:
+            cli.error(f'--{name.replace("_", "-")} is required for {args.stage}')
+    {'prepare': prepare, 'predict': predict, 'evaluate': evaluate}[args.stage](args)
 
 
 if __name__ == '__main__':

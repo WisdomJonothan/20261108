@@ -9,3 +9,29 @@ The previous 351-question RETECO TRAIN audit added .10024 to the judged one-admi
 - For each width, sort evidence votes by standardized ordinal score plus standardized logarithmic position prior. Standardize on the original fourteen in every arm, with the original positions unchanged. Keep each vote at ten items. Keep the original two other votes, RRF offset 60 and verified head check for three-pass scoring. The direct-only arm applies the same RRF structure with identical direct ratings in both evidence votes and omits the quote-dependent head check. Compare within each scoring mode. Record evidence votes on their own as a diagnostic for consensus effects.
 - The primary comparison is the matched three-pass sixty versus fourteen under fixed scaling. Report domain-macro nDCG@10, positive admissions and departures, nDCG attributable to admissions, departures and retained positions, the judged oracle and evidence-step changes. Also report the paired comparison to the separately run fourteen, the archived run, the thirty prefix and the direct-only counterparts. Freeze rankings and document scores before reading qrels. Report paired 95% intervals clustered by shared positive document or query family. Require a point gain of at least +.010 in the primary comparison with a positive lower bound before attempting the locked 242-question confirmation. Use the same grading settings on the confirmation. Independent datasets have their own frozen candidates and evaluations.
 - Separately time synchronized, resumed per-domain inference segments to obtain average seconds per question, throughput and GPU-hours per thousand for actual live widths. Count individual model decisions and their unpadded input tokens, and preserve peak allocated and reserved GPU memory. Nested rankings replayed at width thirty have model-call and token counts from the corresponding prefixes. The separate full and fourteen executions give the measured time and memory comparisons. The locally hosted models have zero per-request API charges.
+
+## Reproduction
+
+Use the archived shortlist and official TRAIN inputs to recreate the private inference packet and public candidate lock. Set `DATA_ROOT`, `WORK` and `MODEL` to the corpus, a fresh working directory and the verified local checkpoint directory `Qwen3-4B-Instruct-2507-cdbee75`. Select an appropriate inference accelerator for the three scoring runs.
+
+```bash
+python scripts/audit_evidence_reading_width.py prepare --archive-dir results/analysis \
+  --data-root "$DATA_ROOT" --work "$WORK" --panel reserve-109 --output "$WORK.lock.json.gz"
+
+python scripts/eval_evidence_reasoner.py score --manifest "$WORK/width-60.json" \
+  --data-root "$WORK/corpus" --model "$MODEL" --batch-size 8 --max-new-tokens 80 \
+  --track-cost --direct-only --checkpoint "$WORK/direct-60" --output "$WORK/direct-60.json"
+
+for width in 14 60; do
+  python scripts/eval_evidence_reasoner.py score --manifest "$WORK/width-$width.json" \
+    --data-root "$WORK/corpus" --model "$MODEL" --batch-size 8 --max-new-tokens 80 \
+    --track-cost --checkpoint "$WORK/reasoned-$width" --output "$WORK/reasoned-$width.json"
+done
+
+python scripts/audit_evidence_reading_width.py predict --lock "$WORK.lock.json.gz" \
+  --full "$WORK/reasoned-60.json" --narrow "$WORK/reasoned-14.json" --output "$WORK/predictions.json.gz"
+python scripts/audit_evidence_reading_width.py evaluate --data-root "$DATA_ROOT" \
+  --predictions "$WORK/predictions.json.gz" --output "$WORK/results.json.gz"
+```
+
+For the direct-only comparison, replace the full measurements with `direct-60.json` and omit the narrow measurements in `predict`. The code retains the document-grade values and ranked document IDs without publishing query or document text. [109-question candidate lock](../results/analysis/evidence_reading_width_109_lock_20261211.json.gz) · [242-question confirmation candidate lock](../results/analysis/evidence_reading_width_242_lock_20261211.json.gz)
