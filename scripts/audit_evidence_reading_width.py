@@ -70,7 +70,7 @@ def read_reserve(archive_dir, panel):
     return archive, rows
 
 
-def write_inputs(args, rows, domain_count, provenance):
+def write_inputs(args, rows, domain_count, provenance, *, expected=None):
     groups = defaultdict(list)
     for row in rows:
         groups[row['domain']].append(row)
@@ -99,10 +99,12 @@ def write_inputs(args, rows, domain_count, provenance):
         write_checkpoint(args.work / f'width-{width}.json', manifest)
     public = [{k: v for k, v in row.items() if k != 'query'} |
               {'query_sha256': hashlib.sha256(row['query'].encode()).hexdigest()} for row in rows]
-    save(args.output, dict(panel=args.panel, rows=public, sources=sources, weights_revision=PIN,
-                          widths=WIDTHS,
-                          manifests={str(w): file_sha(args.work / f'width-{w}.json') for w in (WIDTHS[0], WIDTHS[-1])})
-         | provenance)
+    packet = dict(panel=args.panel, rows=public, sources=sources, weights_revision=PIN, widths=WIDTHS,
+                  manifests={str(w): file_sha(args.work / f'width-{w}.json') for w in (WIDTHS[0], WIDTHS[-1])})
+    if expected is None:
+        save(args.output, packet | provenance)
+    elif any(packet[field] != expected[field] for field in ('panel','rows','sources','manifests','weights_revision')):
+        raise ValueError('Reconstructed inputs differ from the published lock')
     print(f'Frozen {len(rows)} topics and {sum(len(r["docs"]) for r in rows)} evidence candidates', flush=True)
 
 

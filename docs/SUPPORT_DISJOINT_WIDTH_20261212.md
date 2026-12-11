@@ -10,7 +10,23 @@ The earlier three-pass sixty-versus-fourteen replay found +.00072 on 109 TRAIN t
 - Advance full-width reading to a separately locked competition validation only if 60 versus 14 gives at least +.005, its paired 95% lower bound exceeds zero, the point estimate stays positive after omitting each domain in turn, and 60 beats the archived reference point estimate. The earlier 109 and 242 outcomes remain recorded as completed evidence for this design. All new effectiveness estimation is TRAIN-side. Official dev and test are reserved for their distinct evaluations.
 - Measure the actual 60-document GPU time, allocation and reservation, prompts and tokens, throughput and GPU-hours per thousand queries. The shorter prefixes are replays of the same bank. Their logical compute and token counts describe them without a physical timing claim. The local model has zero paid API calls.
 
+## Locked inputs and launch
+
+The final population has 15 topics per domain in eleven domains, thirteen in Monero, and five in IOTA. The source archives reproduce all 183 original upstream and final rankings. The 10,980 direct prefix inputs pass the pinned tokenizer check, with maximum 2,730 tokens before completion. Server-side SHA-256 checks matched all 13 corpus subsets and both manifests, and the pinned model loaded on a single RTX 3090. The job began using the frozen sixty-document three-pass schedule. [Public question and candidate lock](../results/analysis/evidence_reading_width_183_lock_20261212.json.gz)
+
+The parallel choice of which questions to read widely has its own fixed-budget objective and prior-data fit. Its decisions will reuse only the fourteen-document prefix on this same population. [Train-only routing fit and controls](EXPECTED_MEMBERSHIP_READ_BUDGET_20261212.md)
+
 ## Reproduction
+
+Rebuild the original shortlist from the locally preserved evidence archives, or reconstruct the exact private prompts and corpus subset directly from the [public 183-topic lock](../results/analysis/evidence_reading_width_183_lock_20261212.json.gz) and the official TRAIN corpus. The reconstruction verifies every domain subset and both private manifest hashes.
+
+```bash
+python scripts/audit_support_disjoint_width.py materialize \
+  --lock results/analysis/evidence_reading_width_183_lock_20261212.json.gz \
+  --data-root "$DATA_ROOT" --work "$WORK"
+```
+
+With the archived inputs available, the `prepare` command below rebuilds the original lock from source. Run the scoring commands after either input construction path, setting the lock path accordingly.
 
 ```bash
 python scripts/audit_support_disjoint_width.py prepare --archive-dir results/analysis \

@@ -141,16 +141,20 @@ def score(args):
         tokens = {a:counts[str(w)] for a,w in widths.items()}
         tokens['uniform_budget'] = (1-frac)*counts['14']+frac*counts['60']
         clusters.append(dict(corpus_sha256=d,positive_ids=['family:'+q.rsplit('_',1)[0],*('doc:'+doc for doc in sorted(labels[d][q]))]))
-        report.append(dict(domain=d,qid=q,scores=scores,tokens=tokens,widths=widths))
+        calls = {arm:3*w for arm,w in widths.items()}
+        calls['uniform_budget'] = 3*(14+46*frac)
+        report.append(dict(domain=d,qid=q,scores=scores,tokens=tokens,widths=widths,logical_calls=calls))
     macro = {arm:mean(mean(report[i]['scores'][arm] for i in indices) for indices in groups.values()) for arm in (*CONTROLS,*ROUTES)}
     tokens = {arm:mean(r['tokens'][arm] for r in report) for arm in macro}
+    calls = {arm:mean(r['logical_calls'][arm] for r in report) for arm in macro}
     contrasts = [(a,b) for a in ROUTES for b in ('uniform_budget','all30','unread') if a!=b]+[('membership','total')]
     deltas = np.asarray([[r['scores'][a]-r['scores'][b] for a,b in contrasts] for r in report])
     interval = paired_intervals(clusters,list(groups.values()),deltas,list(groups),[f'{a}_vs_{b}' for a,b in contrasts])
     primary = interval['estimates']['membership_vs_unread']
     advance = (primary['point']>=.003 and primary['shared_support_ci95'][0]>0
                and macro['membership']>=max(macro['all30'],macro['total']) and tokens['membership']<=tokens['all30'])
-    save(args.output,dict(scores=macro,tokens_per_query=tokens,intervals=interval,advance=advance,rows=report,
+    save(args.output,dict(scores=macro,logical_calls_per_query=calls,tokens_per_query=tokens,
+                           intervals=interval,advance=advance,rows=report,
                            route_sha256=file_sha(args.choices),width_results_sha256=file_sha(args.results),
                            score_cpu_seconds=perf_counter()-start,additional_model_calls=0,additional_gpu_seconds=0,
                            paid_api_calls=0))

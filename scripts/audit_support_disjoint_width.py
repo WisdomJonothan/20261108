@@ -60,6 +60,14 @@ def prepare(args):
                                   shared_support_exclusions=[dict(domain=d,qid=q) for d,q in sorted(excluded)]))
 
 
+def materialize(args):
+    lock = load(args.lock)
+    if lock['panel'] != PANEL or len(indexed(lock['rows'])) != 183:
+        raise ValueError('Use the published 183-question lock')
+    args.panel = PANEL
+    write_inputs(args,[dict(row) for row in lock['rows']],13,{},expected=lock)
+
+
 def adjudicate(args):
     lock = load(args.lock)
     ranks = load(args.predictions)
@@ -84,14 +92,16 @@ def adjudicate(args):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     modes = cli.add_subparsers(dest='mode',required=True)
-    for mode, flags in (('prepare',('archive-dir','work','data-root')),('adjudicate',('lock','predictions','results'))):
+    for mode, flags in (('prepare',('archive-dir','work','data-root','output')),
+                        ('materialize',('lock','work','data-root')),
+                        ('adjudicate',('lock','predictions','results','output'))):
         cmd = modes.add_parser(mode)
-        for flag in (*flags,'output'):
+        for flag in flags:
             cmd.add_argument('--'+flag,type=Path,required=True)
     args = cli.parse_args()
-    if args.output.exists():
+    if args.mode != 'materialize' and args.output.exists():
         cli.error('Use a fresh output path')
-    (prepare if args.mode == 'prepare' else adjudicate)(args)
+    {'prepare':prepare,'materialize':materialize,'adjudicate':adjudicate}[args.mode](args)
 
 
 if __name__=='__main__':
