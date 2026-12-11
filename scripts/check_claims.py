@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Ideal displacement choice with the 4B direct entrant fixed on TRAIN", 0.27673971,
+     lambda: jload("analysis/displaced_evidence_results_20261211.json.gz")["summaries"]["reteco_351"]["policies"]["direct"]["fixed_entrant_oracle"],
+     "analysis/displaced_evidence_results_20261211.json.gz", False),
+    ("Four-offer rank-eight displacement ceiling on TRAIN", 0.28625461,
+     lambda: jload("analysis/displaced_evidence_results_20261211.json.gz")["summaries"]["reteco_351"]["candidate_oracle"]["8"]["any_route"]["ndcg"],
+     "analysis/displaced_evidence_results_20261211.json.gz", False),
     ("Matched-budget nine excerpts minus two on the 351 TRAIN queries", -0.003498095,
      lambda: jload("analysis/retained_context_breadth_results_20261211.json.gz")["panels"]["pooled"]["paired"]["estimates"]["breadth_vs_first_two"]["point"],
      "analysis/retained_context_breadth_results_20261211.json.gz", False),

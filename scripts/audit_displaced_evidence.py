@@ -209,7 +209,7 @@ def summarize(rows):
             preserved = [r['oracle'][slot][name]['preserves_support'] for r in rows]
             cost = np.asarray(ndcg)-np.asarray(preserved)
             bounds[slot][name] = dict(ndcg=macro(ndcg), annotated_support_cost=float(np.mean([cost[ix].mean() for ix in support_groups if ix])),
-                                      restricted_annotated_queries=sum(cost[i]>1e-12 for i in subset))
+                                      restricted_annotated_queries=int(np.count_nonzero(cost[subset] > 1e-12)))
     return dict(questions=len(rows), annotated_support_questions=len(subset), baseline=baseline,
                 policies=policy_summaries, candidate_oracle=bounds)
 
