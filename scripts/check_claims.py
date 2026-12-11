@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("MuSiQue generic 4B rank-three versus rank-one on the same approvals", 0.01188,
+     lambda: jload("analysis/musique_external_head_transfer_results_20261211.json.gz")["intervals"]["estimates"]["generic_3_vs_generic_1_ndcg"]["point"],
+     "analysis/musique_external_head_transfer_results_20261211.json.gz", False),
+    ("MultiHop-RAG temporal versus generic 4B at rank one", -0.00871,
+     lambda: jload("analysis/multihop_news_external_head_transfer_results_20261211.json.gz")["intervals"]["estimates"]["temporal_1_vs_generic_1_ndcg"]["point"],
+     "analysis/multihop_news_external_head_transfer_results_20261211.json.gz", False),
     ("Pinned 4B temporal head-gate score on the 506-question TRAIN population", 0.28400,
      lambda: jload("analysis/head_evidence_gate_4b_results_20261211.json.gz")["panels"]["506"]["scores"]["temporal"],
      "analysis/head_evidence_gate_4b_results_20261211.json.gz", False),
