@@ -70,12 +70,11 @@ def read_reserve(archive_dir, panel):
     return archive, rows
 
 
-def prepare(args):
-    archive, rows = read_reserve(args.archive_dir, args.panel)
+def write_inputs(args, rows, domain_count, provenance):
     groups = defaultdict(list)
     for row in rows:
         groups[row['domain']].append(row)
-    if len(groups) != DOMAIN_COUNTS[args.panel]:
+    if len(groups) != domain_count:
         raise ValueError('Unexpected domain coverage in the archived reserve')
     args.work.mkdir(parents=True, exist_ok=False)
     sources = {}
@@ -101,9 +100,15 @@ def prepare(args):
     public = [{k: v for k, v in row.items() if k != 'query'} |
               {'query_sha256': hashlib.sha256(row['query'].encode()).hexdigest()} for row in rows]
     save(args.output, dict(panel=args.panel, rows=public, sources=sources, weights_revision=PIN,
-                          archive_sha256=file_sha(archive), archive=archive.name, widths=WIDTHS,
-                          manifests={str(w): file_sha(args.work / f'width-{w}.json') for w in (WIDTHS[0], WIDTHS[-1])}))
+                          widths=WIDTHS,
+                          manifests={str(w): file_sha(args.work / f'width-{w}.json') for w in (WIDTHS[0], WIDTHS[-1])})
+         | provenance)
     print(f'Frozen {len(rows)} topics and {sum(len(r["docs"]) for r in rows)} evidence candidates', flush=True)
+
+
+def prepare(args):
+    archive, rows = read_reserve(args.archive_dir, args.panel)
+    write_inputs(args, rows, DOMAIN_COUNTS[args.panel], dict(archive_sha256=file_sha(archive), archive=archive.name))
 
 
 def measurements(path, inputs, width, *, model_name='Qwen3-4B-Instruct-2507-cdbee75'):
