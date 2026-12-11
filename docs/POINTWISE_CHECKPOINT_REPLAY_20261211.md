@@ -1,0 +1,36 @@
+# Verify the original pointwise rerankers
+
+The maintained system uses Qwen3-Reranker-4B for two reference views and Qwen3-Reranker-8B for the 60-document pointwise list. The public 4B revision `22e683669bc0f0bd69640a1354a6d0aebcfeede5` supplies both exact weight shards from the original RTX 3090 reference-view benchmark. The 8B revision `77d193c791ed757ca307ee72715aa132723da912` is recorded in the original wide-list run. The two revisions share the same tokenizer and tokenizer configuration. Their public file lengths and SHA-256 values are recorded in the model inventory. [4B checkpoint](https://huggingface.co/Qwen/Qwen3-Reranker-4B/tree/22e683669bc0f0bd69640a1354a6d0aebcfeede5) · [8B checkpoint](https://huggingface.co/Qwen/Qwen3-Reranker-8B/tree/77d193c791ed757ca307ee72715aa132723da912) · [File inventory](../results/analysis/maintained_pointwise_checkpoint_lock_20261211.json)
+
+## Frozen inputs
+
+| Stage | Topics | Prompts | Nonpadding input tokens | Comparison |
+| --- | ---: | ---: | ---: | --- |
+| 4B temporal reference | 13 | 390 | 160,591 | Original full-view same-device benchmark |
+| 4B dispersed reference | 13 | 390 | 186,305 | Original full-view same-device benchmark |
+| 8B dispersed wide list | 26 | 1,560 | 886,977 | Original wide pointwise bank |
+
+The 4B packet reuses the exact saved input IDs from the 13-query RTX 3090 benchmark. The 8B packet uses the same 13 consecutive-topic pairs as the Yuanbao audit. It preserves each 60-document order and reproduces the wide-stage input token count on every sampled topic. Corpus text is used locally to reconstruct the original excerpts. The queued GPU job only needs token IDs, document identifiers and archived logits. Relevant-document judgments play no role. [4B input lock](../results/analysis/pointwise_4b_input_lock_20261211.json) · [8B input lock](../results/analysis/pointwise_8b_input_lock_20261211.json) · [Historical hardware run](OFFICIAL_INFERENCE_COST_20261203.md#paired-hardware-test-for-the-two-4b-evidence-views)
+
+The server restores the checkpoints in temporary memory-backed storage. Inference checks the full public inventory again, uses BF16 and left padding, and measures model load time, resident elapsed time, physical batches, actual and padded tokens and peak memory. The 4B uses the benchmark's batch of eight. The 8B uses batches of six, as in the recovered wide-shard procedure, keeping each 120-prompt same-domain sample together. Report logit drift and order agreement on the fixed candidate pool. The 8B archive includes multiple original execution schedules, so compare the observed ranks directly.
+
+A compact Qwen3-Reranker-0.6B check exercised the replay and reporting path on one question, completing both 30-prompt views in eight forwards on the RTX 4060 Laptop. The GPU runs for the original checkpoints are queued behind weight verification.
+
+## Reproduction
+
+The private paths below refer to the retained reference-clock input packet and the original maintained evidence manifest. Run preparation once per stage and use the matching verified model directory for inference.
+
+```bash
+python scripts/audit_pinned_pointwise_models.py prepare --variant 4b \
+    --archive-dir results/analysis --checkpoint-lock "$checkpoint_lock" \
+    --source "$reference_clock_packet" --output "$work/4b.private.json.gz" \
+    --input-lock "$work/4b-lock.json"
+python scripts/audit_pinned_pointwise_models.py prepare --variant 8b \
+    --archive-dir results/analysis --checkpoint-lock "$checkpoint_lock" \
+    --source "$original_manifest" --data-root "$data" --tokenizer "$pointwise_tokenizer" \
+    --output "$work/8b.private.json.gz" --input-lock "$work/8b-lock.json"
+python scripts/audit_pinned_pointwise_models.py infer --variant "$variant" \
+    --checkpoint-lock "$checkpoint_lock" --model "$verified_checkpoint" \
+    --source "$work/$variant.private.json.gz" --input-lock "$work/$variant-lock.json" \
+    --output "$work/$variant-result.json"
+```

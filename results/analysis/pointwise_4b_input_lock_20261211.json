@@ -1,0 +1,17 @@
+{
+  "variant": "4b",
+  "queries": 13,
+  "views": {
+    "temporal": {
+      "prompts": 390,
+      "tokens": 160591
+    },
+    "dispersed": {
+      "prompts": 390,
+      "tokens": 186305
+    }
+  },
+  "packet_sha256": "0d6d42d3691fae1a61eb4607cf3778eaf029a73f578ba08fdcd351ef7c16310d",
+  "source_sha256": "7d1cd0d959c0fb090ca920389db80541ef199898a087fff5de63084e42320af7",
+  "checkpoint_lock_sha256": "d7a9199bd81e6bd20c24b71f79bb0681ed70d96dbc1535b95d0b2df0eda308f7"
+}

@@ -1,0 +1,13 @@
+{
+  "variant": "8b",
+  "queries": 26,
+  "views": {
+    "dispersed": {
+      "prompts": 1560,
+      "tokens": 886977
+    }
+  },
+  "packet_sha256": "8628f375fe23b5987a3957d8e2877649b16f244000c41b56796c97be8b7333a4",
+  "source_sha256": "03331b569888c7cad5888d10e67c834b6c4cecc08742ec82d348724894b51b92",
+  "checkpoint_lock_sha256": "d7a9199bd81e6bd20c24b71f79bb0681ed70d96dbc1535b95d0b2df0eda308f7"
+}
