@@ -12,7 +12,22 @@ MultiHop-RAG supplies English news questions with known supporting articles. MuS
 
 ## Input checks and server queue
 
-The frozen news input has 42 queries, 471 distinct articles and 2,520 query-document assessments. The MuSiQue input has 192 queries, 6,570 distinct paragraphs and 11,520 assessments. The maximum prompt prefix lengths are 641 and 687 tokens, respectively, before generation. Each of the five private input files passed the server-side hash check. The MultiHop-RAG job has acquired an idle RTX 3090, loaded the pinned checkpoint and started its three-pass scoring. MuSiQue follows in the same queue. All archived candidate lists reproduce exactly. Two synthetic grading exports validate the complete 14/30/60 prediction paths and rankings without opening the external relevance judgments. [Locked news input](../results/analysis/external_evidence_width_multihop_news_lock_20261212.json.gz) · [Locked MuSiQue input](../results/analysis/external_evidence_width_musique_lock_20261212.json.gz)
+The frozen news input has 42 queries, 471 distinct articles and 2,520 query-document assessments. The MuSiQue input has 192 queries, 6,570 distinct paragraphs and 11,520 assessments. The maximum prompt prefix lengths are 641 and 687 tokens, respectively, before generation. Each of the five private input files passed the server-side hash check. The MultiHop-RAG job acquired an idle RTX 3090 and finished three-pass scoring with the pinned checkpoint. The MuSiQue job loaded the same checkpoint and began inference in the same queue. All archived candidate lists reproduce exactly. Two synthetic grading exports validate the complete 14/30/60 prediction paths and rankings without opening the external relevance judgments. [Locked news input](../results/analysis/external_evidence_width_multihop_news_lock_20261212.json.gz) · [Locked MuSiQue input](../results/analysis/external_evidence_width_musique_lock_20261212.json.gz)
+
+## MultiHop-RAG temporal news results
+
+The 42-query comparison uses the same two upstream rankings and the same 60-document score bank for all reading depths.
+
+| Evidence reading depth | nDCG@10 | Top-ten evidence recall | All-support success | Candidate ideal nDCG@10 |
+| --- | ---: | ---: | ---: | ---: |
+| Tuned upstream ranking alone | .75513 | .87302 | .66667 | — |
+| 14 articles | .77152 | .87302 | .66667 | .93130 |
+| 30 articles | .77227 | .87302 | .66667 | .98883 |
+| 60 articles | .77227 | .87302 | .66667 | .99441 |
+
+Reading 60 instead of 14 moved nDCG@10 by **+.00076**, with a paired shared-support 95% interval of **[.00000, +.00153]**. This missed the registered **+.005** advancement threshold. Reading 60 instead of 30 changed no per-query nDCG@10. The reading pool held more labeled evidence at 60, while top-ten evidence recall and all-support success stayed flat. This reproduces the distinction between reading an article and getting the article into the final result within an independent corpus.
+
+The full three-stage schedule on one RTX 3090 used **180** logical judgments and **93,977** prompt tokens per query in **31.66 GPU seconds**, or **.03158** queries per GPU-second. The run had **315** physical batches, with peak **8.65 GiB** allocated and **9.93 GiB** reserved. Cost was **8.80 GPU-hours per thousand queries** and zero paid API calls. The shorter results replay the same score bank. MuSiQue is in inference. [Frozen rankings](../results/analysis/external_evidence_width_multihop_news_predictions_20261212.json.gz) · [Scores and measured costs](../results/analysis/external_evidence_width_multihop_news_results_20261212.json.gz)
 
 ## Reproduction
 

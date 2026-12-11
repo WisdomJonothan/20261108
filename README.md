@@ -7,7 +7,7 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [当前进度（12 月 12 日）](docs/CURRENT_PROGRESS_20261211.md) · [研究进度详录](docs/RESEARCH_PROGRESS_20261203.md) · [当前系统论文 PDF](paper/system_revision_20261211.pdf) · [论文源稿](docs/PAPER_SYSTEM_REVISION_20261211.md) · [提交与复现手册](docs/SUBMISSION.md) · [复现与文档索引](docs/README.md)
 
-当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比初版高 **0.04864**，13 域均提升。近期研究追踪相关文档从被读到、获得支持票到进入前十的过程。在 109 道训练留出题上，8B 两票找回了 3 篇 4B 漏掉的相关文档，两种模型各一票时，这 3 篇都掉出前十。242 题的 13 域复验已完成。三阶段阅读从 14 扩至 60 篇的同批次回放得分提高 **0.01267**，去掉仅一道题的 IOTA 域后提高 **0.00577**。正式 test 排序待生成。 [当前结果与队列](docs/CURRENT_PROGRESS_20261211.md) · [入榜归因](docs/MATCHED_WIDE_READER_MODELS_20261211.md#where-the-8b-only-admissions-disappeared) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
+当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比初版高 **0.04864**，13 域均提升。近期研究追踪相关文档从被读到、获得支持票到进入前十的过程。242 道官方 TRAIN 留出题的同批次回放中，三阶段精读从 14 扩至 60 篇提高 **0.01267**，去掉仅一道题的 IOTA 域后提高 **0.00577**。在完整 1,211 道官方 TRAIN 题上，用官方查询提示补齐 100 篇候选中的后 20 篇，Recall@100 从 **0.60018** 提到 **0.62219**。独立时间新闻集上，精读从 30 扩到 60 篇得分持平。正式 test 排序待生成。 [当前结果与队列](docs/CURRENT_PROGRESS_20261211.md) · [入榜归因](docs/MATCHED_WIDE_READER_MODELS_20261211.md#where-the-8b-only-admissions-disappeared) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
 
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
