@@ -7,7 +7,7 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [最新研究进度（12 月 11 日）](docs/RESEARCH_PROGRESS_20261203.md) · [8B 重排计算审计](docs/ANCHOR_PREFIX_REUSE_20261211.md) · [候选与融合机制实测](docs/COMPETITIVE_RETRIEVAL_MARGIN_20261205.md) · [历次进度记录](docs/RESEARCH_STATUS_20261202_NIGHT.md) · [复现与文档索引](docs/README.md)
 
-当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比论文草稿中的初版高 **0.04864**。12 月 11 日完成了跨设备复验、8B 重排输入核对和独立检索数据上的文档落位实验。 [提交与复现手册](docs/SUBMISSION.md) · [独立实验](docs/EXTERNAL_HEAD_TRANSFER_20261211.md) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
+当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比论文草稿中的初版高 **0.04864**。近期实验固定候补文档和重排预算，分别检验了文档放进前十的位置，以及比较时能看到多少已入榜证据。正式 test 排序待生成。 [本轮汇总](docs/RESEARCH_PROGRESS_20261203.md#12-月-11-日进度速览) · [提交与复现手册](docs/SUBMISSION.md) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
 
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
