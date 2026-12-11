@@ -1,0 +1,20 @@
+# Compare judgment capacity and complementary votes on the same sixty documents
+
+The wide reader exposes 82 additional judged positives on the 109-question reserve. The existing 4B raw grades place 20 in the reader's ten highest grades. Fourteen reach the final ten if both evidence ballots omit position credit. Test whether a stronger evidence judge identifies additional relevant candidates on these exact excerpts, and whether using it for one evidence ballot helps at the fusion stage. The comparison uses a checkpoint already present in the project and measures a different role from its pairwise anchor. [Fourteen–sixty exposure audit](EVIDENCE_READING_WIDTH_20261211.md) · [Original 8B checkpoint and file hashes](ANCHOR_CHECKPOINT_REPLAY_20261211.md)
+
+## Locked comparison
+
+- Reuse the 109-query official TRAIN reserve with all sixty candidates and the existing 4B direct ordinal grades. Score the same complete questions and dispersed excerpts with Qwen3-8B at revision `b968826d9c46dd6066d109eabc6255188de91218`. Verify the files against the pinned checkpoint inventory and verify the query manifest and corpus hashes. Keep the four ordinal score choices, one direct rating operation per document, BF16, batch eight, left padding, and the checkpoint's non-thinking chat template. Record input token totals for both checkpoints. Each checkpoint uses its own supported prompt tokenizer and template. Use no generated explanation, new documents, dev or test judgments.
+- Compare four evidence-vote configurations. Use the two identical 4B ballots, two identical 8B ballots, one 4B plus one 8B ballot, and two identical ballots formed by averaging both standardized scores before ranking. Standardize each reader on the common fourteen documents and apply the same original discounted-position term. Keep the original upstream and pointwise ballots and RRF60. All arms use the direct-only export rule. Replay 14, 30 and 60 from the measured sixty bank on each checkpoint. The primary comparison is one ballot per checkpoint versus the same-scope 4B double vote at sixty. The score-average control tests whether differences are retained by two rankings or erased by averaging the scores first.
+- Report standalone grade-only ballot nDCG and the route of positive documents beyond the fourteen prefix through each reader's grade-only and position-aware ballots to the final ranking. Include headroom diagnostic counts, evidence-step coverage, relevant entries and departures, and movements of retained relevant documents. Only the frozen 60-document contrast can advance. It requires +.010 nDCG on the four-domain macro with a positive lower shared-support confidence bound, a positive point estimate after omitting Genealogy, and at least as many newly read judged positives in the final ten as the 4B reference. The new run is a discovery comparison on a reused reserve. Any advancement would need a separate frozen-domain confirmation.
+- Retain model-call, token, wall-time, GPU memory, and throughput counters for the two actual direct reader runs. The hybrid and score-average outcomes reuse both banks, with deployment costs expressed as the sum of the two corresponding readings. Report the unchanged upstream cost boundary separately. Do not change the in-progress 4B width or three-pass evaluations.
+
+## Inference
+
+Use the preserved `width-60.json` and corpus from the 109-question reading-width run. Keep checkpoints and the resulting score bank separate for the new model.
+
+```bash
+python scripts/eval_evidence_reasoner.py score --manifest "$WORK/width-60.json" \
+  --data-root "$WORK/corpus" --model "$PINNED_QWEN8B" --batch-size 8 --max-new-tokens 80 \
+  --track-cost --direct-only --checkpoint "$WORK/direct-8b-checkpoints" --output "$WORK/direct-8b.json"
+```
