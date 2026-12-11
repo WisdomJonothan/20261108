@@ -1,0 +1,226 @@
+{
+  "purpose": "Current local RETECO v1.1 index inventory, aligned corpus and archived recipe metadata",
+  "domains": {
+    "bitcoin": {
+      "documents": 76706,
+      "corpus_sha256": "8e04403571083f1fbb92a27ca42641cff5d343782b9c1b40be86e92591952795",
+      "document_id_order_sha256": "e14f929d6644a1926e7fde5a8f628b6bfa64443c971e862a40a03f27b4f3309c",
+      "mxbai": {
+        "sha256": "3eaea6319fbe4ddc7edbc0a23fd5e0e7616f3c9221ccefe7761516236b2f232b",
+        "file": "doc_emb_mxbai_76706.npy",
+        "dimensions": 1024,
+        "record_sha256": "92dcfadfb3cdba719c4ee0d3f6c4c63d4f203efc193243d07e2b2309eabc0da6"
+      },
+      "bge": {
+        "sha256": "f30dfbf35be21d956401339ece2ac251d3477ac706462cb5773ec508fb4f1e49",
+        "file": "doc_emb_bge-base-en-v1.5_76706.npy",
+        "dimensions": 768,
+        "record_sha256": "f3105cb8d75838e248f8fb329a7b9de3154b789daf750efc57a8e1b19d803b8e"
+      }
+    },
+    "cardano": {
+      "documents": 47509,
+      "corpus_sha256": "2f4e2cf2716a5ddd25944e205b0c4b225ba019fb009ad5cccc0bcc608022c3b6",
+      "document_id_order_sha256": "25d2a8fb4c25943122d697795e2b78663a9e3bda7850181cfbf3ee112d09091b",
+      "mxbai": {
+        "sha256": "25fb6f4504ba34ce048a04027b63f0bc75c6ea1454c05d0be563cbaacb5bdb1f",
+        "file": "doc_emb_mxbai_47509.npy",
+        "dimensions": 1024,
+        "record_sha256": "67be2891b0b5b6bd705a21dafc6ff8973e0230984125deabf493a912deacf4c5"
+      },
+      "bge": {
+        "sha256": "9a606a58d3b80f076d29cb89c4602be66cb54ee5156183fafe6a0e78cd4dfeb2",
+        "file": "doc_emb_bge-base-en-v1.5_47509.npy",
+        "dimensions": 768,
+        "record_sha256": "7256cb0ee919fe26e491d5792c49265361b8d6c0e5a663b66907e8c5d7afaeb0"
+      }
+    },
+    "economics": {
+      "documents": 74692,
+      "corpus_sha256": "8c419b3de6ee54897b46f747f66e6291f308592acb14df410ca5008011cb8391",
+      "document_id_order_sha256": "f21566cf83ca31c01cc4d917416629e27ae5441c52f9b280a4660e9dbf24ed9e",
+      "mxbai": {
+        "sha256": "cc10b5805ac254d45b602f29ad34291867737f1bcfcb8157dadb021b39b8b8c0",
+        "file": "doc_emb_mxbai_74692.npy",
+        "dimensions": 1024,
+        "record_sha256": "104c26adc4f3005047573643e0e12c58eb04c4012752ae4dec2c57d9cf724b90"
+      },
+      "bge": {
+        "sha256": "46a1561ae4b861382edfa738643d2b045cf100c457093cfa6c28b6cb0e7a85e3",
+        "file": "doc_emb_bge-base-en-v1.5_74692.npy",
+        "dimensions": 768,
+        "record_sha256": "0b6a913d45fb05f381b502283348d248ffb3a1160fd9b8eb462a295c0bb851e0"
+      }
+    },
+    "genealogy": {
+      "documents": 136101,
+      "corpus_sha256": "3710ec69141b6bdc7c9d85b1b669e02b24d59f6ee72236509c62c1c8106974aa",
+      "document_id_order_sha256": "95266d40d93b5acd28bb24e168c88daf84eb1030ace62176cf9b26e669ab8b08",
+      "mxbai": {
+        "sha256": "cc431d9d6c6dc7fcea9a30ff505be7ef26689fad75f3c60fb6f86fc7732d7b32",
+        "file": "doc_emb_mxbai_136101.npy",
+        "dimensions": 1024,
+        "record_sha256": "ef38ea978c508ce33983fa7791b15eb644cb3f2239410ff9cba71ce05fcaa6d6"
+      },
+      "bge": {
+        "sha256": "ed8fdb1a2f90dd2a4c6e2802898d52beb924b11fd3eb70da13f2c980d245fdec",
+        "file": "doc_emb_bge-base-en-v1.5_136101.npy",
+        "dimensions": 768,
+        "record_sha256": "a0e84579496910681488ad39321f52c12f3963ab516744c98236488fbb8d4767"
+      }
+    },
+    "history": {
+      "documents": 200252,
+      "corpus_sha256": "86b00e0b47e71398dd7f0a01dfe6bf356e5cb5b624dad8ac11612e8f1df0b416",
+      "document_id_order_sha256": "3ede97b120730e5212ac68970a1ab99ec5553a1bc4762e0cd0284cc4d0131027",
+      "mxbai": {
+        "sha256": "b3d47beccbc6a24c15fe83d3befcd0f9ae608497a4ae8d866da83882160f1464",
+        "file": "doc_emb_mxbai_200252.npy",
+        "dimensions": 1024,
+        "record_sha256": "5abdf0e5dccdd1b14dd9a30f66c905a40394281c018fe815e634ebd74bc65d95"
+      },
+      "bge": {
+        "sha256": "0b99ad93ae1c2d9712208d860ce3f8ed5fe61c6d822f9430729229be4910e924",
+        "file": "doc_emb_bge-base-en-v1.5_200252.npy",
+        "dimensions": 768,
+        "record_sha256": "bb32715b418ee40d693a598e20b7fdddc9c9eb8d91f531b8d73ebb1cd4a60b89"
+      }
+    },
+    "hsm": {
+      "documents": 169552,
+      "corpus_sha256": "bf2df4fd504a91dea1e638c784cdb47fbbfc653416e05f6171ffeae92d1150b1",
+      "document_id_order_sha256": "0e77fb1df0e778c75310ceb13876ea4f716e8f39b0d6f57d07e864fd76f7cc7e",
+      "mxbai": {
+        "sha256": "2e0486f12db47cf847e987984fdd1710a6d3516300c730a006ecd3fe195c1f02",
+        "file": "doc_emb_mxbai_169552.npy",
+        "dimensions": 1024,
+        "record_sha256": "d786590dcf7572d7fdcf02095cf72b6b3256537b0efe7e8e320f57a55eb6162c"
+      },
+      "bge": {
+        "sha256": "55a37b5e94e7c7f5f60fd19be1c703a3acc1e5cc4a6b231b5ec4cc2b4d796d9f",
+        "file": "doc_emb_bge-base-en-v1.5_169552.npy",
+        "dimensions": 768,
+        "record_sha256": "bde76905bbe758cd2c1e6cf90fcad2bc6a58a0d33a1cdbe55d9fa0f5c2783811"
+      }
+    },
+    "iota": {
+      "documents": 9680,
+      "corpus_sha256": "967062da495b2690df4518f8a444c3b7e6175ab83674c104904b4ec3041ce57f",
+      "document_id_order_sha256": "c44c3409a710bf046078fff6de0a4e3851e2094dc3ac971cdc9fb88f383ffaca",
+      "mxbai": {
+        "sha256": "f7b56c42c93409c1fa6518b69173fb67a8c080cfa8bb15624fd23dab90292e5b",
+        "file": "doc_emb_mxbai_9680.npy",
+        "dimensions": 1024,
+        "record_sha256": "97b4973913b56caf6310a49dc46722bdc0b05b604ab9756e93bf1ec6b5fea302"
+      },
+      "bge": {
+        "sha256": "3b430d2c3297de5c3a470b5ccbacae33f26a86b9489d42ba183701b8457fe37d",
+        "file": "doc_emb_bge-base-en-v1.5_9680.npy",
+        "dimensions": 768,
+        "record_sha256": "00b4ce26de6bf5836405d02cf75927ad1fec4c37f6da06bb6269b1fbaa36dc89"
+      }
+    },
+    "law": {
+      "documents": 36110,
+      "corpus_sha256": "be28b0505b87dc219ca88f4af520e59f2a74f98274e71f62795067a56a833a35",
+      "document_id_order_sha256": "0b2aa60861591d6866374339fe5a7cfb7db1b064ad6e2df47d4094c445c81b32",
+      "mxbai": {
+        "sha256": "5c7a6d3673a53b981a9fe6ece3506bf406c7ffff77180c9bfc3e99fa395d58a6",
+        "file": "doc_emb_mxbai_36110.npy",
+        "dimensions": 1024,
+        "record_sha256": "4a5f44cc39dcb27ecfc772de1545ea2ebc80d06bc7d098eda09f61d71e0a1b4d"
+      },
+      "bge": {
+        "sha256": "0fece791dd3807ffc2d015aa3fe4371589c5fecf1f78d297f01149ae86eb9a26",
+        "file": "doc_emb_bge-base-en-v1.5_36110.npy",
+        "dimensions": 768,
+        "record_sha256": "f0a57893d25fd4d9705a38162b90c272e354f8aea51ad37a6a67f2988ad51706"
+      }
+    },
+    "monero": {
+      "documents": 53955,
+      "corpus_sha256": "d7a5ddf0d8362ae60ce64ba9cee4f8541724d4cf80549ff798938cedfc49ec82",
+      "document_id_order_sha256": "5317093b2226385d278d78946ea6d5c856c78e8e4b15646ba12d749b84ac0309",
+      "mxbai": {
+        "sha256": "38c93781902f662fff2324c53dd29763d8b670331c134a95b9ca6db850c18a83",
+        "file": "doc_emb_mxbai_53955.npy",
+        "dimensions": 1024,
+        "record_sha256": "a1c766682deedddb9fefd8bb78b2c2bfe2c4575cd4d94b3204459259377a7c1c"
+      },
+      "bge": {
+        "sha256": "aeacc24c9ba7afdca50eec6fcd78b603579624f6208958604709134a57fba867",
+        "file": "doc_emb_bge-base-en-v1.5_53955.npy",
+        "dimensions": 768,
+        "record_sha256": "1994c55b47078b7241b909651a6b867264001947891d90f800cf2169803c1c49"
+      }
+    },
+    "politics": {
+      "documents": 135207,
+      "corpus_sha256": "775f2e9f02d87261fe53fb39ed233df8ed9ce8c3841a374099b7b448fcaba225",
+      "document_id_order_sha256": "c1da4cfce89530efd1648a69b2d463c8d1a9110cfa8e1ad5e73c0ebef92f259f",
+      "mxbai": {
+        "sha256": "27f313f1a0c7391d4863cdadbb352cfa4f65dbae75d191a45b9e889c6655b3d1",
+        "file": "doc_emb_mxbai_135207.npy",
+        "dimensions": 1024,
+        "record_sha256": "58080d69944e7a79cdc4604fafe4be01213f424e75db17aeeeb27af8b8fcdfb3"
+      },
+      "bge": {
+        "sha256": "a47fdd810dea985044dd977f74e9632a45fdba35238f9ab9d7255630ba19ab87",
+        "file": "doc_emb_bge-base-en-v1.5_135207.npy",
+        "dimensions": 768,
+        "record_sha256": "8477ac9ed3dce949bc39455b2980e43085cd5d6c7d44af34c5f4668bb4738931"
+      }
+    },
+    "quant": {
+      "documents": 25040,
+      "corpus_sha256": "5a5738f73d62af6d69c81ce1626f475b11d78884c72d37b3930ddd2796f3fe59",
+      "document_id_order_sha256": "050387e45560888adf4d5018a076f0724f23fdf445419caed52805c426081ee2",
+      "mxbai": {
+        "sha256": "a001a170116c39772151bf031714f038b282b959ae54b6d917832d3fa37e3f46",
+        "file": "doc_emb_mxbai_25040.npy",
+        "dimensions": 1024,
+        "record_sha256": "527ce3f0ef89d16c94a43bf0ff701453a51ba52759cd9d757214a706c3136ce1"
+      },
+      "bge": {
+        "sha256": "5b135263a4c0e0ca034912886ccfa34610b50ee59a1db33d2200d7c36f4a4bc1",
+        "file": "doc_emb_bge-base-en-v1.5_25040.npy",
+        "dimensions": 768,
+        "record_sha256": "a8de784f7117d089c239cadf34a8d1cc3a4ace697bad9de6434a7a30c9ac68c7"
+      }
+    },
+    "travel": {
+      "documents": 158771,
+      "corpus_sha256": "33c3bb945cf768aeeb52acd837fe62d4c9e2f9a8960b23e23fb9fc1adcda36e8",
+      "document_id_order_sha256": "ea05c5a47c2c1f733f472220d9a7e9dcb69c04aa62c660123bc72fb9ecb4bce5",
+      "mxbai": {
+        "sha256": "5551f32543f7b38f78ee8d9aeebacd06ced0be7ac54b6a08c41c0e6b2cd687ef",
+        "file": "doc_emb_mxbai_158771.npy",
+        "dimensions": 1024,
+        "record_sha256": "f15cebed4993cb1b44dd026687b14880d63a71079681ecf0201555200727a7ae"
+      },
+      "bge": {
+        "sha256": "4de073ce76cd09b66e7f6be653abff1f688ac0d163df11c68f12e3a8b367a039",
+        "file": "doc_emb_bge-base-en-v1.5_158771.npy",
+        "dimensions": 768,
+        "record_sha256": "494ce46b170240cb547799f64a6ff627b7f29e08ca62bae048b894a8a3e240c8"
+      }
+    },
+    "workplace": {
+      "documents": 43584,
+      "corpus_sha256": "257128b495412b0fa89a2d9e3ce31741aae96f1f05d5a3dafc3858123eed1ec4",
+      "document_id_order_sha256": "d7498e4c100cae890b676ca481e7386390aa0d4da33ff59f1b533a85e12ec140",
+      "mxbai": {
+        "sha256": "f98ae504853bfef57ce85990c50074c6e3a64828fc9b10ba98f6309ee159eeb1",
+        "file": "doc_emb_mxbai_43584.npy",
+        "dimensions": 1024,
+        "record_sha256": "5a043f4f111c56405327b2899875b2fd353c7a1d05c59b9db30bfe56d4e77182"
+      },
+      "bge": {
+        "sha256": "4f9c2fe8a71052cb14c6ac9031c6d0aa1115c93a28e1b62b4f296ee5fc801bec",
+        "file": "doc_emb_bge-base-en-v1.5_43584.npy",
+        "dimensions": 768,
+        "record_sha256": "ccec948201fc231a784fc9cce16e09acbf7b79ea1f1106ef0ab75183c6e883ce"
+      }
+    }
+  }
+}

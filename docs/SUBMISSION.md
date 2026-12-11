@@ -179,6 +179,8 @@ This command supplies the anchor score bank and ordered anchor candidates. Use t
 
 Use the historical mean-pooled mxbai index aligned to the organizer corpus order. Set `mxbai_index_sha256` to the SHA-256 recorded for the matching domain's trusted index. The read-only index check verifies the hash and checks any existing provenance sidecar before use. The title checkpoint uses 250-token windows with stride 192, and the maximum score across all windows. The fusion combines standardized dense and title scores with equal weights for the first 100 dense candidates.
 
+The current index inventory covers all **1,167,159 documents** in 13 domains. It records corpus and document-order SHA-256 values, and identifies the corresponding 1,024-dimensional mxbai and 768-dimensional BGE-base caches. All 26 local matrices match the original domain metadata in row count and dimensionality. The IOTA entries also match both live retrieval audits. Use these hashes to identify the measured local snapshot. [All domain index hashes](../results/analysis/maintained_index_inventory_20261211.json)
+
 ```bash
 python scripts/run_dense_generic.py --index-data "$data/$domain" --split test \
     --examples "$topics/$domain/examples_test.jsonl" \
