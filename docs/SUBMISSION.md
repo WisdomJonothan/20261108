@@ -202,6 +202,18 @@ python scripts/fuse_scores.py --run-a "$work/dense_$domain.trec" \
 
 On three IOTA questions under new topic IDs, live retrieval with the original checkpoints matched all 3,000 mxbai positions, 300 title-CE positions and 300 top fusion positions. Dense and title scores also matched exactly at export precision. Fusion scores differed by at most one unit in the last exported decimal place. All three anchor documents and prompt source hashes matched. The full-question CE stream ran on the same newly retrieved candidates and reproduced the earlier cross-device result of 158 matching positions out of 300. [Upstream audit, IOTA index SHA-256, and stage costs](../results/analysis/maintained_upstream_iota_20261211.json)
 
+### All-domain upstream rehearsal
+
+Run one previously frozen 8B replay topic per domain under a fresh synthetic topic ID. The fixture contains question text, the original corpus and new rankings. The driver verifies the two index files and the four model checkpoints and records agreement with the ranked archives through both dense streams, title reranking, fusion and full-question reranking. It compares the shared reference document, candidate membership and ordered prompt-source hash before 8B inference. This audit reads no judgment file. It measures agreement for the single-topic execution shape. The work directory must be new and on the same filesystem as the corpus for hard links. Supply both TREC archive directories if some original ranking files are local only.
+
+```bash
+python scripts/audit_maintained_upstream_domains.py --root "$reteco" \
+    --work "$reteco/experiments/all-domain-upstream" \
+    --archive-runs runs "$reteco/runs" --analysis results/analysis
+```
+
+The run writes `results.json` after each completed domain and includes failed domains with the corresponding error. To retry selected domains, pass `--domains` and a fresh directory. [Locked sample](ANCHOR_CHECKPOINT_REPLAY_20261211.md)
+
 ### BGE dense candidates from new topic files
 
 Use the organizer corpus in its original document order and the matching document index. For each domain, set `domain` to its corpus directory name. With `--require-cache`, a missing index stops the run before creating a replacement.
