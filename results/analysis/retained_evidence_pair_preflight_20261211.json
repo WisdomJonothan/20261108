@@ -1,0 +1,63 @@
+{
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "lock_sha256": "3c9e31bf8b4d782afe81d9c5205aa252b45792a520aa77ee558090fcc04402e7",
+  "code_sha256": "ba9d5ab3c682f463e3d2b23315dff44067f9a716f505be0ee3c42fd46d06bdb2",
+  "arms": {
+    "direct": {
+      "prompts": 2808,
+      "tokens": 1997893,
+      "longest_prompt_tokens": 2058,
+      "mean_tokens_per_question": 5692.002849002849
+    },
+    "context": {
+      "prompts": 2808,
+      "tokens": 2913645,
+      "longest_prompt_tokens": 2377,
+      "mean_tokens_per_question": 8300.982905982906
+    },
+    "contribution": {
+      "prompts": 2808,
+      "tokens": 2905221,
+      "longest_prompt_tokens": 2374,
+      "mean_tokens_per_question": 8276.982905982906
+    }
+  },
+  "server_pack_code_sha256": "a6cd0a7ab11d40897558ad5f80f9a487f38e4654299be4a5b7c11d6de252f8a0",
+  "fixture_counts": {
+    "questions": 351,
+    "pairs": 1404,
+    "logical_prompts": 8424
+  },
+  "compact_smoke": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "questions": 2,
+    "load_seconds": 19.981468299985863,
+    "model_sha256": {
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    },
+    "arms": {
+      "direct": {
+        "prompts": 16,
+        "input_tokens": 7639,
+        "seconds": 2.9030648000189103,
+        "peak_allocated_mib": 3108.4267578125
+      },
+      "context": {
+        "prompts": 16,
+        "input_tokens": 12351,
+        "seconds": 1.8663397000054829,
+        "peak_allocated_mib": 3202.30517578125
+      },
+      "contribution": {
+        "prompts": 16,
+        "input_tokens": 12303,
+        "seconds": 1.8689219999941997,
+        "peak_allocated_mib": 3199.23291015625
+      }
+    }
+  },
+  "synthetic_scoring_check": {
+    "all_abstain_matches_unchanged": true,
+    "archived_replacement_gain_reproduced": true
+  }
+}
