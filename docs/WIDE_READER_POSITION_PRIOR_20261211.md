@@ -28,6 +28,8 @@ Apply the same four fixed variants to the disjoint 242-question RETECO TRAIN res
 
 Advance the crossed arm only if its paired 13-domain macro gain against the original direct consensus reaches +.010, the lower shared-support 95% bound is positive, and the point estimate also reaches the archived three-pass ranking for these same queries. Report the other controls as secondary and quantify the relative contribution of changes to membership and position. Use the wider-reader accounting for measured GPU hours and prompt tokens. The primary three-pass widening comparison has its own registered threshold and proceeds in parallel. Official dev and test stay outside both comparisons.
 
+The scorer inputs for all 14,520 confirmation decisions passed tokenizer preflight with a maximum prefill length of 2,284 tokens. The private manifest and corpus subset passed server-side SHA-256 checks. Inference is queued on a separate idle device, with capacity reserved for the maintained system's 8B replay.
+
 ## Reproduction
 
 The grade bank is the frozen output of `audit_evidence_reading_width.py predict` for a direct scoring run. Use fresh output paths and the official data root for the final score.
