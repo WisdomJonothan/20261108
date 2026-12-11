@@ -48,3 +48,19 @@ Report exact reply changes and quote-flag flips, grade differences, and final to
 python scripts/audit_evidence_response_stability.py --work "$WORK" --model "$EVIDENCE_4B" \
   --lock "$WORK.lock.json" --output "$WORK/response-stability-4x8.json.gz"
 ```
+
+### Measured effects of changing the generation or grading schedule
+
+The retained-text batch-eight control reproduces all **364** ordinal grades and all 26 rankings exactly. Batch-four generation changes **114/364** responses and three quote-verification flags. When both response banks use the same rating batch size, these response changes alter seven or eight final top-ten orders. Grading identical response text at batch four and eight changes only one final order for each bank. The comparisons recompute the complete ranking rule with the original live direct grades and the same candidates. [Per-document comparisons and response hashes](../results/analysis/evidence_response_stability_20261211.json.gz)
+
+| Paired intervention | Changed grades / 364 | Mean absolute grade change | Changed final orders / 26 | Changed final member sets / 26 |
+| --- | ---: | ---: | ---: | ---: |
+| Captured reply, repeated batch-eight grading | 0 | .00000 | 0 | 0 |
+| Captured reply, grading batch eight → four | 152 | .00454 | 1 | 0 |
+| Captured → fresh reply, batch-eight grading | 92 | .03774 | 7 | 1 |
+| Captured → fresh reply, batch-four grading | 97 | .03510 | 8 | 1 |
+| Fresh reply, grading batch eight → four | 153 | .00466 | 1 | 0 |
+
+Changing the generated explanation produces larger grade shifts and more rank changes than regrading fixed text. The generation effect includes the new quote flags. This comparison uses the retained live responses. Studies of numerical precision and batch shapes report related behavior in generated text. [Yuan et al., NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f80094a824ba5912d4a2de169c404a40-Abstract-Conference.html) · [Zhao et al., CoRun](https://arxiv.org/abs/2608.14376)
+
+The diagnostic performs **70 logical calls** in **14.5 batches** per question, averaging **46,265 input tokens** and **19.74 synchronized GPU seconds** on the RTX 3090. Throughput is **.05065 questions/GPU-second**. Peak allocation and reservation are **9,136 and 12,920 MiB**. The measured workload is **5.48 GPU-hours per thousand questions**, equivalent to 5.48 times the GPU-hour price. Paid API calls are zero. The clocks sum the four grading passes and one fresh generation pass. The published record preserves response hashes, scores, ranks and hardware counters. [Measured per-stage clocks and counters](../results/analysis/evidence_response_stability_20261211.json.gz)

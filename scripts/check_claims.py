@@ -98,6 +98,20 @@ CLAIMS = [
      lambda: sum(set(r["final_14"]) != set(r["final_60"])
                  for r in jload("analysis/evidence_width_shared_direct_grades_20261211.json.gz")["rows"]),
      "analysis/evidence_width_shared_direct_grades_20261211.json.gz", False),
+    ("Separate fourteen-document schedule minus the fourteen-document prefix on TRAIN", -0.00112933,
+     lambda: jload("analysis/evidence_width_shared_direct_effectiveness_20261211.json.gz")["intervals"]["estimates"]["physical_vs_prefix"]["point"],
+     "analysis/evidence_width_shared_direct_effectiveness_20261211.json.gz", False),
+    ("Changed ordinal grades after regrading the captured replies at batch eight", 0,
+     lambda: jload("analysis/evidence_response_stability_20261211.json.gz")["summary"]["comparisons"]["captured_grade8_vs_recorded"]["changed_grades"],
+     "analysis/evidence_response_stability_20261211.json.gz", False),
+    ("Changed final orders with fresh explanation text at fixed grading batch size eight", 7,
+     lambda: sum(r["rankings"]["fresh_grade8"] != r["rankings"]["captured_grade8"]
+                 for r in jload("analysis/evidence_response_stability_20261211.json.gz")["rows"]),
+     "analysis/evidence_response_stability_20261211.json.gz", False),
+    ("Changed final orders with captured explanation text at different grading batch sizes", 1,
+     lambda: sum(r["rankings"]["captured_grade4"] != r["rankings"]["captured_grade8"]
+                 for r in jload("analysis/evidence_response_stability_20261211.json.gz")["rows"]),
+     "analysis/evidence_response_stability_20261211.json.gz", False),
     ("Judged-positive rank-eight challengers with a visible grounded event", 28,
      lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
      "analysis/rank8_excerpt_visibility_20261211.json.gz", False),

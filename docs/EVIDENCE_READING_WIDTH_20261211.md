@@ -73,10 +73,17 @@ The fourteen-document three-pass run starts every batch with the same direct ord
 
 With both rankings restricted to those same fourteen grades and the same upstream ballots, the evidence ballot order changes on **38/109** questions, the fused top-ten order on **29/109**, and fused membership on **11/109**. The comparison uses no relevance labels. It quantifies a source of variation when comparing two physical schedules and motivates the registered same-bank fourteen-versus-sixty primary comparison. The independently timed fourteen-document run remains a separate hardware measurement. New model calls, input tokens, GPU time and API cost are zero. [Matched batches, grades and ranks](../results/analysis/evidence_width_shared_direct_grades_20261211.json.gz)
 
+After freezing those rankings, scoring the official TRAIN judgments gives **.28403** for the separately run fourteen and **.28516** for the fourteen-document prefix of the sixty-document run, a paired difference of **−.00113** [−.00352, +.00059]. Nine topics change nDCG, with a maximum absolute change of .17724. The mean difference is on the scale of the registered direct sixty-versus-fourteen point estimate (+.00115). The observed effect concerns the full scoring schedules with shared candidates. [Paired effectiveness audit](../results/analysis/evidence_width_shared_direct_effectiveness_20261211.json.gz)
+
+Prior inference work traces output variation under changing batch shapes and limited precision. Here the same issue reaches a retrieval pipeline through ordinal grading, then changes which documents cross the final cutoff. The matched-prefix protocol controls this source of variation in the reading-width intervention. [Yuan et al., NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f80094a824ba5912d4a2de169c404a40-Abstract-Conference.html) · [Zhao et al., CoRun](https://arxiv.org/abs/2608.14376)
+
 ```bash
 python scripts/audit_evidence_width_batch_context.py --work "$WORK" \
   --lock results/analysis/evidence_reading_width_109_lock_20261211.json.gz \
   --direct-predictions results/analysis/evidence_reading_width_109_direct_predictions_20261211.json.gz \
   --narrow-timing results/analysis/evidence_reading_width_109_reasoned_14_cost_20261211.json \
   --output "$WORK/shared-direct-grades.json.gz"
+
+python scripts/score_evidence_width_batch_context.py --frozen "$WORK/shared-direct-grades.json.gz" \
+  --data-root "$DATA_ROOT" --output "$WORK/shared-direct-effectiveness.json.gz"
 ```
