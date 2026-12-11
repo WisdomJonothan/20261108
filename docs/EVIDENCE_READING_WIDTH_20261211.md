@@ -109,3 +109,7 @@ Using the wide reasoned ballot and narrow verified ballot scores .29727, a chang
 | 60, three pass | 180 | 125,393 | 92.00 | .01087 | 11,050 / 17,198 | 25.56 |
 
 The three-pass sixty-document inference takes 10,028.10 synchronized seconds and 819 document batches across 109 questions. The thirty-document prefix accounts for 90 logical calls and 62,522 input tokens per query within that archive. The scope comparison uses the original models on RETECO TRAIN. It records four times the measured inference work for a small observed ranking change and separates that result from the 4B-versus-8B direct reader experiment. Paid API calls are zero. [Matched model comparison](MATCHED_WIDE_READER_MODELS_20261211.md)
+
+## Additional 242-question analysis
+
+The second physical run recorded all three stages. Replaying 60 versus 14 under the same scoring bank gives **+.01267** [+.00790, +.01906] across the 13 domains. Omitting the one-query IOTA domain gives **+.00577**. This secondary analysis follows the failed width gate on the 109-topic discovery. [Measured reading, admissions, and costs](READING_CONFIRMATION_20261212.md#wider-reading-brings-additional-positives-into-the-final-ranking)

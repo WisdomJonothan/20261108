@@ -17,6 +17,10 @@ The residual rule changes 153 of 436 outsider slots, reads two additional judged
 
 All arms account for **42 logical evaluations per question**. Input tokens per question, computed from the selected measured scores, are 29,446 for the original prefix, 29,441 for mean rank, 30,110 for standalone fragments and 29,674 for residual fragments. Selection runs in 14.17 CPU-side seconds for the 109 questions and 25.42 seconds for the 242, including archive reads, corpus verification and excerpt construction. Ranking and scoring the 109 take .18 and .29 seconds. Extra model calls, GPU time and paid API charges are zero. The restricted token counts describe the cache replay. Physical timing and peak memory at fourteen are covered by the existing original schedule. An independent computation reproduced all 872 final and ideal nDCG values. [Physical fourteen-document timing](EVIDENCE_READING_WIDTH_20261211.md#three-pass-timing-at-fourteen-documents)
 
+## Results across 13 domains
+
+On the frozen 242 questions, complementary reading increases the number of judged positives among the four new reads from 49 to 61. It improves nDCG@10 by **+.00271** [−.00128, +.00825]. The mean-rank control gives **+.00445**. The complementary selector misses the prespecified advancement requirements. [Full results and cost](READING_CONFIRMATION_20261212.md#four-alternative-reads-under-the-original-fourteen-read-budget)
+
 ## Frozen comparison
 
 - Use the locked 109- and 242-question official TRAIN reserves and their sixty-document shortlists. Preserve their first ten ordered documents. Select four further documents before inspecting their evidence-reader grades or relevance judgments. Use the two archived frozen pointwise rankers for the sixty documents and the same dispersed excerpt used by the evidence reader. The original fourteen is the reference. The rank control takes the best four outsiders by mean rank in the two frozen lists. Native official dev and test remain outside the experiment.

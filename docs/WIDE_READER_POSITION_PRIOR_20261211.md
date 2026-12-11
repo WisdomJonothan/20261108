@@ -38,6 +38,10 @@ Inspection of the active job and its first completed domain found that the launc
 
 On the 109-question reserve, all **6,540** first-pass grades and their input lengths match across two separate sixty-document physical runs, one direct-only and one three-pass, with the same batching. Projecting the direct stage reproduces all 327 consensus ranks from the direct-only bank. This control uses no relevance judgments and adds zero neural calls. [Parity artifact](../results/analysis/evidence_width_direct_stage_parity_20261211.json)
 
+## Confirmation results
+
+All 242 topics and 13 domains are complete. Using one position-aware and one grade-only ballot changes nDCG@10 from **.29251** to **.30293**, a gain of **+.01043** [−.00741, +.03052]. The shared-support interval fails the registered advancement rule. The full analysis compares common and new domains, identifies where the new positives enter, and accounts for physical three-pass costs. [242-topic results](READING_CONFIRMATION_20261212.md#registered-confirmation-of-the-direct-score-ballot-rule)
+
 ## Reproduction
 
 The grade bank is the frozen output of `audit_evidence_reading_width.py predict` for a direct scoring run. Use fresh output paths and the official data root for the final score.

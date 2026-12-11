@@ -283,7 +283,8 @@ def evaluate(args):
 
     intervals = paired_intervals(clusters, by_domain, np.array(effects), domains, measures)
     primary = intervals['estimates'][measures[0]]
-    advance = not prediction['direct_only'] and primary['point'] >= .010 and primary['shared_support_ci95'][0] > 0
+    threshold_met = not prediction['direct_only'] and primary['point'] >= .010 and primary['shared_support_ci95'][0] > 0
+    advance = prediction['panel'] == 'reserve-109' and threshold_met
     cost = {k: prediction[k] for k in ('direct_only', 'full_cost', 'narrow_cost', 'measurement_mode') if k in prediction}
     cost['nested_input_tokens_per_query'] = {str(w): mean(row['tokens_by_width'][str(w)] for row in prediction['rows']) for w in WIDTHS}
     decisions_per_document = 1 if prediction['direct_only'] else 3
@@ -298,7 +299,7 @@ def evaluate(args):
                      for width,entry in outcomes[0]['evidence_path'].items()}
     save(args.output, {'panel': prediction['panel'], 'domains': domains, 'scores': score_macro, 'oracle': oracle_macro,
                        'intervals': intervals, 'cost': cost, 'moves': move_macro, 'evidence_path': evidence_path,
-                       'advance': advance, 'rows': outcomes,
+                       'advance': advance, 'width_threshold_met': threshold_met, 'rows': outcomes,
                        'prediction_sha256': file_sha(args.predictions),
                        'label_sha256': {f'{d}/{p.name}': file_sha(p) for d, ps in paths.items() for p in ps}})
     print(json.dumps({'scores': score_macro, 'oracle': oracle_macro, 'primary': primary, 'advance': advance}), flush=True)
