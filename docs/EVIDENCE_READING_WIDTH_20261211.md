@@ -61,3 +61,22 @@ The RTX 3090 run averages **60 logical judgments** in **7.51 forward batches**, 
 ## Three-pass timing at fourteen documents
 
 The separate fourteen-document execution has finished all 109 questions and 1,526 document assessments. Its output matches the server SHA-256 and the locked document IDs and order on every question. It averages **42 logical evaluations** and **29,445 input tokens** per question. Synchronized inference takes **22.87 seconds per question**, or **0.04372 questions per GPU-second** and **6.35 GPU hours per thousand questions**. Peak allocation is **10,802 MiB** and peak reservation is **16,808 MiB**. In the same hardware comparison, collecting citations on fourteen documents takes 1.43 times the inference time of direct grading on sixty. Paid API cost is zero. The sixty-document three-pass run has started. The ranking comparison is scored after both widths finish and the predictions are frozen. [Hardware ledger and fingerprints](../results/analysis/evidence_reading_width_109_reasoned_14_cost_20261211.json)
+
+## Shared direct grades in the two physical schedules
+
+The fourteen-document three-pass run starts every batch with the same direct ordinal grading operation as the sixty-document direct-only run. For the 1,526 shared query-document pairs, both physical runs use the same pinned reader, excerpts and per-document direct input lengths. The extra documents change the composition of many batches. Reconstruct each ordered batch from the locked manifests and compare only the direct-grade field for the common fourteen documents.
+
+| Ordered batch membership | Shared document judgments | Changed direct grades | Mean absolute change |
+| --- | ---: | ---: | ---: |
+| Identical | 224 | 0 | .00000 |
+| Different | 1,302 | 718 | .01998 |
+
+With both rankings restricted to those same fourteen grades and the same upstream ballots, the evidence ballot order changes on **38/109** questions, the fused top-ten order on **29/109**, and fused membership on **11/109**. The comparison uses no relevance labels. It quantifies a source of variation when comparing two physical schedules and motivates the registered same-bank fourteen-versus-sixty primary comparison. The independently timed fourteen-document run remains a separate hardware measurement. New model calls, input tokens, GPU time and API cost are zero. [Matched batches, grades and ranks](../results/analysis/evidence_width_shared_direct_grades_20261211.json.gz)
+
+```bash
+python scripts/audit_evidence_width_batch_context.py --work "$WORK" \
+  --lock results/analysis/evidence_reading_width_109_lock_20261211.json.gz \
+  --direct-predictions results/analysis/evidence_reading_width_109_direct_predictions_20261211.json.gz \
+  --narrow-timing results/analysis/evidence_reading_width_109_reasoned_14_cost_20261211.json \
+  --output "$WORK/shared-direct-grades.json.gz"
+```

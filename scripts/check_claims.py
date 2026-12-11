@@ -84,6 +84,20 @@ CLAIMS = [
                  and r["factorial"]["live_archive_live"]["final"] == r["ends"]["archive"]["final"]
                  for r in jload("analysis/live_consensus_chain_score_attribution_20261211.json.gz")["rows"]),
      "analysis/live_consensus_chain_score_attribution_20261211.json.gz", False),
+    ("Identical direct grades when the ordered batch membership agrees", 224,
+     lambda: sum(o["same_batch"] and o["direct_14"] == o["direct_60"]
+                 for r in jload("analysis/evidence_width_shared_direct_grades_20261211.json.gz")["rows"]
+                 for o in r["observations"].values()),
+     "analysis/evidence_width_shared_direct_grades_20261211.json.gz", False),
+    ("Changed direct grades in different ordered batches on the shared fourteen documents", 718,
+     lambda: sum(not o["same_batch"] and o["direct_14"] != o["direct_60"]
+                 for r in jload("analysis/evidence_width_shared_direct_grades_20261211.json.gz")["rows"]
+                 for o in r["observations"].values()),
+     "analysis/evidence_width_shared_direct_grades_20261211.json.gz", False),
+    ("Changed final top-ten sets from independent direct-grade schedules on identical candidates", 11,
+     lambda: sum(set(r["final_14"]) != set(r["final_60"])
+                 for r in jload("analysis/evidence_width_shared_direct_grades_20261211.json.gz")["rows"]),
+     "analysis/evidence_width_shared_direct_grades_20261211.json.gz", False),
     ("Judged-positive rank-eight challengers with a visible grounded event", 28,
      lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
      "analysis/rank8_excerpt_visibility_20261211.json.gz", False),
