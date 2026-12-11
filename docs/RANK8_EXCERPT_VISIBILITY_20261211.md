@@ -11,6 +11,8 @@ Reading the additional excerpts exposes a grounded event for **four more** judge
 
 The exact ideal replacement gain at rank eight with these four nominees is **+.01259**. Its 43 repairable questions split into 20 with a relevant challenger whose event string is displayed (**+.00197** domain-macro nDCG), six with grounded events outside the excerpts of their relevant challengers (**+.00137**), and 17 without a grounded event annotation for an eligible positive (**+.00924**). The 43 questions all have a benchmark-zero incumbent and at least one judged-positive challenger. The contributions sum to the known four-offer ceiling on each reserve separately. This measures which opportunities the released event annotations can diagnose, with distinct raw and domain-macro counts. [Oracle reconstruction and native grouping](../results/analysis/rank8_excerpt_visibility_20261211.json.gz)
 
+The subsequent decision analysis follows the same 43 questions through both presentation orders, approval and final selection. For the direct prompt, just three of the 20 visible-event questions yield a helpful swap. [Full decision accounting](RANK8_JUDGE_DECISION_PATH_20261211.md)
+
 The replay takes **1.15 CPU seconds** before export and adds zero model calls, prompt tokens, GPU time and API charges. To reproduce, provide the original private pair fixture and the prepared private grounded packet, which contains document text and stays local.
 
 ```bash

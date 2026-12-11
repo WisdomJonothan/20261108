@@ -2,6 +2,8 @@
 
 import argparse
 from collections import Counter, defaultdict
+import gzip
+from hashlib import sha256
 from math import isclose
 from pathlib import Path
 from statistics import mean
@@ -108,7 +110,9 @@ def main():
     paths = {n: getattr(args, n) for n in ('visibility', 'predictions', 'evaluation')}
     fingerprints = {n: file_sha(path) for n, path in paths.items()}
     visibility, predictions, evaluation = (load(path) for path in paths.values())
-    if evaluation['predictions_sha256'] != fingerprints['predictions'] or not predictions['pinned']:
+    with gzip.open(args.predictions, 'rb') as stream:
+        fingerprints['prediction_payload'] = sha256(stream.read()).hexdigest()
+    if evaluation['predictions_sha256'] != fingerprints['prediction_payload'] or not predictions['pinned']:
         raise ValueError('The published probabilities and evaluations must match')
     bundles = visibility['rows'], predictions['rows'], evaluation['records']
     indexed = [{key(row): row for row in rows} for rows in bundles]
