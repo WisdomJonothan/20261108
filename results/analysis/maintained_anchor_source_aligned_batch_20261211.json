@@ -1,0 +1,216 @@
+{
+  "qrels_read": false,
+  "domains": {
+    "bitcoin": {
+      "archived_id": "112979_68",
+      "new_id": "rehearsal-bitcoin",
+      "new_prompt_digest": "1ad0a6d48a6b22a412b9b4ae2dd77c835a16e0f84a8d3e0dd07c2f9e388d86de",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 2.556745599984424,
+      "new_run_sha256": "d3299fa027962578dc7f6ac3b3833d36dfa8e2bd55675d496fbae50ec409ffe5",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "cardano": {
+      "archived_id": "9250_104",
+      "new_id": "rehearsal-cardano",
+      "new_prompt_digest": "e64b5c8e4654f686db1615f9e592b59a595060d694d866696fd38940563f94b1",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 1.4309820999915246,
+      "new_run_sha256": "62c2102773542d5817dee73a369b1e1a64e51fdf3cf09385d5bc017e096e88c4",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "economics": {
+      "archived_id": "60545_155",
+      "new_id": "rehearsal-economics",
+      "new_prompt_digest": "c3b14e7165714b1e465c1e5a8a0b680ffa733729a4f9119d9198a17a8b6cd636",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 2.5634638000046834,
+      "new_run_sha256": "ec7eb62e6828ad65750982e9dc37a37e8b29151dbe05b53836472950da4518fb",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "genealogy": {
+      "archived_id": "3224_325",
+      "new_id": "rehearsal-genealogy",
+      "new_prompt_digest": "ee9baa5821d9aa86d674cf4c858e32bc0bb7fe8415ebfaf649e63551cff98aa5",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 4.424542599997949,
+      "new_run_sha256": "97ef798b573f0d192210f84ef966e0736ecf4f13d0adfb822d5c4d40d7b52a9f",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "history": {
+      "archived_id": "68627_396",
+      "new_id": "rehearsal-history",
+      "new_prompt_digest": "0ce66eb43d473f47ded7ea4af667e58c38ec2cc3d02ce419606da88628c4bfb0",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": true,
+      "cpu_seconds": 9.501580600015586,
+      "new_run_sha256": "ea8185bd907434ea33d9d80365dc7c95a63b919ae2ca69904c3b6e192c083d65",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "hsm": {
+      "archived_id": "3003_777",
+      "new_id": "rehearsal-hsm",
+      "new_prompt_digest": "5a3ac0e9d26c57fb1c268ac8c615b11270940beb5af1606e46e67192b21c19a0",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 5.9983224000025075,
+      "new_run_sha256": "3dc1cf3d63cbdf711cc58b9ef384a217ac3eb0a64015da50d20ec8fc1a91a4b4",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "iota": {
+      "archived_id": "2194_800",
+      "new_id": "rehearsal-iota",
+      "new_prompt_digest": "8fee67e40e05f7141e2ce2f68e553231d0bec69403489298aca68c76b4dddd24",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 0.48424409999279305,
+      "new_run_sha256": "16892c85f5ce987f08456b9c8eb45b4d05c065eca743dd221630f2fc3890a4d1",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "law": {
+      "archived_id": "103498_834",
+      "new_id": "rehearsal-law",
+      "new_prompt_digest": "63d190cce5231b01001ac07411d5cafe85913b43e4a52713f584e75f1d8b631c",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 1.1731851999938954,
+      "new_run_sha256": "3d7b2afc549d70dd5af0f2aa73dc866ed8ea014e50c71f8c220056e0c395fa16",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "monero": {
+      "archived_id": "8008_875",
+      "new_id": "rehearsal-monero",
+      "new_prompt_digest": "f8f42107bfc1f3e8f1dcbfc0b9aaf2f4b8c058b4dbd888beaf990c4b904e971e",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": true,
+      "cpu_seconds": 1.71801039998536,
+      "new_run_sha256": "936cf08390a234399b9d6e8e5a6a04f8b05ac7af1977f44b75f2538530107e31",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "politics": {
+      "archived_id": "77784_1029",
+      "new_id": "rehearsal-politics",
+      "new_prompt_digest": "847aefe53459c57a3f475c74203dfeb378a3d83555d3ccbb22e4aae8b5d98187",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 4.26710210001329,
+      "new_run_sha256": "92c6b5307bbec24a3aad02c4f9551bd124b3f9246a32bb532f6ee8ae671efd58",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "quant": {
+      "archived_id": "69707_1089",
+      "new_id": "rehearsal-quant",
+      "new_prompt_digest": "c23b91beada4b47e1cc753a38aa670bc343df3c82ac693faa9215b0954610208",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 0.7936349000083283,
+      "new_run_sha256": "86fa3599e1541641226a7f7467f54edc2e41fd148351994f5bb6bf6bdf4f9fe2",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "travel": {
+      "archived_id": "188364_1150",
+      "new_id": "rehearsal-travel",
+      "new_prompt_digest": "6f48c4fad3a07db8f2984e2ba91355dd5c457c7a4f286d404a261612cb84311b",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 3.7670750000106636,
+      "new_run_sha256": "7e9b5355079bd019ec95605ec390f748f55772765a61b057129adeaa52b21025",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    },
+    "workplace": {
+      "archived_id": "171543_1222",
+      "new_id": "rehearsal-workplace",
+      "new_prompt_digest": "03e4443e0e0a76d35ca7beb1730dfe85183976b9e88ce6590018e165ab8a9734",
+      "same_anchor": true,
+      "matches_archived_prompt_order": true,
+      "singleton_matches_archived_prompt_order": false,
+      "cpu_seconds": 1.1912518000171985,
+      "new_run_sha256": "bbd9aa7f71aa408107a6c04242f6f18ba1b2b803e0946162d35829d75485f699",
+      "live_anchor_orders_match": {
+        "10": true,
+        "30": true,
+        "60": true,
+        "100": true
+      }
+    }
+  },
+  "shape_sha256": "e7cb6ce788e75810cbf59a266494c6ff807be316c9e90a2c08db8cc4ab810b16",
+  "upstream_sha256": "015cd82a90c3b3d34a74122b5b320c8a23eb632ee3f5f8945682ce24a44050f1",
+  "anchor_live_sha256": "e7e0b6669cc32ab669e8ee53b6c0ac73016702b1ce56520189b45783588cc8e4"
+}

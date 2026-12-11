@@ -43,6 +43,16 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Aligned fresh upstream and live anchor scores preserve every top-100 order", 13,
+     lambda: sum(row["live_anchor_orders_match"]["100"] for row in
+                 jload("analysis/maintained_anchor_source_aligned_batch_20261211.json")["domains"].values()),
+     "analysis/maintained_anchor_source_aligned_batch_20261211.json", False),
+    ("Pinned anchor 8B reproduces all 100 positions on the 13 locked topics", 13,
+     lambda: jload("analysis/maintained_anchor_pinned_8b_comparison_20261211.json.gz")["same_order"]["100"],
+     "analysis/maintained_anchor_pinned_8b_comparison_20261211.json.gz", False),
+    ("Joint both-split arm fixed-rule nDCG on the 351 native TRAIN reserves", 0.27338911,
+     lambda: jload("analysis/joint_evidence_labels_results_20261211.json.gz")["panels"]["pooled"]["scores"]["split_both"],
+     "analysis/joint_evidence_labels_results_20261211.json.gz", False),
     ("Changed logits across both views in the pinned pointwise 4B replay", 0,
      lambda: sum(v["changed_logits"] for r in jload("analysis/maintained_pointwise_4b_replay_20261211.json")["agreement"]
                  for v in r["views"].values()),

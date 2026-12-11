@@ -239,10 +239,17 @@ Use the same one-per-domain locked topics and both local original encoders. Comp
 
 Matching the batch shape alone recovers **all 26,000** archived ranks and exported scores. The singleton variant independently reproduces the earlier 13-domain rehearsal for both streams. Across both encoders and all topics, a singleton per topic takes **2.17 seconds** of resident encoding and search, the original batches take **4.09 seconds**, and the repeated-text batches take **4.02 seconds**. The latter two both process **161,004 padded token positions**. Their nonpadding token counts are **86,052** and **61,704**. These measurements cover the matched dense stages on the local RTX 4060 Laptop. [Exact rankings and resource traces](../results/analysis/maintained_dense_batch_shape_20261211.json)
 
+Restore the archived mxbai scores and order, which the shape-matched dense experiment reproduced exactly, while keeping the freshly scored title-CE run. Re-run fusion and rebuild the shared-reference prompt source. The order-sensitive digest now matches on **13/13** queries, compared with **2/13** using singleton dense scores. Combining the reconstructed fresh upstream output with the verified 8B scores reproduces the entire fused top hundred for **13/13** questions. The combined CPU replay takes **39.87 seconds**. [Aligned-batch shared-reference replay](../results/analysis/maintained_anchor_source_aligned_batch_20261211.json) · [Original 8B model run](ANCHOR_CHECKPOINT_REPLAY_20261211.md#original-8b-replay-completed)
+
 ```bash
 python scripts/audit_dense_batch_context.py --root "$reteco" \
     --analysis results/analysis --archive-runs runs \
     --output "$work/dense-batch-shape.json"
+python scripts/audit_anchor_source_batch_replay.py --archive-runs runs \
+    --fixtures "$upstream_fixture" --work "$work/source-replay" \
+    --upstream results/analysis/maintained_upstream_all_domains_20261211.json \
+    --dense-shape "$work/dense-batch-shape.json" \
+    --anchor-live results/analysis/maintained_anchor_pinned_8b_predictions_20261211.json.gz
 ```
 
 ### BGE dense candidates from new topic files

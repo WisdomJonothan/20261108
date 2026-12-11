@@ -12,7 +12,7 @@ The fixed rank-eight read changes behavior when it rewards a new evidence item, 
 
 ## Preflight and reproduction
 
-Every mode renders **2,808** prompts across 351 questions. The four-outcome, both-split and neither-split modes use **2,124,253**, **2,169,181** and **2,183,221** input tokens, respectively. The longest rendered prompt has **2,124** tokens. Candidate texts, queries and presentation directions are byte-identical across modes. The abstention smoke replay reproduces **.27339** for the unchanged rankings and **.27401** for the archived direct comparator. GPU execution with the original 4B checkpoint has started. [Input fingerprints and exact token counts](../results/analysis/joint_evidence_labels_lock_20261211.json)
+Every mode renders **2,808** prompts across 351 questions. The four-outcome, both-split and neither-split modes use **2,124,253**, **2,169,181** and **2,183,221** input tokens, respectively. The longest rendered prompt has **2,124** tokens. Candidate texts, queries and presentation directions are byte-identical across modes. The abstention smoke replay reproduces **.27339** for the unchanged rankings and **.27401** for the archived direct comparator. [Input fingerprints and exact token counts](../results/analysis/joint_evidence_labels_lock_20261211.json)
 
 ```bash
 python scripts/audit_joint_evidence_labels.py prepare --fixture "$retained_fixture" \
@@ -25,4 +25,22 @@ python scripts/audit_joint_evidence_labels.py score --data-root "$data" \
     --lock "$work/joint-lock.json" --predictions "$work/joint-predictions.json" \
     --baseline results/analysis/retained_evidence_pair_pinned_predictions_20261211.json.gz \
     --output "$work/joint-results.json.gz"
+python scripts/audit_joint_exclusive_score.py --data-root "$data" \
+    --predictions "$work/joint-predictions.json" \
+    --baseline results/analysis/retained_evidence_pair_pinned_predictions_20261211.json.gz \
+    --output "$work/joint-same-volume.json.gz"
 ```
+
+## Measured results
+
+All three joint prompts abstain on every query under the frozen challenger-only decision. They give **.29703** and **.27935** on the 109 and 242 reserves, and **.27339** pooled. The archived direct comparison changes 107 lists and scores **.27401** pooled. Each joint model's largest collapsed outcome after averaging both displays is `both` or `neither` on all 1,404 pairs. Among the 47 pairs with a judged-positive challenger and benchmark-zero incumbent, the both-split mode assigns `both` to 46 and `neither` to one. These are statements about the evaluation labels and model decisions. Documents coded zero may include unjudged relevant material. Both documents have grounded step annotations in just two pairs, one with distinct step sets. Report the two observations as descriptive. The preregistered advancement gate fails. The independent 42-question news and 192-question MuSiQue inputs were prepared locally for a possible transfer, and prediction stays gated on this native comparison. [Frozen GPU probabilities](../results/analysis/joint_evidence_labels_pinned_predictions_20261211.json.gz) · [Scores, semantic outcomes and support accounting](../results/analysis/joint_evidence_labels_results_20261211.json.gz)
+
+The four-outcome rule supplies a zero-action quota, so the planned quota comparison is also unchanged. A separate post-hoc diagnostic assigns each joint model the direct policy's **107 actions** at fixed domain and reserve counts. It orders offers by the lower of their two challenger-only versus incumbent-only log-odds margins, then assigns the same number of edits by that score. The four-outcome, both-split and neither-split policies score **.27400**, **.27278** and **.27306**, respectively. On the 150 pairs with different released labels, their directed AUCs are **.561**, **.546** and **.562**, while the archived direct rating gives **.647** using the same margin. At equal volume, subdividing the both-supported outcome still gives less useful candidate decisions in this comparison. [Post-hoc same-budget diagnostic](../results/analysis/joint_exclusive_score_20261211.json.gz)
+
+| RTX 3090 mode | Prompts / forwards per question | Input tokens / question | Seconds / question | Questions / GPU-second | GPU-hours / 1,000 | Peak allocated MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Four outcomes | 8 / 1 | 6,052 | 1.049 | .953 | .291 | 9,068 |
+| Split both | 8 / 1 | 6,180 | 1.071 | .933 | .298 | 9,079 |
+| Split neither | 8 / 1 | 6,220 | 1.079 | .926 | .300 | 9,085 |
+
+The largest reserved memory was **17,530 MiB** and the model setup took **5.21 seconds**. All three arms ran on local weights with zero paid API calls. The same-volume replay adds 2.08 CPU seconds and zero model calls.

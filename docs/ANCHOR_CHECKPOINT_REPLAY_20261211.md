@@ -12,6 +12,12 @@ The shared-reference anchor stage is the largest recorded model stage in the sub
 
 The pinned tokenizer reproduces all **519** archived per-question workloads, totaling **102,762** prompts and **59,314,056** input tokens. The 13 frozen benchmark questions give **2,574** identical prompt token sequences, with the same padding ID and three single-token choices. This establishes identity of the saved sample and of the archived per-question workload counts. The five pinned weight shards total **16,381,516,776 bytes**. [Input lock and checkpoint hashes](../results/analysis/anchor_pinned_8b_input_lock_20261211.json)
 
+## Original 8B replay completed
+
+All five pinned shards and tokenizer files pass the inventory check. On the second RTX 3090 the checkpoint reproduces **all 1,300 archived scalar scores**, including the reference document assigned zero, and **all 13 ordered top hundreds** under the original 70:30 fusion. Top-ten, top-30 and top-60 agreement are each **13/13**. Every topic fits batch 12. The archive comparison requires the exact private input packet and performs no relevance scoring. [Raw probabilities, scores and run metadata](../results/analysis/maintained_anchor_pinned_8b_predictions_20261211.json.gz) · [Archived rank and score comparison](../results/analysis/maintained_anchor_pinned_8b_comparison_20261211.json.gz)
+
+Across the 13 questions the GPU completes **2,574 prompts** in **221 physical forwards**, with **1,110,193 visible input tokens** and **1,236,330 padded positions**. The measured stage takes **302.03 seconds**, plus **7.49 seconds** of model setup. This corresponds to **198 prompts, 17 forwards and 85,399 input tokens per topic**, **23.23 seconds per topic**, **0.043 topics per GPU-second**, and **6.45 GPU-hours per thousand topics** at the sampled workload. Peak allocated memory is **16,887 MiB** and peak reserved memory is **18,416 MiB**. Local inference uses zero paid API calls.
+
 Reconstruct the private token packet and the independently named workload using:
 
 ```bash
