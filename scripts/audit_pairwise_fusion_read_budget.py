@@ -8,6 +8,7 @@ from time import perf_counter
 import numpy as np
 
 from analyze_bright_boundary_transfer import paired_intervals
+from audit_evidence_reading_width import movements
 from audit_promotion_landing import external_labels
 from audit_truncated_rrf_cutoff import EXTERNAL, orders
 from conditional_residual_retrieval import file_sha, load, save
@@ -68,23 +69,34 @@ def freeze(archive, previous, output):
 
 
 def report(rows, supports):
-    groups, clusters, values = defaultdict(list), [], []
+    groups, clusters, values, attributions = defaultdict(list), [], [], []
     for i,row in enumerate(rows):
         gold, corpus, _ = supports[key(row)]
         groups[row['domain']].append(i)
         clusters.append(dict(corpus_sha256=corpus, positive_ids=sorted(gold)))
         values.append([[ndcg_at_k(row['ranks'][str(w)][m],gold) for m in METHODS] for w in BUDGETS])
+        attributions.append([movements(row['ranks'][str(w)]['rrf60'], row['ranks'][str(w)]['majority'], gold)
+                             for w in BUDGETS])
     values = np.array(values)
     strata = [np.array(indices) for indices in groups.values()]
-    rows_out = [dict(domain=r['domain'], qid=r['qid'], scores=values[i].tolist()) for i,r in enumerate(rows)]
+    rows_out = [dict(domain=r['domain'], qid=r['qid'], scores=values[i].tolist(), effects=attributions[i])
+                for i,r in enumerate(rows)]
     matrix = np.array([values[g].mean(axis=0) for g in strata]).mean(axis=0)
     contrasts = values[:, :, -1, None]-values[:, :, :-1]
     names = [f'{w}/majority_vs_{baseline}' for w in BUDGETS for baseline in METHODS[:-1]]
     interaction = contrasts[:,1,0]-contrasts[:,0,0]
     intervals = paired_intervals(clusters, strata, np.column_stack((contrasts.reshape(len(rows), -1), interaction)), list(groups),
                                  names+['majority_by_read_budget_interaction_vs_rrf60'])
+    effects = {}
+    keys = tuple(attributions[0][0])
+    for j,w in enumerate(BUDGETS):
+        terms = np.array([[v[j][k] for k in keys] for v in attributions])
+        effects[str(w)] = {k: float(np.mean([terms[g,i].mean() for g in strata])) if k.endswith('_ndcg')
+                           else int(terms[:,i].sum()) for i,k in enumerate(keys)}
+        if not np.allclose(terms[:,2:].sum(axis=1), contrasts[:,j,0], rtol=0, atol=1e-12):
+            raise ValueError('Document-level attribution must sum to the exact majority gain')
     return dict(scores={str(w):dict(zip(METHODS, scores.tolist(), strict=True)) for w,scores in zip(BUDGETS,matrix,strict=True)},
-                paired=intervals, queries=len(rows), rows=rows_out)
+                paired=intervals, majority_vs_rrf60_movements=effects, queries=len(rows), rows=rows_out)
 
 
 def score(archive, predictions, bright_labels, output):
