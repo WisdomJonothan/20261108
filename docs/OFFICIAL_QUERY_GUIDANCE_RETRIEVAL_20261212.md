@@ -33,3 +33,29 @@ python scripts/retrieve_official_query_guidance.py predict --root "$RETECO" \
 python scripts/retrieve_official_query_guidance.py score --data-root "$DATA_ROOT" \
   --predictions "$WORK/query-guidance-predictions.json.gz" --output "$WORK/query-guidance-results.json.gz"
 ```
+
+
+## Fixed-budget reranking follow-up
+
+Use the existing 183-topic support-disjoint TRAIN roster and all five frozen candidate pools above. The recall outcomes on these topics were included in the earlier all-TRAIN trial. This is the first effectiveness comparison from fixed model scores on these pools. The original query text and all candidate identities are pinned before inference.
+
+Use the original zero-shot BGE reranker v2-m3 whose weights are pinned in the protocol, with the full query capped at 256 tokenizer tokens and the first 250 document tokens. Each arm spends exactly 100 model inputs per question. Actual input token counts may differ by document. Run the deduplicated union once so a shared query-document pair gets exactly one physical score across all arms. The logical arm budgets and physical union timing are reported separately. Read no labels before freezing the predictions.
+
+Primary contrast is the nDCG@10 change from the flattened guidance pool versus the original pool under raw CE ordering. Give both arms all 100 positions. Measure the same contrast with fixed equal RRF over the pool order and CE order as a sensitivity check; report all five arms under both rankings. Use domain-macro metrics and paired shared-support intervals. Advance the flattened-guidance candidate generator if the primary contrast is at least +.005, its paired lower bound exceeds zero, and omitting any one domain leaves a gain. Report how many new labeled candidates actually enter the top ten, along with the discounted admission, departure and retained-order contributions.
+
+The retained candidate lists are the same inputs used for the recall comparisons, and the questions come from official TRAIN. The original organizer dev and hidden test are reserved for their own evaluation. The winner of this fixed-model follow-up would still need a matched run with the actual competition reranker before changing the submitted configuration. [183-topic roster](SUPPORT_DISJOINT_WIDTH_20261212.md) · [Fixed-budget input lock](../results/analysis/official_query_guidance_reranking_lock_20261212.json.gz)
+
+```bash
+python scripts/eval_query_guidance_reranking.py prepare \
+  --retrieval results/analysis/official_query_guidance_predictions_20261212.json.gz \
+  --panel results/analysis/evidence_reading_width_183_lock_20261212.json.gz \
+  --data-root "$DATA_ROOT" --inputs "$WORK/inputs.private.json.gz" --lock "$WORK/lock.json.gz"
+python scripts/score_query_fusion_ce.py --inputs "$WORK/inputs.private.json.gz" \
+  --data-root "$DATA_ROOT" --model "$PINNED_BGE_RERANKER" --stream-domains \
+  --single-window-full-query --gpu-fraction 0.50 --checkpoint "$WORK/checkpoint.private.json.gz" \
+  --output "$WORK/measurements.private.json.gz"
+python scripts/eval_query_guidance_reranking.py predict --lock "$WORK/lock.json.gz" \
+  --measurement "$WORK/measurements.private.json.gz" --output "$WORK/predictions.json.gz"
+python scripts/eval_query_guidance_reranking.py score --data-root "$DATA_ROOT" \
+  --predictions "$WORK/predictions.json.gz" --output "$WORK/results.json.gz"
+```

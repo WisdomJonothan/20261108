@@ -41,6 +41,8 @@ def main():
     cli.add_argument('--gpu-fraction', type=float, default=.35)
     cli.add_argument('--device', choices=('cuda','cpu'), default='cuda',
                      help='CPU uses FP32 for bounded diagnostic runs')
+    cli.add_argument('--single-window-full-query', action='store_true',
+                     help='Use the full query prefix and exactly one 250-token text window per document')
     cli.add_argument('--retain-window-scores', action='store_true',
                      help='Retain individual logits for aggregation research; existing default caches are unchanged')
     cli.add_argument('--stream-domains', action='store_true',
@@ -71,6 +73,8 @@ def main():
         raise ValueError('The CE cache model, questions or content changed')
     expected = {'q_mode': 'title', 'q_cap_words': 256, 'q_tokens': 256,
                 'window': 250, 'stride': 192, 'max_length': 510, 'pool': 'max', 'batch': 32}
+    if args.single_window_full_query:
+        expected = expected | {'q_mode': 'full', 'q_cap_words': 0, 'doc_window_limit': 1}
     if args.retain_window_scores:
         expected = expected | {'retain_window_scores': True}
     if previous and previous['recipe'] != expected:
@@ -119,6 +123,12 @@ def main():
         prior_wall, saved_loading, prior_allocated, prior_reserved = saved['session_cost']
         loading += saved_loading
         print('Resuming CE after', len(output), 'verified rows', flush=True)
+    def document_windows(text):
+        if not args.single_window_full_query:
+            return windows_of(tokenizer, text, 250, 192)
+        prefix = tokenizer(text, add_special_tokens=False, truncation=True, max_length=250)['input_ids']
+        return [tokenizer.decode(prefix)]
+
     for index, row in enumerate(packet['rows']):
         if index < len(output):
             continue
@@ -143,14 +153,14 @@ def main():
         if len(set(row['docs'])) != len(row['docs']):
             raise ValueError('Repeated candidate document')
         title, body = split_raw_query(row['query'])
-        query = compose_query(clean_query(title), clean_query(body), 'title', 256)
+        query = compose_query(clean_query(title), clean_query(body), expected['q_mode'], expected['q_cap_words'])
         query = tokenizer.decode(tokenizer(query, add_special_tokens=False,
                                            truncation=True, max_length=256)['input_ids'])
         for doc in row['docs']:
             if doc not in book or 'window_input_lengths' in book[doc]:
                 continue
             if (dataset, doc) not in window_cache:
-                window_cache[dataset, doc] = windows_of(tokenizer, corpora[dataset][doc], 250, 192)
+                window_cache[dataset, doc] = document_windows(corpora[dataset][doc])
             chunks = window_cache[dataset, doc]
             encoded = tokenizer([query]*len(chunks), chunks, padding=False, truncation=True, max_length=510)
             lengths = [len(ids) for ids in encoded['input_ids']]
@@ -162,7 +172,7 @@ def main():
             if doc not in corpora[dataset]:
                 raise ValueError('A candidate document is missing from the corpus')
             if (dataset, doc) not in window_cache:
-                window_cache[dataset, doc] = windows_of(tokenizer, corpora[dataset][doc], 250, 192)
+                window_cache[dataset, doc] = document_windows(corpora[dataset][doc])
             chunks = window_cache[dataset, doc]
             spans.append((doc, len(flat), len(flat)+len(chunks)))
             flat.extend(chunks)
