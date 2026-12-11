@@ -26,3 +26,25 @@ The replay took 0.61 seconds for all four variants across the 740 queries, inclu
 ## Follow-up crossing membership and order
 
 After observing the initial score decomposition, cross the top-ten membership selected by either RRF60 or cutoff centering with the order given by either scoring rule over the full vote union. On RETECO, apply the same verified head function after this operation in every cell. Verify that the two original rankings replay exactly and that every crossed cell contains the assigned ten documents. On the same populations, compare the marginal effect of switching order with membership fixed to each of the two possibilities, and the interaction. This exploratory diagnostic uses the same votes and questions as the initial results. It tests whether retaining the original membership lets the system benefit from the alternative ordering.
+
+| Cohort | RRF60 members and order | RRF60 members, centered order | Centered members, RRF60 order | Centered members and order |
+| --- | ---: | ---: | ---: | ---: |
+| RETECO TRAIN | .28712 | .28780 | .28539 | .28604 |
+| MuSiQue | .68118 | .68545 | .68138 | .68537 |
+| MultiHop-RAG temporal subset | .73902 | .74718 | .73902 | .74718 |
+
+With native membership fixed, centered order gains +.00068 [−.00018, +.00181]. Changing only native membership with RRF60 order shifts the point estimate by −.00174 [−.00407, +.00014]. The paired interaction is −.00002 [−.00014, +.00010]. The two effects therefore have opposite signs in this replay, with the joint point estimate dominated by membership. With original membership fixed, the corresponding order changes gain +.00427 [+.00209, +.00665] on MuSiQue and +.00815 [−.00035, +.03234] on temporal news. This locates the independent improvements in ordering while the original full-variant advancement decision remains in force. [Crossed rankings](../results/analysis/truncated_rrf_order_crossing_predictions_20261211.json.gz) · [Cells, contrasts and intervals](../results/analysis/truncated_rrf_order_crossing_results_20261211.json.gz)
+
+The crossing took 0.61 CPU seconds for replay and 1.97 CPU seconds for metrics and intervals with the same timing boundaries as above. It uses no extra prompts, input tokens, GPU time or API charges. An independent implementation reproduced all 4,440 nDCG values and checked that both crossed cells preserve their intended membership for all 740 queries.
+
+## Reproduction
+
+```bash
+python scripts/audit_truncated_rrf_cutoff.py freeze --archive-dir results/analysis --output "$WORK/cutoff-predictions.json.gz"
+python scripts/audit_truncated_rrf_cutoff.py score --archive-dir results/analysis --data-root "$DATA_ROOT" \
+  --predictions "$WORK/cutoff-predictions.json.gz" --output "$WORK/cutoff-results.json.gz"
+python scripts/audit_truncated_rrf_cutoff.py freeze --archive-dir results/analysis \
+  --original "$WORK/cutoff-predictions.json.gz" --output "$WORK/crossed-predictions.json.gz"
+python scripts/audit_truncated_rrf_cutoff.py score --archive-dir results/analysis --data-root "$DATA_ROOT" \
+  --predictions "$WORK/crossed-predictions.json.gz" --output "$WORK/crossed-results.json.gz"
+```
