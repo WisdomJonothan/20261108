@@ -134,6 +134,14 @@ CLAIMS = [
     ("Reuse one cached Yuanbao vote minus the direct-reader vote", -0.00031619,
      lambda: jload("analysis/cached_wide_reader_control_results_20261211.json.gz")["intervals"]["estimates"]["yuanbao_vs_direct"]["point"],
      "analysis/cached_wide_reader_control_results_20261211.json.gz", False),
+    ("Wide-reader positives outside both ballots with an event already displayed", 43,
+     lambda: sum(r["stage"]=="missed_both" and r["displayed"]["any_event"]
+                 for r in jload("analysis/wide_reader_event_visibility_20261211.json.gz")["rows"]),
+     "analysis/wide_reader_event_visibility_20261211.json.gz", False),
+    ("Wide-reader positives outside both ballots with a reachable alternative event window", 10,
+     lambda: sum(r["stage"]=="missed_both" and r["event_state"]=="alternative_window"
+                 for r in jload("analysis/wide_reader_event_visibility_20261211.json.gz")["rows"]),
+     "analysis/wide_reader_event_visibility_20261211.json.gz", False),
     ("Judged-positive rank-eight challengers with a visible grounded event", 28,
      lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
      "analysis/rank8_excerpt_visibility_20261211.json.gz", False),
