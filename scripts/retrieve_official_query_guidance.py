@@ -94,7 +94,7 @@ def candidate_pools(views):
     return result
 
 
-def encode(texts, model, tokenizer, device):
+def encode(texts, model, tokenizer, device, *, token_inputs=False):
     import torch
 
     batches, tokens, padded, clipped, embeddings = 0,0,0,0,[]
@@ -102,8 +102,12 @@ def encode(texts, model, tokenizer, device):
     torch.cuda.reset_peak_memory_stats()
     start = perf_counter()
     for i in range(0,len(texts),32):
-        inputs = tokenizer([INSTRUCTION+t for t in texts[i:i+32]],padding=True,truncation=True,
-                           max_length=512,return_tensors='pt')
+        batch = texts[i:i+32]
+        if token_inputs:
+            inputs = tokenizer.pad({'input_ids': batch}, padding=True, return_tensors='pt')
+        else:
+            inputs = tokenizer([INSTRUCTION+t for t in batch],padding=True,truncation=True,
+                               max_length=512,return_tensors='pt')
         mask = inputs['attention_mask']
         lengths = mask.sum(1)
         tokens += int(lengths.sum())
@@ -194,7 +198,7 @@ def predict(args):
                           wall_seconds=perf_counter()-run_start,external_api_calls=0,generated_tokens=0))
 
 
-def evaluate(args):
+def evaluate_pools(args, arms, contrasts):
     frozen = load(args.predictions)
     rows = frozen['rows']
     if len({(r['domain'],r['qid']) for r in rows})!=1211:
@@ -220,17 +224,24 @@ def evaluate(args):
         report.append(dict(domain=d,qid=q,metrics=vals))
         cluster.append(dict(corpus_sha256=d,positive_ids=['family:'+q.rsplit('_',1)[0],*('doc:'+doc for doc in sorted(gold))]))
     summary = {a:{m:mean(mean(report[i]['metrics'][a][m] for i in v) for v in groups.values())
-                  for m in report[0]['metrics'][a]} for a in ARMS}
+                  for m in report[0]['metrics'][a]} for a in arms}
+    matrix = np.asarray([[sum(weight*r['metrics'][arm]['recall'] for arm, weight in contrast.items())
+                          for contrast in contrasts.values()] for r in report])
+    intervals = paired_intervals(cluster,[np.asarray(v) for v in groups.values()],matrix,list(groups),list(contrasts))
+    return dict(summary=summary,paired_recall=intervals,rows=report,
+                predictions_sha256=file_sha(args.predictions),cost=frozen['cost'],
+                label_sha256={f'{d}/{p.name}':file_sha(p) for d,parts in paths.items() for p in parts})
+
+
+def evaluate(args):
     comparisons = [(a,'original') for a in ARMS[1:]]+[('uncovered_action',a) for a in ARMS[1:-1]]
-    matrix = np.asarray([[r['metrics'][a]['recall']-r['metrics'][b]['recall'] for a,b in comparisons] for r in report])
-    intervals = paired_intervals(cluster,[np.asarray(v) for v in groups.values()],matrix,list(groups),
-                                 [f'{a}_vs_{b}' for a,b in comparisons])
+    contrasts = {f'{a}_vs_{b}':{a:1,b:-1} for a,b in comparisons}
+    scored = evaluate_pools(args, ARMS, contrasts)
+    summary, intervals = scored['summary'], scored['paired_recall']
     main = intervals['estimates']['uncovered_action_vs_original']
     advance = (main['point']>=.010 and main['shared_support_ci95'][0]>0
                and summary['uncovered_action']['recall']>max(summary[a]['recall'] for a in ARMS[1:-1]))
-    save(args.output,dict(summary=summary,paired_recall=intervals,advance=advance,rows=report,
-                          predictions_sha256=file_sha(args.predictions),cost=frozen['cost'],
-                          label_sha256={f'{d}/{p.name}':file_sha(p) for d,parts in paths.items() for p in parts}))
+    save(args.output, scored | {'advance':advance})
     print(summary,main,advance,flush=True)
 
 

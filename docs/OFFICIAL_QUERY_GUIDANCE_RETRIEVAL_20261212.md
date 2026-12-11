@@ -59,3 +59,19 @@ python scripts/eval_query_guidance_reranking.py predict --lock "$WORK/lock.json.
 python scripts/eval_query_guidance_reranking.py score --data-root "$DATA_ROOT" \
   --predictions "$WORK/predictions.json.gz" --output "$WORK/results.json.gz"
 ```
+
+## Matched prompt components
+
+The flattened retrieval pilot places plan actions and time cues before the raw question. An encoder input has a hard limit, so changes in document ranks can also arise from changes in what query text survives truncation. Fix the exact question tokens for all five new views. Keep up to 256 question tokens, up to 176 plan tokens and up to 64 time-cue tokens with the pinned encoder and instruction. Embed the question alone, question with cues, question with plan, question with plan and cues, and the same combined token sequence with hints moved ahead of the question. The last two views share the same tokens and differ in order only.
+
+Run all 1,211 official TRAIN topics. Hold the original first 80 candidate IDs, fill the last 20 slots from each full-corpus BGE search, and archive the previous original and flattened pools as fixed references. Match the corpus, index, encoder revision, search depth and candidate count. Save the predicted candidate IDs before joining relevance or step labels.
+
+The primary contrast is Recall@100 for adding time cues to a query that already has the plan. Predefine a meaningful cue increment as at least +.005 with a positive paired shared-support 95% lower bound. Also report the independent cue and plan contributions, their interaction, and the paired effect of shifting hints in front of the identical query. Compare all arms on macro recall, ideal nDCG, no-positive pools, and step coverage. These are retrieval diagnostics on the existing TRAIN questions, with no tuning on the organizer dev or test.
+
+```bash
+python scripts/eval_query_guidance_factorial.py predict --root "$RETECO" \
+  --original results/analysis/official_query_guidance_predictions_20261212.json.gz \
+  --output "$WORK/component-predictions.json.gz"
+python scripts/eval_query_guidance_factorial.py score --data-root "$DATA_ROOT" \
+  --predictions "$WORK/component-predictions.json.gz" --output "$WORK/component-results.json.gz"
+```
