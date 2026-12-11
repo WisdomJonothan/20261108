@@ -123,6 +123,14 @@ def report(rows, native_task):
     fields = ('members_only_gain','order_only_gain','full_gain','interaction','members_share','order_share')
     values = np.asarray([[r['effects'][a][m] for a in CHALLENGERS for m in fields] for r in rows])
     names = [f'{a}/{m}' for a in CHALLENGERS for m in fields]
+    if native_task and len(rows)==1022:
+        index = names.index('all_source_rrf/order_only_gain')
+        group_size = {d:len(indices) for d,indices in zip(domains,by_domain,strict=True)}
+        scale = np.asarray([len(domains)*group_size[r['domain']]/len(rows) for r in rows])
+        target = values[:,index]
+        values = np.column_stack((values,target*scale,target*(1-scale)))
+        names.extend(('all_source_rrf/order_only_query_weighted',
+                      'all_source_rrf/order_only_domain_minus_query'))
     groups = [r['component'] for r in rows] if native_task else None
     intervals = paired_intervals(rows,by_domain,values,domains,names,cluster_labels=groups)
     return dict(n=len(rows),baseline=mean(mean(rows[i]['baseline'] for i in d) for d in by_domain),

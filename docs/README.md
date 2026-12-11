@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 309 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 310 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -102,6 +102,7 @@
 | 20261212 | [Confirm the value of wide evidence reading across disjoint question families](SUPPORT_DISJOINT_WIDTH_20261212.md) | 说明 / 分析 |
 | 20261212 | [Wide evidence reading on all 13 RETECO training domains](READING_CONFIRMATION_20261212.md) | 说明 / 分析 |
 | 20261212 | [Retrieve with the organizer's query-side temporal guidance](OFFICIAL_QUERY_GUIDANCE_RETRIEVAL_20261212.md) | 说明 / 分析 |
+| 20261212 | [Audit the published first-place exchange under two evaluation weightings](MAINTAINED_HEAD_EXCHANGE_IMPACT_20261212.md) | 说明 / 分析 |
 | 20261212 | [Transfer the evidence-reading width experiment to two independent benchmarks](EXTERNAL_EVIDENCE_WIDTH_20261212.md) | 说明 / 分析 |
 | 20261212 | [Cross explained evidence admissions with direct-score placement](EXPLANATION_RANK_RETENTION_20261212.md) | 说明 / 分析 |
 | 20261212 | [Spend eight extra explanations on candidates that could enter the top ten](EXPLANATION_ADMISSION_BUDGET_20261212.md) | 说明 / 分析 |
