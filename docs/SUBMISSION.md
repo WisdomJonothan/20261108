@@ -175,6 +175,31 @@ python scripts/score_anchor_inference.py \
 
 This command supplies the anchor score bank and ordered anchor candidates. Use the remaining candidate, evidence-view and consensus stages to produce the final submission. The organizers list January 10, 2027 as the evaluation opening and January 31 as the latest closing date. [Official RETECO schedule](https://datascienceuibk.github.io/RETECO/timeline.html)
 
+### Primary dense retrieval and title fusion from new topic files
+
+Use the historical mean-pooled mxbai index aligned to the organizer corpus order. Set `mxbai_index_sha256` to the SHA-256 recorded for the matching domain's trusted index. The read-only index check verifies the hash and checks any existing provenance sidecar before use. The title checkpoint uses 250-token windows with stride 192, and the maximum score across all windows. The fusion combines standardized dense and title scores with equal weights for the first 100 dense candidates.
+
+```bash
+python scripts/run_dense_generic.py --index-data "$data/$domain" --split test \
+    --examples "$topics/$domain/examples_test.jsonl" \
+    --model "$weights/mxbai-embed-large-v1" --tag mxbai --pooling mean --dtype fp16 \
+    --query-prefix 'Represent this sentence for searching relevant passages: ' \
+    --work "$emb" --index-sha256 "$mxbai_index_sha256" \
+    --out "$work/dense_$domain.trec" --meta "$work/dense_$domain.json"
+
+python scripts/run_chunk_rerank.py --data-root "$data" --domain "$domain" --split test \
+    --examples "$topics/$domain/examples_test.jsonl" --run "$work/dense_$domain.trec" \
+    --model "$reteco/results/ce_ft/v2m3_pool8_e2/best" --k 100 --q-mode title --q-cap 256 \
+    --win 250 --stride 192 --pool max --batch 32 \
+    --out "$work/title_ce_$domain.trec" --meta "$work/title_ce_$domain.json"
+
+python scripts/fuse_scores.py --run-a "$work/dense_$domain.trec" \
+    --run-b "$work/title_ce_$domain.trec" --norm z --wa 1 --wb 1 \
+    --out "$work/fused_$domain.trec" --json "$work/fused_$domain.json"
+```
+
+On three IOTA questions under new topic IDs, live retrieval with the original checkpoints matched all 3,000 mxbai positions, 300 title-CE positions and 300 top fusion positions. Dense and title scores also matched exactly at export precision. Fusion scores differed by at most one unit in the last exported decimal place. All three anchor documents and prompt source hashes matched. The full-question CE stream ran on the same newly retrieved candidates and reproduced the earlier cross-device result of 158 matching positions out of 300. [Upstream audit, IOTA index SHA-256, and stage costs](../results/analysis/maintained_upstream_iota_20261211.json)
+
 ### BGE dense candidates from new topic files
 
 Use the organizer corpus in its original document order and the matching document index. For each domain, set `domain` to its corpus directory name. With `--require-cache`, a missing index stops the run before creating a replacement.
@@ -236,6 +261,8 @@ python scripts/prepare_maintained_evidence.py complete \
 The label-free archive replay matches all 256 accepted and 263 fallback decisions, all 15,570 reference-candidate positions, all 31,140 wide-pool positions and all 7,266 evidence-candidate positions. The final 13 TREC files match the published development runs byte for byte across 5,190 lines. It uses the original archived model scores and performs zero neural calls. [Replay counts and file hashes](../results/analysis/maintained_pipeline_replay_20261211.json)
 
 The local live fixture starts from published upstream TREC inputs with a new query ID and an isolated corpus directory with no qrels. It scores the anchor, 36 pair-judge inputs, four pointwise views and 14 reasoner candidates on compact local checkpoints, then passes strict validation with exactly ten TREC results and no ties. This exercises the fresh path through model calls and export. The official larger checkpoints have separate model and device requirements. [Live stage counters and strict validation](../results/analysis/maintained_pipeline_replay_20261211.json)
+
+A second run starts from three renamed IOTA topics and corpus text. It executes the two original dense encoders and both original CE checkpoints, then feeds freshly generated TREC files to the remaining stages. The fixture uses Qwen2.5-1.5B for the anchor, pair judge, first wide-list score and reasoner, and Qwen3-Reranker-0.6B for both reference views and the second wide-list score. All compact calls use batch size four and the reasoner uses a 12-token generation limit. The export contains **30 results**, ten per topic, with zero errors and zero ties. Each topic averages 456 logical LLM inputs and 207,020 nonpadding LLM input tokens. The scripts sum to 717.56 seconds across the three topics, including separate loads and validation, with 3,216.47 MiB peak allocated on an RTX 4060 Laptop. The original competition checkpoints and 80-token generation setting still require a full fresh-topic rehearsal on the competition device. [End-to-end fixture, token counts and device clocks](../results/analysis/maintained_upstream_iota_20261211.json)
 
 ### Recovered full-question CE checkpoint
 

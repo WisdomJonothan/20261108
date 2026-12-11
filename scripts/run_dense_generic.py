@@ -16,6 +16,7 @@ Usage:
       --work emb --out runs/dense_gtelarge_<domain>_dev.trec --meta ...
 """
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -36,7 +37,6 @@ def parse_dtype(name):
 
 
 def _text_sha1(texts):
-    import hashlib
     h = hashlib.sha1()
     for t in texts:
         h.update(t.encode("utf-8", "ignore"))
@@ -48,7 +48,6 @@ def _dir_digest(path):
     """Content proxy for a model directory: relative path, size and mtime of
     every file under it. Cheap (no 1 GB read) and changes whenever the weights,
     tokenizer or config are replaced in place."""
-    import hashlib
     h = hashlib.sha1()
     for root, _dirs, files in os.walk(path):
         for name in sorted(files):
@@ -72,7 +71,6 @@ def _cache_fingerprint(model, pooling, max_length, dtype, prefix, texts):
     The model enters as a content digest, not a path: a checkpoint retrained in
     place at the same path is a different encoder and must not reuse the cache.
     """
-    import hashlib
     h = hashlib.sha1()
     for v in (model, _dir_digest(model), pooling, str(max_length), dtype, prefix):
         h.update(str(v).encode("utf-8", "ignore"))
@@ -114,7 +112,7 @@ def _check_cache(path, fp, adopt_legacy=False):
     print(f"[cache] {os.path.basename(path)} fingerprint matches ({fp})")
 
 
-def encode(texts, model, tok, device, batch_size, max_length, pooling, desc):
+def encode(texts, model, tok, device, batch_size, max_length, pooling, desc, cost=None):
     embs, n = [], len(texts)
     t0 = time.perf_counter()
     # Character pre-truncation: the fast tokenizer tokenizes a whole string before
@@ -126,7 +124,11 @@ def encode(texts, model, tok, device, batch_size, max_length, pooling, desc):
     for i in range(0, n, batch_size):
         batch = [t[:char_cap] for t in texts[i:i + batch_size]]
         enc = tok(batch, padding=True, truncation=True, max_length=max_length,
-                  return_tensors="pt").to(device)
+                  return_tensors="pt")
+        if cost is not None:
+            cost["batch_forwards"] += 1
+            cost["input_tokens"] += int(enc["attention_mask"].sum())
+        enc = enc.to(device)
         with torch.no_grad():
             out = model(**enc)
         h = out.last_hidden_state
@@ -162,6 +164,7 @@ def main():
     ap.add_argument("--adopt-legacy", action="store_true",
                     help="trust a .npy cache that has no fingerprint sidecar "
                          "(default: refuse it)")
+    ap.add_argument("--index-sha256", help="require an existing .npy index matching this SHA-256; leave legacy indexes unchanged")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--topk", type=int, default=1000)
     ap.add_argument("--dtype", choices=["fp16", "bf16", "fp32"], default="fp16")
@@ -172,6 +175,11 @@ def main():
     ap.add_argument("--examples", default=None,
                     help="override examples_<split>.jsonl (test phase / arbitrary queries)")
     args = ap.parse_args()
+    if args.index_sha256:
+        if not re.fullmatch(r"[0-9a-fA-F]{64}", args.index_sha256):
+            ap.error("--index-sha256 must be a 64-character hexadecimal digest")
+        if args.refresh or args.adopt_legacy:
+            ap.error("--index-sha256 cannot be combined with --refresh or --adopt-legacy")
 
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)) or ".", exist_ok=True)
@@ -188,7 +196,17 @@ def main():
     doc_cache = os.path.join(args.work, f"doc_emb_{tag}_{len(doc_ids)}.npy")
     emb_fp = _cache_fingerprint(args.model, args.pooling, args.max_length, args.dtype,
                                 args.doc_prefix, texts)
-    if os.path.isfile(doc_cache) and not args.refresh:
+    if args.index_sha256:
+        with open(doc_cache, "rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if digest != args.index_sha256.lower():
+                raise ValueError(f"document index hash mismatch for {doc_cache}")
+            if os.path.isfile(doc_cache + ".fp.json"):
+                _check_cache(doc_cache, emb_fp)
+            stream.seek(0)
+            doc_emb = np.load(stream)
+        print(f"[dense] reusing SHA-256-verified index {doc_cache}")
+    elif os.path.isfile(doc_cache) and not args.refresh:
         _check_cache(doc_cache, emb_fp, args.adopt_legacy)
         print(f"[dense] reusing {doc_cache}")
         doc_emb = np.load(doc_cache)
@@ -202,6 +220,9 @@ def main():
             json.dump({"fingerprint": emb_fp, "model": args.model, "pooling": args.pooling,
                        "max_length": args.max_length, "dtype": args.dtype,
                        "doc_prefix": args.doc_prefix, "n_docs": len(doc_ids)}, f, indent=1)
+    expected_shape = (len(doc_ids), model.config.hidden_size)
+    if doc_emb.shape != expected_shape:
+        raise ValueError(f"document index has shape {doc_emb.shape}; expected {expected_shape}")
 
     if args.examples:
         recs = read_jsonl(args.examples)
@@ -209,7 +230,10 @@ def main():
     else:
         qids, queries = load_examples(args.index_data, args.split)
     q_texts = [args.query_prefix + q for q in queries]
-    q_emb = encode(q_texts, model, tok, device, 16, args.max_length, args.pooling, "queries")
+    cost = {"batch_forwards": 0, "input_tokens": 0}
+    started = time.perf_counter()
+    q_emb = encode(q_texts, model, tok, device, 16, args.max_length, args.pooling, "queries", cost)
+    cost["seconds"] = time.perf_counter() - started
 
     doc_t = torch.from_numpy(doc_emb).to(device)
     ranked, latencies = {}, []
@@ -231,6 +255,7 @@ def main():
         "split": args.split, "num_docs": len(doc_ids), "num_queries": len(qids),
         "data": os.path.abspath(args.index_data), "device": device,
         "search_latency_ms": {"mean": sum(latencies) / len(latencies)},
+        "query_encoding": cost,
         "embedding_dim": int(doc_emb.shape[1]),
         "doc_emb_file": os.path.abspath(doc_cache),
         "torch_version": torch.__version__,
@@ -239,6 +264,8 @@ def main():
     }
     if device == "cuda":
         meta["peak_gpu_mem_mb"] = torch.cuda.max_memory_allocated() / 1024 ** 2
+    if args.index_sha256:
+        meta["doc_emb_sha256"] = digest
     with open(args.meta, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
     print(f"[dense] {len(qids)} queries, mean latency {meta['search_latency_ms']['mean']:.1f} ms")

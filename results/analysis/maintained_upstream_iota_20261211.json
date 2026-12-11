@@ -1,0 +1,321 @@
+{
+  "purpose": "Label-free IOTA upstream reproduction using archived question texts under three new IDs",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "examples": 3,
+  "source_sha256": {
+    "topics": "c8cb2b0ad05f6369eb6efe77c0c1726e1740b59953256c1e7408c855e74c01eb",
+    "dense": "dc79aa563648374bec9ecf1fdf9314d1475771aee2c72c6fa5953b3f51f7a6ef",
+    "base": "ba4cfe66492b25ea7effd9073148bfc25dd9d4750e7f830401f00ca9dcff1ca5",
+    "corpus": "967062da495b2690df4518f8a444c3b7e6175ab83674c104904b4ec3041ce57f",
+    "mxbai_index": "f7b56c42c93409c1fa6518b69173fb67a8c080cfa8bb15624fd23dab90292e5b"
+  },
+  "model_sha256": {
+    "mxbai": {
+      "model.safetensors": "36bfa45da00eb762ef9feebe4cff315ec779efadd08da11846bef5ba5b59b8f8",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    "title_ce": {
+      "model.safetensors": "0227ff42dca10494dde631590b8a45fc659f1fa92e54a4aa25e87acacd24e682",
+      "tokenizer.json": "1beec8a56e32e8117bf92cfdb326d8a1ce19c10b8bf72f89404ae30a33805af7"
+    },
+    "full_ce": {
+      "model.safetensors": "b22dcfbe078d45aeac8252739387e79f27445e07ead8939ac08220d2a00d1a1e",
+      "tokenizer.json": "b95911b9da44f58bad6a27a56a2fff6f59a952a47efa2dfa98713eb128459ae1"
+    }
+  },
+  "trec_sha256": {
+    "dense": {
+      "archive": "28b0bec8de09308a3312bdc5b055b6fc390da399c84efdbd93f6d60c335d4ce2",
+      "live": "dc79aa563648374bec9ecf1fdf9314d1475771aee2c72c6fa5953b3f51f7a6ef"
+    },
+    "title_ce": {
+      "archive": "e2fbf701e04c8256111d82bbb6d99fd2ace8d19ee61173d58671189570f115e2",
+      "live": "798d99f02c7b3cd9a4219a603cbd10f39e55f84fe6b3ab0bf4c2983418b04bb0"
+    },
+    "fusion": {
+      "archive": "604366969e181f2b508a8e6a70167e9be92265394b7e798c5f45a1e0ca7122dc",
+      "live": "ba4cfe66492b25ea7effd9073148bfc25dd9d4750e7f830401f00ca9dcff1ca5"
+    },
+    "full_ce": {
+      "archive": "3c906bb8f862288548875b6364fe43f0e3f5c67aaddd455fe2391f39eff63fe7",
+      "live": "536a86c39937e7affb1a8fbbbec91796617ca255a4712bb29bf572ba26359b7f"
+    }
+  },
+  "rows": [
+    {
+      "fixture_id": "fresh-iota-001",
+      "dense": {
+        "candidate_count": 1000,
+        "same_positions": 1000,
+        "shared_members": 1000,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.0
+      },
+      "title_ce": {
+        "candidate_count": 100,
+        "same_positions": 100,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.0
+      },
+      "fusion": {
+        "candidate_count": 100,
+        "same_positions": 100,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 9.999999994736442e-10
+      },
+      "full_ce": {
+        "candidate_count": 100,
+        "same_positions": 57,
+        "shared_members": 100,
+        "same_top10_order": false,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.042969000000000035
+      },
+      "anchor": {
+        "same_anchor_document": true,
+        "same_reference_head_order": true,
+        "same_prompt_sources": true,
+        "prompt_source_sha256": "36f2d598f9e56e0121174b28e1bd6070e5056c9a874724601681231e2a54ff2c"
+      }
+    },
+    {
+      "fixture_id": "fresh-iota-002",
+      "dense": {
+        "candidate_count": 1000,
+        "same_positions": 1000,
+        "shared_members": 1000,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.0
+      },
+      "title_ce": {
+        "candidate_count": 100,
+        "same_positions": 100,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.0
+      },
+      "fusion": {
+        "candidate_count": 100,
+        "same_positions": 100,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 9.999999994736442e-10
+      },
+      "full_ce": {
+        "candidate_count": 100,
+        "same_positions": 41,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.11718699999999993
+      },
+      "anchor": {
+        "same_anchor_document": true,
+        "same_reference_head_order": true,
+        "same_prompt_sources": true,
+        "prompt_source_sha256": "8fee67e40e05f7141e2ce2f68e553231d0bec69403489298aca68c76b4dddd24"
+      }
+    },
+    {
+      "fixture_id": "fresh-iota-003",
+      "dense": {
+        "candidate_count": 1000,
+        "same_positions": 1000,
+        "shared_members": 1000,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.0
+      },
+      "title_ce": {
+        "candidate_count": 100,
+        "same_positions": 100,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.0
+      },
+      "fusion": {
+        "candidate_count": 100,
+        "same_positions": 100,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 1.0000000272292198e-09
+      },
+      "full_ce": {
+        "candidate_count": 100,
+        "same_positions": 60,
+        "shared_members": 100,
+        "same_top10_order": true,
+        "same_top100_members": true,
+        "max_absolute_exported_score_delta": 0.046875
+      },
+      "anchor": {
+        "same_anchor_document": true,
+        "same_reference_head_order": true,
+        "same_prompt_sources": true,
+        "prompt_source_sha256": "52f88c93d14179fd77a76c2da0aa945b54ca92233e3fd98d55dd16a4c695ef5e"
+      }
+    }
+  ],
+  "stage_cost": {
+    "mxbai": {
+      "batch_forwards": 1,
+      "input_tokens": 491,
+      "seconds": 1.666716899984749,
+      "peak_allocated_mib": 685.841796875
+    },
+    "title_ce": {
+      "windows": 823,
+      "forward_batches": 26,
+      "input_tokens": 188310,
+      "peak_gpu_mem_mb": 1283.6,
+      "latency_ms_per_query": {
+        "mean": 2881.0,
+        "p50": 3024.0,
+        "p95": 3593.7
+      }
+    },
+    "full_ce": {
+      "windows": 823,
+      "forward_batches": 206,
+      "visible_input_tokens": 287287,
+      "padded_tokens": 317255,
+      "score_seconds": 16.59500050000497,
+      "peak_allocated_mib": 1130.5537109375
+    }
+  },
+  "cli_wall_seconds": {
+    "mxbai": 43.8999892,
+    "title_ce": 57.0331773,
+    "fusion": 1.048794,
+    "full_ce": 70.7627303,
+    "anchor_prep": 27.0046003
+  },
+  "compact_live_export": {
+    "purpose": "Fresh topic-to-TREC integration using original upstream checkpoints and compact downstream models",
+    "count": 3,
+    "valid_output_rows": 30,
+    "validation_errors": 0,
+    "ties": 0,
+    "qrels_enabled": false,
+    "model_sha256": {
+      "qwen": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "qwen3-reranker-0.6b": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b"
+    },
+    "anchor": {
+      "prompts": 594,
+      "prompt_tokens": 283072,
+      "batches": 150,
+      "seconds": 44.29931619975832,
+      "seconds_total": 44.41514730002382,
+      "gpu_peak_mb": 3165.36279296875,
+      "prompts_per_s": 13.37381582881031,
+      "prompt_tokens_per_s": 6373.321202513454,
+      "resumed_queries": 0
+    },
+    "judge": {
+      "prompts": 108,
+      "seconds": 9.448764500004472,
+      "peak_allocated_mib": 3127.8330078125,
+      "logical_inputs": 108,
+      "forward_batches": 27,
+      "input_tokens": 50021
+    },
+    "pointwise": {
+      "temporal": {
+        "tokens": 32775,
+        "prompts": 90,
+        "resumed_domains": 0,
+        "seconds": 5.561904500005767,
+        "peak_mib": 1215.3330078125,
+        "forward_batches": 23
+      },
+      "dispersed": {
+        "tokens": 39849,
+        "prompts": 90,
+        "resumed_domains": 0,
+        "seconds": 5.352949000021908,
+        "peak_mib": 1232.8955078125,
+        "forward_batches": 23
+      },
+      "pointwise": {
+        "tokens": 77129,
+        "prompts": 180,
+        "resumed_domains": 0,
+        "seconds": 15.247789300017757,
+        "peak_mib": 3151.9033203125,
+        "forward_batches": 45
+      },
+      "pointwise-small": {
+        "tokens": 76769,
+        "prompts": 180,
+        "resumed_domains": 0,
+        "seconds": 8.994680500007235,
+        "peak_mib": 1232.1474609375,
+        "forward_batches": 45
+      }
+    },
+    "reasoner": {
+      "seconds": 29.570765600015875,
+      "pairs": 42,
+      "peak_mib": 3216.4716796875,
+      "prompt_cost": {
+        "direct": {
+          "logical_inputs": 42,
+          "batch_calls": 11,
+          "input_tokens": 20344
+        },
+        "generation": {
+          "logical_inputs": 42,
+          "batch_calls": 11,
+          "input_tokens": 20218
+        },
+        "reasoned": {
+          "logical_inputs": 42,
+          "batch_calls": 11,
+          "input_tokens": 20883
+        }
+      },
+      "generation_max_new_tokens": 12
+    },
+    "llm_prompts_per_query": 456.0,
+    "llm_nonpadding_input_tokens_per_query": 207020.0,
+    "peak_allocated_mib": 3216.4716796875,
+    "serial_cli_wall_seconds": 717.5582142999999,
+    "serial_cli_seconds_per_query": 239.1860714333333,
+    "queries_per_serial_cli_second": 0.004180845456457623,
+    "serial_cli_hours_per_1000_queries_at_three_query_batch": 66.44057539814814,
+    "cli_wall_time_by_stage": {
+      "mxbai": 43.8999892,
+      "title_ce": 57.0331773,
+      "fusion": 1.048794,
+      "full_ce": 70.7627303,
+      "bge": 38.6627575,
+      "anchor": 91.7270273,
+      "shortlists": 63.1470067,
+      "temporal": 51.9076924,
+      "dispersed": 45.9389208,
+      "pointwise": 62.5845577,
+      "pointwise-small": 54.5921561,
+      "reasoner_prep": 26.9304579,
+      "reasoner": 75.7797317,
+      "export": 32.1330475,
+      "validate": 1.4101679
+    },
+    "sha256": {
+      "validation": "fd8f8fe1832491058cf6ea676c9da1770fcd37c22e72fbc6b185b5f825ca97c4",
+      "final_trec": "4b4d25aaab8a28c782e2747fc693fcb1d48fd648879174d2da7ff9a30c13dd72",
+      "anchor": "7ab98d11320e31f1838af884ead6230f16bbd17b05f8bcbfae7c6c5b99e3dcc1",
+      "reasoner_manifest": "49fbf9b24e83dbf8ff95d6fd428dd040e5109423e3719764a03b8fb614898a94"
+    }
+  }
+}

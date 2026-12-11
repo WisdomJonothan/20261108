@@ -27,6 +27,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib_reteco import load_corpus, read_trec_run, write_trec_run  # noqa: E402
 
 ROOT = os.environ.get("RETEco_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_ROOT = os.path.join(ROOT, "data", "track1_tempo")
+
+
 def windows_of(tok, text, win, stride):
     ids = tok(text, add_special_tokens=False)["input_ids"]
     if len(ids) <= win:
@@ -42,15 +45,14 @@ def windows_of(tok, text, win, stride):
     return out
 
 
-def load_queries(domain, split, mode="full", examples=None):
+def load_queries(domain, split, mode="full", examples=None, data_root=DATA_ROOT):
     """mode: full | title | summary | clip (clip = strip then cap by tokens).
 
     ``examples`` overrides the official data path (used to score an arbitrary
     query subset, e.g. the held-out train queries of a fine-tune run)."""
     import re
 
-    path = examples or os.path.join(ROOT, "data", "track1_tempo", domain,
-                                    f"examples_{split}.jsonl")
+    path = examples or os.path.join(data_root, domain, f"examples_{split}.jsonl")
     q = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -63,8 +65,7 @@ def load_queries(domain, split, mode="full", examples=None):
     if mode == "title":
         return {k: clean(v.split("<p>")[0]) or clean(v) for k, v in q.items()}
     if mode == "summary":
-        path = os.path.join(ROOT, "data", "track1_tempo", domain,
-                            f"guidance_{split}.jsonl")
+        path = os.path.join(data_root, domain, f"guidance_{split}.jsonl")
         out = {}
         with open(path, encoding="utf-8") as f:
             for line in f:
@@ -79,6 +80,7 @@ def load_queries(domain, split, mode="full", examples=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--domain", required=True)
+    ap.add_argument("--data-root", default=DATA_ROOT, help="directory containing the domain corpora")
     ap.add_argument("--examples", default=None,
                     help="override the examples_<split>.jsonl path")
     ap.add_argument("--split", required=True)
@@ -106,10 +108,9 @@ def main():
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model, torch_dtype=dtype).eval().to(device)
 
-    ids, texts = load_corpus(os.path.join(ROOT, "data", "track1_tempo", args.domain))
+    ids, texts = load_corpus(os.path.join(args.data_root, args.domain))
     corpus = dict(zip(ids, texts))
-    queries = load_queries(args.domain, args.split, args.q_mode,
-                           getattr(args, "examples", None))
+    queries = load_queries(args.domain, args.split, args.q_mode, args.examples, args.data_root)
     cand = read_trec_run(args.run)
     if args.examples:
         # An --examples file defines the query subset: score only those topics.
@@ -122,6 +123,7 @@ def main():
         raise SystemExit("no queries to score after applying --examples")
 
     results, per_q_ms, n_pairs, n_windows, n_missing = {}, [], 0, 0, 0
+    forwards, input_tokens = 0, 0
     with torch.inference_mode():
         for qi, qid in enumerate(cand):
             q_ids = tok(queries[qid], add_special_tokens=False,
@@ -145,6 +147,8 @@ def main():
                 enc = tok([q_text] * len(batch), batch, padding=True,
                           truncation=True, max_length=args.q_cap + args.win + 4,
                           return_tensors="pt")
+                forwards += 1
+                input_tokens += int(enc["attention_mask"].sum())
                 enc = {k: v.to(device) for k, v in enc.items()}
                 logits = model(**enc).logits.view(-1).float().cpu().numpy()
                 scores.extend(logits.tolist())
@@ -169,6 +173,7 @@ def main():
         "q_mode": args.q_mode, "q_cap": args.q_cap, "window": args.win, "stride": args.stride,
         "pool": args.pool, "batch": args.batch,
         "queries": len(cand), "pairs_scored": n_pairs, "windows": n_windows,
+        "forward_batches": forwards, "input_tokens": input_tokens,
         "mean_windows_per_doc": round(n_windows / max(1, args.k * len(cand)), 2),
         "missing_docs": n_missing,
         "seconds": round(time.time() - t0, 1),
