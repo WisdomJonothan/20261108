@@ -112,6 +112,13 @@ CLAIMS = [
      lambda: sum(r["rankings"]["captured_grade4"] != r["rankings"]["captured_grade8"]
                  for r in jload("analysis/evidence_response_stability_20261211.json.gz")["rows"]),
      "analysis/evidence_response_stability_20261211.json.gz", False),
+    ("Protected admissions outside the fourteen-document reader scope on native TRAIN", 106,
+     lambda: sum(r["edits"]["exposure"] is not None and r["edits"]["exposure"]["unread"]
+                 for r in jload("analysis/unread_evidence_fusion_predictions_20261211.json.gz")["datasets"]["native"]),
+     "analysis/unread_evidence_fusion_predictions_20261211.json.gz", False),
+    ("Matched protected edit using an exposure mask minus ordinary comparison", -0.00016176,
+     lambda: jload("analysis/unread_evidence_fusion_results_20261211.json.gz")["datasets"]["native"]["intervals"]["estimates"]["protected_exposure_vs_protected_ordinary"]["point"],
+     "analysis/unread_evidence_fusion_results_20261211.json.gz", False),
     ("Judged-positive rank-eight challengers with a visible grounded event", 28,
      lambda: jload("analysis/rank8_excerpt_visibility_20261211.json.gz")["panels"]["reteco_351"]["visibility"]["challenger"]["any_event"],
      "analysis/rank8_excerpt_visibility_20261211.json.gz", False),
