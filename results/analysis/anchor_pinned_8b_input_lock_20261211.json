@@ -1,0 +1,89 @@
+{
+  "qrels_read": 0,
+  "questions": 519,
+  "matched_workload_rows": 519,
+  "prompt_count": 102762,
+  "exact_sample_questions": 13,
+  "exact_sample_prompt_sequences": 2574,
+  "seconds": 175.8417432999995,
+  "sums": {
+    "logical_tokens": 59314056,
+    "projected_tokens": 22725364,
+    "interleaved_padded": 61664110,
+    "grouped_padded": 63906079,
+    "cached_padded": 27317387
+  },
+  "prior_workload_sha256": "80729a614b795320aa10c63f6f405fdf09b999029c56eedf4314928489db7552",
+  "new_workload_sha256": "1471663245b94a7d51a42bec23f9a7e7bc61577f2bcb4505f8eec1512e80fc96",
+  "sample_file_sha256": "d9192edf747acfeddffd859e2efcea6adbec311c47bea0412495ce39fac4654c",
+  "sample_sha256": "9a368c6c09c4c94653dde4ab7f203208b9460378670a279416d841b6a7e955ff",
+  "sample_ids": [
+    [
+      "bitcoin",
+      "112979_68"
+    ],
+    [
+      "cardano",
+      "9250_104"
+    ],
+    [
+      "economics",
+      "60545_155"
+    ],
+    [
+      "genealogy",
+      "3224_325"
+    ],
+    [
+      "history",
+      "68627_396"
+    ],
+    [
+      "hsm",
+      "3003_777"
+    ],
+    [
+      "iota",
+      "2194_800"
+    ],
+    [
+      "law",
+      "103498_834"
+    ],
+    [
+      "monero",
+      "8008_875"
+    ],
+    [
+      "politics",
+      "77784_1029"
+    ],
+    [
+      "quant",
+      "69707_1089"
+    ],
+    [
+      "travel",
+      "188364_1150"
+    ],
+    [
+      "workplace",
+      "171543_1222"
+    ]
+  ],
+  "archive_sha256": "0d6e39712f20909758055403b27ea184e3f62eb3fa3d40f8b4202fc23fcae67f",
+  "checkpoint": {
+    "repository": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "weight_bytes": 16381516776,
+    "files_sha256": {
+      "model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+      "model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+      "model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+      "model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+      "model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    }
+  }
+}

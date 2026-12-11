@@ -43,6 +43,9 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Pinned Qwen3-8B reproduces saved anchor token sequences", 2574,
+     lambda: jload("analysis/anchor_pinned_8b_input_lock_20261211.json")["exact_sample_prompt_sequences"],
+     "analysis/anchor_pinned_8b_input_lock_20261211.json", False),
     ("MuSiQue generic 4B rank-three versus rank-one on the same approvals", 0.01188,
      lambda: jload("analysis/musique_external_head_transfer_results_20261211.json.gz")["intervals"]["estimates"]["generic_3_vs_generic_1_ndcg"]["point"],
      "analysis/musique_external_head_transfer_results_20261211.json.gz", False),

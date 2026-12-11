@@ -39,7 +39,7 @@ def workloads(sequences):
                 maximum_length=max(map(len,sequences)))
 
 
-def prepare(root, work):
+def prepare(root, work, *, tokenizer=None, workload_output=None):
     from transformers import AutoTokenizer
     from benchmark_pairwise_replacement_v2 import passages, prompt, strip_html, terms
     from lib_reteco import read_trec_run
@@ -48,8 +48,9 @@ def prepare(root, work):
     repo = Path(__file__).resolve().parents[1]
     source = repo / 'results/replacement_v2/candidates_dev.json'
     raw = PUBLIC / 'anchor_reranker_qwen8b_dev100_20261125.json'
-    token_dir = root / 'experiments/official-inference-cost-20261203/pointwise-tokenizer'
-    timings = token_dir / 'anchor-cost-519.json'
+    reference = root / 'experiments/official-inference-cost-20261203/pointwise-tokenizer'
+    token_dir = tokenizer or reference
+    timings = reference / 'anchor-cost-519.json'
     ledger = {(r['domain'],r['qid']):r['inference'] for r in read_json(timings)}
     archive = read_json(raw)
     archived = {(r['domain'],r['qid']):r for r in archive['per_query']}
@@ -112,7 +113,8 @@ def prepare(root, work):
     sources = dict(candidate_manifest=sha(source), original_anchor=sha(raw), original_token_counts=sha(timings),
                    tokenizer=sha(token_dir/'tokenizer.json'), template=sha(token_dir/'tokenizer_config.json'), by_domain=per_input)
     sums = {k:sum(r[k] for r in cost) for k in ('logical_tokens','projected_tokens','interleaved_padded','grouped_padded','cached_padded')}
-    write_json(PUBLIC/f'{PREFIX}_workload.json.gz',dict(rows=cost,sums=sums,sample_ids=[(r['domain'],r['qid']) for r in sample],
+    destination = workload_output or PUBLIC/f'{PREFIX}_workload.json.gz'
+    write_json(destination,dict(rows=cost,sums=sums,sample_ids=[(r['domain'],r['qid']) for r in sample],
                sample_sha256=digest(sample),sources=sources,seconds=perf_counter()-start))
     print(sums,flush=True)
 
@@ -346,6 +348,16 @@ if __name__ == '__main__':
     stages = {'prepare': prepare, 'benchmark': benchmark, 'summarize': summarize, 'verify-cache-math': verify_cache_math}
     cli.add_argument('stage',choices=stages)
     cli.add_argument('--root',default=ROOT,type=Path)
+    cli.add_argument('--tokenizer',type=Path,help='Override the tokenizer for workload preparation')
+    cli.add_argument('--work',type=Path,help='Private working directory')
+    cli.add_argument('--workload-output',type=Path,help='Where to write a separately prepared workload')
     a=cli.parse_args()
-    work=a.root/'experiments/anchor-prefix-reuse-20261211'
-    stages[a.stage](a.root,work)
+    work=a.work or a.root/'experiments/anchor-prefix-reuse-20261211'
+    if a.stage == 'prepare':
+        if a.tokenizer and not (a.work and a.workload_output):
+            cli.error('--tokenizer requires explicit --work and --workload-output paths')
+        prepare(a.root,work,tokenizer=a.tokenizer,workload_output=a.workload_output)
+    else:
+        if a.tokenizer or a.workload_output:
+            cli.error('--tokenizer and --workload-output apply to prepare')
+        stages[a.stage](a.root,work)
