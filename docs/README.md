@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 291 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 292 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -119,6 +119,7 @@
 | 20261211 | [Does full-question CE precision change which pairs are judged?](FULL_CE_ROUTING_PRECISION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Text-gated promotions on held-out retrieval collections](EXTERNAL_HEAD_TRANSFER_20261211.md) | 说明 / 分析 |
 | 20261211 | [How much can a wider evidence reader recover on the same shortlist?](EVIDENCE_READING_WIDTH_20261211.md) | 说明 / 分析 |
+| 20261211 | [Check dependence and domain mix in the locked evidence cohorts](EVIDENCE_COHORT_OVERLAP_20261211.md) | 说明 / 分析 |
 | 20261211 | [Keep the entrant fixed and vary which old result leaves](DISPLACED_EVIDENCE_20261211.md) | 说明 / 分析 |
 | 20261211 | [Choosing a final position for one document](DIRECT_PROMOTION_20261211.md) | 说明 / 分析 |
 | 20261211 | [Estimate what a promotion costs each overtaken result](CROSSING_GAIN_20261211.md) | 说明 / 分析 |

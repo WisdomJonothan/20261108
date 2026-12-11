@@ -28,6 +28,8 @@ Apply the same four fixed variants to the disjoint 242-question RETECO TRAIN res
 
 Advance the crossed arm only if its paired 13-domain macro gain against the original direct consensus reaches +.010, the lower shared-support 95% bound is positive, and the point estimate also reaches the archived three-pass ranking for these same queries. Report the other controls as secondary and quantify the relative contribution of changes to membership and position. Use the wider-reader accounting for measured GPU hours and prompt tokens. The primary three-pass widening comparison has its own registered threshold and proceeds in parallel. Official dev and test stay outside both comparisons.
 
+The support audit finds one History query in each cohort that shares a positive-document component. The 242-question analysis will also report results after excluding that component, and separately for the four common domains and nine newly covered domains. On the discovery data, removing the shared-support query preserves the point estimate to within .00027. Omitting Genealogy lowers it to .00475. [Support and domain sensitivity](EVIDENCE_COHORT_OVERLAP_20261211.md)
+
 The scorer inputs for all 14,520 confirmation decisions passed tokenizer preflight with a maximum prefill length of 2,284 tokens. The private manifest and corpus subset passed server-side SHA-256 checks. Inference is queued on a separate idle device, with capacity reserved for the maintained system's 8B replay.
 
 ## Reproduction
