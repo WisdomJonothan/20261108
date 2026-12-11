@@ -33,3 +33,18 @@ python scripts/audit_live_chain_score_attribution.py --work "$WORK" \
   --archive results/analysis --lock results/analysis/live_consensus_chain_lock_20261211.json \
   --output "$WORK/score-attribution.json.gz"
 ```
+
+## Separate explanation generation and ordinal grading
+
+The second replay holds the question text, candidate excerpts, reference order, wide reranker bank, direct grades and final ranking rule fixed. Retain all 26 questions and the original within-domain row order to preserve batch boundaries. Use the pinned `cdbee75f17c01a7cc42f958dc650907174af0554` reader in BF16. The original live batch-eight generated replies are retained verbatim. Generate fresh replies with batch four, then score both reply banks at batch eight and batch four using the same four ordinal rating tokens. Carry the quote verification flag from the reply bank used in each cell.
+
+- Regrading the captured replies at batch eight against the saved live grades is the exact-input replay control. A difference here is measured before interpreting the cross-batch result.
+- Comparing batch-four and batch-eight grades on the same reply bank measures sensitivity of ordinal grading to the batch and padding layout. The quote flags are constant in that contrast.
+- Comparing captured and fresh replies under the same grading schedule measures the propagation of changes to generated evidence, including differences in which quotations verify. The earlier archive lacks explanation text, so this controlled replay uses the live capture as its reference.
+
+Report exact reply changes and quote-flag flips, grade differences, and final top-ten order and membership changes. Report model calls, input tokens, elapsed GPU seconds and peak memory per stage. Recheck the saved prompt token lengths, captured quote flags and final ranks. The output includes hashes of responses and score rows. Evaluation uses no relevance judgments and makes no score-based selection for the contest system.
+
+```bash
+python scripts/audit_evidence_response_stability.py --work "$WORK" --model "$EVIDENCE_4B" \
+  --lock "$WORK.lock.json" --output "$WORK/response-stability-4x8.json.gz"
+```
