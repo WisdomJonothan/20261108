@@ -27,3 +27,17 @@ python scripts/eval_source_rank_fusion.py predict --lock "$LOCK" --work "$WORK" 
 python scripts/eval_source_rank_fusion.py score --data-root "$DATA_ROOT" \
   --predictions "$WORK/confirmation-predictions.json.gz" --output "$WORK/confirmation-results.json.gz"
 ```
+
+
+## Independent BRIGHT transfer
+
+Apply the same locked fusion methods, including the CE top-ten threshold, to all 1,384 questions across 12 BRIGHT collections. Keep the first 80 documents from the archived frozen encoder and take the first 20 novel candidates from the archived adapted query encoder, with their full source ranks. Both searches cover the same full corpus with publisher-excluded document IDs removed. Reuse canonical RETECO-tuned CE scores from the existing cached union. The reranker inputs and document inclusion are fixed across fusion methods. BRIGHT supplies no training or configuration selection for this experiment.
+
+Report equal-collection nDCG@10 and paired shared-positive-document intervals for all arms on both the 1,384 questions and the 1,377 questions remaining after the previously locked query-overlap audit. The independent transfer gate is +.005 or more versus slot fusion with a positive paired lower bound on both populations. Report the archived logical CE budget, incremental CPU and elapsed time, and the absence of fresh model inputs. BRIGHT is an independent reasoning task with previously evaluated questions. [Frozen BRIGHT backbone](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) · [Query overlap audit](BRIGHT_QUERY_SOURCE_OVERLAP_PROTOCOL_20261202.md)
+
+```bash
+python scripts/eval_bright_source_rank_fusion.py predict --work "$BRIGHT_WORK" \
+  --archive results/analysis --output "$WORK/bright-predictions.json.gz"
+python scripts/eval_bright_source_rank_fusion.py score --work "$BRIGHT_WORK" \
+  --archive results/analysis --predictions "$WORK/bright-predictions.json.gz" --output "$WORK/bright-results.json.gz"
+```
