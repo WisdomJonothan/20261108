@@ -60,6 +60,24 @@ python scripts/eval_query_guidance_reranking.py score --data-root "$DATA_ROOT" \
   --predictions "$WORK/predictions.json.gz" --output "$WORK/results.json.gz"
 ```
 
+### Reranking results on 183 TRAIN questions
+
+| Last 20 candidate slots | CE nDCG@10 | Equal RRF nDCG@10 |
+| --- | ---: | ---: |
+| Original raw-query tail | .20796 | .23094 |
+| Flattened guidance | .20917 | .23100 |
+| Action RRF | .20674 | .23031 |
+| Round-robin actions | .20679 | .23175 |
+| Least represented action | .20679 | .23105 |
+
+On these same questions, flattened guidance raised Recall@100 from **.63795 to .65731** and ideal nDCG@10 from **.68827 to .70671**. It added **13** judged positives to the candidate pool and displaced **4**. Under CE-only ranking, **2 of the 13** new positives reached the top ten. Total top-ten membership changes were **3** positive entrants and **2** positive departures, with nDCG contributions **+.00360**, **−.00116** and **−.00123** from admissions, departures and moves of retained positives respectively. The primary effect was **+.00121**, with shared-support 95% interval **[−.00257, +.00627]**. It missed the reranking advancement criterion.
+
+In equal RRF, none of the 13 new positives reached the top ten. Their forced slots inherit a weak first-stage vote. In the two conversions above, the two relevant documents were fourth and sixth by CE. Their candidate slots were 86 and 82. Equal RRF moved them to ranks 25 and 26 respectively. Holding the other scores constant, they would need first-stage ranks at most 36 and 26 to beat the current tenth entry. This localizes two losses to stage fusion after the reader recovered the documents. For the remaining eleven new positives, rank by CE was 16 or lower. These traces distinguish weak evidence scoring from score suppression at the fusion boundary on the same inputs.
+
+The RTX 4060 processed **22,580** model inputs in **776** batches and **7,983,717** input tokens. The complete union cost **322.04** seconds in the scoring loop including batch preparation and **496.99** seconds end to end. Per query this is **123.39** unique calls, **43,627** input tokens, **1.76** seconds in the scoring loop and **2.72** seconds end to end, or **.568** and **.368** queries per second respectively. Peak allocated and reserved memory were **1.42** and **2.29 GiB** respectively. The union scoring phase cost **.489 GPU-hours per thousand questions**, with zero paid API calls. Each logical arm used 100 inputs per query. The original and flattened pools averaged **35,197** and **35,357** tokens per query. The physical union was timed as a single run.
+
+Rankings were committed before reading the held-out relevance file. Verification checked the 100-document budgets, subsets of the final top ten and exact reconstruction of all eight paired nDCG changes from the movement terms. This is a zero-shot single-window BGE reranker on the frozen TRAIN roster. [Frozen rankings and cost](../results/analysis/official_query_guidance_reranking_predictions_20261212.json.gz) · [Per-query scores, movements and intervals](../results/analysis/official_query_guidance_reranking_results_20261212.json.gz)
+
 ## Matched prompt components
 
 The flattened retrieval pilot places plan actions and time cues before the raw question. An encoder input has a hard limit, so changes in document ranks can also arise from changes in what query text survives truncation. Fix the exact question tokens for all five new views. Keep up to 256 question tokens, up to 176 plan tokens and up to 64 time-cue tokens with the pinned encoder and instruction. Embed the question alone, question with cues, question with plan, question with plan and cues, and the same combined token sequence with hints moved ahead of the question. The last two views share the same tokens and differ in order only.
@@ -75,3 +93,21 @@ python scripts/eval_query_guidance_factorial.py predict --root "$RETECO" \
 python scripts/eval_query_guidance_factorial.py score --data-root "$DATA_ROOT" \
   --predictions "$WORK/component-predictions.json.gz" --output "$WORK/component-results.json.gz"
 ```
+
+### Component results on 1,211 TRAIN questions
+
+| Input view | Recall@100 | Ideal nDCG@10 |
+| --- | ---: | ---: |
+| Original raw query and original candidate pool | .60018 | .65399 |
+| Earlier flattened guidance | .62219 | .67367 |
+| Matched question only | .59410 | .64828 |
+| Matched question with time cues | .60091 | .65437 |
+| Matched question with plan | .60990 | .66268 |
+| Matched question with plan and cues after it | .61014 | .66316 |
+| Identical combined tokens with hints first | .62035 | .67260 |
+
+Adding time cues when the plan is present changed recall by **+.00024**, with shared-support 95% interval **[−.00899, +.00746]**, below the registered gate. On their own the plan and time cues changed recall by **+.01580** and **+.00681**, with shared-support intervals **[+.00387, +.02822]** and **[+.00178, +.01228]** respectively. These are secondary contrasts. Their simultaneous intervals both include zero. Moving the exact same combined tokens in front of the query changed recall by **+.01021 [−.00206, +.02490]**. The strongest point estimate among the matched-text views used the plan and cue block in front. The comparison isolates a small incremental cue effect when retrieval actions are already supplied and separately estimates the effect of moving guidance earlier.
+
+Prior work has demonstrated reasoning-guided query embedding and retrieval over enriched subqueries on BRIGHT. The component test here measures incremental temporal information with the original question tokens held fixed. The matched reranking comparison then measures whether the extra candidates reach the top ten. [RITE](https://arxiv.org/abs/2509.00276) · [ReDI](https://arxiv.org/abs/2509.06544)
+
+The five newly encoded views took **6,055** encoder inputs and **1,628,136** tokens across **195** batches. Average cost was **5** logical inputs and **1,344** tokens per query. Encoding and search took **29.25** seconds, or **.0242 seconds/query** and **41.40 queries/second**. End-to-end time was **105.26** seconds, or **.0869 seconds/query**. Peak reserved memory was **1.97 GiB** on the RTX 4060. Device phase cost was **.00671 GPU-hours per thousand queries** with zero generated tokens and paid API calls. Independent scoring reproduced all **8,477** recall values and matched the 80 protected positions and 100-document budget in every arm. [Frozen candidate sets and source ranks](../results/analysis/official_query_guidance_factorial_predictions_20261212.json.gz) · [Component results and cost](../results/analysis/official_query_guidance_factorial_results_20261212.json.gz)
