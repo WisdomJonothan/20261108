@@ -8,7 +8,7 @@ from time import perf_counter
 import numpy as np
 
 from analyze_bright_boundary_transfer import paired_intervals
-from audit_evidence_reading_width import WIDTHS, indexed, movements
+from audit_evidence_reading_width import RESERVES, WIDTHS, indexed, movements
 from audit_swap_step_coverage import coverage
 from conditional_residual_retrieval import file_sha, load, save
 from coverage_cf_bound import read_steps
@@ -51,16 +51,18 @@ def replay(row):
     return {'domain': row['domain'], 'qid': row['qid'], 'docs': docs,
             'normalized_grade': grade.tolist(), 'position_credit': position.tolist(),
             'evidence_ballots': {'original': original, 'flat_tail': flat_tail, 'grade_only': grade_only},
-            'rankings': rankings, 'narrow_ranking': before['consensus_14']}
+            'rankings': rankings, 'narrow_ranking': before['consensus_14'], 'archived_ranking': before['archived']}
 
 
 def freeze(input_path, output):
     start = perf_counter()
     source = load(input_path)
-    if source['panel'] != 'reserve-109' or not source['direct_only'] or len(indexed(source['rows'])) != 109:
-        raise ValueError('Use the frozen direct grade bank from the 109-question reserve')
+    panel = source['panel']
+    if panel not in RESERVES or not source['direct_only'] or len(indexed(source['rows'])) != RESERVES[panel]:
+        raise ValueError('Use a frozen direct grade bank from a locked reading-width reserve')
     rows = [replay(row) for row in source['rows']]
-    save(output, {'rows': rows, 'grade_bank_sha256': file_sha(input_path), 'replay_cpu_seconds': perf_counter()-start})
+    save(output, {'panel': panel, 'rows': rows, 'grade_bank_sha256': file_sha(input_path),
+                  'replay_cpu_seconds': perf_counter()-start})
 
 
 def changes(row, positive, steps):
@@ -109,8 +111,11 @@ def score(args):
                                                                      *('doc:'+x for x in sorted(gold))]})
         new = set().union(*available.values())
         arrival = {name: sorted(new & set(order)) for name,order in row['rankings'].items()}
-        outcomes.append({'domain': d, 'qid': q, 'scores': results, 'ballots': ballots, 'moves': risk,
-                         'exposed_by_ballot': available, 'new_positives_returned': arrival})
+        outcome = {'domain': d, 'qid': q, 'scores': results, 'ballots': ballots, 'moves': risk,
+                   'exposed_by_ballot': available, 'new_positives_returned': arrival}
+        if 'archived_ranking' in row:
+            outcome['archived_score'] = ndcg_at_k(row['archived_ranking'],gold)
+        outcomes.append(outcome)
     by_domain = [np.array([i for i,row in enumerate(outcomes) if row['domain']==d]) for d in domains]
 
     def macro(values):
@@ -128,7 +133,15 @@ def score(args):
                  else sum(r['moves'][a][k] for r in outcomes) for k in outcomes[0]['moves'][a]} for a in ARMS}
     summary = {'scores': scores,'standalone_ballots': ballots,'new_positives_by_ballot': exposure_counts,
                'new_positives_returned': arrivals,'moves': moves}
+    panel = frozen.get('panel','reserve-109')
+    if panel=='reserve-242':
+        archived = macro([row['archived_score'] for row in outcomes])
+        effect = intervals['estimates']['crossed_vs_original']
+        summary['archived_score'] = archived
+        summary['advance'] = (effect['point']>=.010 and effect['shared_support_ci95'][0]>0
+                              and scores['crossed']>=archived)
     save(args.output, summary | {'intervals': intervals,'rows': outcomes,'domains': domains,
+                                 'panel':panel,
                                  'prediction_sha256':file_sha(args.predictions),
                                  'label_sha256':{f'{d}/{p.name}':file_sha(p) for d,ps in paths.items() for p in ps},
                                  'score_cpu_seconds':perf_counter()-start,'model_calls':0,'prompt_tokens':0,
