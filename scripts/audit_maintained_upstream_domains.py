@@ -150,7 +150,7 @@ def main():
         print(f'Starting {domain}', flush=True)
         try:
             result = rehearse(args, domain, samples[domain], inventory[domain], models, archives[domain])
-        except (OSError, RuntimeError, ValueError, KeyError, StopIteration, SystemExit) as error:
+        except (OSError, RuntimeError, ValueError, MemoryError, KeyError, StopIteration, SystemExit) as error:
             result = {'error': str(error)}
             print(f'{domain} failed: {error}', flush=True)
         results['domains'][domain] = result

@@ -43,6 +43,12 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Fresh-ID upstream sample retains all mxbai top-100 memberships", 13,
+     lambda: jload("analysis/maintained_upstream_all_domains_20261211.json")["summary"]["same_pool_memberships"],
+     "analysis/maintained_upstream_all_domains_20261211.json", False),
+    ("Fresh-ID upstream sample matches title-CE scores by document", 1300,
+     lambda: jload("analysis/maintained_upstream_all_domains_20261211.json")["summary"]["title_ce"]["matched_exported_scores"],
+     "analysis/maintained_upstream_all_domains_20261211.json", False),
     ("Ideal displacement choice with the 4B direct entrant fixed on TRAIN", 0.27673971,
      lambda: jload("analysis/displaced_evidence_results_20261211.json.gz")["summaries"]["reteco_351"]["policies"]["direct"]["fixed_entrant_oracle"],
      "analysis/displaced_evidence_results_20261211.json.gz", False),

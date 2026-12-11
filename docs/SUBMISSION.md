@@ -214,6 +214,18 @@ python scripts/audit_maintained_upstream_domains.py --root "$reteco" \
 
 The run writes `results.json` after each completed domain and includes failed domains with the corresponding error. To retry selected domains, pass `--domains` and a fresh directory. [Locked sample](ANCHOR_CHECKPOINT_REPLAY_20261211.md)
 
+All **13** sample questions complete on the RTX 4060 Laptop. The first invocation runs out of system commit memory after nine completed domains while two checkpoint transfers are active. A fresh process completes the four remaining domains using the same checkpoints, query files and settings. All **13** queries preserve their exact mxbai top-100 membership, the shared reference document and their top-ten membership in each of the five ranking streams below. The order-sensitive reference prompt digest matches on **2/13**. With identical question texts, corpus and candidate/reference sets, this digest identifies changes in the order of pair presentations. The original 8B scores on the new order still require live verification.
+
+| Upstream stream | Positions matching archive | Queries preserving every position | Queries preserving all ten members |
+| --- | ---: | ---: | ---: |
+| mxbai, first 1,000 | 8,579 / 13,000 | 0 / 13 | 13 / 13 |
+| BGE, first 1,000 | 9,271 / 13,000 | 4 / 13 | 13 / 13 |
+| Title CE, first 100 | 1,292 / 1,300 | 10 / 13 | 13 / 13 |
+| Equal-weight fusion, first 100 | 1,260 / 1,300 | 2 / 13 | 13 / 13 |
+| Full-question CE, first 100 | 819 / 1,300 | 0 / 13 | 13 / 13 |
+
+All **1,300** exported title-CE scores match by document. The mxbai query encoder processes **2,268** tokens in **13** forwards. The title and full-question CEs each read **2,999** windows. They use **100** and **756** forwards and **656,199** and **982,478** visible input tokens, respectively. Elapsed stage clocks total **643.66 seconds** across 13 topics, including repeated model loading, corpus reads, searches and writes. The measured stages average **49.51 seconds per topic**, **0.0202 topics per second**, and **13.75 device-hours per thousand topics** at this singleton rehearsal shape. Highest recorded allocated and reserved memory are **1,431** and **1,534 MiB**. These costs cover the five upstream stages only. [Full results, costs and score comparisons](../results/analysis/maintained_upstream_all_domains_20261211.json)
+
 ### BGE dense candidates from new topic files
 
 Use the organizer corpus in its original document order and the matching document index. For each domain, set `domain` to its corpus directory name. With `--require-cache`, a missing index stops the run before creating a replacement.
