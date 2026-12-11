@@ -78,7 +78,7 @@ def score(args):
     frozen = load_gzip(args.predictions)
     if source['lock_sha256'] != frozen['lock_sha256'] or frozen['batch_size'] != 8:
         raise ValueError('Token and prediction locks differ')
-    panels = {p:summarize(rows,frozen['panels'][p],p) for p,rows in source['panels'].items()}
+    panels = {p:summarize(source['panels'][p],panel,p) for p,panel in frozen['panels'].items()}
     save(args.output, dict(panels=panels, tokens_sha256=file_sha(args.tokens),
                            predictions_sha256=file_sha(args.predictions), added_model_calls=0,
                            added_gpu_seconds=0, paid_api_calls=0))

@@ -81,6 +81,34 @@ def freeze(args):
                            batch_size=live['identity']['batch_size']))
 
 
+def freeze_checkpoint(args):
+    lock, prior = load(args.lock), load(args.source_lock)
+    if file_sha(args.source_lock) not in {s['lock_sha256'] for s in lock['sources'].values()}:
+        raise ValueError('The source candidate lock differs from the compact pilot')
+    rows = [row for row in prior['rows'] if row['panel']==args.panel]
+    if len(rows)!=PANELS[args.panel] or len({key(r) for r in rows})!=len(rows):
+        raise ValueError('Unexpected topics in the completed panel')
+    files = {mapping:args.checkpoint/f'{args.panel}-{mapping}.json' for mapping in ('normal','swapped')}
+    costs, identity = {}, None
+    for mapping,file in files.items():
+        state = load(file)
+        if identity is None:
+            identity = state['identity']
+        if state['identity']!=identity or identity['lock_sha256']!=file_sha(args.lock):
+            raise ValueError('The two mapping checkpoints do not come from the same locked execution')
+        expected = lock['panels'][args.panel][mapping]
+        if (state['cost']['prompts']!=expected['prompts']
+                or state['cost']['prompt_tokens']!=expected['input_tokens']):
+            raise ValueError(f'Unexpected prompt or token counters in {mapping}')
+        costs[mapping] = state['cost']
+        for row,probs in zip(rows,state['rows'],strict=True):
+            row[mapping] = probs
+    save(args.output, dict(panels={args.panel:freeze_panel(dict(rows=rows,costs=costs))},
+                           checkpoint_sha256={m:file_sha(path) for m,path in files.items()},
+                           lock_sha256=file_sha(args.lock), model_setup_seconds=None,
+                           hardware=identity['device'], batch_size=identity['batch_size']))
+
+
 def labels_for(rows, panel, args):
     if panel in ('musique','multihop_news'):
         path = args.archive/f'{panel}_external_head_transfer_results_20261211.json.gz'
@@ -152,14 +180,18 @@ def score(args):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     stages = cli.add_subparsers(dest='stage', required=True)
-    for name,required in (('freeze',('live','lock')),('score',('predictions','data-root','archive'))):
+    options = (('freeze',('live','lock')), ('freeze-checkpoint',('checkpoint','source-lock','lock')),
+               ('score',('predictions','data-root','archive')))
+    for name,required in options:
         sub = stages.add_parser(name)
         for option in (*required,'output'):
             sub.add_argument('--'+option,type=Path,required=True)
+        if name=='freeze-checkpoint':
+            sub.add_argument('--panel',choices=PANELS,required=True)
     args = cli.parse_args()
     if args.output.exists():
         cli.error('Use a new output path')
-    (freeze if args.stage=='freeze' else score)(args)
+    {'freeze':freeze,'freeze-checkpoint':freeze_checkpoint,'score':score}[args.stage](args)
 
 
 if __name__ == '__main__':
