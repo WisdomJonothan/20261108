@@ -156,6 +156,63 @@ def freeze(root, output):
     save(output,dict(panels=panels,sources=files,cpu_seconds=perf_counter()-start,scored_docs_per_arm=14))
 
 
+def cross_source(root, prior, output):
+    start = perf_counter()
+    reference = load(prior)
+    hashes = dict(reference['sources'])
+    if any(file_sha(root/n)!=sha for n,sha in hashes.items()):
+        raise ValueError('Archive inputs changed after the first experiment')
+    config = CONFIG[HOLDOUT]
+    grades = source(root,config['original'],hashes,grades=True)
+    extras = source(root,config['extra'],hashes,grades=True)
+    votes = source(root,config['votes'],hashes)
+    archive = 'native-wide-held-20261126'
+    narrow = source(root,(archive,r'native-heldquote-p\d+'),hashes,grades=True)
+    wide = source(root,(archive,r'native-heldquote-extra-p\d+'),hashes,grades=True)
+    offers = source(root,(archive,'native-held-full-offers'),hashes,'queries')
+    rows = []
+    for old in reference['panels'][HOLDOUT]:
+        q = key(old)
+        obs = grades[q]['observations']
+        candidates = offers[q]['offers']['diver'][:2]
+        observed = extras[q]['observations'] | narrow[q]['observations'] | wide[q]['observations']
+        if len(set(candidates))!=2 or set(candidates)&obs.keys() or not set(candidates)<=observed.keys():
+            raise ValueError(f'Two eligible scored DiVeR offers are required for {q}')
+        current = allocate(list(obs),candidates,obs|observed,votes[q]['rankings'],old['rankings']['maintained'])
+        if current['ungraded_tail']!=old['ungraded_tail'] or current['shared_scale_candidates']!=old['shared_scale_candidates']:
+            raise ValueError(f'The source crossing must preserve the original budget allocation for {q}')
+        rows.append(dict(domain=q[0],qid=q[1],tier=old,diver=current))
+    save(output,dict(rows=rows,sources=hashes,prior_sha256=file_sha(prior),cpu_seconds=perf_counter()-start))
+
+
+def measure_crossing(root, data, predictions, output):
+    start = perf_counter()
+    sample = load(predictions)
+    if any(file_sha(root/n)!=sha for n,sha in sample['sources'].items()):
+        raise ValueError('Archive inputs changed after source crossing freeze')
+    domains = sorted({r['domain'] for r in sample['rows']})
+    qpaths = {d:data/d/'qrels_train.txt' for d in domains}
+    labels = {d:load_qrels(path) for d,path in qpaths.items()}
+    rows,clusters = [],[]
+    for row in sample['rows']:
+        d,q = key(row)
+        gold = labels[d][q]
+        first, second = [outcome(row[name] | dict(domain=d,qid=q),gold,{}) for name in ('tier','diver')]
+        values = {n: {a:r['outcomes'][a]['score'] for a in ARMS} for n,r in [('tier',first),('diver',second)]}
+        effects = [v['reallocate_tail']-v['filter_ungraded_tail'] for v in values.values()]
+        counts = {name:sum(doc in gold for doc in row[name]['extra_candidates']) for name in ('tier','diver')}
+        rows.append(dict(domain=d,qid=q,scores=values,paired_effects=[*effects,effects[0]-effects[1]],added_positives=counts))
+        clusters.append(dict(corpus_sha256=d,positive_ids=['family:'+q.rsplit('_',1)[0],*('doc:'+doc for doc in sorted(gold))]))
+    groups = [np.asarray([i for i,r in enumerate(rows) if r['domain']==d]) for d in domains]
+    intervals = paired_intervals(clusters,groups,np.asarray([r['paired_effects'] for r in rows]),domains,
+                                 ['tier_keep_vs_filter','diver_keep_vs_filter','interaction'])
+    summary = {src:{arm:float(np.mean([np.mean([rows[i]['scores'][src][arm] for i in g]) for g in groups])) for arm in ARMS}
+               for src in ('tier','diver')}
+    save(output,dict(rows=rows,scores=summary,intervals=intervals,prediction_sha256=file_sha(predictions),
+                     qrels_sha256={d:file_sha(p) for d,p in qpaths.items()},cpu_seconds=perf_counter()-start,
+                     additional_model_calls=0,prompt_tokens=0,gpu_seconds=0,api_cost=0))
+
+
 def outcome(row, positive, steps):
     start = set(row['rankings']['maintained'])
     previous = coverage(start,steps)
@@ -216,7 +273,7 @@ def evaluate(root, data, predictions, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=('freeze','score'))
+    parser.add_argument('stage',choices=('freeze','score','freeze-source-crossing','score-source-crossing'))
     for name in ('archive-dir','output'):
         parser.add_argument(f'--{name}',type=Path,required=True)
     parser.add_argument('--data-root',type=Path)
@@ -227,9 +284,15 @@ def main():
     if args.stage == 'freeze':
         freeze(args.archive_dir,args.output)
         return
+    if args.stage == 'freeze-source-crossing':
+        if not args.predictions:
+            parser.error('Source crossing requires the original frozen predictions')
+        cross_source(args.archive_dir,args.predictions,args.output)
+        return
     if not (args.data_root and args.predictions):
         parser.error('Scoring needs the data root and frozen rankings')
-    evaluate(args.archive_dir,args.data_root,args.predictions,args.output)
+    score = measure_crossing if args.stage == 'score-source-crossing' else evaluate
+    score(args.archive_dir,args.data_root,args.predictions,args.output)
 
 
 if __name__ == '__main__':
