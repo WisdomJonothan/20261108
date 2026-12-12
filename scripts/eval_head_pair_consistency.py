@@ -213,6 +213,36 @@ def freeze(args):
     print(len(rows),"paired rankings frozen",flush=True)
 
 
+
+def quota(args):
+    from conditional_residual_retrieval import file_sha, load, save
+    from score_query_fusion_ce import digest
+
+    packet = load(args.predictions)
+    rows = packet["rows"]
+    if digest(rows)!=packet["rows_sha256"] or any("quota_direct" in r["slots"] for r in rows):
+        raise ValueError("Use the original frozen decisions for the quota replay")
+    by = defaultdict(list)
+    for r in rows:
+        by[r["panel"],r["domain"]].append(r)
+    for group in by.values():
+        limits = sum(bool(r["slots"]["linked"]) for r in group)
+        eligible = []
+        for i,r in enumerate(group):
+            slot = r["slots"]["direct"]
+            if slot:
+                margin = evidence(r["probabilities"])[2][slot-1]
+                eligible.append((margin*(1-1/log2(slot+2)),i))
+        if len(eligible)<limits:
+            raise ValueError("Indirect policy exceeds the supply of direct positive margins")
+        chosen = {i for _,i in sorted(eligible,key=lambda x:(-x[0],x[1]))[:limits]}
+        for i,r in enumerate(group):
+            r["slots"]["quota_direct"] = r["slots"]["direct"] if i in chosen else 0
+            r["ranks"]["quota_direct"] = r["ranks"]["direct"] if i in chosen else r["base"]
+    save(args.output,packet | dict(rows=rows,rows_sha256=digest(rows),
+                                  original_prediction_sha256=file_sha(args.predictions)))
+
+
 def score(args):
     import numpy as np
 
@@ -229,6 +259,7 @@ def score(args):
     for row in frozen["rows"]:
         rows_by[row["panel"]].append(row)
     cohorts = {}
+    arms = (*ARMS,"quota_direct") if "original_prediction_sha256" in frozen else ARMS
     for panel,rows in rows_by.items():
         meta = frozen["manifests"][panel]
         judged = evaluation_labels(dict(panel=panel,rows=rows,rows_sha256=digest(rows),**meta),
@@ -268,6 +299,8 @@ def score(args):
                                  oracle=max(0,opportunities-all_scores["base"])))
         names = ("linked_vs_matched_direct","linked_vs_matched_pointwise","linked_vs_base","direct_vs_base",
                  "projection_vs_base")
+        if "quota_direct" in arms:
+            names += ("linked_vs_quota_direct","quota_direct_vs_base")
         contrasts = [name.split("_vs_") for name in names]
         values=np.asarray([[r["scores"][a]-r["scores"][b] for a,b in contrasts] for r in outcomes])
         by = [np.asarray(bucket) for bucket in groups.values()]
@@ -279,10 +312,10 @@ def score(args):
         ledger = [c for c in frozen["costs"] if c["panel"]==panel]
         seconds = sum(c["seconds"] for c in ledger)
         n = len(outcomes)
-        cohorts[panel] = dict(n=n,scores={a:macro(lambda r:r["scores"][a]) for a in ("base",*ARMS)},
+        cohorts[panel] = dict(n=n,scores={a:macro(lambda r:r["scores"][a]) for a in ("base",*arms)},
                               counts={a:dict(edits=sum(bool(r["slots"][a]) for r in outcomes),
                                              corrected=sum(r["first"][a]>0 for r in outcomes),
-                                             lost=sum(r["first"][a]<0 for r in outcomes)) for a in ARMS},
+                                             lost=sum(r["first"][a]<0 for r in outcomes)) for a in arms},
                               oracle=macro(lambda r:r["oracle"]),intervals=paired,rows=outcomes,
                               pair_diagnostics=dict(diagnostics) | {
                                   "median_absolute_cycle_log_odds":median(abs(r["cycle"]) for r in rows)},
@@ -305,6 +338,7 @@ def main():
         ("prepare",prepare,("archive","reader-work","fixture")),
         ("infer",infer,("fixture","lock","model","checkpoint")),
         ("freeze",freeze,("live","lock")),
+        ("quota",quota,("predictions",)),
         ("score",score,("predictions","data-root","external","archive")),
     ):
         p = sub.add_parser(stage)
