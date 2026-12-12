@@ -327,6 +327,14 @@ The local live fixture starts from published upstream TREC inputs with a new que
 
 A second run starts from three renamed IOTA topics and corpus text. It executes the two original dense encoders and both original CE checkpoints, then feeds freshly generated TREC files to the remaining stages. The fixture uses Qwen2.5-1.5B for the anchor, pair judge, first wide-list score and reasoner, and Qwen3-Reranker-0.6B for both reference views and the second wide-list score. All compact calls use batch size four and the reasoner uses a 12-token generation limit. The export contains **30 results**, ten per topic, with zero errors and zero ties. Each topic averages 456 logical LLM inputs and 207,020 nonpadding LLM input tokens. The scripts sum to 717.56 seconds across the three topics, including separate loads and validation, with 3,216.47 MiB peak allocated on an RTX 4060 Laptop. The original competition checkpoints and 80-token generation setting still require a full fresh-topic rehearsal on the competition device. [End-to-end fixture, token counts and device clocks](../results/analysis/maintained_upstream_iota_20261211.json)
 
+### Check document-ID independence in the score-to-rank stages
+
+The organizer requires systems to rank by document content. Use the archived model scores and replace every candidate ID with two sets of opaque identifiers. One relabeling reverses lexical identifier order within each query, and the other uses a digest of the query and candidate position. Preserve score assignments and candidate order. The reference repair, fourteen-document evidence selection and final ranking all return exactly the same document positions after mapping back to their original identities. The audit covers all 519 official dev topics in 13 domains, 1,038 relabeled rankings, 10,380 final positions and 14,532 evidence-selection positions. It reads no judgments and issues zero model calls. It verifies the archived score-to-rank stages using held scores. [Organizer guidance](https://datascienceuibk.github.io/RETECO/index.html#news) · [Measured audit and archive hashes](../results/analysis/maintained_identifier_invariance_20261212.json.gz)
+
+```bash
+python scripts/audit_maintained_identifier_invariance.py     --archive results/analysis --runs runs/maintained_consensus_dev     --output /path/to/identifier-audit.json.gz
+```
+
 ### Recovered full-question CE checkpoint
 
 The original seed-17 full-question checkpoint was restored from the training server into `results/ce_ft/fusion100_full_ce_s17_20261115/best`. The weights, configuration and tokenizer files passed SHA-256 checks against the server copies. The new scoring command uses the archived BF16 inference preparation with a 256-token query cap, 250-token windows at stride 192, a 508-token paired limit and batches of four.

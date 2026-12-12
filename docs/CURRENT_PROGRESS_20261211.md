@@ -26,6 +26,8 @@
 
 已用归档分数逐位复现 **5,190** 条 dev 排名。原版 Qwen3-8B 共享参照模型另在 13 道锁定样题上复现 **1,300** 个模型分数和前百顺序，原版 Qwen3-Reranker-4B 复现两种阅读视角的 **780** 个分数。另一个原版 8B 逐文档重排模型的 5 个权重分片已验证，26 道联调题的 **1,560** 个打分与归档完全一致。 [提交运行手册](SUBMISSION.md) · [8B 共享参照复验](ANCHOR_CHECKPOINT_REPLAY_20261211.md#original-8b-replay-completed) · [逐文档复验](POINTWISE_CHECKPOINT_REPLAY_20261211.md)
 
+另外复核了参赛系统的打分到排序阶段对文档 ID 的依赖。将官方 dev 519 题的候选分别做两种匿名替换，保留候选顺序与模型打分，参考修复、十四篇选读和最终前十全部逐位一致。此次核查没有调用模型或读取 qrels。 [提交核查](SUBMISSION.md#check-document-id-independence-in-the-score-to-rank-stages)
+
 ## 最新研究结果
 
 **固定四篇候补，分别考察来源内选文档和跨来源定胜者。** 在原样保留换位题、换出文档和前九名时，用两种方法重新比较 Yuanbao 选出的两位候补，RETECO TRAIN 和独立 BRIGHT 都没有提分。即使按标注理想地选，两位候补的增益只占四篇全部可得增益的 **6.7% 和 4.8%**。四篇中理想换进第十名的增益为 **+.00304、+.00094**。因此无法入榜的证据主要在同一来源内被提前筛掉，且第十名的分值上限较低。新增模型调用和 GPU 时间均为零。 [完整交叉对照](MIXED_NOMINEE_SELECTION_20261212.md#measured-results)
