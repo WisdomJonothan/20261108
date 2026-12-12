@@ -14,6 +14,28 @@ Widening the pool adds **.15698** to the label-guided ideal score. The observed 
 
 The 30- and 100-document arms use respectively **130,512 and 472,424** logical BGE window inputs, and **31,467,981 and 114,901,262** input tokens. The complete check reproduces **4,844** nDCG values through a second scorer. Both arms reuse the archived BGE measurements. This replay incurs zero new model calls, prompt tokens, GPU seconds, or API charges. The wider pool takes about 3.6 times the logical BGE input count for the observed +.00928 fused gain.
 
+## Candidate access and score standardization
+
+The usual width comparison changes which documents may enter the top ten and the score spread used to mix dense and BGE scores. Cross those two choices with the same archived logits on all 1,211 topics.
+
+| Candidates allowed | Score spread from 30 | Score spread from 100 |
+| --- | ---: | ---: |
+| 30 | .26242 | .26694 |
+| 100 | .26575 | .27169 |
+
+Using the 100-document scale with the same 30 eligible documents gains **+.00452** [+.00072,+.00919]. Allowing 100 eligible documents at the original 30-document scale gains **+.00333** [+.00099,+.00613]. The two changes together add a further **+.00142** beyond the additive point estimates. The wider scale itself requires the 100-document BGE score bank for this diagnostic. [Frozen crossing](../results/analysis/deep_cutoff_normalization_predictions_20261213.json.gz) · [Verified results](../results/analysis/deep_cutoff_normalization_results_20261213.json.gz)
+
+The corresponding fixed-cost comparison computes the 100-document dense score spread from the original retrieval, and uses only the first 30 BGE scores. Test the observed BGE spread over 30, a ratio estimated from the median of the other two folds, and a ridge predictor of the log ratio of 100- to 30-document BGE spread. Its four inputs are the spread of 30 scores, front-to-back score difference, the dense spread ratio, and the highest score's distance from the median. Fit using other folds' archived scores with no relevance judgments. Keep the same 30 candidates for all three alternatives and preserve the two original matched conditions. This compares an immediately available dense correction against estimation of the missing BGE scale.
+
+| Fusion on the same raw 30 candidates | RETECO TRAIN nDCG@10 | Independent BRIGHT nDCG@10 |
+| --- | ---: | ---: |
+| Standardize both sources over 30 scores | .26242 | .15895 |
+| Dense spread over 100, BGE spread over 30 | .26522 | .16169 |
+| Dense spread over 100, median correction of BGE spread | .26506 |  |
+| Dense spread over 100, predicted BGE spread | .26565 | .15997 |
+
+The simple dense correction gains **+.00281** on RETECO and **+.00274** on BRIGHT. The empirical RETECO interval is [−.00110,+.00656] and the independent BRIGHT interval is [+.00080,+.00472]. The score-only predictor gains **+.00323** on RETECO with [+.00051,+.00631] and **+.00102** on BRIGHT with [−.00045,+.00258]. The BRIGHT model fits on the complete RETECO out-of-fold score bank using only its scores. The simple dense correction achieves the better external point estimate. Both approaches use the original retriever's scores and the same 30 BGE-scored documents. There are zero new BGE inputs and GPU calls. The scorers independently verify **10,899** native and **8,304** external nDCG values. [Native scale experiment](../results/analysis/deep_cutoff_scale_estimation_results_20261213.json.gz) · [BRIGHT transfer and overlap sensitivity](../results/analysis/bright_bge_scale_transfer_results_20261213.json.gz)
+
 ## Independent BRIGHT width comparison
 
 Keep the frozen mxbai order and the same BGE scores used in the earlier full-corpus transfer. Apply the 30- and 100-document budgets to all **1,384** questions in all **12** BRIGHT collections and recompute fusion within each pool. The scores use BRIGHT's own collection-macro nDCG@10 and relevance judgments.

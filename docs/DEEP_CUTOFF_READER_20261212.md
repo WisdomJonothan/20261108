@@ -19,3 +19,19 @@ python scripts/audit_deep_cutoff_steps.py --data "$DATA_ROOT" \
     --predictions results/analysis/deep_cutoff_exchange_predictions_20261212.json.gz \
     --output "$WORK/lexical-steps.json.gz"
 ```
+
+## Measured semantic nomination
+
+| Fixed rank-30 replacement | Ideal nDCG@10 from 30 | Relevant entrants | Relevant departures |
+| --- | ---: | ---: | ---: |
+| Original raw top 30 | .55468 | 0 | 0 |
+| Lexical pointwise choice | .55468 | 1 | 1 |
+| Semantic ranking of the first 50 deep candidates | .55475 | 2 | 1 |
+| Semantic ranking of all 200 deep candidates | .55473 | 1 | 1 |
+| Lexical prescreen to 50, followed by semantic ranking | .55473 | 1 | 1 |
+
+Scoring all 200 improves over the fixed-mask lexical control by **+.00005**, below the registered **+.004** criterion. The added lexical prescreen followed by the same-width semantic reader changes ideal score by **−.00002** relative to reading the first 50 deep candidates. Each measured semantic policy adds one annotated step and removes none. The registered BGE follow-up therefore ended at its input gate. [Frozen ranks and grades](../results/analysis/deep_cutoff_lexical50_results_20261213.json.gz) · [Evidence steps](../results/analysis/deep_cutoff_semantic_steps_20261213.json.gz)
+
+The pointwise semantic model is more useful as a filter. Among 126 edited questions, 45 have a judged positive somewhere in the 200 challengers. The original first ten challengers supply one on **4** questions. Ranking all 200 semantically and retaining ten supplies one on **17**. The available gain with a perfect adjudicator who may decline each exchange is **+.00047** from those ten raw challengers and **+.00530** from those ten semantic challengers, using all 1,211 questions as the denominator. Keeping five semantic challengers gives **12** reachable questions and a **+.00293** bound. These results motivate treating broad screening and the final choice as two decisions. [Rank-survival audit](../results/analysis/deep_cutoff_semantic_survival_20261213.json.gz)
+
+The physical run on the RTX 4060 Laptop GPU used **25,326** inputs including the 126 incumbents and **14,675,106** prompt tokens. Summed model time was **1,528.43** seconds and end-to-end measurement wall time was **1,635.06** seconds. For each edited question this is **201** inputs, **116,469** prompt tokens, **12.13** model seconds and **12.98** wall seconds, at **0.0824 edited questions per model second**. Peak allocated and reserved memory were **2.50 GiB** and **4.63 GiB**. This is **3.37 GPU-hours per thousand edited questions**, or **0.35 GPU-hours per thousand roster questions** under the observed edit fraction, with zero paid API cost. The two logical 50-candidate arms each use 6,300 inputs. The raw arm uses **3,658,787** tokens and the lexical prescreen arm **3,912,883**. Both reuse the single physical measurement. A separate grader reproduces **6,055** nDCG values from frozen choices. [Per-input measurement ledger](../results/analysis/deep_cutoff_reader_measurement_20261212.json.gz)
