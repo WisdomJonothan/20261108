@@ -11,6 +11,7 @@ from unicodedata import normalize
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from analyze_bright_boundary_transfer import paired_intervals
 from conditional_residual_retrieval import file_sha, load, save
 from ir_metrics import ndcg_at_k
 from lib_reteco import read_trec_run
@@ -189,11 +190,19 @@ def score(args):
         return {arm:{m:mean(q[arm][m] for q in group) for m in group[0][arm]}
                 for arm in group[0]}
     result=summary([r["metrics"] for r in rows])
+    paired=None
+    if "dense" in arms and len(arms)>1:
+        comparisons=[(arm,m) for arm in arms if arm!="dense" for m in ("ndcg10","both10")]
+        values=np.asarray([[r["metrics"][a][m]-r["metrics"]["dense"][m] for a,m in comparisons] for r in rows])
+        support=[dict(corpus_sha256=lock["corpus_sha256"],
+                      positive_ids=labels[r["qid"]]["main"]+labels[r["qid"]]["constraint"]) for r in rows]
+        paired=paired_intervals(support,[np.arange(len(rows))],values,["all"],
+                                [f"{a}_vs_dense/{m}" for a,m in comparisons])
     save(args.output,dict(split=packet["split"],predictions_sha256=file_sha(args.predictions),
                           scores=result,by_relation={k:summary(v) for k,v in by_relation.items()},
                           disjoint_roles=dict(n=sum(r["disjoint_roles"] for r in rows),
                                               scores=summary([r["metrics"] for r in rows if r["disjoint_roles"]])),
-                          queries=len(rows),rows=rows,evaluation_seconds=perf_counter()-start))
+                          paired=paired,queries=len(rows),rows=rows,evaluation_seconds=perf_counter()-start))
     print(result,flush=True)
 
 
