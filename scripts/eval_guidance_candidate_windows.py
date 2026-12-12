@@ -187,33 +187,74 @@ def predict(args):
 
 
 
-def promotion_visibility(args):
+def promotion_row(source, measured, source_ranks):
     """Force one new document to first by CE, keeping every other CE comparison."""
+    if any(source[k] != measured[k] for k in ("domain", "qid")):
+        raise ValueError("Mismatched source-score rows")
+    pool, base = source["candidates"], source["original"]
+    novel = set(pool) - set(base)
+    scores = {d: item["score"] for d,item in zip(measured["docs"], measured["documents"], strict=True)}
+    forced_score = max(scores.values()) + 1.0
+    attainable = {method: [] for method in METHODS}
+    for doc in sorted(novel):
+        top = order_pool(pool, scores | {doc:forced_score}, source_ranks, base)
+        for method in METHODS:
+            if doc in top[method]:
+                attainable[method].append(doc)
+    actual = {m: sorted(novel.intersection(source["ranks"][m])) for m in METHODS}
+    return dict(domain=source["domain"], qid=source["qid"], possible=attainable, actual=actual)
+
+
+def promotion_visibility(args):
     bank = load(args.source)
-    rows = []
-    for fold in FOLDS:
-        reference = bank["runs"][fold]
-        path = args.work / f"{fold}-measured.private.json.gz"
-        if file_sha(path) != reference["measurement_sha256"]:
-            raise ValueError("The source-rank measure changed")
-        rankings = load(path)["rows"]
-        for source, measured in zip(reference["rows"], rankings, strict=True):
-            if any(source[k] != measured[k] for k in ("domain", "qid")):
-                raise ValueError("Mismatched source-score rows")
-            pool, base = source["candidates"], source["original"]
-            novel = set(pool) - set(base)
-            scores = {d: item["score"] for d,item in zip(measured["docs"], measured["documents"], strict=True)}
-            forced_score = max(scores.values()) + 1.0
-            attainable = {method: [] for method in METHODS}
-            for doc in sorted(novel):
-                top = order_pool(pool, scores | {doc:forced_score}, source["source_ranks"], base)
-                for method in METHODS:
-                    if doc in top[method]:
-                        attainable[method].append(doc)
-            rows.append(dict(domain=source["domain"], qid=source["qid"], possible=attainable))
+    if args.bright:
+        from cross_source_rank_roles import bright
+
+        rows = bright(args, bank, promotion_row)
+    else:
+        rows = []
+        for fold in FOLDS:
+            reference = bank["runs"][fold]
+            path = args.work / f"{fold}-measured.private.json.gz"
+            if file_sha(path) != reference["measurement_sha256"]:
+                raise ValueError("The source-rank measure changed")
+            rankings = load(path)["rows"]
+            rows.extend(promotion_row(r, x, r["source_ranks"])
+                        for r, x in zip(reference["rows"], rankings, strict=True))
     save(args.output, dict(rows=rows, rows_sha256=digest(rows), source_sha256=file_sha(args.source)))
     print("Novel-document single promotion visibility",
           {m: sum(len(r["possible"][m]) for r in rows) for m in METHODS}, flush=True)
+
+
+def score_bright(args):
+    from cross_source_rank_roles import bright_labels
+
+    start = perf_counter()
+    data = load(args.visibility)
+    if data["rows_sha256"] != digest(data["rows"]) or len(data["rows"]) != 1384:
+        raise ValueError("Expected frozen independent BRIGHT promotion cases")
+    domains = {r["domain"] for r in data["rows"]}
+    labels, exclusions, overlap = bright_labels(args.data_root, args.archive, domains)
+    rows = []
+    for r in data["rows"]:
+        domain, qid = r["domain"], r["qid"]
+        gold = labels[domain][qid]
+        if exclusions[domain][qid].intersection(r["possible"]["ce"]):
+            raise ValueError("A BRIGHT candidate is excluded by the benchmark")
+        rows.append(dict(domain=domain, qid=qid, overlap=(domain,qid) in overlap) | {
+            key:{m:len(gold.intersection(r[key][m])) for m in METHODS} for key in ("possible","actual")
+        })
+    pooled = {"n":len(rows)}
+    no_overlap = [r for r in rows if not r["overlap"]]
+    clean = {"n":len(no_overlap)}
+    if len(no_overlap) != 1377:
+        raise ValueError("BRIGHT overlap roster changed")
+    for target, subset in ((pooled, rows), (clean, no_overlap)):
+        for key in ("possible","actual"):
+            target[key] = {m:sum(r[key][m] for r in subset) for m in METHODS}
+    save(args.output, dict(rows=rows, all=pooled, overlap_removed=clean, visibility_sha256=file_sha(args.visibility),
+                          scoring_seconds=perf_counter()-start, model_calls=0, prompt_tokens=0, gpu_seconds=0))
+    print("Independent BRIGHT", pooled, clean, flush=True)
 
 
 def score(args):
@@ -268,10 +309,13 @@ def main():
         ("predict", predict, ("source", "retrieval", "work", "snapshots", "model", "data-root")),
         ("visibility", promotion_visibility, ("source", "work")),
         ("score", score, ("predictions", "data-root", "visibility")),
+        ("score-bright", score_bright, ("visibility", "data-root", "archive")),
     ):
         p = sub.add_parser(name)
         for flag in (*specific, "output"):
             p.add_argument("--"+flag, type=Path, required=True)
+        if name == "visibility":
+            p.add_argument("--bright", action="store_true")
         p.set_defaults(fn=fn)
     args = cli.parse_args()
     if args.output.exists():

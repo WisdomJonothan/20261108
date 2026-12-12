@@ -122,3 +122,18 @@ On the three 1,022-query out-of-fold TRAIN banks, hold the existing original and
 The primary comparison is action-selected versus question-selected excerpts by domain-macro CE-only nDCG@10 with a paired shared-support interval. The head-window comparison quantifies the benefit of opening other parts of the same document. Slot-based and best-source RRF distinguish wins in the reader from wins in the final top ten. Report novel positives in the unchanged pool and in each top ten, plus changes among incumbents. This is a new reading intervention on previously evaluated TRAIN questions. Start an independent confirmation only if the point estimate exceeds +.005, the shared-support 95% lower bound is positive, and no single-domain exclusion overturns the gain. Report original logical budget and incremental inference costs separately.
 
 As a fixed-score mechanism audit, make each novel document the CE winner in turn while preserving all other CE comparisons. Freeze the candidates that reach the final top ten under each fusion rule. This measures reachability through one document's evidence score with every other score fixed. The subsequent label join counts how many judged positives are reachable. It is a conditional audit and does not give the ceiling if many CE comparisons move together.
+
+```bash
+SOURCE=results/analysis/source_rank_fusion_confirmation_predictions_20261212.json.gz
+RETRIEVAL=results/analysis/official_query_guidance_predictions_20261212.json.gz
+python scripts/eval_guidance_candidate_windows.py predict --source "$SOURCE" --retrieval "$RETRIEVAL" \
+  --work "$SOURCE_RANK_WORK" --snapshots "$CROSSFIT_WORK" --model "$PINNED_BGE_RERANKER" \
+  --data-root "$DATA_ROOT" --output "$WORK/window-predictions.json.gz"
+python scripts/eval_guidance_candidate_windows.py visibility --source "$SOURCE" \
+  --work "$SOURCE_RANK_WORK" --output "$WORK/promotion-predictions.json.gz"
+python scripts/eval_guidance_candidate_windows.py score --data-root "$DATA_ROOT" \
+  --predictions "$WORK/window-predictions.json.gz" --visibility "$WORK/promotion-predictions.json.gz" \
+  --output "$WORK/window-results.json.gz"
+```
+
+Apply the same single-candidate promotion diagnostic to the independent BRIGHT 1,384-query frozen original/adapted 100-document pools and the 1,377-query overlap sensitivity. Use its own archived CE scores and benchmark judgments. The transfer concerns fusion's response to a high reader rank. It uses BRIGHT's existing query-adaptation candidates, without the organizer action-window intervention.
