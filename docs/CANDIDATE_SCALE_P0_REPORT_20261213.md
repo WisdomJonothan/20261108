@@ -224,7 +224,38 @@ Primary contrast, guided vs raw with anchor scale: **−.000696**, 95% CI [−.0
 
 ---
 
-## 9. Hypothesis verdicts
+## 9. Selective deep scoring (new)
+
+The frozen dense top-100 and tuned-BGE top-100 make it possible to simulate a
+budgeted policy without new GPU work: score the dense top 30 plus the next `m`
+dense documents, and rerank only that pool. This is the natural "contiguous
+deep scoring" policy; it does not require a selector.
+
+| BGE-scored docs | 30 | 35 | 40 | 50 | 60 | 70 | 80 | 100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| nDCG@10 | .26242 | .26414 | .26524 | .26646 | .26735 | .26884 | .26959 | .27169 |
+| Δ vs 30 BGE | — | +.00173 | +.00282 | +.00404 | +.00494 | +.00642 | +.00718 | +.00928 |
+| share of 30→100 gap | 0% | 18.6% | 30.4% | 43.5% | 53.2% | 69.2% | 77.3% | 100% |
+
+The curve is monotone and does not saturate: every additional 10 deep BGE
+scores buys roughly .001–.0015, and only the full 100 reproduces .27169.
+Scoring 70 documents (30% saving) recovers 69% of the gap; 80 documents (20%
+saving) recovers 77%. There is no 30-BGE point that matches 100 BGE.
+
+An "oracle extras" arm selected the `m` highest-BGE documents from dense ranks
+31–100. It is *worse* than contiguous scoring for m≥20 (e.g. .26408 at 70
+BGE vs .26884 contiguous), because high-BGE deep documents displace existing
+positives and perturb the within-pool scale. Selecting deep documents by their
+BGE score alone is therefore not a viable budget policy; the useful signal is
+the dense rank/order, not the BGE score of unscored documents.
+
+**Decision.** Treat selective deep scoring as a cost-accuracy frontier, not a
+method that matches 100 BGE at 30 BGE. The defensible deployment point is
+70–80 BGE documents for a 1–3% relative drop; matching 100 BGE requires 100.
+
+---
+
+## 10. Hypothesis verdicts
 
 | Hypothesis | Evidence | Verdict |
 |---|---|---|
@@ -233,10 +264,11 @@ Primary contrast, guided vs raw with anchor scale: **−.000696**, 95% CI [−.0
 | H3: K changes the implicit fusion weight | Fixed-scale arms change nDCG by up to +.00452 at fixed candidates; weight shuffle costs .00566 | **Supported**; query-specific λ however does not beat equal weights |
 | H4: train/test candidate-depth mismatch causes degradation | Fold-0 mixed-depth negatives: +.00324 domain-macro, 95% CI [−.00353, .00908], 7/13 domains negative; gain concentrated in 2-query IOTA and 8-query quant | **Rejected as a standalone fix** (P1 pilot negative) |
 | H5: more candidates alone hurt ranking | Random expansion is flat; BGE degradation disappears when pool/scale are controlled | **Rejected as a standalone explanation** |
+| H6: 30-BGE selective scoring can match 100 BGE | Contiguous 30→100 curve is monotone; 30 .26242, 50 .26646, 70 .26884, 100 .27169 | **Rejected**; 70–80 BGE recovers 69–77% of the gap, not all of it |
 
 ---
 
-## 10. What this changes
+## 11. What this changes
 
 1. **Do not frame the paper as “more candidates hurt”.** The clean statement is: expansion changes which documents compete and the score scale; performance loss appears when the ranker cannot protect existing positives, and it is ranker-dependent. BGE-alone degrades; fusion improves.
 2. **The strongest simple intervention is scale calibration, not a new ranker.** Fixed ref100 at K=30 recovers 74% of the 30→100 fusion gain, but it uses BGE statistics from 100 documents. Its 30-BGE analog (dense stats from 100, BGE stats from 30) reaches only .26522 (+.00280). The score-only calibrator reaches .26694 with 30 BGE scores, but its domain CI crosses zero and its BRIGHT transfer is only +.00303. Neither is a method-level result, and neither matches the 100-BGE .27169 target. This is the baseline any proposed method must beat.
@@ -246,7 +278,7 @@ Primary contrast, guided vs raw with anchor scale: **−.000696**, 95% CI [−.0
 
 ---
 
-## 11. Reproducibility
+## 12. Reproducibility
 
 | Artifact | Path |
 |---|---|
@@ -264,6 +296,7 @@ Primary contrast, guided vs raw with anchor scale: **−.000696**, 95% CI [−.0
 | P1 group builder / evaluator | `scripts/build_ce_deep_groups.py`, `scripts/eval_ce_fold_arm.py` |
 | Calibration feature-group controls | `results/analysis/calibrate_depth_p1_variants_20261213.json.gz`, `scripts/calibrate_depth_p1_variants.py` |
 | BRIGHT calibration transfer | `results/analysis/bright_score_calibration_transfer_20261213.json.gz`, `scripts/bright_score_calibration_transfer.py` |
+| Selective deep scoring | `results/analysis/selective_deep_scoring_p0_20261213.json.gz`, `scripts/selective_deep_scoring_p0.py` |
 
 The P0 replay reads the frozen base bank `results/analysis/deep_cutoff_bge_base_20261213.json.gz` (sha256 `94a03d74…6cd32d`) and the three OOF score archives. The identity checks in Section 1 are the guard against silent re-scoring.
 
@@ -271,14 +304,14 @@ The P0 replay reads the frozen base bank `results/analysis/deep_cutoff_bge_base_
 
 ---
 
-## 12. Next
+## 13. Next
 
-P0 is complete. The P1 deep-negative pilot is also complete and **negative**: +.00324 domain-macro over the equal-budget fold-0 tuned model, 95% CI [−.00353, .00908], 7/13 domains negative, and the gain disappears when IOTA is removed. It fails the pre-registered +.005 / positive-lower-bound gate, so folds 1–2 are not run and EAR training remains gated off. The next arm, if any, must be a deployable depth-conditioned calibration that beats the fixed-reference baseline on a clean external split without relying on tiny domains.
+P0 is complete. The P1 deep-negative pilot is also complete and **negative**: +.00324 domain-macro over the equal-budget fold-0 tuned model, 95% CI [−.00353, .00908], 7/13 domains negative, and the gain disappears when IOTA is removed. It fails the pre-registered +.005 / positive-lower-bound gate, so folds 1–2 are not run and EAR training remains gated off. The selective-scoring curve adds a second hard constraint: 70 BGE documents recover 69% of the 30→100 gap and 80 recover 77%, but only 100 reproduces .27169. A 30-BGE match is not reachable by contiguous deep scoring, and selecting extras by their BGE score alone is worse. Any next arm must either accept the 70–80 BGE cost-accuracy frontier or find a selector that beats contiguous dense order under an equal budget.
 
 
 ---
 
-## 13. Addendum: P1 depth-stratified negatives (negative result)
+## 14. Addendum: P1 depth-stratified negatives (negative result)
 
 The P1 pilot tested whether train/inference candidate-depth mismatch explains part of the degradation: keep the same 712 fold-0 groups, the same 20 documents per group and the same positives, but replace 50% of the negatives with documents at dense rank 101–300. Train one epoch with the protocol recipe (seed 17, title budget 64 words, frozen encoder layers 8, LR 1.5e-5), then score the same 406 held-out queries and 100 documents with the standard inference recipe (query budget 256 words, window 250, stride 192, up to 3 windows). The only comparison is the existing fold-0 tuned cross-encoder, which used the same group size, budget and one-epoch schedule.
 
