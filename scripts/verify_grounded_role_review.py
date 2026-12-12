@@ -18,15 +18,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source","labels","data"):
         parser.add_argument("--"+name,type=Path,required=True)
+    parser.add_argument("--remaining", action="store_true")
     args = parser.parse_args()
     payload = args.source.read_bytes()
     source = json.loads(payload)["pairs"]
     labels = json.loads(args.labels.read_text(encoding="utf-8"))
     if digest(payload) != labels["source_sha256"] or len(source) != 39:
         raise ValueError("The original source-grounded review sample changed")
-    if ([r["source_index"] for r in labels["rows"]] != list(range(0,39,3))
-            or len({r["domain"] for r in labels["rows"]}) != 13):
-        raise ValueError("The review must contain the first record from each original domain")
+    expected = [i for i in range(39) if bool(i % 3) == args.remaining]
+    quota = 2 if args.remaining else 1
+    domains = Counter(r["domain"] for r in labels["rows"])
+    if ([r["source_index"] for r in labels["rows"]] != expected
+            or len(domains) != 13 or set(domains.values()) != {quota}):
+        raise ValueError("The review population changed")
     counts = Counter()
     spans = 0
     for row in labels["rows"]:
@@ -51,7 +55,7 @@ def main():
         counts[row["role"]] += 1
     if dict(counts) != labels["roles"]:
         raise ValueError("The role count disagrees with the adjudication records")
-    print(f"Verified 13 official TRAIN positives and {spans} source spans.")
+    print(f"Verified {len(expected)} official TRAIN positives and {spans} source spans.")
 
 
 if __name__ == "__main__":

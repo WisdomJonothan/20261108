@@ -1,0 +1,661 @@
+{
+  "source_sha256": "e0b198052c65b5e45f416423a0298ec8e015e6c472c060367f6b5feceb7200a8",
+  "selection": "remaining two records per domain from the prespecified review sample",
+  "reviewer": "Codex direct review of the original normalized source and query",
+  "roles": {
+    "support_method": 5,
+    "requested_component": 11,
+    "historical_example": 7,
+    "different_temporal_quantity": 3
+  },
+  "rows": [
+    {
+      "source_index": 1,
+      "domain": "bitcoin",
+      "qid": "120047_45",
+      "docid": "bitcoin/7bfe9e5a_8302.txt",
+      "role": "support_method",
+      "time_expression_type": "software_version",
+      "note": "The directory reference explains where files are stored. It does not specify how long disconnected blocks survive.",
+      "document_sha256": "97a5ddc27775d96331a8ea5855fc70b4d78f828c17fb3c383d1299e939f4d8bc",
+      "query_sha256": "8cb7d8f7c19d3a23b331d549823c2954b3061cb416d78ed81b822126e6fd8d6e",
+      "evidence_spans": [
+        {
+          "start": 839,
+          "end": 900,
+          "sha256": "615b22b8b49354228dbda8b93523a80212ab4a152fa42f241b717c769c4e063e",
+          "occurrences": 1
+        },
+        {
+          "start": 1055,
+          "end": 1100,
+          "sha256": "d9a4b8255d792d657af0563180dffd2992ff664264764e19adffb144fa3eb27d",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The file guide places blockchain data in the blocks subdirectory for version 0.8 and above.",
+      "unsupported_claim": "The file guide places peer information in the blocks subdirectory for version 0.8 and above."
+    },
+    {
+      "source_index": 2,
+      "domain": "bitcoin",
+      "qid": "95978_92",
+      "docid": "bitcoin/25d30355_18778.txt",
+      "role": "requested_component",
+      "time_expression_type": "software_origin",
+      "note": "The passage places the feature in the original software. The hex defaults encode values and do not date its addition.",
+      "document_sha256": "210d7d89779e18840ad434bc627fbe1b1c7642a7b6716b75ba8d202dc0e36c10",
+      "query_sha256": "6273c48963a57bd7e6877f1f2005e54ffa891f2d0d19edc49fe4563ce027de7f",
+      "evidence_spans": [
+        {
+          "start": 25,
+          "end": 93,
+          "sha256": "8ac206c4eae5f4ad661ff79fa0cb29c350c2562ac83c630decec761b1cd598c1",
+          "occurrences": 1
+        },
+        {
+          "start": 196,
+          "end": 231,
+          "sha256": "b76ba09e2700de85494ff685e10ae0335435df17f042da837a0ccf50e285f162",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The article attributes the addition of timelocks to Bitcoin's creator in the original software.",
+      "unsupported_claim": "The article attributes the addition of timelocks to a later Bitcoin software release."
+    },
+    {
+      "source_index": 4,
+      "domain": "cardano",
+      "qid": "92_149",
+      "docid": "cardano/62a07305_10636.txt",
+      "role": "requested_component",
+      "time_expression_type": "mainnet_launch_date",
+      "note": "The source states a mainnet date and a different testnet date. The audit checks the source's claim rather than independently validating its terminology.",
+      "document_sha256": "3ec46ded9bfdfa4065a1b1c16497a5624e666f52f091f71c68c56d81b16a4c0e",
+      "query_sha256": "4dd8f029b7614e50fb9561f204a16afd8142853561446185af7fef5ee19b4714",
+      "evidence_spans": [
+        {
+          "start": 494,
+          "end": 559,
+          "sha256": "4753c0013414b157c9f442f67d0069f29303a5c87aeaebc489f087ab7ee4e8a1",
+          "occurrences": 1
+        },
+        {
+          "start": 849,
+          "end": 883,
+          "sha256": "c6ea51c2a65960d8bc8c514fe1ddfbf1e02f4add0ca34d80a12cced57415a6f4",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The account dates the Cardano mainnet launch to September 29, 2017.",
+      "unsupported_claim": "The account dates the Cardano mainnet launch to November 2017."
+    },
+    {
+      "source_index": 5,
+      "domain": "cardano",
+      "qid": "92_149",
+      "docid": "cardano/ecc7bc26_10632.txt",
+      "role": "historical_example",
+      "time_expression_type": "upgrade_date",
+      "note": "The dated event is an on-chain governance milestone, rather than the first mainnet launch.",
+      "document_sha256": "5e1489a43e1b94a256a61c9eb1bc12c65f8a8b43a46bccef01c292a359174026",
+      "query_sha256": "4dd8f029b7614e50fb9561f204a16afd8142853561446185af7fef5ee19b4714",
+      "evidence_spans": [
+        {
+          "start": 510,
+          "end": 558,
+          "sha256": "a5e5cf32f999046001ab5ee62f776001d2079c5eb16f1632c11c42264cf31f5e",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The passage dates the on-chain governance milestone it describes to 2024.",
+      "unsupported_claim": "The passage dates Cardano's first mainnet launch to 2024."
+    },
+    {
+      "source_index": 7,
+      "domain": "economics",
+      "qid": "50254_203",
+      "docid": "economics/3715f8ee_8581.txt",
+      "role": "support_method",
+      "time_expression_type": "first_call_vs_frequency",
+      "note": "The article defines generic call protection and frequency. It does not predict a change in U.S. Treasury issuance policy.",
+      "document_sha256": "63f36772857c5d968856d205b1b5d75d2abe696b6f9b09b25134475ab51e6978",
+      "query_sha256": "13c1a3cfaa8e27b5ac61afb9611a57668b605c326f154394589dff737e4ce30b",
+      "evidence_spans": [
+        {
+          "start": 138,
+          "end": 198,
+          "sha256": "e40041c4c99042fd22cba8a41a9bc3eb2507c8a8f839b373722d19317fecf581",
+          "occurrences": 1
+        },
+        {
+          "start": 357,
+          "end": 427,
+          "sha256": "735e07c993d1b879ff95c376cd05d0da53036b489602f84424cfa615013d1896",
+          "occurrences": 1
+        },
+        {
+          "start": 475,
+          "end": 544,
+          "sha256": "d72945fc1c091abda804d6c796ab34ce8e3f0d6c89b00e5dd3805e880f304888",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "Call protection describes the time before a bond can first be called.",
+      "unsupported_claim": "Call protection describes the interval between possible calls once a bond becomes callable."
+    },
+    {
+      "source_index": 8,
+      "domain": "economics",
+      "qid": "59746_160",
+      "docid": "economics/2477d740_1220.txt",
+      "role": "requested_component",
+      "time_expression_type": "investment_endpoints",
+      "note": "The numerical example shows how to combine the investment return and exchange-rate movement across the two valuation dates.",
+      "document_sha256": "0d148f58f5b55d15602299a66bb6ea75102d5ed8e0a99151a7ff8f79fb2af62b",
+      "query_sha256": "dab398059283afc08d6d4b18c7167b16f5f23baf5feaab462c2236ceff24292b",
+      "evidence_spans": [
+        {
+          "start": 1673,
+          "end": 1697,
+          "sha256": "536cacc58a089852feb56195fb584f7dced4b2e52db4e31dc4ec1f185295136b",
+          "occurrences": 1
+        },
+        {
+          "start": 1730,
+          "end": 1773,
+          "sha256": "ba14976a53b59ddc18f1ca9cc5e4e1a7de2e6d1f6538d099b035717d8b4a447d",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "In the example the U.S. ETF begins at 20,000 U.S. dollars and ends at 22,000.",
+      "unsupported_claim": "In the example the U.S. ETF begins at 22,000 U.S. dollars and ends at 20,000."
+    },
+    {
+      "source_index": 10,
+      "domain": "genealogy",
+      "qid": "10098_312",
+      "docid": "genealogy/b61c9be6_8359.txt",
+      "role": "requested_component",
+      "time_expression_type": "census_reference_and_collection",
+      "note": "The statute's residence date and the actual enumeration window are different. It does not date an individual household visit.",
+      "document_sha256": "42f8b0e09fca8c95295f95f605cf659467601d3bd5dedefbcf346c273b7c6051",
+      "query_sha256": "3a1a4cdc10741a1a63dc33642f959855120b675cf80334edb4ef53a333da6040",
+      "evidence_spans": [
+        {
+          "start": 72,
+          "end": 103,
+          "sha256": "7369566bf68e5cecb6681fb4c466cd64d2810c6356394d7568b2b9c0b1dc2612",
+          "occurrences": 1
+        },
+        {
+          "start": 2143,
+          "end": 2220,
+          "sha256": "af30ea5835ae706b34fe48c072972ae4477ff71fa6bb95e53cb50bfe5cd06de7",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The 1840 census began on June 1 and was finished within five months.",
+      "unsupported_claim": "The 1840 census finished on June 1 after five months of enumeration."
+    },
+    {
+      "source_index": 11,
+      "domain": "genealogy",
+      "qid": "15990_251",
+      "docid": "genealogy/2206a3f7_1562.txt",
+      "role": "historical_example",
+      "time_expression_type": "archive_coverage_interval",
+      "note": "The listed Plymouth baptism volumes document the parish and archival availability. The listed intervals do not establish coverage in 1925.",
+      "document_sha256": "031ba25639147b407eb16eadb01cc76e36800756f1a2850c44d9cdb2c83bbf9b",
+      "query_sha256": "3f3951981ceb7f837d9e2d26dc56c424a65f7f745b9d927b458f9e7c54b7ded3",
+      "evidence_spans": [
+        {
+          "start": 793,
+          "end": 833,
+          "sha256": "924405404fa7aaf99785edf8e0b87d6f4a51699c764907bdab674cb1e2cd91bd",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The listed St. Peter baptism volumes include one covering 1899 to 1906.",
+      "unsupported_claim": "The listed St. Peter baptism volumes include one covering 1925."
+    },
+    {
+      "source_index": 13,
+      "domain": "history",
+      "qid": "68022_429",
+      "docid": "history/511fd0a6_57677.txt",
+      "role": "historical_example",
+      "time_expression_type": "capture_vs_designation",
+      "note": "The passage records when Dushanbe was made capital. It supplies historical context without explaining the complete regional border pattern.",
+      "document_sha256": "ece8f78f502abfd548beeac47c48940e111cb57e3ef4198df18d3c1495ae87ac",
+      "query_sha256": "b47bfd70126728dad7a25873199e3585e87ec8b1309ed783e7589a79970cb3f9",
+      "evidence_spans": [
+        {
+          "start": 1135,
+          "end": 1275,
+          "sha256": "d19a5e788b10edf9b573f16aa30347e7cd457815e31642ddebc9309f1054a9ca",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "Dushanbe was made capital of the Tajik autonomous republic in 1924.",
+      "unsupported_claim": "Dushanbe was made capital of the Tajik autonomous republic in 1922."
+    },
+    {
+      "source_index": 14,
+      "domain": "history",
+      "qid": "76830_77",
+      "docid": "history/d9f33cc5_10797.txt",
+      "role": "support_method",
+      "time_expression_type": "event_scope",
+      "note": "Coerced trial confessions support the account of the show trials, with no separate chronology for every written confession.",
+      "document_sha256": "1f8f1718c682629f0f0f24d4354fb993b743420e36f58295916c7404db2fbac2",
+      "query_sha256": "98e0b4a0bafbdaeae95d627fa827c595e8578998a53ae2a75a65c58ac2eab851",
+      "evidence_spans": [
+        {
+          "start": 40,
+          "end": 96,
+          "sha256": "1657f469b44e51bbc6aff753ba5674b3a0ebd57438ba476f8c4ec06c5baaefe4",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The passage says the accused were coerced into confessing at their trials.",
+      "unsupported_claim": "The passage says the accused voluntarily confessed at their trials."
+    },
+    {
+      "source_index": 16,
+      "domain": "hsm",
+      "qid": "13038_734",
+      "docid": "hsm/1fc9247f_11593.txt",
+      "role": "historical_example",
+      "time_expression_type": "scientific_attribution",
+      "note": "The excerpt describes Neumann's analytical treatment. It is evidence about development of the formulation without settling earliest priority.",
+      "document_sha256": "425d62dd82737e1b9c8ddaa1768a813ab53b2ade30b7c498b466d405d8e4176b",
+      "query_sha256": "a413d95dfd27377c438dbdce44adb20124e544b0dc5f15ec5867aa1f13861850",
+      "evidence_spans": [
+        {
+          "start": 442,
+          "end": 470,
+          "sha256": "b0c9db1325f4e3be14c5233c165de808bb131f14c323187af515f39669fd88d3",
+          "occurrences": 1
+        },
+        {
+          "start": 1800,
+          "end": 1866,
+          "sha256": "cd7240782315d63d7d116524f5f389451e6457bc83e9a986c34ccf4ac384ec0a",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The discussion identifies Neumann as making the discovery tied to the analytical treatment of induced currents.",
+      "unsupported_claim": "The discussion identifies Weber as making the discovery tied to the analytical treatment of induced currents."
+    },
+    {
+      "source_index": 17,
+      "domain": "hsm",
+      "qid": "3193_768",
+      "docid": "hsm/1c698690_16804.txt",
+      "role": "requested_component",
+      "time_expression_type": "documented_milestone",
+      "note": "This is a source's timeline with a claimed older story. Its 1535 modern-bell date and 1538 excursion date refer to different events.",
+      "document_sha256": "6be6b3f5f94765471d74ae1eedbe12c779e99decb65a88bcc00016c3f7f46751",
+      "query_sha256": "431561ba3168f34a6fb3e4b387e349eb502613949674757e7e0405e32bc9a239",
+      "evidence_spans": [
+        {
+          "start": 738,
+          "end": 773,
+          "sha256": "1b3220c5b527f94ed596e2686dbd32c341ce8bc7e5fb93ad5831f03bf5f6c457",
+          "occurrences": 1
+        },
+        {
+          "start": 774,
+          "end": 822,
+          "sha256": "db57e3b54a13011021906ae26953b4f49095f20ab2e7f3eda4a504e9e96fb886",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The source dates the first modern diving bell to 1535.",
+      "unsupported_claim": "The source dates the first modern diving bell to 1538."
+    },
+    {
+      "source_index": 19,
+      "domain": "iota",
+      "qid": "470_804",
+      "docid": "iota/f6523e65_0382.txt",
+      "role": "requested_component",
+      "time_expression_type": "report_date_vs_projected_upgrade",
+      "note": "The 2024 post discusses an upgrade planned for 2025. An expected upgrade is not a measurement of the existing network throughput.",
+      "document_sha256": "ede3450313eaf1177406369e6b385e9dc2f657ba30961841eafbc2495ecf2c21",
+      "query_sha256": "60cf138f7ad09b52518df23723fb066b6751845265ca8ab2f24d98f8404bfa2e",
+      "evidence_spans": [
+        {
+          "start": 380,
+          "end": 414,
+          "sha256": "7c31912c200dbe2432ec8928a53e99172b7027a28d2db5289a91b04d484da703",
+          "occurrences": 1
+        },
+        {
+          "start": 879,
+          "end": 895,
+          "sha256": "30f2f882f33715f6807865e52a10d91469201cd0a9f33ba5548f2936b42f9038",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The cited December 2024 item describes a major IOTA upgrade planned for 2025.",
+      "unsupported_claim": "The cited December 2024 item describes a major IOTA upgrade planned for 2024."
+    },
+    {
+      "source_index": 20,
+      "domain": "iota",
+      "qid": "470_804",
+      "docid": "iota/2a9c68c6_0384.txt",
+      "role": "requested_component",
+      "time_expression_type": "announcement_vs_switch_date",
+      "note": "The source distinguishes announcement from the scheduled mainnet transition.",
+      "document_sha256": "970a6e8f4772d34bb391fe7e75825207cde61c7ea2365d0a84acb997cfaf40b6",
+      "query_sha256": "60cf138f7ad09b52518df23723fb066b6751845265ca8ab2f24d98f8404bfa2e",
+      "evidence_spans": [
+        {
+          "start": 546,
+          "end": 590,
+          "sha256": "59fe536d08ab317d0630e724f4198c8e720b0de24b11388d3c07a0ed7241a317",
+          "occurrences": 1
+        },
+        {
+          "start": 678,
+          "end": 751,
+          "sha256": "9e6546787e78e0ce981bb910fd9830b1f3f098c90a733a73d3950119d9fdf371",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "IOTA's planned mainnet switch to Rebased was scheduled for May 5, 2025.",
+      "unsupported_claim": "IOTA's planned mainnet switch to Rebased was scheduled for April 22, 2025."
+    },
+    {
+      "source_index": 22,
+      "domain": "law",
+      "qid": "110623_810",
+      "docid": "law/a6ec0197_0384.txt",
+      "role": "different_temporal_quantity",
+      "time_expression_type": "liquidation_vs_refund",
+      "note": "The text mentions possible refunds. The 314-day clock describes final settlement of entries, not a repayment deadline.",
+      "document_sha256": "1132f474ee0c84661ae88efdb369b94330ad90321c80e7118b7bc1da960c4bb9",
+      "query_sha256": "960564ed4ca0bd002a3629aa69232635db2dd648fce5b7a95a586e1158637a55",
+      "evidence_spans": [
+        {
+          "start": 356,
+          "end": 440,
+          "sha256": "166f443ca6e3b88015c62e0f3892c79805f5f624870b75f1feeb95fd832ad8a7",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The cited 314-day period concerns liquidation of an import entry.",
+      "unsupported_claim": "The cited 314-day period concerns repayment of a tariff refund."
+    },
+    {
+      "source_index": 23,
+      "domain": "law",
+      "qid": "110164_812",
+      "docid": "law/4b752028_0589.txt",
+      "role": "historical_example",
+      "time_expression_type": "publication_vs_death",
+      "note": "The Italian-author example illustrates the difference between a publication date and a life-based clock. It does not establish the UK book's status.",
+      "document_sha256": "68248751be9edd489941a8b024455878f5972a46324c2f92d678008e9b03a9de",
+      "query_sha256": "9151e956131207cbf9da7a8f52947303d01eb44cdd2e5f1b0ae16f8d84408d27",
+      "evidence_spans": [
+        {
+          "start": 436,
+          "end": 521,
+          "sha256": "8094a25ddec1deecf900faede7f807009f2c9bb68f4cde1108e303bb0385efe0",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "In the example the work was published in 1927 and the Italian author died in 1975.",
+      "unsupported_claim": "In the example the work was published in 1975 and the Italian author died in 1927."
+    },
+    {
+      "source_index": 25,
+      "domain": "monero",
+      "qid": "7975_876",
+      "docid": "monero/1d5d792f_6796.txt",
+      "role": "different_temporal_quantity",
+      "time_expression_type": "block_target_vs_adjustment_delay",
+      "note": "The passage contrasts block interval targets for two chains. A target block interval is not the complete response time to a hashrate shock.",
+      "document_sha256": "287ff968e3ecd9bb3496c955f44a53e2f7bd8293b93c86d8e5b59c61864d169c",
+      "query_sha256": "f0e794db5b52a49a5d571f6abe6f2abe67f122e47387e63c4df4817d27dfd0f3",
+      "evidence_spans": [
+        {
+          "start": 112,
+          "end": 169,
+          "sha256": "57da53f3d823e21bb66e468c7d0b2e0cec4871f44bd4b5f8a8dfad78ad0fd0d7",
+          "occurrences": 1
+        },
+        {
+          "start": 524,
+          "end": 570,
+          "sha256": "f6ea99e263c1ce3c18780dccb88ecb45e25c57a72e908a752049b631ac242279",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The passage gives about two minutes for Monero and 2.5 minutes for Dash as block targets.",
+      "unsupported_claim": "The passage gives 2.5 minutes for Monero and about two minutes for Dash as block targets."
+    },
+    {
+      "source_index": 26,
+      "domain": "monero",
+      "qid": "6899_883",
+      "docid": "monero/fb76faca_7871.txt",
+      "role": "requested_component",
+      "time_expression_type": "first_transaction_anchor",
+      "note": "The suggested restore height is anchored to the first incoming transaction.",
+      "document_sha256": "853b35a061621119b392f1eb6085838832a064cd6dfd45e1c00f88f7936cc43c",
+      "query_sha256": "73678d5ecae703d68828d2a2331f85eea74e751c0daba823887627d8b613bc52",
+      "evidence_spans": [
+        {
+          "start": 180,
+          "end": 264,
+          "sha256": "a848ceceafcb7c9f49b36e21c693d2922d3f394f587f6f3c47c1bda2ce069bd5",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The proposed wallet restore height is the block of the first incoming transaction.",
+      "unsupported_claim": "The proposed wallet restore height is the block of the most recent incoming transaction."
+    },
+    {
+      "source_index": 28,
+      "domain": "politics",
+      "qid": "77497_1032",
+      "docid": "politics/63b6b0cf_25244.txt",
+      "role": "requested_component",
+      "time_expression_type": "relative_procedural_order",
+      "note": "The excerpt states that majority failure leads to repeated votes until a Speaker is selected. No fixed numeric deadline is asserted.",
+      "document_sha256": "c06c611e6bd4d2cdddf7893a7f324fb563190b2ffef22bb3740f4164ab130459",
+      "query_sha256": "049520be5e0bc8e8e61689d0dc0bc884ea318e7eed0266fa358677e586c6ecd6",
+      "evidence_spans": [
+        {
+          "start": 585,
+          "end": 670,
+          "sha256": "c718931fcd48c0d7538fdb8ddb673ce723c35a02945e8498d0a3e0997544d596",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "If nobody wins a majority, the roll call repeats until a Speaker is elected.",
+      "unsupported_claim": "If nobody wins a majority, the roll call ends after the first unsuccessful ballot."
+    },
+    {
+      "source_index": 29,
+      "domain": "politics",
+      "qid": "74977_1044",
+      "docid": "politics/4b8a53bd_27665.txt",
+      "role": "historical_example",
+      "time_expression_type": "observation_period",
+      "note": "The numbers describe a recent demographic observation, rather than measuring or establishing a cause of the 2008 election shift.",
+      "document_sha256": "d7b42bfa0223b9534a413c3d83a67e00b484d4aad9d3e495522061d34f8c317c",
+      "query_sha256": "c670cf44296dc8eb45abeb5be087c9b11dff49bdada42385ceedbb44e13f6fd4",
+      "evidence_spans": [
+        {
+          "start": 610,
+          "end": 653,
+          "sha256": "c15d70b2a9888704f441012491cc7bf91229a0b8e59df9f7f83da0885eaa5ed0",
+          "occurrences": 1
+        },
+        {
+          "start": 655,
+          "end": 717,
+          "sha256": "b2f1d06aea2a54d3882d39047bb60140ddec0e7bd1a4ad08835282c416167f05",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The dashboard reports Northern Virginia grew by 35,181 from 2023 to 2024.",
+      "unsupported_claim": "The dashboard reports Northern Virginia grew by 35,181 from 2016 to 2017."
+    },
+    {
+      "source_index": 31,
+      "domain": "quant",
+      "qid": "80937_1061",
+      "docid": "quant/50c7af76_0733.txt",
+      "role": "different_temporal_quantity",
+      "time_expression_type": "settlement_vs_expiry",
+      "note": "Daily margin settlement is a related process. The passage leaves convergence of futures and spot prices unresolved.",
+      "document_sha256": "11c9cb5fb0f950df9b68e1b745d0477650f3190f4ad98c4dff7b2174a0de7c3a",
+      "query_sha256": "3d411c3b703d881663d985d05c499dbc18d5f767a4fdba7b5ce67a60820904bf",
+      "evidence_spans": [
+        {
+          "start": 128,
+          "end": 187,
+          "sha256": "271e7c30d6ce479309a677393fc7c5ef90fb205f5a8fa2921aaad467b8c3ffd0",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "Futures gains and losses settle at the end of each trading day even if the trade remains open.",
+      "unsupported_claim": "Futures gains and losses settle only once the trade has been closed."
+    },
+    {
+      "source_index": 32,
+      "domain": "quant",
+      "qid": "80694_1063",
+      "docid": "quant/50c64516_0992.txt",
+      "role": "support_method",
+      "time_expression_type": "daily_decay_condition",
+      "note": "The note defines theta under constant other factors. It does not specify a particular accounting convention for an expired trade.",
+      "document_sha256": "5024a9250e2f235da9de68537345e06961788bba98ce2c60ad4b4ed8d9818170",
+      "query_sha256": "f2f4ef144363be1eef71faa7e836f3d413566546d871bc31dede055393e9fa43",
+      "evidence_spans": [
+        {
+          "start": 126,
+          "end": 199,
+          "sha256": "1388e1a81ddadfbb16b86d6b93c808419f4f1ddcf4c49ddc243a6104b92afef2",
+          "occurrences": 1
+        },
+        {
+          "start": 201,
+          "end": 290,
+          "sha256": "24387f566b4dd66c6d0699eb115bc6bbd7ef86ff3a8c84850db12eaadd23574f",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The theta example assumes the underlying price and implied volatility stay constant when describing daily time decay.",
+      "unsupported_claim": "The theta example assumes the underlying price and implied volatility decline daily when describing daily time decay."
+    },
+    {
+      "source_index": 34,
+      "domain": "travel",
+      "qid": "200459_1098",
+      "docid": "travel/f6136a3b_1435.txt",
+      "role": "requested_component",
+      "time_expression_type": "rollout_start_vs_completion",
+      "note": "The explicit rollout and rollout-completion dates answer different temporal boundaries. The passage does not confirm the practice of any particular port.",
+      "document_sha256": "9db48edc45b11e21f3b844a01e50410e73b52f54e384b47cedef8c7e93e7b895",
+      "query_sha256": "56f2675497f5473cfcad2bb12263ba586eec83ba5fe7d4080bed7f36c52daa31",
+      "evidence_spans": [
+        {
+          "start": 72,
+          "end": 91,
+          "sha256": "af81e3f1b932ab5c0a0eb918ed6b180cda9bc41f23e1decc3e19fb5210a9bacf",
+          "occurrences": 1
+        },
+        {
+          "start": 240,
+          "end": 289,
+          "sha256": "6c3bbfb8d89797cdd60f97a9a67104662b7f774ca4eb934203c4ca8838f27adf",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The excerpt gives October 12, 2025 for EES rollout and April 10, 2026 for expected completion.",
+      "unsupported_claim": "The excerpt gives April 10, 2026 for EES rollout and October 12, 2025 for expected completion."
+    },
+    {
+      "source_index": 35,
+      "domain": "travel",
+      "qid": "191928_1125",
+      "docid": "travel/c2e4a510_9209.txt",
+      "role": "requested_component",
+      "time_expression_type": "relative_service_order",
+      "note": "The stated service is the next permitted one. The excerpt does not authorize unrestricted later travel on any train.",
+      "document_sha256": "9a50e31fd269ee91216e262b43a5123859c926ccc5b0a580481672e10f8f384d",
+      "query_sha256": "64c505070eed1de2105f32b1fb3bf25531eb84f1123b8cb3532785ed6c52014b",
+      "evidence_spans": [
+        {
+          "start": 388,
+          "end": 493,
+          "sha256": "1ea337363de23576ae37caf8620641bd9f2485e9d6d70522a1673876fff531fe",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The excerpt permits the next permitted train after a late arrival makes a passenger miss the connection.",
+      "unsupported_claim": "The excerpt permits any later train of the passenger's choice after a late arrival makes them miss the connection."
+    },
+    {
+      "source_index": 37,
+      "domain": "workplace",
+      "qid": "192075_1199",
+      "docid": "workplace/28161f8e_1620.txt",
+      "role": "support_method",
+      "time_expression_type": "advice_publication_period",
+      "note": "The roadmap concerns what to learn in 2025. It offers preparation advice without guaranteeing market demand one year later.",
+      "document_sha256": "53d66cdaaf47ce1bb93879bfc2a7babf41376ec32b47c1704729b4fac7a55cd7",
+      "query_sha256": "08380f419031b28a14e910cf78a0b3ad05031b5c14eefcbdaae1ae708eeedce2",
+      "evidence_spans": [
+        {
+          "start": 153,
+          "end": 269,
+          "sha256": "9c71d0c48862a5eccf5e306e39ed2fda654ff6b5b98f2b53a50714fea03ba582",
+          "occurrences": 1
+        },
+        {
+          "start": 941,
+          "end": 995,
+          "sha256": "ae523518fa79cfd98debbaf4ed8bb205b3f63468c9de7935c6c5c3935f3f122f",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The 2025 roadmap treats HTML, CSS, and JavaScript as front-end fundamentals.",
+      "unsupported_claim": "The 2025 roadmap says beginners can skip HTML, CSS, and JavaScript."
+    },
+    {
+      "source_index": 38,
+      "domain": "workplace",
+      "qid": "192075_1199",
+      "docid": "workplace/e725eb4f_1613.txt",
+      "role": "historical_example",
+      "time_expression_type": "forecast_attribution",
+      "note": "The five-year projection is attributed to Amodei in the passage. Pichai's separate claim concerns hiring in 2025.",
+      "document_sha256": "96aee927a778f03e94d8e693e74ce3e965fc276905b7f394b6b3401c6d987e35",
+      "query_sha256": "08380f419031b28a14e910cf78a0b3ad05031b5c14eefcbdaae1ae708eeedce2",
+      "evidence_spans": [
+        {
+          "start": 1462,
+          "end": 1513,
+          "sha256": "ccb6107a1a7e6ad3586a4ebf3212fab5861b29e10c0ee85375529a19a1378226",
+          "occurrences": 1
+        },
+        {
+          "start": 1654,
+          "end": 1744,
+          "sha256": "f786a92a1ae351b2f667beddaa93a83c3e718d59ea834dd19df06ad70e64cd1a",
+          "occurrences": 1
+        }
+      ],
+      "supported_claim": "The article attributes the five-year projection about junior white-collar jobs to Dario Amodei.",
+      "unsupported_claim": "The article attributes the five-year projection about junior white-collar jobs to Sundar Pichai."
+    }
+  ]
+}

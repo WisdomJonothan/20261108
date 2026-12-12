@@ -71,30 +71,63 @@ GENERIC = ("Given a claim, retrieve a passage that explicitly supports the state
            "Repeating words from the claim or discussing a related case is insufficient.")
 
 
+def row_key(row):
+    return row["domain"], str(row["qid"]), row["docid"]
+
+
 def source_rows(args):
     annotations = json.loads(args.review.read_text(encoding="utf-8"))
     if file_sha(args.source) != annotations["source_sha256"]:
         raise ValueError("Mismatch with the reviewed, source-grounded packet")
     private = json.loads(args.source.read_text(encoding="utf-8"))["pairs"]
-    return {r["domain"]:(r,private[r["source_index"]]["normalized_document"]) for r in annotations["rows"]}
+    bank = {row_key(r):(r,private[r["source_index"]]["normalized_document"]) for r in annotations["rows"]}
+    if len(bank) != len(annotations["rows"]):
+        raise ValueError("A reviewed query-document pair is duplicated")
+    return bank
+
+
+def pilot_exclusions(args):
+    assignment = json.loads(args.assignment.read_text(encoding="utf-8"))
+    if digest(assignment["rows"]) != assignment["sha256"]:
+        raise ValueError("The canonical question-support components changed")
+    components = {(r["domain"],str(r["qid"])):r["component"] for r in assignment["rows"]}
+    previous = json.loads(args.pilot_review.read_text(encoding="utf-8"))["rows"]
+    families = {(r["domain"],str(r["qid"]).rsplit("_",1)[0]) for r in previous}
+    docs = {r["docid"] for r in previous}
+    shared_components = {components[row_key(r)[:2]] for r in previous}
+    return components, families, docs, shared_components
 
 
 def freeze(args):
     rows = []
     from run_qwen3_rerank import INSTRUCT
 
-    for d,(row, body) in source_rows(args).items():
+    extended = args.pilot_review is not None
+    if extended:
+        components, families, docs, shared = pilot_exclusions(args)
+    for (d,q,doc),(row, body) in source_rows(args).items():
         spans = row["evidence_spans"]
         start = max(0, min(s["start"] for s in spans)-480)
         end = min(len(body), max(s["end"] for s in spans)+620)
-        pos, alternative = CLAIMS[d]
-        rows.append(dict(domain=d, qid=row["qid"], docid=row["docid"], role=row["role"],
+        pos, alternative = ((row["supported_claim"],row["unsupported_claim"]) if extended else CLAIMS[d])
+        record = dict(domain=d, qid=row["qid"], docid=row["docid"], role=row["role"],
                          supported=pos, unsupported=alternative, start=start, end=end,
-                         excerpt_sha256=digest(body[start:end])))
+                         excerpt_sha256=digest(body[start:end]))
+        if extended:
+            component = components[d,q]
+            record["pilot_overlap"] = dict(family=(d,q.rsplit("_",1)[0]) in families,
+                                           document=doc in docs, support_component=component in shared)
+            record["component"] = component
+        rows.append(record)
     instructions = (dict(generic_support=GENERIC) if args.generic_control
                     else dict(topical=INSTRUCT, explicit_support=SUPPORT))
-    save(args.output, dict(rows=rows, rows_sha256=digest(rows), review_sha256=file_sha(args.review),
-                          instructions=instructions))
+    if extended:
+        instructions["generic_support"] = GENERIC
+    packet = dict(rows=rows, rows_sha256=digest(rows), review_sha256=file_sha(args.review),
+                  instructions=instructions)
+    if extended:
+        packet.update(assignment_sha256=file_sha(args.assignment), pilot_review_sha256=file_sha(args.pilot_review))
+    save(args.output, packet)
 
 
 def run(args):
@@ -108,7 +141,7 @@ def run(args):
     pairs = []
     originals = source_rows(args)
     for r in p["rows"]:
-        linked, body = originals[r["domain"]]
+        linked, body = originals[row_key(r)]
         excerpt = body[r["start"]:r["end"]]
         if linked["docid"] != r["docid"] or digest(excerpt) != r["excerpt_sha256"]:
             raise ValueError("The reviewed excerpt changed")
@@ -142,7 +175,12 @@ if __name__ == "__main__":
             sub.add_argument("--"+field,type=Path,required=True)
         if stage == "freeze":
             sub.add_argument("--generic-control",action="store_true")
+            sub.add_argument("--pilot-review",type=Path)
+            sub.add_argument("--assignment",type=Path)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a fresh output path")
+    if args.stage == "freeze" and (bool(args.pilot_review) != bool(args.assignment)
+                                  or args.pilot_review and args.generic_control):
+        parser.error("The follow-up requires its pilot review and assignment and runs all three instructions")
     {"freeze":freeze,"run":run}[args.stage](args)
