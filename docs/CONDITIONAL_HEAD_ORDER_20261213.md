@@ -7,3 +7,24 @@ Fit three predictors from the same six features for each existing document. Inpu
 At prediction time, all three methods marginalize over the empirical training distribution of marked subset sizes. Exact enumeration converts each model's scores to ten expected relevance values. Maximize the resulting expected discounted gain over the 209 permutations within three inversions of the original order. The primary comparison fixes the number of inverted pairs on each query to the existing guarded rule's count. Also report the bounded policy that may use fewer inversions or leave the query unchanged. Candidate and grade membership stay fixed. Lower scoring new documents never enter this comparison.
 
 Fit on the opposite RETECO TRAIN panel after excluding each held-out positive-support component. Transfer the fit from both RETECO TRAIN panels to the existing MuSiQue and temporal MultiHop-RAG panels. The external results use their own labels and aggregation. Archived ranking, raw guard, pooled and pairwise targets provide controls. Advance the conditional objective only if at the same inversion counts it gains at least .005 on the 183-question panel against the unchanged ranking, with a positive shared-support lower bound and higher scores than both fitted controls. The 242-question panel must also move positively against the original order. Report leave-domain-out estimates, corrected and damaged pairs and first positions, and independent transfer. This is a reused-cohort comparison. A success requires separate confirmation before considering official dev. Exact shortlist enumeration and loss fitting are CPU replays without new model calls.
+
+## Matched inversion results
+
+| Dataset | Original | Previous guard | Pooled objective | Pairwise objective | Conditional objective |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 183 | .33591 | .33538 | .32731 | .32821 | .32720 |
+| RETECO TRAIN 242 | .27935 | .27856 | .28487 | .28562 | .28446 |
+| Independent MuSiQue 192 | .66967 | .67270 | .65475 | .65556 | .65325 |
+| Independent MultiHop-RAG temporal 42 | .77152 | .77489 | .78057 | .78057 | .78057 |
+
+Each row uses the original comparison's inversion counts on every query, totaling 317, 480, 385, and 69 respectively. On RETECO 183, replacing the guard's changes with the conditional model changes corrected/harmed relevance pairs from **25/20 to 20/48**. On MuSiQue the counts change from **27/14 to 21/68**. On RETECO 242 the conditional arm improves nDCG by .00512 against the original order, and the simpler pairwise arm improves by .00627. All three objectives produce the same judged nDCG on temporal news. Letting the conditional method abstain still changes the original score by −.00954 on 183 and −.02456 on MuSiQue. All weighted comparisons and domain omissions are archived. The conditional method misses its advancement criterion.
+
+The native refits use 242 and 183 fitting queries, respectively, with no shared held-out component. The external fit uses all 425 RETECO TRAIN queries and no independent qrels. The second scorer checks **5,272** nDCG values across the four panels. Freezing costs **2.99 CPU seconds** and grading **2.58 CPU seconds**. This is **8.45 CPU seconds per thousand queries** across the study. Added model calls, input tokens, GPU hours and paid API calls are zero. [Frozen fits and rankings](../results/analysis/conditional_head_order_predictions_20261213.json.gz) · [Scores and rank-change counts](../results/analysis/conditional_head_order_results_20261213.json.gz)
+
+```bash
+python scripts/eval_conditional_head_order.py freeze --archive results/analysis --work "$EXTERNAL_WIDTH_RUNS" \
+  --data-root "$RETECO_DATA" --output "$WORK/conditional-head-predictions.json.gz"
+python scripts/eval_conditional_head_order.py score --archive results/analysis --data-root "$RETECO_DATA" \
+  --external "$EXTERNAL_LABELS" --predictions "$WORK/conditional-head-predictions.json.gz" \
+  --output "$WORK/conditional-head-results.json.gz"
+```
