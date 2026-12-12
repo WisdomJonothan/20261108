@@ -54,6 +54,8 @@ Re-tokenizing the complete frozen workload verifies **16,841** inputs and **9,06
 
 These figures describe the input shapes from a **74.79-second CPU audit**. The running GPU job continues with the registered schedule. Before reusing the alternate grouping, compare actual latency, logits and selected rank-ten swaps in a paired GPU replay. A change in batch shape can change low-level numerical outputs. [Padding by domain](../results/analysis/cutoff_provenance_reader_padding_20261212.json.gz)
 
+The contiguous reader subsequently exited while processing Robotics. We retain the 1,022 native and 423 independent scores written before that exit. For unfinished domains, the recovery runner keeps the full inputs, weights, and scoring instruction and groups prompts by length with a 6,144 padded-token batch budget. A long prompt above 4,096 tokens receives its own batch. It writes a checkpoint after every batch and restores the original query–document order before ranking. Candidate slates and evaluation rules were frozen before this recovery. Costs for completed output will be reported by scoring schedule. The unfinished earlier attempts consumed compute outside that ledger.
+
 ## Reproduction
 
 Use the native and BRIGHT archives from the earlier displacement experiment. The private fixture directory receives only the corpus records needed for the two slates. Its hash and the hashes of the staged corpus files bind the local inputs. BRIGHT judging uses the same original Parquet release and PyArrow-compatible environment as the displacement experiment.
