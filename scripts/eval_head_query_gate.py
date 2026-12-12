@@ -55,7 +55,7 @@ def inputs(archive,packet):
             source = all(explicit_preference(lock[v],r["base"],slot) for v in ("upstream","pointwise"))
             x = [decision[slot-1], min(pair_score(v) for v in layouts.values()), via[slot-1],
                  r["grades"][slot]-r["grades"][0], int(source)]
-            if abs(x[0]-mean(pair_score(v) for v in layouts.values()))>1e-10 and x[1]>x[0]+1e-10:
+            if x[1]>x[0]+1e-10:
                 raise ValueError("Worst layout margin cannot exceed the pooled margin")
             result["x"] = x
         rows.append(result)
