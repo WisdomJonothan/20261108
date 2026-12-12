@@ -57,3 +57,5 @@ python scripts/eval_grounded_role_claims.py run --source "$PRIVATE_REVIEW" \
 ```
 
 Substitute the generic support lock and a fresh destination to repeat that control.
+
+The remaining **26** sources have now been reviewed and yield **43** verified evidence spans. The next comparison froze the three yes/no boundaries on the original thirteen, then measured the additional native source pairs and natural MuSiQue evidence roles. The original document-level qrels remain the official relevance labels. [Follow-up, independent transfer and costs](GROUNDED_ROLE_THRESHOLD_TRANSFER_20261213.md)
