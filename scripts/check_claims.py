@@ -46,6 +46,18 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Temporal linkage query-only loss on independent MuSiQue", -.0218248462,
+     lambda: jload("analysis/head_query_nominee_cross_results_20261212.json.gz")["results"]["panel_holdout"]
+     ["musique"]["intervals"]["estimates"]["event_time_query_only_vs_prior"]["point"],
+     "analysis/head_query_nominee_cross_results_20261212.json.gz", False),
+    ("Temporal linkage nominee-only loss on independent temporal news", -.0406205904,
+     lambda: jload("analysis/head_query_nominee_cross_results_20261212.json.gz")["results"]["panel_holdout"]
+     ["multihop_news"]["intervals"]["estimates"]["event_time_nominee_only_vs_prior"]["point"],
+     "analysis/head_query_nominee_cross_results_20261212.json.gz", False),
+    ("Fixed-nominee query selection headroom on RETECO TRAIN 183", .026896,
+     lambda: jload("analysis/head_query_nominee_cross_results_20261212.json.gz")["results"]["panel_holdout"]
+     ["reteco-183"]["oracle_gain_above_prior"]["query_only"],
+     "analysis/head_query_nominee_cross_results_20261212.json.gz", False),
     ("Temporal linkage vs equally tokenized entity linkage on 242 RETECO TRAIN questions", -.01076634,
      lambda: jload("analysis/head_relation_binding_results_20261212.json.gz")["results"]["panel_holdout"]
      ["reteco-242"]["intervals"]["estimates"]["event_time_vs_event_entity"]["point"],
