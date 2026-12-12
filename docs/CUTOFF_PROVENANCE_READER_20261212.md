@@ -10,6 +10,8 @@ For each shortlist compare choosing a challenger by the highest existing BGE ran
 
 The primary model comparison is the allocated Yuanbao arm against allocated BGE on the identical mixed slate. Advance only if native improvement reaches +.002 with a positive lower shared-support bound and independent BRIGHT improves over both its matched BGE policy and original ten. Compare mixed versus newcomer-only using the same reader and the ideal matched-budget limits. Report the discounted contributions of relevant entrants and displaced incumbents by provenance, including harm from equal-count mandatory edits.
 
+The native half may be published once all thirteen native domains and their decisions are frozen. The independent run continues with the same immutable candidate and decision rules, even if the native gate fails. The final merge verifies the native replay against the separate output.
+
 After predictions are frozen, audit steps on native queries with positive step annotations. Hold the first nine documents fixed and count which steps the last-place document uniquely supplies. Report newly covered and lost steps and equal-domain coverage. These secondary measures use the organizer's released step judgments.
 
 On the frozen slates, compute the best fixed-quota nDCG gain among replacements that preserve every annotated step uniquely supported by the incumbent. Treat a query with no such released step as unrestricted for this diagnostic. Record queries on the historical fixed mask with no feasible step-preserving candidate. Step labels are used exclusively for the two coverage diagnostics.

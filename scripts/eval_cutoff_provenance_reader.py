@@ -51,14 +51,15 @@ def freeze(args):
         or measured["identity"]["model"] != MODEL_SHA or measured["identity"]["tokenizer"] != TOKENIZER_SHA
         or digest(lock["datasets"]) != lock["rows_sha256"] or digest(measured["rows"]) != measured["rows_sha256"]):
         raise ValueError("The score bank differs from the original nominated inputs")
+    panels = lock["datasets"] if args.dataset is None else {args.dataset:lock["datasets"][args.dataset]}
     scores = {(r["dataset"],*key(r)):r for r in measured["rows"]}
-    if len(scores) != len(measured["rows"]) or len(scores) != sum(map(len,lock["datasets"].values())):
+    if len(scores) != len(measured["rows"]) or len(scores) != sum(map(len,panels.values())):
         raise ValueError("Duplicate or missing physical score rows")
     costs = defaultdict(list)
     for r in measured["costs"]:
         costs[r["dataset"]].append(r)
     output = {}
-    for dataset, rows in lock["datasets"].items():
+    for dataset, rows in panels.items():
         groups = defaultdict(list)
         logical_tokens = dict.fromkeys(SLATES, 0)
         physical_calls = physical_tokens = 0
@@ -300,6 +301,8 @@ def main():
         p = sub.add_parser(stage)
         for f in (*names,"output"):
             p.add_argument("--"+f,type=Path,required=True)
+        if stage=="freeze":
+            p.add_argument("--dataset",choices=("reteco","bright"))
     args=cli.parse_args()
     if args.output.exists():
         cli.error("Use a fresh output path")
