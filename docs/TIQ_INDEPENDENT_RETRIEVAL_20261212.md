@@ -30,6 +30,21 @@ Corpus preparation took **2.08 elapsed seconds** and lexical retrieval **32.62 e
 
 The original mean-pooled mxbai checkpoint, using the unchanged RETECO query prefix, retrieves the full fixed snippet corpus at **.97382 nDCG@10**, **.99575 Recall@100**, and **97.05%** both-role coverage in the first ten. Across the same queries, those scores improve over the merged lexical reference by **+.04459 nDCG@10**, **+.00485 Recall@100**, and **3.90 percentage points** of both-role coverage. Both roles are present somewhere in the first hundred on **99.15%** of the test set. The first-ten role coverage is 98.48% on after, 98.22% on before, and 96.37% on during. An independent check reproduces all 2,000 nDCG scores and both role cutoffs. This is a result on the independent, pooled TIQ snippet task.
 
-On the RTX 4060 Laptop, query encoding uses **one input per query**, averaging **33.10 tokens**, with **125 batches**, **66,192** input tokens and **7.66 seconds** in total. This is **3.83 milliseconds per query**, **261** queries per encoding second, and about **.00106 GPU-hours per 1,000 queries** for encoding. Additional mean search latency is **0.505 milliseconds** per query. Peak encoder allocation is **830.13 MiB**. Corpus indexing is a separate one-time step. There were no generated tokens or paid API requests. The ongoing native BGE transfer uses the same dense hundred and unchanged equal-z fusion.
+On the RTX 4060 Laptop, query encoding uses **one input per query**, averaging **33.10 tokens**, with **125 batches**, **66,192** input tokens and **7.66 seconds** in total. This is **3.83 milliseconds per query**, **261** queries per encoding second, and about **.00106 GPU-hours per 1,000 queries** for encoding. Additional mean search latency is **0.505 milliseconds** per query. Peak encoder allocation is **830.13 MiB**. Corpus indexing is a separate one-time step. There were no generated tokens or paid API requests. The native BGE transfer below uses the same dense hundred and unchanged equal-z fusion.
 
 [Dense ranking freeze and model hashes](../results/analysis/tiq_dense_test_prediction_lock_20261212.json.gz) · [Independent dense scores](../results/analysis/tiq_dense_retrieval_test_20261212.json.gz)
+
+
+## Native reranking on the same dense hundred
+
+| Frozen ranking over the same 100 snippets | nDCG@10 | Both roles in the first ten |
+| --- | ---: | ---: |
+| Native mxbai | .97382 | 97.05% |
+| Native-trained BGE alone | .94820 | 94.20% |
+| Equal-z dense and BGE | .98695 | 98.40% |
+
+Equal-z fusion adds **+.01313 [+.01055, +.01596]** and **1.35 percentage points** of both-role coverage [+.80, +1.95] relative to dense. BGE alone changes the score by **−.02562 [−.03141, −.01994]**. Fusion improves all three relation groups, with nDCG@10 gains of **+.01071**, **+.01143** and **+.01421** for after, before and during. Recall@100 and both-role coverage@100 are identical across these policies. This ranking transfer demonstrates that the native reranker contributes in combination even where its independent ranking loses to the dense encoder, within this TIQ snippet pool.
+
+Reranking uses **200,059** native BGE window inputs in **8,000** batches, with **10,628,920** input tokens. A test question takes **100.03** input sequences and **5,314.46** tokens on average. Mean synchronized per-query scoring time is **0.3388 seconds**, throughput is **2.95 queries per scoring second**, and peak allocation is **1,285.8 MiB** on the RTX 4060 Laptop. The comparable reranking cost is **0.0941 device-hours per thousand questions**. The archived elapsed process clock includes an explicit pause and is retained in the ledger. Generation and paid API cost are zero.
+
+Coverage@10, coverage@100, Recall@100 and all **6,000** nDCG values are independently reproduced. The fitted model, rankings, and judgments are held in separate stages. [Native pipeline prediction lock and resource ledger](../results/analysis/tiq_native_transfer_test_prediction_lock_20261212.json.gz) · [Paired outcomes and intervals](../results/analysis/tiq_native_transfer_retrieval_test_20261212.json.gz)
