@@ -29,7 +29,7 @@ PAIRS = (("wide_guard","tail_guard"), ("wide_guard","wide_mean"), ("tail_guard",
          ("open_one","base"), ("open_three","base"), ("open_three","open_one"), ("consensus_60","base"))
 
 
-def exact_match(gain, k):
+def exact_match(gain, k, require_gain=False):
     """Take exactly k disjoint real edges by reserving the other slots for dummies."""
     n,m = gain.shape
     if k == 0:
@@ -37,19 +37,25 @@ def exact_match(gain, k):
     if k > min(n,m):
         raise ValueError("Exchange count exceeds available pool")
     weights = np.zeros((n+m-k,n+m-k))
-    weights[:n,:m] = gain
+    if require_gain:
+        penalty = -(k+1) * (1+np.max(np.abs(gain)))
+        weights[:n,:m] = np.where(gain>0,gain,penalty)
+    else:
+        weights[:n,:m] = gain
     weights[n:,m:] = -np.inf
     i,j = linear_sum_assignment(weights, maximize=True)
     edges = [(a,b) for a,b in zip(i,j,strict=True) if a < n and b < m]
     if len(edges) != k:
         raise ValueError("Assignment violated match cardinality")
+    if require_gain and any(gain[a,b] <= 0 for a,b in edges):
+        return [], -np.inf
     return edges, sum(gain[a,b] for a,b in edges)
 
 
 def up_to(gain, budget):
     pairs, score = [], 0.
     for k in range(1,budget+1):
-        candidate, total = exact_match(gain,k)
+        candidate, total = exact_match(gain,k,require_gain=True)
         if total > score:
             pairs, score = candidate, total
     return pairs
@@ -74,7 +80,7 @@ def policy(row, base, grades, fused):
     k = len(tail)
     arms = {"tail_guard":exchange(base,outsiders,tail,7),
             "tail_mean":exchange(base,outsiders,exact_match(average[-3:],k)[0],7),
-            "wide_guard":exchange(base,outsiders,exact_match(robust,k)[0]),
+            "wide_guard":exchange(base,outsiders,exact_match(robust,k,require_gain=True)[0]),
             "wide_mean":exchange(base,outsiders,exact_match(average,k)[0]),
             "open_one":exchange(base,outsiders,up_to(robust,1)),
             "open_three":exchange(base,outsiders,up_to(robust,3)),
