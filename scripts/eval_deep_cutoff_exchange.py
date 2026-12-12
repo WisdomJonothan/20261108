@@ -148,6 +148,17 @@ def predicted(kind, fitted, row):
     return row["docs"][HEAD+1+i],float(values[i])
 
 
+def fold_quotas(sizes):
+    total=sum(sizes.values())
+    budget=ceil(total/10)
+    parts={f:divmod(budget*n,total) for f,n in sizes.items()}
+    quotas={f:q for f,(q,_) in parts.items()}
+    extra=sorted(parts,key=lambda f:(-parts[f][1],f))[:budget-sum(quotas.values())]
+    for f in extra:
+        quotas[f]+=1
+    return quotas
+
+
 def freeze(args):
     start,cpu=perf_counter(),process_time()
     packet=load(args.features)
@@ -161,24 +172,29 @@ def freeze(args):
     with threadpool_limits(limits=2):
         for fold, held in subsets.items():
             train=[r for f,items in subsets.items() if f!=fold for r in items]
-            assert not ({r["component"] for r in held}&{r["component"] for r in train})
+            if {r["component"] for r in held} & {r["component"] for r in train}:
+                raise ValueError("Held and fitting questions share evidence")
             begin=perf_counter()
             fitted=[fit(i,train,gold) for i in range(3)]
             train_cost[fold] = dict(seconds=perf_counter()-begin,train=len(train),held=len(held),
                                     parameters=[m.coef_.tolist() for _,m in fitted])
             for r in held:
-                predictions[key(r)]=dict(qid=r["qid"],domain=r["domain"],component=r["component"],
+                predictions[key(r)]=dict(qid=r["qid"],domain=r["domain"],component=r["component"],fold=fold,
                     docs=r["docs"], proposals={arm:predicted(i,fitted[i],r) for i,arm in enumerate(POLICIES[:3])})
     groups=defaultdict(list)
     for r in predictions.values():
         groups[r["domain"]].append(r)
     for group in groups.values():
-        quota=max(1,ceil(len(group)/10))
-        chosen={a:{r["qid"] for r in sorted(group,key=lambda r:(-r["proposals"][a][1],r["qid"]))[:quota]}
-                for a in POLICIES[:3]}
+        folds=defaultdict(list)
         for r in group:
-            r["edits"]={a:r["proposals"][a][0] if r["qid"] in ids else None for a,ids in chosen.items()}
-            r["edits"]["pointwise_same_queries"]=r["proposals"]["pointwise"][0] if r["edits"]["context_swap"] else None
+            folds[r["fold"]].append(r)
+        quotas=fold_quotas({f:len(items) for f,items in folds.items()})
+        for fold,items in folds.items():
+            chosen={a:{r["qid"] for r in sorted(items,key=lambda r:(-r["proposals"][a][1],r["qid"]))[:quotas[fold]]}
+                    for a in POLICIES[:3]}
+            for r in items:
+                r["edits"]={a:r["proposals"][a][0] if r["qid"] in ids else None for a,ids in chosen.items()}
+                r["edits"]["pointwise_same_queries"]=r["proposals"]["pointwise"][0] if r["edits"]["context_swap"] else None
     out=list(predictions.values())
     save(args.output,dict(rows=out,sha256=digest(out),feature_sha256=file_sha(args.features),
                           judges={d:file_sha(p) for d,p in paths.items()},fit=train_cost,
@@ -215,7 +231,7 @@ def score(args):
                              delta=ideal(protected+victim-lost+added,len(relevant))-prior)
         best=bool(relevant.intersection(docs[HEAD+1:]))
         groups[d].append(len(rows))
-        rows.append(dict(domain=d,qid=q,component=r["component"],baseline=prior,
+        rows.append(dict(domain=d,qid=q,component=r["component"],fold=r["fold"],baseline=prior,
                          oracle=ideal(protected+best,len(relevant))-prior,values=values))
     def macro(values):
         return mean(mean(values[i] for i in group) for group in groups.values())
@@ -224,10 +240,17 @@ def score(args):
     stats={}
     upper=[]
     for group in groups.values():
-        quota=max(1,ceil(len(group)/10))
-        if any(sum(rows[i]["values"][a]["edit"] for i in group)!=quota for a in POLICIES):
-            raise ValueError("Policies differ in their exact domain edit budget")
-        upper.append(sum(sorted((rows[i]["oracle"] for i in group),reverse=True)[:quota])/len(group))
+        by_fold=defaultdict(list)
+        for i in group:
+            by_fold[rows[i]["fold"]].append(i)
+        quotas=fold_quotas({f:len(ids) for f,ids in by_fold.items()})
+        domain_upper=0
+        for f,ids in by_fold.items():
+            quota=quotas[f]
+            if any(sum(rows[i]["values"][a]["edit"] for i in ids)!=quota for a in POLICIES):
+                raise ValueError("Policies differ in their exact fold and domain edit budget")
+            domain_upper+=sum(sorted((rows[i]["oracle"] for i in ids),reverse=True)[:quota])
+        upper.append(domain_upper/len(group))
     baseline=macro([r["baseline"] for r in rows])
     for arm in POLICIES:
         stats[arm]=dict(delta=macro(values(arm)),oracle30=baseline+macro(values(arm)),
