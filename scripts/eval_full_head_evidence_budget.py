@@ -25,6 +25,7 @@ from score_query_fusion_ce import digest
 PANELS = {"reteco-183":183, "reteco-242":242, "musique":192, "multihop_news":42}
 ARMS = ("tail_guard", "tail_mean", "wide_guard", "wide_mean", "open_one", "open_three", "consensus_60")
 DISCOUNT = 1 / np.log2(np.arange(10) + 2)
+TAIL_DIAGNOSTICS = (("tail_guard","base"), ("tail_mean","base"))
 PAIRS = (("wide_guard","tail_guard"), ("wide_guard","wide_mean"), ("tail_guard","tail_mean"),
          ("open_one","base"), ("open_three","base"), ("open_three","open_one"), ("consensus_60","base"))
 
@@ -160,6 +161,9 @@ def score(args):
         if labels!=reference:
             raise ValueError("Independent gold labels failed replay")
     rows, clusters, by = [], [], defaultdict(list)
+    slots = ("ranks_1_3","ranks_4_7","ranks_8_10")
+    per_slot = {arm:{slot:dict(removed=0,added=0,edits=0) for slot in slots}
+                for arm in ("wide_guard","tail_guard")}
     for r in packet["rows"]:
         d,q = key(r)
         gold = labels[d,q]
@@ -170,6 +174,13 @@ def score(args):
             m["edits"] = sum(x!=y for x,y in zip(r["base"],r["ranks"][a],strict=True))
             if abs(sum(m[x+"_ndcg"] for x in ("admission","departure","retained"))-(scores[a]-scores["base"]))>1e-12:
                 raise ValueError("Membership movement and metric differ")
+        for arm,groups in per_slot.items():
+            for i,(before,after) in enumerate(zip(r["base"],orders[arm],strict=True)):
+                if before != after:
+                    outcome = groups[slots[0 if i<3 else 1 if i<7 else 2]]
+                    outcome["edits"] += 1
+                    outcome["removed"] += int(before in gold)
+                    outcome["added"] += int(after in gold)
         support = ["doc:"+d for d in sorted(gold)]
         if scope.startswith("reteco"):
             support.append("family:"+q.rsplit("_",1)[0])
@@ -181,6 +192,9 @@ def score(args):
     names = [f"{a}_vs_{b}" for a,b in PAIRS]
     delta = np.asarray([[r["scores"][a]-r["scores"][b] for a,b in PAIRS] for r in rows])
     intervals = paired_intervals(clusters,groups,delta,list(by),names)
+    tail_names = [f"{a}_vs_{b}" for a,b in TAIL_DIAGNOSTICS]
+    tail_delta = np.asarray([[r["scores"][a]-r["scores"][b] for a,b in TAIL_DIAGNOSTICS] for r in rows])
+    exploratory = paired_intervals(clusters,groups,tail_delta,list(by),tail_names)
 
     def macro(get):
         return mean(mean(get(rows[i]) for i in indices) for indices in groups)
@@ -189,6 +203,7 @@ def score(args):
     cost = dict(freeze_seconds=packet["freeze_wall_seconds"],score_seconds=perf_counter()-started,
                 model_calls=0,prompt_tokens=0,gpu_seconds=0,paid_api_calls=0)
     save(args.output,dict(panel=scope,rows=rows,scores=scores,intervals=intervals,cost=cost,
+                          exploratory_tail_vs_base=exploratory,region_changes=per_slot,
                           oracle={k:macro(lambda r:r["oracle"][k]) for k in rows[0]["oracle"]},
                           complete={a:macro(lambda r:r["complete"][a]) for a in scores},
                           movement={a:{k:sum(r["changes"][a][k] for r in rows) for k in (
