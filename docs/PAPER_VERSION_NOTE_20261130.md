@@ -2,14 +2,14 @@
 
 The maintained `docs/PAPER_4PAGE.md` and `paper/main.pdf` describe the frozen 0.3581 system and its fusion analysis. They remain a manuscript snapshot with that experimental scope. Later system research has a separately verified official-dev reference of 0.40674178096988606, recorded in the README and the evidence-consensus result artifacts.
 
-The current working manuscript describes the 0.40674 configuration. The four-page ACL preprint rendering uses the current Markdown and its numbered references. Its evidence links point to the frozen `032e452` repository revision. The PDF is a December 2026 working draft with an author line reserved for the eventual manuscript. [Current PDF](../paper/system_revision_20261211.pdf) · [Markdown source](PAPER_SYSTEM_REVISION_20261211.md) · [Generated LaTeX](../paper/system_revision_20261211.tex)
+The current working manuscript describes the 0.40674 configuration. The four-page ACL preprint rendering uses the current Markdown and its numbered references. Its evidence links point to the frozen `4afab4b` repository revision. The PDF is a December 2026 working draft with an author line reserved for the eventual manuscript. [Current PDF](../paper/system_revision_20261211.pdf) · [Markdown source](PAPER_SYSTEM_REVISION_20261211.md) · [Generated LaTeX](../paper/system_revision_20261211.tex)
 
 Regenerate the working draft from the repository root with the existing ACL style and `pdflatex`.
 
 ```bash
 python scripts/md2tex.py docs/PAPER_SYSTEM_REVISION_20261211.md paper/system_revision_20261211.tex \
   --working-draft \
-  --source-url https://github.com/WisdomJonothan/20261108/blob/032e45237e7fa2b741b52bdd26b8d43963ea5db5/docs/PAPER_SYSTEM_REVISION_20261211.md
+  --source-url https://github.com/WisdomJonothan/20261108/blob/4afab4bebc33ca54f7edec5db0e153f85991fcd8/docs/PAPER_SYSTEM_REVISION_20261211.md
 cd paper
 pdflatex -halt-on-error -interaction=nonstopmode system_revision_20261211.tex
 pdflatex -halt-on-error -interaction=nonstopmode system_revision_20261211.tex

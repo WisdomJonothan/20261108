@@ -1715,6 +1715,7 @@ def check_current_paper():
     position_contrast = "same_source_last_vs_same_source_matched_first"
     tiq_dense = jload("analysis/tiq_dense_retrieval_test_20261212.json.gz")["scores"]["dense"]
     tiq_lexical = jload("analysis/tiq_lexical_retrieval_test_20261212.json.gz")["scores"]["mixed"]
+    tiq_transfer = jload("analysis/tiq_native_transfer_retrieval_test_20261212.json.gz")["scores"]
 
     llm = jload("analysis/official_llm_path_cost_20261203.json")
     encoders = jload("analysis/official_source_encoder_cost_20261203.json")["totals"]
@@ -1783,6 +1784,9 @@ def check_current_paper():
         ("Independent TIQ lexical score", ".92924", tiq_lexical["ndcg10"]),
         ("Independent TIQ dense both-role coverage", "97.05", 100*tiq_dense["both10"]),
         ("Independent TIQ lexical both-role coverage", "93.15", 100*tiq_lexical["both10"]),
+        ("Independent TIQ native CE score", ".94820", tiq_transfer["ce"]["ndcg10"]),
+        ("Independent TIQ native fusion score", ".98695", tiq_transfer["dense_ce"]["ndcg10"]),
+        ("Independent TIQ fused both-role coverage", "98.40", 100*tiq_transfer["dense_ce"]["both10"]),
         ("Matched position new calls", "6,117", sum(r["calls"] for r in position["costs"])),
         ("Matched position new input tokens", "4,737,225", sum(r["tokens"] for r in position["costs"])),
         ("Matched position synchronized seconds", "477.84", sum(r["seconds"] for r in position["costs"])),

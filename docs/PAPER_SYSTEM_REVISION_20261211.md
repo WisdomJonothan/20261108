@@ -64,7 +64,7 @@ On 1,384 BRIGHT questions [@su2025], the same fixed-membership source-rank repla
 
 On QASPER [@dasigi2021], RETECO-trained query adaptation gains +.01169 within the supplied papers and −.00360 across the 416-paper pool. At a fixed expansion of 512 paragraphs, changing competitors shifts the gain by +.00611 [+0.00118, +0.01120]. [Same-question scope comparison](QASPER_CANDIDATE_GROWTH_20261205.md)
 
-On the TIQ author test split, we use a fixed pool of **20,624** published evidence snippets to retrieve evidence for the main question and the implicit time constraint [@jia2024tiq]. Our mxbai encoder scores **.97382** nDCG@10 versus **.92924** for the merged lexical reference and covers both evidence roles in **97.05%** versus **93.15%** of top tens. This is a pooled snippet retrieval diagnostic based on the authors' source evidence. [Corpus, test predictions and independent scoring](TIQ_INDEPENDENT_RETRIEVAL_20261212.md)
+On the TIQ author test split, we use a fixed pool of **20,624** published evidence snippets to retrieve evidence for the main question and the implicit time constraint [@jia2024tiq]. Our mxbai encoder scores **.97382** nDCG@10 versus **.92924** for the merged lexical reference and covers both evidence roles in **97.05%** versus **93.15%** of top tens. Over the same dense hundred, native-trained BGE alone scores .94820, while equal-z fusion reaches **.98695** and **98.40%** both-role coverage. The pool consists of the authors' released evidence snippets. [Corpus, test predictions and independent scoring](TIQ_INDEPENDENT_RETRIEVAL_20261212.md)
 
 ## 6. Compute and reproducibility
 
