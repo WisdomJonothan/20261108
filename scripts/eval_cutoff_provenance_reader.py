@@ -11,6 +11,7 @@ import numpy as np
 
 from analyze_bright_boundary_transfer import paired_intervals
 from conditional_residual_retrieval import file_sha, load, save
+from coverage_cf_bound import read_steps
 from cross_source_rank_roles import bright_labels, key
 from eval_novel_displacement import labels
 from ir_metrics import ndcg_at_k
@@ -166,6 +167,86 @@ def summary(rows, native_task, fixed_only=False, audit=False):
     return out
 
 
+def step_movements(root, rows):
+    paths = {d:root/d/"qrels_steps_train.txt" for d in {r["domain"] for r in rows}}
+    steps = {d:read_steps(path) for d,path in paths.items()}
+    totals = defaultdict(list)
+    for row in rows:
+        d,q = key(row)
+        annotation = steps[d].get(q)
+        if not annotation:
+            continue
+        first_nine = set(row["base"][:REFERENCE_RANK])
+        unfilled = {s for s,documents in annotation.items() if not first_nine.intersection(documents)}
+        incumbent = row["base"][REFERENCE_RANK]
+        covered = {s for s in unfilled if incumbent in annotation[s]}
+        scores = {}
+        for arm,doc in row["edits"].items():
+            incoming = {s for s in unfilled if doc in annotation[s]} if doc is not None else covered
+            scores[arm] = (len(incoming-covered),len(covered-incoming))
+        totals[d].append((len(annotation),len(annotation)-len(unfilled)+len(covered),scores))
+    baseline = mean(mean(base/n for n,base,_ in group) for group in totals.values())
+    outcome = {}
+    for arm in ARMS:
+        gains = [v[2][arm] for group in totals.values() for v in group]
+        delta = mean(mean((r[arm][0]-r[arm][1])/n for n,_,r in group) for group in totals.values())
+        outcome[arm] = dict(new_steps=sum(a for a,b in gains), lost_steps=sum(b for a,b in gains),
+                            macro_coverage=baseline+delta, macro_change=delta)
+    return dict(annotated_queries=sum(map(len,totals.values())), baseline=baseline, arms=outcome,
+                source_sha256={d:file_sha(path) for d,path in paths.items()})
+
+
+def step_oracle(args):
+    packet = load(args.source)
+    if digest(packet["datasets"]) != packet["rows_sha256"]:
+        raise ValueError("Frozen slate roster changed")
+    rows = packet["datasets"]["reteco"]
+    gold = labels(rows,args.native_data)
+    paths = {d:args.native_data/d/"qrels_steps_train.txt" for d in gold}
+    steps = {d:read_steps(p) for d,p in paths.items()}
+    by = defaultdict(list)
+    for row in rows:
+        domain,qid = key(row)
+        annotation = steps[domain].get(qid,{})
+        first_nine = set(row["base"][:REFERENCE_RANK])
+        incumbent = row["base"][REFERENCE_RANK]
+        unique = [docs for docs in annotation.values() if incumbent in docs and not docs.intersection(first_nine)]
+        relevant = gold[domain][qid]
+        ideal = sum(1/log2(i+2) for i in range(min(len(relevant),10))) or 1.
+        prior = int(incumbent in relevant)
+        slates = {}
+        for slate, docs in (row["slates"] | {"all_outsiders":row["outsiders"]}).items():
+            allowed = [d for d in docs if all(d in step for step in unique)]
+            score = (int(bool(relevant.intersection(docs)))-prior)*DISCOUNT/ideal
+            best = (int(bool(relevant.intersection(allowed)))-prior)*DISCOUNT/ideal if allowed else None
+            slates[slate] = dict(unrestricted=score, step_preserving=best)
+        by[domain].append(dict(qid=qid, annotated=bool(annotation), stages_to_preserve=len(unique),
+                               fixed=row["fixed_edit"], slates=slates))
+    summary_by = {}
+    for slate in (*SLATES,"all_outsiders"):
+        unrestricted, protected = [], []
+        shortfalls = {}
+        excluded_fixed = 0
+        for d, group in by.items():
+            quota = sum(r["fixed"] for r in group)
+            values = [r["slates"][slate] for r in group]
+            safe = sorted((v["step_preserving"] for v in values if v["step_preserving"] is not None),reverse=True)
+            unrestricted.append(sum(sorted((v["unrestricted"] for v in values),reverse=True)[:quota])/len(group))
+            if len(safe)<quota:
+                shortfalls[d] = quota-len(safe)
+            else:
+                protected.append(sum(safe[:quota])/len(group))
+            excluded_fixed += sum(r["fixed"] and r["slates"][slate]["step_preserving"] is None for r in group)
+        summary_by[slate] = dict(unrestricted=mean(unrestricted), safe=mean(protected) if not shortfalls else None,
+                                 quota_shortfalls=shortfalls, fixed_edits_with_no_safe_candidate=excluded_fixed)
+    save(args.output,dict(n=len(rows), annotated=sum(r["annotated"] for group in by.values() for r in group),
+                          queries_with_unique_incumbent_step=sum(bool(r["stages_to_preserve"]) for g in by.values() for r in g),
+                          oracle=summary_by, rows=dict(by), source_sha256=file_sha(args.source),
+                          step_sha256={d:file_sha(p) for d,p in paths.items()},
+                          model_calls=0, prompt_tokens=0, gpu_seconds=0, paid_api_calls=0))
+    print(summary_by,flush=True)
+
+
 def evaluate(args, audit):
     start = perf_counter()
     packet = load(args.source)
@@ -200,6 +281,8 @@ def evaluate(args, audit):
             clean = summary(matched,False,fixed_only=True,audit=audit)
         reports[name] = dict(full=full, overlap_removed_fixed=clean,
                              rows=[{k:v for k,v in r.items() if k!="positive_ids"} for r in graded])
+        if name=="reteco" and not audit:
+            reports[name]["step_coverage"] = step_movements(args.native_data,rows)
         print(name,full["oracle"] if audit else full["scores"],flush=True)
     out = dict(results=reports,source_sha256=file_sha(args.source),analysis_seconds=perf_counter()-start)
     if not audit:
@@ -212,6 +295,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="stage",required=True)
     for stage, names in (("freeze",("lock","measured")),("oracle",("source","native-data","bright-work","archive")),
+                         ("step-oracle",("source","native-data")),
                          ("score",("source","native-data","bright-work","archive"))):
         p = sub.add_parser(stage)
         for f in (*names,"output"):
@@ -221,6 +305,8 @@ def main():
         cli.error("Use a fresh output path")
     if args.stage=="freeze":
         freeze(args)
+    elif args.stage=="step-oracle":
+        step_oracle(args)
     else:
         evaluate(args,args.stage=="oracle")
 
