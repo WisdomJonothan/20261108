@@ -209,7 +209,7 @@ def summarize(panel,rows,labels,corpus_hash):
     for a in ARMS:
         if any(sum(data[i]["actions"][a] for i in g)!=quota for quota,g in zip(quotas,by,strict=True)):
             raise ValueError("Query edit budgets must match within every domain")
-    max_gain = [sum(sorted([max(0.,data[i]["effect"]) for i in g],reverse=True)[:quota])/len(g)
+    max_gain = [sum(sorted([data[i]["effect"] for i in g if data[i]["eligible"]],reverse=True)[:quota])/len(g)
                 for quota,g in zip(quotas,by,strict=True)]
     stats = {a:dict(edited=sum(quotas),corrected=sum(r["actions"][a] and r["effect"]>1e-12 for r in data),
                     lost=sum(r["actions"][a] and r["effect"] < -1e-12 for r in data)) for a in ARMS}
