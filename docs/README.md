@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 324 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 326 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -99,6 +99,7 @@
 | --- | --- | --- |
 | — | [FollowIR transfer: plan and status (2026-11-20, revised)](FOLLOWIR_TRANSFER.md) | 说明 / 分析 |
 | — | [Full-question CE calibration follow-up](CALIBRATION_FOLLOWUP.md) | 说明 / 分析 |
+| 20261212 | [Independent transfer to TIQ's implicit temporal evidence](TIQ_INDEPENDENT_RETRIEVAL_20261212.md) | 说明 / 分析 |
 | 20261212 | [Confirm the value of wide evidence reading across disjoint question families](SUPPORT_DISJOINT_WIDTH_20261212.md) | 说明 / 分析 |
 | 20261212 | [Wide evidence reading on all 13 RETECO training domains](READING_CONFIRMATION_20261212.md) | 说明 / 分析 |
 | 20261212 | [Retrieve with the organizer's query-side temporal guidance](OFFICIAL_QUERY_GUIDANCE_RETRIEVAL_20261212.md) | 说明 / 分析 |
@@ -120,6 +121,7 @@
 | 20261212 | [Allocate costly evidence reading by its expected contribution to the final ten](EXPECTED_MEMBERSHIP_READ_BUDGET_20261212.md) | 说明 / 分析 |
 | 20261212 | [Read same-source and cross-source candidate pairs](CUTOFF_SOURCE_COMPARISONS_20261212.md) | 说明 / 分析 |
 | 20261212 | [Compare newcomers and shared candidates at a five-document reading budget](CUTOFF_PROVENANCE_READER_20261212.md) | 说明 / 分析 |
+| 20261212 | [Isolate passage position in paired evidence judgments](CUTOFF_PASSAGE_POSITION_20261212.md) | 说明 / 分析 |
 | 20261212 | [Place one admitted document while retaining the other nine](CUTOFF_ADMITTED_PLACEMENT_20261212.md) | 说明 / 分析 |
 | 20261211 | [Separate evidence grades from inherited positions in wide reading](WIDE_READER_POSITION_PRIOR_20261211.md) | 说明 / 分析 |
 | 20261211 | [Admit the same documents while preserving absolute ranks](VACATED_RANK_PLACEMENT_20261211.md) | 说明 / 分析 |

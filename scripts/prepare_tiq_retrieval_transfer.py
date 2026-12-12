@@ -13,6 +13,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from conditional_residual_retrieval import file_sha, load, save
 from ir_metrics import ndcg_at_k
+from lib_reteco import read_trec_run
 
 
 AUTHOR = {
@@ -119,6 +120,40 @@ def retrieve(args):
                           wall_seconds=perf_counter()-start,cpu_seconds=process_time()-cpu))
 
 
+def pack(args):
+    lock=load(args.lock)
+    corpus=args.work/"documents.jsonl"
+    questions=args.work/f"examples_{args.split}.jsonl"
+    if file_sha(corpus)!=lock["corpus_sha256"] or file_sha(questions)!=lock["splits"][args.split]["topics"]:
+        raise ValueError("Dense predictions must target the frozen corpus and questions")
+    ids={row["id"] for row in read_jsonl(corpus)}
+    topics=[q["id"] for q in read_jsonl(questions)]
+    names, ranks, meta={}, {}, {}
+    for name,run_file,meta_file in args.run:
+        if name in names or name in ("qid", "metric"):
+            raise ValueError("Each run must have a distinct policy name")
+        path, metadata=Path(run_file),Path(meta_file)
+        run=read_trec_run(path)
+        if set(run)!=set(topics):
+            raise ValueError(f"A ranking is missing topics for {name}")
+        ranks[name]={}
+        for q,values in run.items():
+            pos,_,doc=zip(*values,strict=True)
+            if tuple(range(1,101))!=pos or len(set(doc))!=100 or not ids.issuperset(doc):
+                raise ValueError("The run must contain 100 unique ranked snippets from the frozen pool")
+            ranks[name][q]=doc
+        names[name]={"rankings":file_sha(path),"metadata":file_sha(metadata)}
+        meta[name]=json.loads(metadata.read_text(encoding="utf-8"))
+    if "dense" in ranks:
+        for a in ("ce","dense_ce"):
+            if a in ranks and any(set(ranks[a][q])!=set(ranks["dense"][q]) for q in topics):
+                raise ValueError("The CE and fusion must rerank exactly the fixed dense pool")
+    rows=[{"qid":q} | {a:ranks[a][q] for a in names} for q in topics]
+    save(args.output,dict(split=args.split,rows=rows,lock_sha256=file_sha(args.lock),
+                          arms=list(names),sources=names,metadata=meta))
+
+
+
 def score(args):
     start=perf_counter()
     packet=load(args.predictions)
@@ -133,12 +168,13 @@ def score(args):
         raise ValueError("Unexpected retrieval evaluation roster")
     by_relation={}
     rows=[]
+    arms=packet.get("arms",("word","char","mixed"))
     for row in packet["rows"]:
         r=labels[row["qid"]]
         roles=[set(r[key]) for key in ROLES]
         relevant=set.union(*roles)
         outcome={}
-        for name in ("word","char","mixed"):
+        for name in arms:
             run=row[name]
             if len(set(run))!=100:
                 raise ValueError("The fixed run must contain 100 distinct evidence snippets")
@@ -164,16 +200,18 @@ def score(args):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     sub=cli.add_subparsers(dest="stage",required=True)
-    for name,paths in (("prepare",("source",)),("retrieve",("lock",)),("score",("lock","predictions"))):
+    for name,paths in (("prepare",("source",)),("retrieve",("lock",)),("pack",("lock",)),("score",("lock","predictions"))):
         a=sub.add_parser(name)
         for k in ("work","output",*paths):
             a.add_argument("--"+k,type=Path,required=True)
-        if name=="retrieve":
+        if name in ("retrieve","pack"):
             a.add_argument("--split",choices=COUNTS,required=True)
+        if name=="pack":
+            a.add_argument("--run",action="append",nargs=3,required=True,metavar=("ARM","TREC","METADATA"))
     args=cli.parse_args()
     if args.output.exists():
         cli.error("Use a fresh output path")
-    {"prepare":prepare,"retrieve":retrieve,"score":score}[args.stage](args)
+    {"prepare":prepare,"retrieve":retrieve,"pack":pack,"score":score}[args.stage](args)
 
 
 if __name__=="__main__":
