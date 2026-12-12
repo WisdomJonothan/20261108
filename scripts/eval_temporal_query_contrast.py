@@ -115,7 +115,8 @@ def qwen_reranker(path, pairs, threads, dated_pairs=None):
     return score_qwen_variants(path, variants, instructions, threads), instructions
 
 
-def score_qwen_variants(path, variants, instructions, threads, *, device='cpu', precision='float32'):
+def score_qwen_variants(path, variants, instructions, threads, *, device='cpu', precision='float32',
+                        profiles=None):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -135,17 +136,32 @@ def score_qwen_variants(path, variants, instructions, threads, *, device='cpu', 
     with torch.inference_mode():
         for name, task in instructions.items():
             pairs = variants[name]
+            profiled_gpu = profiles is not None and device == 'cuda'
+            if profiled_gpu:
+                torch.cuda.synchronize()
+                torch.cuda.reset_peak_memory_stats()
             started = time.perf_counter()
             values = []
+            lengths = []
             for start in range(0, len(pairs), 8):
                 chunk = pairs[start:start + 8]
                 bodies = [f'<Instruct>: {task}\n<Query>: {q}\n<Document>: {d}' for q, d in chunk]
                 ids = token(bodies, add_special_tokens=False)['input_ids']
+                if profiles is not None:
+                    lengths.extend(len(prefix) + len(body) + len(suffix) for body in ids)
                 batch = token.pad({'input_ids': [prefix + x + suffix for x in ids]},
                                   padding=True, return_tensors='pt')
                 logits = model(**batch.to(device), logits_to_keep=1, use_cache=False).logits[:, -1, :].float()
                 values.extend((logits[:, yes] - logits[:, no]).tolist())
-            results[name] = (values, time.perf_counter() - started)
+            if profiled_gpu:
+                torch.cuda.synchronize()
+            elapsed = time.perf_counter() - started
+            results[name] = (values, elapsed)
+            if profiles is not None:
+                profiles[name] = dict(calls=len(pairs), input_tokens=sum(lengths), max_input=max(lengths),
+                                      batches=(len(pairs)+7)//8, scoring_seconds=elapsed,
+                                      peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20 if profiled_gpu else 0.,
+                                      peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20 if profiled_gpu else 0.)
     return results
 
 
