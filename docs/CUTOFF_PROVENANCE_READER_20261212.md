@@ -29,6 +29,23 @@ The ideal equal-budget ranking gains on RETECO are identical when every existing
 
 [Frozen slate manifest](../results/analysis/cutoff_provenance_reader_lock_20261212.json.gz) · [Equal-quota nDCG limits](../results/analysis/cutoff_provenance_reader_oracle_20261212.json.gz) · [Step-preserving limits](../results/analysis/cutoff_provenance_reader_step_oracle_20261212.json.gz)
 
+## Measured results on all thirteen native domains
+
+| Slate and decision | BGE nDCG@10 | Yuanbao nDCG@10 | Yuanbao relevant entries / losses |
+| --- | ---: | ---: | ---: |
+| Newcomer-priority, fixed queries | .23607 | .23607 | 9 / 9 |
+| Mixed sources, fixed queries | .23560 | .23583 | 12 / 9 |
+| Newcomer-priority, reallocated queries | .23707 | .23551 | 9 / 6 |
+| Mixed sources, reallocated queries | .23764 | .23756 | 26 / 9 |
+
+Relative to newcomer priority, the mixed roster improves reallocated Yuanbao nDCG@10 by **+.00205**, with shared-support 95% interval **[+.00056, +.00381]**. The minimum point gain after omitting a domain is **+.00162**. With mixed candidates held fixed, Yuanbao changes nDCG@10 by **−.00007 [−.00250, +.00216]** against BGE. Its three additional labeled entrants raise the discounted entry contribution by **.00087**. A different set of nine lost documents raises the discounted loss by **.00094**, with the largest differences in Workplace and Politics. Against the unchanged ten, mixed Yuanbao gives **+.00138 [−.00076, +.00345]**. This is evidence for the choice of candidates in the reallocation setting. The primary reader comparison misses the registered criterion. BRIGHT is scored with the frozen method separately.
+
+Among the **957** native topics with released positive step judgments, mixed Yuanbao adds **25** and loses **7** previously covered steps, increasing equal-domain step coverage by **.00638**. Mixed BGE adds **13** and loses **8**. The extra steps accompany higher discounted entries and a comparable primary nDCG score. The released step audit only counts steps supported by the chosen top ten. An independent implementation reproduced all **9,198** per-query nDCG scores using pytrec_eval.
+
+The native measurement used **7,153** deduplicated model inputs, **4,411,555** prompt tokens, and **304** batches. Synchronized scoring took **1,047.96 seconds**, **1.025 seconds per native query**, or **.975 queries per scoring second**. The physical input union averages **7.00 calls and 4,317 tokens per question**. The two separate logical policies each use five calls and average **3,099** or **3,069** tokens. Peak CUDA allocation was **4.03 GiB** and peak CUDA reservation was **8.74 GiB** on Windows. The native physical comparison took **.285 scoring hours per thousand questions**, with zero API charges and zero generated tokens. The reserved counter can exceed the card's dedicated memory under Windows GPU memory management. The stage clocks include tokenization and synchronized forwards.
+
+[Native score bank](../results/analysis/cutoff_provenance_reader_native_measurement_20261212.json.gz) · [Native frozen predictions](../results/analysis/cutoff_provenance_reader_native_predictions_20261212.json.gz) · [Native outcomes, step coverage and paired intervals](../results/analysis/cutoff_provenance_reader_native_results_20261212.json.gz)
+
 ## Reproduction
 
 Use the native and BRIGHT archives from the earlier displacement experiment. The private fixture directory receives only the corpus records needed for the two slates. Its hash and the hashes of the staged corpus files bind the local inputs. BRIGHT judging uses the same original Parquet release and PyArrow-compatible environment as the displacement experiment.

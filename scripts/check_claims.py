@@ -46,6 +46,14 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Native Yuanbao mixed candidates vs newcomer-priority candidates at identical quota", .00205162,
+     lambda: jload("analysis/cutoff_provenance_reader_native_results_20261212.json.gz")["results"]["reteco"]["full"]
+     ["intervals"]["estimates"]["allocated_mixed_yuanbao_vs_allocated_newcomer_priority_yuanbao"]["point"],
+     "analysis/cutoff_provenance_reader_native_results_20261212.json.gz", False),
+    ("New annotated steps recovered by the native allocated mixed Yuanbao policy", 25,
+     lambda: jload("analysis/cutoff_provenance_reader_native_results_20261212.json.gz")["results"]["reteco"]
+     ["step_coverage"]["arms"]["allocated_mixed_yuanbao"]["new_steps"],
+     "analysis/cutoff_provenance_reader_native_results_20261212.json.gz", False),
     ("Mixed four-candidate cutoff oracle on official TRAIN under the archived edit quotas", .01371837,
      lambda: jload("analysis/cutoff_provenance_reader_oracle_20261212.json.gz")["results"]["reteco"]
      ["full"]["oracle"]["mixed"]["allocated"],
