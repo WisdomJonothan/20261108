@@ -46,6 +46,19 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Temporal linkage vs equally tokenized entity linkage on 242 RETECO TRAIN questions", -.01076634,
+     lambda: jload("analysis/head_relation_binding_results_20261212.json.gz")["results"]["panel_holdout"]
+     ["reteco-242"]["intervals"]["estimates"]["event_time_vs_event_entity"]["point"],
+     "analysis/head_relation_binding_results_20261212.json.gz", False),
+    ("Correct raw temporal link preferences on independent MuSiQue", 196,
+     lambda: jload("analysis/head_relation_binding_results_20261212.json.gz")["raw_pair_preferences"]
+     ["musique"]["event_time"]["correct"],
+     "analysis/head_relation_binding_results_20261212.json.gz", False),
+    ("Measured new temporal and entity linkage calls", 3954,
+     lambda: sum(r["model_calls"] for role,r in
+                 jload("analysis/head_relation_binding_results_20261212.json.gz")["costs"]["all"].items()
+                 if role.startswith("event_")),
+     "analysis/head_relation_binding_results_20261212.json.gz", False),
     ("Useful native head candidates already showing event and time in one excerpt", 51,
      lambda: sum(p["counts"]["same_excerpt"] for name,p in
                  jload("analysis/head_excerpt_geometry_results_20261212.json.gz")["panels"].items()

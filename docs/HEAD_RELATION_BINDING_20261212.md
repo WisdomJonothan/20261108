@@ -22,3 +22,39 @@ python scripts/eval_head_relation_binding.py score --predictions "$WORK/predicti
   --visibility-audit results/analysis/head_excerpt_geometry_results_20261212.json.gz \
   --output "$WORK/results.json.gz"
 ```
+
+## Results at the same text and edit budgets
+
+| Panel | Unchanged order | Archived action | Broad support | Entity linkage | Temporal linkage | Temporal minus entity, shared-support 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 183 | .33591 | .33578 | .33526 | .33350 | .33450 | +.00100 [−.00442, +.00676] |
+| RETECO TRAIN 242 | .27935 | .30438 | .29708 | .29881 | .28805 | −.01077 [−.01398, −.00732] |
+| Independent MuSiQue 192 | .66967 | .68720 | .65844 | .65697 | .65459 | −.00238 [−.01134, +.00574] |
+| Independent temporal news 42 | .77152 | .75883 | .71992 | .71262 | .71262 | .00000 [.00000, .00000] |
+
+The panels use **79, 115, 44, and 20 edits** in every action arm. Temporal linkage has **10/9**, **26/16**, **8/19**, and **4/13** correct/harmful first-place moves. The archived action has **14/11**, **24/16**, **19/5**, and **6/8**, respectively. In the 242-question panel the temporal policy finds two extra correct first places and still lowers domain-macro nDCG@10 by **.01633** against the archive. The single IOTA topic explains the sign of the temporal–entity contrast. Omitting IOTA gives **+.00094** vs entity and **−.00508** vs the archive. With target domains excluded from fitting, temporal minus entity is **+.00115** and **−.00001**, with both paired intervals crossing zero. The arm misses the advancement criterion.
+
+### Where the policies disagree
+
+| Panel | Useful and jointly visible in the exact original section | Selected by the archive | Selected with temporal linkage | Correct raw temporal comparisons with a relevant challenger | Correct raw temporal comparisons with a relevant incumbent |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 183 | 17 | 5 | 3 | 25 / 49 | 39 / 70 |
+| RETECO TRAIN 242 | 34 | 10 | 11 | 22 / 73 | 47 / 99 |
+| Independent MuSiQue | — | — | — | 40 / 56 | 156 / 179 |
+| Independent temporal news | — | — | — | 6 / 14 | 32 / 36 |
+
+Each raw comparison uses the sign of the candidate–incumbent support gap on one pair with different binary judgments. A tie receives half credit. On MuSiQue, temporal and broad support each distinguish **196 of 235** pairs, yet the temporal policy chooses 21 new queries to edit at the same total budget. Editing those queries contributes **−.01599** relative to the archive. Abandoning the 21 old edits contributes **−.01339**. Choosing a different challenger on four queries that both policies edit contributes **−.00324**. Temporal news has a different pattern. The largest observed component, **−.03523**, comes from choosing a different challenger on six questions that both policies edit. These terms partition the observed difference and sum to it within each dataset. Pair accuracy evaluates measured comparisons. The edit decision also requires deciding which mistakes deserve the budget.
+
+### Physical cost and checks
+
+| Role | Calls/query | Prompt tokens/query | Scoring seconds/query | Queries/scoring second | Peak allocated GiB | GPU hours/1,000 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Broad support (previous measurement) | 3 | 1,302.22 | .1847 | 5.41 | 1.81 | .0513 |
+| Entity linkage | 3 | 1,440.22 | .1964 | 5.09 | 1.83 | .0546 |
+| Temporal linkage | 3 | 1,440.22 | .1981 | 5.05 | 1.83 | .0550 |
+
+The two new arms used **3,954** physical decisions and **1,898,212** input tokens, with per-domain token counts and batch counts exactly equal. Inference took **259.97** synchronized GPU seconds and **277.82** seconds end to end on the RTX 4060 Laptop. Maximum reserved memory was **2.45 GiB**. The largest input used 1,512 tokens and no inputs were truncated. The two arms issued zero generated tokens and zero paid API calls. For a device priced at p per GPU hour, a run with the temporal arm alone adds about 0.0550p per 1,000 queries to the archived ranking stages.
+
+An independent replay compared the old and new document rosters, edit caps, and token counts, exactly reproduced the archived broad-support decisions and scores, and checked that source-selection and candidate-selection contributions sum to each reported nDCG@10 difference. The 242-topic domain sensitivity and the large transfer gap favor separating the decision to open a query for a rank change from the decision between its candidates before adding another temporal prompt. The maintained official dev configuration remains at .40674.
+
+[Measured logit bank](../results/analysis/head_relation_binding_measurement_20261212.json.gz) · [Frozen decisions](../results/analysis/head_relation_binding_predictions_20261212.json.gz) · [Results, uncertainties, and cost](../results/analysis/head_relation_binding_results_20261212.json.gz)
