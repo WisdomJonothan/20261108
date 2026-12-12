@@ -94,8 +94,7 @@ def policy(row, base, grades, fused):
     return dict(domain=row["domain"], qid=row["qid"], docs=row["docs"], base=base, ranks=arms)
 
 
-def freeze(args):
-    start = perf_counter()
+def reader_rows(args):
     original = load(args.source)
     lock = load(args.lock)
     scope = args.panel
@@ -116,12 +115,19 @@ def freeze(args):
         if direct:
             raise ValueError("Use the matched full three-stage external scores")
         corpus_sha, label_sha = original["corpus_sha256"], lock["labels_sha256"]
-    rows = []
     for r,s in zip(original["rows"],lock["rows"],strict=True):
         if key(r) != key(s) or r["docs"] != s["docs"] or (is_native and s.get("split")!="train"):
             raise ValueError("Reader candidates or question identities changed")
         base_name, fusion_name = ("archived","consensus_60") if is_native else ("read14","read60")
-        rows.append(policy(r,r["rankings"][base_name],bank[key(r)],r["rankings"][fusion_name]))
+        yield r,s,r["rankings"][base_name],bank[key(r)],r["rankings"][fusion_name],corpus_sha,label_sha
+
+
+def freeze(args):
+    start = perf_counter()
+    scope = args.panel
+    rows = []
+    for row,_,base,grades,fusion,corpus_sha,label_sha in reader_rows(args):
+        rows.append(policy(row,base,grades,fusion))
     if len({key(r) for r in rows}) != len(rows):
         raise ValueError("Repeated topic in frozen rankings")
     save(args.output,dict(panel=scope,rows=rows,rows_sha256=digest(rows),source_sha256=file_sha(args.source),
@@ -143,9 +149,7 @@ def upper_bounds(row,gold):
     return bounds
 
 
-def score(args):
-    started = perf_counter()
-    packet = load(args.predictions)
+def evaluation_labels(packet,args):
     if digest(packet["rows"]) != packet["rows_sha256"]:
         raise ValueError("The frozen rankings changed")
     scope = packet["panel"]
@@ -160,6 +164,14 @@ def score(args):
         reference,_,_ = external_labels(args.archive,scope)
         if labels!=reference:
             raise ValueError("Independent gold labels failed replay")
+    return labels
+
+
+def score(args):
+    started = perf_counter()
+    packet = load(args.predictions)
+    labels = evaluation_labels(packet,args)
+    scope = packet["panel"]
     rows, clusters, by = [], [], defaultdict(list)
     slots = ("ranks_1_3","ranks_4_7","ranks_8_10")
     per_slot = {arm:{slot:dict(removed=0,added=0,edits=0) for slot in slots}
