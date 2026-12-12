@@ -122,7 +122,7 @@ def freeze(args):
     print("Frozen expanded choices on",len(full),"queries under both training restrictions",flush=True)
 
 
-def evaluations(rows,meta,args):
+def evaluations(rows,meta,args,arms=ARMS,contrasts=CONTRASTS):
     panel=rows[0]["panel"]
     label= evaluation_labels(dict(panel=panel, rows=rows,rows_sha256=digest(rows),**meta),
                              argparse.Namespace(archive=args.archive,data_root=args.data_root if panel in NATIVE else args.external))
@@ -147,13 +147,13 @@ def evaluations(rows,meta,args):
         by[d].append(len(outcomes))
         outcomes.append(dict(domain=d,qid=q,scores=point,first=outcome,slots=r["slots"]))
     groups=[np.asarray(v) for v in by.values()]
-    names=[f"{a}_vs_{b}" for a,b in CONTRASTS]
-    delta=np.asarray([[r["scores"][a]-r["scores"][b] for a,b in CONTRASTS] for r in outcomes])
+    names=[f"{a}_vs_{b}" for a,b in contrasts]
+    delta=np.asarray([[r["scores"][a]-r["scores"][b] for a,b in contrasts] for r in outcomes])
     intervals=paired_intervals(support,groups,delta,list(by),names)
-    scores={a:mean(mean(outcomes[i]["scores"][a] for i in g) for g in groups) for a in ("base",*ARMS)}
+    scores={a:mean(mean(outcomes[i]["scores"][a] for i in g) for g in groups) for a in ("base",*arms)}
     counts={a:dict(edits=sum(bool(r["slots"][a]) for r in outcomes),
                    correct=sum(r["first"][a]>0 for r in outcomes),
-                   harmful=sum(r["first"][a]<0 for r in outcomes)) for a in ARMS}
+                   harmful=sum(r["first"][a]<0 for r in outcomes)) for a in arms}
     return dict(n=len(outcomes),scores=scores,intervals=intervals,counts=counts,rows=outcomes)
 
 
