@@ -265,6 +265,7 @@ method that matches 100 BGE at 30 BGE. The defensible deployment point is
 | H4: train/test candidate-depth mismatch causes degradation | Fold-0 mixed-depth negatives: +.00324 domain-macro, 95% CI [−.00353, .00908], 7/13 domains negative; gain concentrated in 2-query IOTA and 8-query quant | **Rejected as a standalone fix** (P1 pilot negative) |
 | H5: more candidates alone hurt ranking | Random expansion is flat; BGE degradation disappears when pool/scale are controlled | **Rejected as a standalone explanation** |
 | H6: 30-BGE selective scoring can match 100 BGE | Contiguous 30→100 curve is monotone; 30 .26242, 50 .26646, 70 .26884, 100 .27169 | **Rejected**; 70–80 BGE recovers 69–77% of the gap, not all of it |
+| H7: cheap top-30 score shape can allocate a 30/100 BGE budget | Ridge selector −.00352, Logit −.00228 vs fixed 70 at matched cost; oracle 30/100 only +.00729 | **Rejected**; no deployable selector from pre-scoring features |
 
 ---
 
@@ -306,7 +307,7 @@ The P0 replay reads the frozen base bank `results/analysis/deep_cutoff_bge_base_
 
 ## 13. Next
 
-P0 is complete. The P1 deep-negative pilot is also complete and **negative**: +.00324 domain-macro over the equal-budget fold-0 tuned model, 95% CI [−.00353, .00908], 7/13 domains negative, and the gain disappears when IOTA is removed. It fails the pre-registered +.005 / positive-lower-bound gate, so folds 1–2 are not run and EAR training remains gated off. The selective-scoring curve adds a second hard constraint: 70 BGE documents recover 69% of the 30→100 gap and 80 recover 77%, but only 100 reproduces .27169. A 30-BGE match is not reachable by contiguous deep scoring, and selecting extras by their BGE score alone is worse. Any next arm must either accept the 70–80 BGE cost-accuracy frontier or find a selector that beats contiguous dense order under an equal budget.
+P0 is complete. The P1 deep-negative pilot is also complete and **negative**: +.00324 domain-macro over the equal-budget fold-0 tuned model, 95% CI [−.00353, .00908], 7/13 domains negative, and the gain disappears when IOTA is removed. It fails the pre-registered +.005 / positive-lower-bound gate, so folds 1–2 are not run and EAR training remains gated off. The selective-scoring curve adds a second hard constraint: 70 BGE documents recover 69% of the 30→100 gap and 80 recover 77%, but only 100 reproduces .27169. A 30-BGE match is not reachable by contiguous deep scoring, and selecting extras by their BGE score alone is worse. The remaining selector alternative was tested in Section 15 and is also negative. Any next arm must either accept the 70–80 BGE cost-accuracy frontier or find a genuinely different information source; do not keep tuning the same score features.
 
 
 ---
@@ -324,3 +325,40 @@ The P1 pilot tested whether train/inference candidate-depth mismatch explains pa
 The aggregate gain is not robust. The 64-word arm wins 5 domains, loses 7 and ties 1. Its per-domain deltas are: IOTA +.0412 (2 queries), quant +.0234 (8), politics +.0053, HSM +.0021, bitcoin +.0005; workplace −.0088, history −.0067, genealogy −.0063, cardano −.0044, economics −.0038, monero/travel ≈0. A domain-level bootstrap gives [−.00294, .01153]. Leave-one-domain-out: excluding IOTA leaves +.00007; excluding quant leaves +.00155. The unweighted query mean is actually worse for the deep arm (−.00270). The 256-word arm shows the same pattern (+.00404, excluding IOTA +.00094), so this is not a query-budget artifact.
 
 **Decision.** The pre-registered gate was +.005 domain-macro with a positive paired lower bound. This pilot fails both: the point estimate is +.0032, both query and domain intervals cross zero, most domains are negative, and the gain is concentrated in two very small domains. Stop the deep-negative line; do not run folds 1–2. Record this as evidence that depth-stratified hard negatives are not sufficient on their own, not as a hidden positive. EAR remains gated off.
+
+---
+
+## 15. Addendum: budget selector (negative result)
+
+Section 9 left one deployable question open: at the same average BGE budget as
+fixed 70, can a cheap pre-scoring policy choose 30 documents for some queries
+and 100 for others? The policy uses only the dense top-100 and tuned-BGE top-30
+(no deep BGE scores), so it is implementable before paying for deep scoring.
+Features are score levels, spreads, margins, dense-tail shape, rank
+disagreement, top-10 overlap and the dense/BGE spread ratio. A Ridge regressor
+and a logistic classifier were cross-fitted on the same three folds; the
+selection threshold was fitted on the two training folds to put 4/7 of queries
+at 100 BGE documents.
+
+| Policy | nDCG@10 | Avg BGE docs | Matched fixed cost | Δ vs matched | 95% CI vs fixed 70 |
+|---|---:|---:|---:|---:|---|
+| Fixed 70 | .26884 | 70.0 | .26884 | — | — |
+| Ridge selector | .26526 | 69.54 | .26878 | **−.00352** | query [−.00460, −.00033]; domain [−.00743, +.00014] |
+| Logistic selector | .26655 | 70.06 | .26883 | **−.00228** | query [−.00357, +.00119]; domain [−.00747, +.00236] |
+| Oracle 30/100 | .27613 | 70.0 | .26884 | **+.00729** | non-deployable upper bound |
+
+The two learned policies are worse than always spending 70, and the Ridge
+interval excludes zero on the query bootstrap. The oracle is only +.0073 above
+fixed 70, so even a perfect 30/100 selector has a modest ceiling. This is
+consistent with Section 9: the useful signal is the contiguous dense order and
+the scale, not a recoverable per-query “deep scoring will help” signal in the
+top-30 score shape.
+
+**Decision.** Close the budget-selector branch. Do not build a learned selector
+or a query-level budget predictor on these features. The deployable frontier
+remains fixed 70–80 BGE documents; the only alternative worth revisiting is a
+different information source (e.g. query text or cross-encoder uncertainty),
+not more feature engineering on the same scores.
+
+Artifacts: `scripts/selective_budget_selector_p0.py`,
+`results/analysis/selective_budget_selector_p0_20261213.json.gz`.
