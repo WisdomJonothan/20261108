@@ -23,7 +23,7 @@ CONTRASTS=(("time_conflict","entity_conflict"),("time_conflict","prior"),("time_
            ("time_conflict","support"),("support","prior"),("entity_conflict","prior"))
 
 
-def inputs(args):
+def inputs(args, instructions=INSTRUCTIONS):
     source,previous,reference,measured=(load(getattr(args,k)) for k in ("pair_scores","prior_gate","prior_action","measured"))
     if (digest(source["rows"])!=source["rows_sha256"] or digest(previous["rows"])!=previous["rows_sha256"]
         or reference["digest"]!=digest([reference["runs"][k] for k in ("panel_holdout","unseen_domain")])
@@ -39,13 +39,13 @@ def inputs(args):
         raise ValueError("Repeated measured query")
     for row in source["rows"]:
         observed=book[keys(row)]
-        if observed["docs"]!=row["base"][:3] or set(observed["logits"])!=set(INSTRUCTIONS):
+        if observed["docs"]!=row["base"][:3] or set(observed["logits"])!=set(instructions):
             raise ValueError("A measured document or judgment role changed")
         if any(len(v)!=3 for v in observed["logits"].values()):
             raise ValueError("A head document lacks a score")
     counts=Counter()
     for c in measured["costs"]:
-        if set(c["by_arm"])!=set(INSTRUCTIONS) or any(
+        if set(c["by_arm"])!=set(instructions) or any(
             a["calls"]!=3*c["queries"] for a in c["by_arm"].values()):
             raise ValueError("Unexpected number of physical judgments per role")
         counts[c["panel"]]+=c["queries"]
@@ -69,6 +69,16 @@ def add_features(row,book,names):
 def freeze(args):
     started=perf_counter()
     source,old,measured,rows,book=inputs(args)
+    arms={arm:[add_features(r,book,names) for r in rows] for arm,names in FEATURES.items()}
+    results,fits,audit=fit_policies(args,old,rows,arms)
+    save(args.output,dict(runs=results,rows_sha256=digest(results),fit=fits,manifests=source["manifests"],
+                          measured_sha256=file_sha(args.measured),original_action_sha256=file_sha(args.prior_action),
+                          support_audit_sha256=audit,measurement_costs=measured["costs"],
+                          freeze_seconds=perf_counter()-started))
+    print("Frozen all support and conflict policies",flush=True)
+
+
+def fit_policies(args,old,rows,arms):
     audit=verify_isolation(args,rows)
     gold={}
     for d in {r["domain"] for r in rows if r["panel"] in NATIVE}:
@@ -80,8 +90,7 @@ def freeze(args):
         original={keys(r):r for r in old["runs"][mode]}
         out={keys(r):{k:r[k] for k in ("domain","qid","panel","base","quota")} |
              dict(slots={"prior":original[keys(r)]["slots"]["all_both"]}) for r in rows}
-        for arm,needed in FEATURES.items():
-            shaped=[add_features(r,book,needed) for r in rows]
+        for arm,shaped in arms.items():
             groups=defaultdict(list)
             for r in shaped:
                 groups[r["panel"],r["domain"]].append(r)
@@ -108,16 +117,12 @@ def freeze(args):
         if any(any(v!=c["quota"] for v in c.values()) for c in checks.values()):
             raise ValueError("Reading variants changed the domain edit counts")
         results[mode]=records
-    save(args.output,dict(runs=results,rows_sha256=digest(results),fit=fits,manifests=source["manifests"],
-                          measured_sha256=file_sha(args.measured),original_action_sha256=file_sha(args.prior_action),
-                          support_audit_sha256=audit,measurement_costs=measured["costs"],
-                          freeze_seconds=perf_counter()-started))
-    print("Frozen all support and conflict policies",flush=True)
+    return results,fits,audit
 
 
-def measurement_ledger(rows):
+def measurement_ledger(rows,roles=INSTRUCTIONS):
     output={}
-    for role in INSTRUCTIONS:
+    for role in roles:
         costs=[r["by_arm"][role] for r in rows]
         questions=sum(r["queries"] for r in rows)
         seconds=sum(a["seconds"] for a in costs)
@@ -135,6 +140,16 @@ def score(args):
     packet=load(args.predictions)
     if digest(packet["runs"])!=packet["rows_sha256"]:
         raise ValueError("The frozen alternative head judgments changed")
+    out=evaluate_policies(args,packet,ARMS,CONTRASTS)
+    costs=defaultdict(list)
+    for r in packet["measurement_costs"]:
+        costs[r["panel"]].append(r)
+    save(args.output,dict(results=out,cost={p:measurement_ledger(r) for p,r in costs.items()},
+                          prediction_sha256=file_sha(args.predictions),trial_wall_seconds=perf_counter()-start,
+                          freeze_seconds=packet["freeze_seconds"],paid_api_calls=0))
+
+
+def evaluate_policies(args,packet,arms,contrasts):
     out={}
     for mode,rows in packet["runs"].items():
         by=defaultdict(list)
@@ -145,14 +160,9 @@ def score(args):
             if mode=="unseen_domain" and p not in NATIVE:
                 out[mode][p]=out["panel_holdout"][p]
             else:
-                out[mode][p]=evaluations(bucket,packet["manifests"][p],args,arms=ARMS,contrasts=CONTRASTS)
+                out[mode][p]=evaluations(bucket,packet["manifests"][p],args,arms=arms,contrasts=contrasts)
             print(mode,p,out[mode][p]["scores"],flush=True)
-    costs=defaultdict(list)
-    for r in packet["measurement_costs"]:
-        costs[r["panel"]].append(r)
-    save(args.output,dict(results=out,cost={p:measurement_ledger(r) for p,r in costs.items()},
-                          prediction_sha256=file_sha(args.predictions),trial_wall_seconds=perf_counter()-start,
-                          freeze_seconds=packet["freeze_seconds"],paid_api_calls=0))
+    return out
 
 
 def main():
