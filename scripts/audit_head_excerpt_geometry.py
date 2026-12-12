@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+import json
 from math import log2
 from pathlib import Path
 import re
@@ -15,7 +16,7 @@ from build_maintained_shortlists import read_text
 from check_head_release import fingerprint
 from conditional_residual_retrieval import file_sha,load,save
 from eval_full_head_evidence_budget import evaluation_labels
-from eval_head_pair_consistency import ARCHIVES,FOLDERS,fixture_id,keys
+from eval_head_pair_consistency import ARCHIVES,FOLDERS,evidence,fixture_id,keys
 from score_head_conflict_checks import documents
 from score_query_fusion_ce import digest
 
@@ -171,7 +172,11 @@ def native_summary(rows):
                 stats[d["state"]]+=1
                 stats["helpful_direct_pass"]+=d["direct_margin"]>0
                 stats[d["state"]+"_direct_pass"]+=d["direct_margin"]>0
+                stats["helpful_direct_selected"]+=d["allowed"]
+                stats[d["state"]+"_direct_selected"]+=d["allowed"]
                 stats["helpful_alternative_same_excerpt"]+=d["alternative"]["same_excerpt"]
+                stats["helpful_same_excerpt_gained"]+=d["alternative"]["same_excerpt"] and not d["original"]["same_excerpt"]
+                stats["helpful_same_excerpt_lost"]+=d["original"]["same_excerpt"] and not d["alternative"]["same_excerpt"]
     oracle={}
     for state in (*STATES,"all"):
         values=[]
@@ -185,14 +190,14 @@ def native_summary(rows):
 
 
 def external_spans(args,rows):
-    news=Path(args.external/"news-queries.json")
-    musique=Path(args.external/"musique-dev.jsonl")
-    queries=__import__("json").loads(news.read_text(encoding="utf-8"))
+    news=args.external/"news-queries.json"
+    musique=args.external/"musique-dev.jsonl"
+    queries=json.loads(news.read_text(encoding="utf-8"))
     ext=defaultdict(set)
     wanted={r["qid"] for r in rows if r["panel"]=="musique"}
     with musique.open(encoding="utf-8") as stream:
         for line in stream:
-            r=__import__("json").loads(line)
+            r=json.loads(line)
             if r["id"] in wanted:
                 for s in r["paragraphs"]:
                     if s["is_supporting"]:
@@ -239,7 +244,7 @@ def audit(args):
             raise ValueError("Alternate excerpt changed after freezing")
         panel,domain,qid=q
         gold=labels[panel][domain,qid]
-        scores=seen[q]["balanced_log_odds"]
+        _,_,scores,_=evidence(seen[q]["probabilities"])
         docs=[]
         for i,(d,first,second) in enumerate(zip(r["base"][:3],old,new,strict=True)):
             body=corpus[panel,domain][d]
