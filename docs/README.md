@@ -4,7 +4,7 @@
 
 [仓库首页](../README.md) · [当前进度](CURRENT_PROGRESS_20261211.md) · [研究进度详录](RESEARCH_PROGRESS_20261203.md) · [历次实验汇总](RESEARCH_STATUS_20261202_NIGHT.md) · [此前中文研究汇报](RESEARCH_STATUS_20261130.md) · [仓库导航](REPOSITORY_GUIDE.md) · [文件核查](FILE_AUDIT_20261201.md) · [完整历史首页](../README_HISTORY.md)
 
-本目录收录 310 份文档。另有[历史便签说明](archive/README.md)。
+本目录收录 317 份文档。另有[历史便签说明](archive/README.md)。
 
 ## 当前入口、复现与稿件
 
@@ -103,6 +103,13 @@
 | 20261212 | [Wide evidence reading on all 13 RETECO training domains](READING_CONFIRMATION_20261212.md) | 说明 / 分析 |
 | 20261212 | [Retrieve with the organizer's query-side temporal guidance](OFFICIAL_QUERY_GUIDANCE_RETRIEVAL_20261212.md) | 说明 / 分析 |
 | 20261212 | [Audit the published first-place exchange under two evaluation weightings](MAINTAINED_HEAD_EXCHANGE_IMPACT_20261212.md) | 说明 / 分析 |
+| 20261212 | [Select first-rank changes with the promoted document fixed](HEAD_QUERY_GATE_20261212.md) | 说明 / 分析 |
+| 20261212 | [A third document as a check on a proposed first-rank swap](HEAD_PAIR_CONSISTENCY_20261212.md) | 说明 / 分析 |
+| 20261212 | [Locate grounded evidence in the head reader's actual excerpts](HEAD_EXCERPT_GEOMETRY_20261212.md) | 说明 / 分析 |
+| 20261212 | [Test evidence support and explicit temporal conflict in the top three](HEAD_CONFLICT_CHECKS_20261212.md) | 说明 / 分析 |
+| 20261212 | [Which queries and candidates should compete for the first rank?](HEAD_ACTION_ACCESS_20261212.md) | 说明 / 分析 |
+| 20261212 | [Open more of the maintained top ten to evidence-based repair](FULL_HEAD_EVIDENCE_BUDGET_20261212.md) | 说明 / 分析 |
+| 20261212 | [Guarded ordering within the maintained top ten](FIXED_TEN_INVERSIONS_20261212.md) | 说明 / 分析 |
 | 20261212 | [Transfer the evidence-reading width experiment to two independent benchmarks](EXTERNAL_EVIDENCE_WIDTH_20261212.md) | 说明 / 分析 |
 | 20261212 | [Cross explained evidence admissions with direct-score placement](EXPLANATION_RANK_RETENTION_20261212.md) | 说明 / 分析 |
 | 20261212 | [Spend eight extra explanations on candidates that could enter the top ten](EXPLANATION_ADMISSION_BUDGET_20261212.md) | 说明 / 分析 |

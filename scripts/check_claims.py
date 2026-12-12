@@ -46,6 +46,21 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Useful native head candidates already showing event and time in one excerpt", 51,
+     lambda: sum(p["counts"]["same_excerpt"] for name,p in
+                 jload("analysis/head_excerpt_geometry_results_20261212.json.gz")["panels"].items()
+                 if name.startswith("reteco-")),
+     "analysis/head_excerpt_geometry_results_20261212.json.gz", False),
+    ("Useful jointly visible head candidates selected by the original direct judge", 14,
+     lambda: sum(p["counts"]["same_excerpt_direct_selected"] for name,p in
+                 jload("analysis/head_excerpt_geometry_results_20261212.json.gz")["panels"].items()
+                 if name.startswith("reteco-")),
+     "analysis/head_excerpt_geometry_results_20261212.json.gz", False),
+    ("Useful native head candidates with both strings newly visible in one section", 5,
+     lambda: sum(p["counts"]["helpful_same_excerpt_gained"] for name,p in
+                 jload("analysis/head_excerpt_geometry_results_20261212.json.gz")["panels"].items()
+                 if name.startswith("reteco-")),
+     "analysis/head_excerpt_geometry_results_20261212.json.gz", False),
     ("Aligned fresh upstream and live anchor scores preserve every top-100 order", 13,
      lambda: sum(row["live_anchor_orders_match"]["100"] for row in
                  jload("analysis/maintained_anchor_source_aligned_batch_20261211.json")["domains"].values()),

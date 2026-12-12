@@ -11,6 +11,8 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 研究围绕一个问题展开：新找到的证据怎样进入最终前十？官方 TRAIN 1,211 题上，用查询提示补齐 100 篇候选中的后 20 篇，Recall@100 从 **0.60018** 提到 **0.62219**。183 道 TRAIN 题的同预算对照中，13 个新增相关文档有 2 个进了 BGE 的前十，等权融合保留了 0 个。独立 BRIGHT 全库 1,384 题上，在固定召回下，使用 RETECO 微调重排器的融合得分提高 **0.01520**。 [同预算入榜分析](docs/OFFICIAL_QUERY_GUIDANCE_RETRIEVAL_20261212.md#reranking-results-on-183-train-questions) · [BRIGHT 独立结果](docs/BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) · [实测成本](docs/CURRENT_PROGRESS_20261211.md#实测推理成本)
 
+最新一轮按模型实际读到的摘录检查首位决策。51 个在同段展示了标注事件和时间的有益候选中，原模型选中 14 个。同样篇幅的换段另外补齐 5 个候选，下一步优先检验模型如何把事件和时间条件对应起来。 [研究判断与下一阶段](docs/CURRENT_PROGRESS_20261211.md#目前的研究判断)
+
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
 
