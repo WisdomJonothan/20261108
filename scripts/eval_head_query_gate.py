@@ -217,6 +217,41 @@ def summarize(panel,rows,labels,corpus_hash):
                 ("base",*ARMS)},intervals=paired,rows=data)
 
 
+
+def candidate_frontier(rows,original,labels):
+    """Keep exact domain quotas while opening one eligibility constraint at a time."""
+    names = ("fixed","positive_direct","both_on_eligible","both_on_all")
+    by = defaultdict(list)
+    for r in rows:
+        source = original[keys(r)]
+        if r["base"]!=source["base"] or r["slot"]!=source["slots"]["direct"]:
+            raise ValueError("Oracle candidate provenance changed")
+        gold=labels[r["domain"],str(r["qid"])]
+        base=r["base"]
+        norm=sum(1/log2(i+2) for i in range(min(10,len(gold)))) or 1.
+        gains=[rank_discount(i)*(int(base[i] in gold)-int(base[0] in gold))/norm for i in (1,2)]
+        direct=evidence(source["probabilities"])[2]
+        allowed=[v for v,m in zip(gains,direct,strict=True) if m>0]
+        options={"both_on_all":max(gains)}
+        if r["slot"]:
+            options.update(fixed=gains[r["slot"]-1],positive_direct=max(allowed),
+                           both_on_eligible=max(gains))
+        by[r["domain"]].append((r["linked"],options))
+    domains = {}
+    for d,group in by.items():
+        quota=sum(edited for edited,_ in group)
+        domains[d]={}
+        for a in names:
+            available=sorted((r[a] for _,r in group if a in r),reverse=True)
+            if len(available)<quota:
+                raise ValueError("Oracle lacks enough eligible queries for the exact budget")
+            domains[d][a]=sum(available[:quota])/len(group)
+    macro={a:mean(r[a] for r in domains.values()) for a in names}
+    if any(macro[a]>macro[b]+1e-12 for a,b in zip(names,names[1:])):
+        raise ValueError("Relaxing the action set reduced the oracle")
+    return dict(macro=macro,domains=domains)
+
+
 def score(args):
     begin=perf_counter()
     packet=load(args.predictions)
@@ -225,13 +260,23 @@ def score(args):
     by=defaultdict(list)
     for r in packet["rows"]:
         by[r["panel"]].append(r)
+    original = None
+    if args.source:
+        if file_sha(args.source)!=packet["source_sha256"]:
+            raise ValueError("Use the same paired evidence archive for the oracle extension")
+        original = {keys(row):row for row in load(args.source)["rows"]}
     outcomes={}
     for p,rows in by.items():
         meta=packet["manifests"][p]
         labels = evaluation_labels(dict(panel=p,rows=rows,rows_sha256=digest(rows),**meta),
                                    argparse.Namespace(archive=args.archive,data_root=args.data_root if p in NATIVE else args.external))
         outcomes[p]=summarize(p,rows,labels,meta["corpus_sha256"])
-        print(p,outcomes[p]["scores"],outcomes[p]["counts"],flush=True)
+        if original is not None:
+            bounds=candidate_frontier(rows,original,labels)
+            if abs(bounds["macro"]["fixed"]-outcomes[p]["oracle"])>1e-12:
+                raise ValueError("The fixed-entrant oracle failed independent replay")
+            outcomes[p]["oracle_frontier"]=bounds
+        print(p,outcomes[p]["scores"],outcomes[p].get("oracle_frontier",{}).get("macro"),flush=True)
     save(args.output,dict(panels=outcomes, prediction_sha256=file_sha(args.predictions),
                           cost=dict(prediction_seconds=packet["freeze_seconds"],score_seconds=perf_counter()-begin,
                                     model_calls=0,prompt_tokens=0,gpu_seconds=0,paid_api_calls=0)))
@@ -249,6 +294,8 @@ def main():
             p.add_argument("--"+f,type=Path,required=True)
         if stage == "freeze":
             p.add_argument("--unseen-domain",action="store_true")
+        else:
+            p.add_argument("--source",type=Path,help="Original pair probabilities for an expanded label oracle")
         p.set_defaults(run=run)
     args=cli.parse_args()
     if args.output.exists():
