@@ -21,6 +21,19 @@ Each row uses the original comparison's inversion counts on every query, totalin
 
 The native refits use 242 and 183 fitting queries, respectively, with no shared held-out component. The external fit uses all 425 RETECO TRAIN queries and no independent qrels. The second scorer checks **5,272** nDCG values across the four panels. Freezing costs **2.99 CPU seconds** and grading **2.58 CPU seconds**. This is **8.45 CPU seconds per thousand queries** across the study. Added model calls, input tokens, GPU hours and paid API calls are zero. [Frozen fits and rankings](../results/analysis/conditional_head_order_predictions_20261213.json.gz) · [Scores and rank-change counts](../results/analysis/conditional_head_order_results_20261213.json.gz)
 
+## Cross the learning objective with the original pair guard
+
+Keep each fitted score and the exact same per-query inversion count. Give it the same eligible inversions as the earlier guard: both reader grades support the reversal and the two upstream sources do not jointly favor the original pair order. The old guarded ranking remains feasible for every query. This crossed replay uses unchanged scores and adds no model calls.
+
+| Dataset | Conditional objective alone | Conditional objective with the original guard | Previous guard |
+| --- | ---: | ---: | ---: |
+| RETECO TRAIN 183 | .32720 | .33579 | .33538 |
+| RETECO TRAIN 242 | .28446 | .27936 | .27856 |
+| Independent MuSiQue 192 | .65325 | .67234 | .67270 |
+| Independent MultiHop-RAG temporal 42 | .78057 | .77298 | .77489 |
+
+The guard reduces harmful relevance inversions from **48 to 16** on the 183-topic panel and from **68 to 16** on MuSiQue. It also removes some useful inversions on the 242-topic and news panels. Adding the fitted objective to the original guard changes its score by **+.00041, +.00080, −.00036, and −.00191**, respectively. Thus the protection explains most of the difference in the two panels where unrestricted learning harms order. It does not supply a transferable benefit from the conditional objective itself. **7,249** nDCG values pass the independent scorer for this comparison. [Frozen same-count choices](../results/analysis/conditional_head_guard_cross_predictions_20261213.json.gz) · [Guard crossing results](../results/analysis/conditional_head_guard_cross_results_20261213.json.gz)
+
 ```bash
 python scripts/eval_conditional_head_order.py freeze --archive results/analysis --work "$EXTERNAL_WIDTH_RUNS" \
   --data-root "$RETECO_DATA" --output "$WORK/conditional-head-predictions.json.gz"
