@@ -62,9 +62,17 @@ def inputs(args):
             if (any(row[k] != r[k] or r[k] != data[k] for k in ("domain", "qid")) or
                     data["docs"] != r["docs"] or digest(data["query"]) != r["query_sha256"]):
                 raise ValueError("Cached query and candidate identities differ")
-            novel = [d for d in row["candidates"] if d not in set(row["original"])]
+            original, pool = row["original"], row["candidates"]
+            archive = dict(zip(r["docs"], r["documents"], strict=True))
+            scores = {d: item["score"] for d, item in archive.items()}
+            replay = order_pool(pool, scores, row["source_ranks"], original)
+            replay["original_rrf"] = order_pool(original, scores, {}, original)["slot_rrf"]
+            if replay != row["ranks"]:
+                raise ValueError(f"Archive rank replay failed for {row['domain']}/{row['qid']}")
+            old = set(original)
+            novel = [d for d in pool if d not in old]
             wanted[row["domain"]].update(novel)
-            fold_rows.append((row, data["query"], novel, dict(zip(r["docs"], r["documents"], strict=True))))
+            fold_rows.append((row, data["query"], novel, archive))
         folds[fold] = (archived["crossfit_snapshot"], fold_rows)
     if sum(len(v[1]) for v in folds.values()) != 1022 or len(wanted) != 13:
         raise ValueError("Expected 1,022 official TRAIN questions from 13 domains")
@@ -86,6 +94,7 @@ def inputs(args):
         if set(selected) != ids:
             raise ValueError(f"Missing guidance candidates in {domain}")
         documents[domain] = selected
+    print("Verified original rankings, query guidance and document corpus for all three folds", flush=True)
     return folds, documents, guidance
 
 
@@ -136,7 +145,7 @@ def predict(args):
                 ids = cache[domain, d]
                 starts = evidence_starts(tokenizer, ids, query_terms, actions, terms)
                 proposed[d] = starts
-                payload.update({(d, i): tokenizer.decode(ids[i:i+width]) for i in set(starts.values()) if i})
+                payload.update({(d, i): tokenizer.decode(ids[i:i+width]) for i in sorted(set(starts.values())) if i})
 
             updated = {}
             tick = perf_counter()
@@ -162,8 +171,6 @@ def predict(args):
                 ranking[view] = order_pool(row["candidates"], scores, row["source_ranks"], row["original"])
                 prompt_tokens[view] = sum(values[d][1] if d in values else archive[d]["input_tokens"]
                                           for d in row["candidates"])
-            if ranking["head"] != row["ranks"]:
-                raise ValueError("Archived head scoring failed replay")
             out.append({k: row[k] for k in ("domain", "qid", "component", "original", "candidates")} |
                        dict(novel_windows=proposed, ranking=ranking, prompt_tokens=prompt_tokens))
             if n % 50 == 0 or n == len(rows):
