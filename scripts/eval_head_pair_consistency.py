@@ -15,7 +15,12 @@ ARMS = ("direct","linked","projection","matched_direct","matched_pointwise")
 FOLDERS = {"reteco-183":"evidence-reading-width-183","reteco-242":"evidence-reading-width-242",
            "musique":"external-evidence-width-20261212/musique",
            "multihop_news":"external-evidence-width-20261212/multihop_news"}
-ADVANCE = .002
+ARCHIVES = {
+    "reteco-183":("reading_width_183_20261212/frozen/width-predictions.json.gz","evidence_reading_width_183_lock_20261212.json.gz"),
+    "reteco-242":("evidence_reading_width_242_three_pass_predictions_20261212.json.gz","evidence_reading_width_242_lock_20261211.json.gz"),
+    "musique":("reading_width_musique_20261212/frozen/predictions.json.gz","external_evidence_width_musique_lock_20261212.json.gz"),
+    "multihop_news":("external_evidence_width_multihop_news_predictions_20261212.json.gz","external_evidence_width_multihop_news_lock_20261212.json.gz"),
+}
 PROMPT = (
     "Decide which passage is more useful for answering the question as written. "
     "Apply the time, entity and version conditions to the evidence. A passage can support one part "
@@ -42,14 +47,11 @@ def prepare(args):
     from score_query_fusion_ce import digest
     from score_specialist_shortlists import evidence
 
-    config = json.loads(args.config.read_text(encoding="utf-8"))
-    if set(config)!=set(FOLDERS):
-        raise ValueError("Require both RETECO TRAIN cohorts and both independent cohorts")
     rows, manifests = [], {}
     for panel, folder in FOLDERS.items():
         work = args.reader_work/folder
-        fn = config[panel]
-        run = argparse.Namespace(panel=panel, source=args.archive/fn["source"], lock=args.archive/fn["lock"],
+        source, lock = ARCHIVES[panel]
+        run = argparse.Namespace(panel=panel, source=args.archive/source, lock=args.archive/lock,
                                  measurement=work/"reasoned-60.json")
         text = {(r["domain"],r["qid"]):r["query"] for r in
                 json.loads((work/"width-60.json").read_text(encoding="utf-8"))["queries"]}
@@ -170,7 +172,7 @@ def select(row):
     discount = [1-1/log2(i+2) for i in (1,2)]
     margins = {"direct":decision,
                "linked":[min(d,v) for d,v in zip(decision,via,strict=True)],
-               "projection":[min((2*d+v)/3,d+max(p-d,0)) for d,v,p in zip(direct,via,decision,strict=True)]}
+               "projection":[(2*d+v)/3-(d-p) for d,v,p in zip(direct,via,decision,strict=True)]}
     ranks, slots = {}, {}
     for a,vector in margins.items():
         best = max(range(2), key=lambda i:vector[i]*discount[i])
@@ -280,7 +282,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="stage",required=True)
     for stage,run,paths in (
-        ("prepare",prepare,("archive","config","reader-work","fixture")),
+        ("prepare",prepare,("archive","reader-work","fixture")),
         ("infer",infer,("fixture","lock","model","checkpoint")),
         ("freeze",freeze,("live","lock")),
         ("score",score,("predictions","data-root","external","archive")),
