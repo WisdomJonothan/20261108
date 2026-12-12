@@ -1,0 +1,268 @@
+{
+  "source_sha256": "e0b198052c65b5e45f416423a0298ec8e015e6c472c060367f6b5feceb7200a8",
+  "selection": "first record of the existing three-per-domain review sample",
+  "reviewer": "One Codex source-text review using normalized documents and original TRAIN questions",
+  "roles": {
+    "reference_anchor": 1,
+    "requested_component": 6,
+    "historical_example": 2,
+    "different_temporal_quantity": 1,
+    "support_method": 2,
+    "identifier": 1
+  },
+  "rows": [
+    {
+      "source_index": 0,
+      "domain": "bitcoin",
+      "qid": "124303_10",
+      "docid": "bitcoin/5b1c081c_1988.txt",
+      "role": "reference_anchor",
+      "time_expression_type": "calendar_year",
+      "note": "The bankruptcy date anchors the interval. The passage gives no list of the permitted fiat currencies.",
+      "document_sha256": "5a07f5a667d183c71a423fc9b8edae2c0e5b013ec5b2eaa8df98b056db939f5c",
+      "query_sha256": "4dcdda85a109eca3c1807e7fabc4b71d2d05ac25cfea9e2e047b6ee4a239e26c",
+      "evidence_spans": [
+        {
+          "start": 160,
+          "end": 201,
+          "sha256": "00facc5fb9b998cd2cb71b1fb4f0ef5a803f68e902bdf35ba7ab3c50773c971b",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 3,
+      "domain": "cardano",
+      "qid": "4659_122",
+      "docid": "cardano/23224f90_4557.txt",
+      "role": "requested_component",
+      "time_expression_type": "report_date",
+      "note": "The dated report describes Hydra as production-ready by the report date. It leaves the exact release date open.",
+      "document_sha256": "3fe8ebe25cca607df67146c2808a47784abe5e5b0767a8618b1898c38a29b781",
+      "query_sha256": "2203b201ff606a8e444643a27341bd15359bcb65c7417e990a82bebb73931f31",
+      "evidence_spans": [
+        {
+          "start": 38,
+          "end": 157,
+          "sha256": "d32c14bc3d8b74a24ead406bcc10984307052b52289eb5cdf8cc02c0912fce3f",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 6,
+      "domain": "economics",
+      "qid": "47165_217",
+      "docid": "economics/6bbbfad4_11198.txt",
+      "role": "historical_example",
+      "time_expression_type": "calendar_period",
+      "note": "Civil War Greenbacks illustrate actual printing. The passage does not establish exclusive contribution to money-supply growth or the latest such episode.",
+      "document_sha256": "44e4f300e3b4f566788be4d82a560ea94faec40d2180a6b0f4667a032b692e3e",
+      "query_sha256": "2078c0ddbe59960e2640e066be6accf71e9cd026d3d301a4ea00231d2ef60174",
+      "evidence_spans": [
+        {
+          "start": 1357,
+          "end": 1427,
+          "sha256": "57b59781def8f5d675a1fb6097db189cbcb4c4dfef03b70bdf22af8a0d5cde92",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "source_index": 9,
+      "domain": "genealogy",
+      "qid": "1635_347",
+      "docid": "genealogy/8a785ffd_12470.txt",
+      "role": "requested_component",
+      "time_expression_type": "before_cutoff",
+      "note": "Pre-1895 border policy explains why official entry records are unavailable for part of the family's travel interval. It does not identify that family's crossing.",
+      "document_sha256": "a31aa37ba441f497071ebf21a2678b18a6dbf767c15ea9849b7d33bcf43c4a22",
+      "query_sha256": "99c61bdc93ce711b1962c1ac1b185c0da1598dbc13bda3c060c21fc1762a643f",
+      "evidence_spans": [
+        {
+          "start": 584,
+          "end": 686,
+          "sha256": "793807271f3b8f7b9f8a1624062b9da4acbffec450c938aba5ad1a5b78007bf4",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 12,
+      "domain": "history",
+      "qid": "69981_309",
+      "docid": "history/5a466656_41956.txt",
+      "role": "requested_component",
+      "time_expression_type": "named_historical_period",
+      "note": "The diversity of named empires matters. The Roman estimate answers the specified period, and the Han estimate is separate.",
+      "document_sha256": "a47eec1609ff0369a1c348f4aa092fca3e42a219bed6fcac6b0409fb99aeeb41",
+      "query_sha256": "0ec221ff2e4c089ed5d3e010d5a963a65eef6b25f179b25ebf001b09d0d2bb75",
+      "evidence_spans": [
+        {
+          "start": 834,
+          "end": 989,
+          "sha256": "e10caa5fe5313de512547663cad7f4ab5b64515991529c2f74d21fb9cb02087c",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 15,
+      "domain": "hsm",
+      "qid": "3193_768",
+      "docid": "hsm/1ca7e69f_16805.txt",
+      "role": "requested_component",
+      "time_expression_type": "source_date",
+      "note": "The date modifies a textual witness to the diving-bell story. It supports the historical-mention part of the query and leaves the invention date open.",
+      "document_sha256": "c3428d4872bca6917c4b63803005c22f0af9da350f8cd30714547507a5bd5ce0",
+      "query_sha256": "431561ba3168f34a6fb3e4b387e349eb502613949674757e7e0405e32bc9a239",
+      "evidence_spans": [
+        {
+          "start": 2654,
+          "end": 2757,
+          "sha256": "a43536664e1bf24e83f5b19425afb4ccb6155bf6e0fd5511de59dbf1b6ce96e6",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 18,
+      "domain": "iota",
+      "qid": "2497_799",
+      "docid": "iota/d3459a40_0171.txt",
+      "role": "requested_component",
+      "time_expression_type": "duration_under_intervention",
+      "note": "Indefinite retention is attributed to a permanode. This supports a preservation approach while leaving default testnet retention unresolved.",
+      "document_sha256": "8af4d1a5c9e1ad47e2309da182788eb9a9a8b5dc0224eb3e308c15ed9a0a26a2",
+      "query_sha256": "0c9961740f96cec8e526c455a66603d497955a37fc3b72cffba60014cd3c10b9",
+      "evidence_spans": [
+        {
+          "start": 1236,
+          "end": 1288,
+          "sha256": "4009ec8a978da27a750836a756dd07b19e030bb0c6632ab250050d3c362c8510",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 21,
+      "domain": "law",
+      "qid": "104884_831",
+      "docid": "law/43630105_4629.txt",
+      "role": "different_temporal_quantity",
+      "time_expression_type": "business_day_deadline",
+      "note": "The deadline concerns availability of specified deposits. The question asks about a maximum time to complete a transfer.",
+      "document_sha256": "739848de86b701eba4e4fb3758a95046dec3cc15ae193dbb0b8760bb8ea13319",
+      "query_sha256": "08358999ec79bb764f72d650bfc540cfcef3305324e1a6321decdc4d70185f3a",
+      "evidence_spans": [
+        {
+          "start": 30,
+          "end": 100,
+          "sha256": "c63bdd5302aaf18eff57a2f58ff9190f2f71f97cb4d0c46419e3e06f96ad1dda",
+          "occurrences": 1
+        },
+        {
+          "start": 171,
+          "end": 224,
+          "sha256": "0a22326f7ab0c190a74dc89f7dd22862f12be36f1f07fa5cefe14b4d16a54aaa",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 24,
+      "domain": "monero",
+      "qid": "7826_879",
+      "docid": "monero/bd340bc3_7142.txt",
+      "role": "requested_component",
+      "time_expression_type": "relative_event_order",
+      "note": "Receipt and spending are linked to the fork and its privacy mechanism. The year elsewhere dates the addition of a mitigation.",
+      "document_sha256": "850a79d7cedd3d597bad8c77468cac2f9f24dd3c241506256f0420731015b383",
+      "query_sha256": "3143c8dca63d89bcf82b8958f140980192c8cee18caf01c18ca3e42e6d0647a2",
+      "evidence_spans": [
+        {
+          "start": 115,
+          "end": 236,
+          "sha256": "b45d760bf064fb8a18e41d736d299e2383ea62f35580290c8aeedb6f28936d69",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 27,
+      "domain": "politics",
+      "qid": "77497_1032",
+      "docid": "politics/7ed03197_25245.txt",
+      "role": "historical_example",
+      "time_expression_type": "observed_duration",
+      "note": "The duration is evidence of a past speaker election. It establishes neither a mandatory deadline nor what happens after one.",
+      "document_sha256": "c3be75d9879edc09280b1565dee7c8ddc4666624f277ddb1c41836cc2b173dfb",
+      "query_sha256": "049520be5e0bc8e8e61689d0dc0bc884ea318e7eed0266fa358677e586c6ecd6",
+      "evidence_spans": [
+        {
+          "start": 587,
+          "end": 667,
+          "sha256": "4ce95099f559f6ba6bcbb8abc2b6c9a8e4f4eed6a19b5331af9055f6eb906e00",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 30,
+      "domain": "quant",
+      "qid": "75154_1078",
+      "docid": "quant/c8d76396_2976.txt",
+      "role": "support_method",
+      "time_expression_type": "method_time",
+      "note": "The model relates future dividends to the present and gives an implied growth calculation. The timing language leaves the comparison of ten-year estimators unresolved.",
+      "document_sha256": "0bf327cd26902cb65ec63a39d36363bad5603ba5e6d1440b3df6b7f84925f246",
+      "query_sha256": "6b0904ff65ba7f6e45275df7df9bb163914f2fc34414f36c807bf0cdf046bf38",
+      "evidence_spans": [
+        {
+          "start": 136,
+          "end": 193,
+          "sha256": "60a77907997c56ba4e3fd092a895df15e3ece1a4d5c59c2222d50ae3bae57c6b",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 33,
+      "domain": "travel",
+      "qid": "188555_1149",
+      "docid": "travel/f7589270_14212.txt",
+      "role": "identifier",
+      "time_expression_type": "legal_instrument_identifier",
+      "note": "The number identifies a regulation. The paragraph discusses conditional cancellation compensation and does not date the changed Beijing connection.",
+      "document_sha256": "c4185be7a80090a8cd86b783123da9eb35f79f20375609b7f3ab3ef44c4e1e90",
+      "query_sha256": "00a1840470fe1c19440753c16e5f5054cf95c16a054d2ec596aa997893535044",
+      "evidence_spans": [
+        {
+          "start": 122,
+          "end": 130,
+          "sha256": "7cbbed6f00ff7ccef322c9c0d7278024597182d38dc8e6f95dba9b5c2656c5d7",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "source_index": 36,
+      "domain": "workplace",
+      "qid": "172778_1219",
+      "docid": "workplace/d17aa6b6_9667.txt",
+      "role": "support_method",
+      "time_expression_type": "schedule_advice",
+      "note": "Rotating meeting times addresses recurring scheduling inconvenience. The advice leaves the particular late meeting slot unspecified.",
+      "document_sha256": "6673baf21cefff71e257062c5704101f549494131bcfbb54993c09afec2ff508",
+      "query_sha256": "a2e676cf45e05bd182ce04f1f5952b09e3789f9bab98caeb4b8bee7bef35b95c",
+      "evidence_spans": [
+        {
+          "start": 7,
+          "end": 50,
+          "sha256": "39c2501404d660a194813eb46063801b7462ed5e8e00854485d1673eb77ae263",
+          "occurrences": 1
+        }
+      ]
+    }
+  ]
+}

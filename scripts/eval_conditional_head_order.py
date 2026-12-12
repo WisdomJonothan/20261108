@@ -17,7 +17,7 @@ from sklearn.preprocessing import StandardScaler
 from analyze_bright_boundary_transfer import paired_intervals
 from audit_grade_budget_reallocation import value
 from conditional_residual_retrieval import file_sha, load, save
-from eval_fixed_ten_inversions import candidates, graded_pairs
+from eval_fixed_ten_inversions import LEFT, RIGHT, candidates, graded_pairs, source_protection
 from eval_full_head_evidence_budget import DISCOUNT, PANELS, evaluation_labels, key, reader_rows
 from ir_metrics import ndcg_at_k
 from official.scorer import load_qrels
@@ -56,7 +56,7 @@ def features(base, bank, source):
                             source_rank("pointwise"), [int(bank[d]["verified"]) for d in base]))
 
 
-def prepare(archive, work, assignment):
+def prepare(archive, work, assignment, cross_guard):
     output, locks = {}, {}
     for panel, (source, lock) in SOURCES.items():
         setup = SimpleNamespace(source=archive/source, lock=archive/lock, panel=panel,
@@ -70,9 +70,15 @@ def prepare(archive, work, assignment):
             if key(row) != key(original) or base != original["base"] or len(set(base)) != SIZE:
                 raise ValueError(f"{panel} original candidate membership changed")
             component = assignment[key(row)] if panel.startswith("reteco") else None
-            rows.append(dict(domain=row["domain"], qid=row["qid"], base=base, component=component,
-                             input=features(base, grades, upstream), guarded=original["ranks"]["guarded"],
-                             inversions=original["moves"]))
+            record = dict(domain=row["domain"], qid=row["qid"], base=base, component=component,
+                          input=features(base, grades, upstream), guarded=original["ranks"]["guarded"],
+                          inversions=original["moves"])
+            if cross_guard:
+                raw = np.asarray([[grades[d]["direct"],value(grades[d],"verified")] for d in base])
+                same_direction = (raw[RIGHT] > raw[LEFT]).all(axis=1)
+                record["eligible_pairs"] = same_direction & ~source_protection(
+                    base,upstream["upstream"],upstream["pointwise"])
+            rows.append(record)
         if len(rows) != PANELS[panel] or len({key(r) for r in rows}) != len(rows):
             raise ValueError(f"{panel} query roster changed")
         output[panel] = rows
@@ -151,12 +157,12 @@ def freeze(args):
     if digest(assigned["rows"]) != assigned["sha256"]:
         raise ValueError("Canonical TRAIN components changed")
     components = {key(r): r["component"] for r in assigned["rows"]}
-    panels, locks = prepare(args.archive, args.work, components)
+    panels, locks = prepare(args.archive, args.work, components, args.cross_existing_guard)
     native = [p for p in PANELS if p.startswith("reteco")]
     by_domain = {d:load_qrels(args.data_root/d/"qrels_train.txt")
                  for d in {r["domain"] for p in native for r in panels[p]}}
     gold = {key(r):by_domain[r["domain"]][r["qid"]] for p in native for r in panels[p]}
-    order, _, counts = candidates()
+    order, reversed_pairs, counts = candidates()
     packets, fits = {}, {}
     for panel, rows in panels.items():
         excluded = {r["component"] for r in rows} if panel in native else set()
@@ -179,6 +185,15 @@ def freeze(args):
                 exact = int(np.argmax(np.where(counts == row["inversions"], utilities, -np.inf)))
                 decisions[name+"_bounded"] = [base[i] for i in order[bounded]]
                 decisions[name+"_matched"] = [base[i] for i in order[exact]]
+                if args.cross_existing_guard:
+                    valid = ((counts == row["inversions"])
+                             & ~(reversed_pairs & ~row["eligible_pairs"]).any(axis=1))
+                    if not valid.any() or not any(
+                            list(order[j]) == [base.index(d) for d in row["guarded"]]
+                            for j in np.flatnonzero(valid)):
+                        raise ValueError("The original guard's same-count order is infeasible")
+                    guarded = int(np.argmax(np.where(valid, utilities, -np.inf)))
+                    decisions["protected_"+name+"_matched"] = [base[i] for i in order[guarded]]
             out.append({k:row[k] for k in ("domain","qid","base","inversions")} | dict(ranks=decisions))
         packets[panel] = dict(panel=panel, rows=out, rows_sha256=digest(out), **locks[panel])
     save(args.output, dict(panels=packets, fits=fits, component_lock_sha256=assigned["sha256"],
@@ -196,6 +211,11 @@ def score(args):
                    ("conditional_bounded","base"), ("pooled_bounded","base"), ("pairwise_bounded","base"))
     for panel, packet in predictions["panels"].items():
         names = list(packet["rows"][0]["ranks"])
+        contrasts = list(differences)
+        if "protected_conditional_matched" in names:
+            contrasts.extend((f"protected_{arm}_matched","guarded") for arm in ("conditional","pairwise","pooled"))
+            contrasts.extend((f"protected_{arm}_matched",f"{arm}_matched")
+                             for arm in ("conditional","pairwise","pooled"))
         label_setup = SimpleNamespace(data_root=args.data_root if panel.startswith("reteco") else args.external,
                                       archive=args.archive)
         gold = evaluation_labels(packet,label_setup)
@@ -230,9 +250,9 @@ def score(args):
                                                    -rows[i]["values"][arm]) > 1e-12 for i in indices):
                     raise ValueError(f"Second scorer disagrees on {panel}/{domain}/{arm}")
                 verified += len(indices)
-        delta = np.asarray([[r["values"][a]-r["values"][b] for a,b in differences] for r in rows])
+        delta = np.asarray([[r["values"][a]-r["values"][b] for a,b in contrasts] for r in rows])
         paired = paired_intervals(clusters,[np.array(indices) for indices in grouped.values()],delta,
-                                  list(grouped),[f"{a}_vs_{b}" for a,b in differences])
+                                  list(grouped),[f"{a}_vs_{b}" for a,b in contrasts])
         macro = {a:mean(mean(rows[i]["values"][a] for i in idx) for idx in grouped.values()) for a in names}
         moves = {a:{k:sum(r["swaps"][a][k] for r in rows) for k in rows[0]["swaps"][a]} for a in names}
         output[panel] = dict(rows=rows,macro=macro,paired=paired,moves=moves,independently_verified=verified)
@@ -250,6 +270,8 @@ if __name__ == "__main__":
         p = stages.add_parser(stage)
         for path in paths:
             p.add_argument("--"+path,type=Path,required=True)
+        if stage == "freeze":
+            p.add_argument("--cross-existing-guard",action="store_true")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a fresh output path")
