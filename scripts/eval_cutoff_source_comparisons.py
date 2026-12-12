@@ -119,7 +119,7 @@ def grade(row, gold, steps):
                 lost=int(row["edited"] and base[9] in gold))
 
 
-def summarize(rows, support, clusters, arms=ARMS, contrasts=CONTRASTS):
+def summarize(rows, support, clusters, arms=ARMS, contrasts=CONTRASTS, interaction=None):
     groups = defaultdict(list)
     for i,row in enumerate(rows):
         groups[row["domain"]].append(i)
@@ -129,8 +129,13 @@ def summarize(rows, support, clusters, arms=ARMS, contrasts=CONTRASTS):
 
     scores = {a:macro([r["scores"][a] for r in rows]) for a in (REFERENCE,*arms,"original")}
     data = np.asarray([[r["scores"][a]-r["scores"][b] for a,b in contrasts] for r in rows])
-    intervals = paired_intervals(support,[np.asarray(ids) for ids in groups.values()],data,list(groups),
-                                 [f"{a}_vs_{b}" for a,b in contrasts],clusters)
+    labels = [f"{a}_vs_{b}" for a,b in contrasts]
+    if interaction is not None:
+        a,b,c,d = interaction
+        effects = [r["scores"][a]-r["scores"][b]-r["scores"][c]+r["scores"][d] for r in rows]
+        data = np.column_stack((data,effects))
+        labels.append("source_by_position")
+    intervals = paired_intervals(support,[np.asarray(ids) for ids in groups.values()],data,list(groups),labels,clusters)
     annotations = [[i for i in g if rows[i]["steps"]] for g in groups.values()]
     step = {a:dict(gained=sum(r["steps"][a][0] for r in rows if r["steps"]),
                    lost=sum(r["steps"][a][1] for r in rows if r["steps"]),
@@ -153,6 +158,7 @@ def score(args):
     out = {}
     arms = packet.get("arms", ARMS)
     contrasts = packet.get("contrasts", CONTRASTS)
+    interaction = packet.get("interaction")
     old_pair = load(args.archive/"cutoff_source_comparison_results_20261212.json.gz") if "arms" in packet else None
     for name,panel in packet["panels"].items():
         gold,exclusions,flags = judgments(args,name,panel)
@@ -175,12 +181,12 @@ def score(args):
                 raise ValueError("The target-first ranking did not match the original paired experiment")
             graded.append(result)
             support.append(dict(corpus_sha256=row["corpus_sha256"],positive_ids=sorted(g)))
-        summary = summarize(graded,support,[r["component"] for r in panel] if name=="reteco" else None,arms,contrasts)
+        summary = summarize(graded,support,[r["component"] for r in panel] if name=="reteco" else None,arms,contrasts,interaction)
         if flags:
             keep = [i for i,r in enumerate(panel) if key(r) not in flags]
             if len(keep)!=1377:
                 raise ValueError("BRIGHT overlap roster drifted")
-            summary["overlap_removed"] = summarize([graded[i] for i in keep],[support[i] for i in keep],None,arms,contrasts)
+            summary["overlap_removed"] = summarize([graded[i] for i in keep],[support[i] for i in keep],None,arms,contrasts,interaction)
         out[name] = summary | {"rows":graded}
         print(name,summary["scores"],summary["within_source"],flush=True)
     save(args.output,dict(datasets=out, costs=packet["costs"], scoring_wall=packet["scoring_wall"],
