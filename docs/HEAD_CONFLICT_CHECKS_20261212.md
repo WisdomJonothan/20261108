@@ -20,3 +20,33 @@ python scripts/eval_head_conflict_checks.py score --predictions "$WORK/predictio
 ```
 
 The paired-reader fixture already holds the original query and the same three sets of excerpts. The scorer verifies byte equality of each excerpt across the earlier pair inputs. Public outputs carry only document IDs, logits and measured costs.
+
+## Results on shared candidate and edit budgets
+
+| Panel | Unchanged | Prior expanded policy | Added support | Added support and temporal conflict | Added support and entity/version conflict |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 183 | .33591 | .33578 | .33526 | .33395 | .33659 |
+| RETECO TRAIN 242 | .27935 | .30438 | .29708 | .29391 | .29587 |
+| Independent MuSiQue 192 | .66967 | .68720 | .65844 | .65618 | .65636 |
+| Independent MultiHop-RAG temporal 42 | .77152 | .75883 | .71992 | .70850 | .72404 |
+
+| Panel | Temporal minus entity/version, shared-support 95% interval | Temporal minus prior, shared-support 95% interval |
+| --- | ---: | ---: |
+| RETECO TRAIN 183 | -.00264 [-.01291, +.00716] | -.00183 [-.01021, +.00624] |
+| RETECO TRAIN 242 | -.00195 [-.00734, +.00303] | -.01046 [-.01832, -.00178] |
+| Independent MuSiQue | -.00018 [-.00746, +.00672] | -.03102 [-.04415, -.01850] |
+| Independent temporal news | -.01555 [-.03643, .00000] | -.05033 [-.11478, -.01746] |
+
+The support feature alone accounts for much of the drop on both independent datasets. On MuSiQue the prior policy has 19 first-rank corrections and 5 losses. The support policy has 9 and 17 at the same 44 edits. The temporal-conflict signal does not recover that drop. In the target-domain-withheld sensitivity, temporal conflict versus entity/version conflict is **-.00497** and **+.00391** on the two RETECO panels; both paired intervals include zero. The discriminator passes none of the progression conditions.
+
+The RETECO 242 query-weighted difference between the temporal-conflict policy and the prior is **+.00259**, with 26 relevant first results gained and 15 lost compared with 24 gained and 16 lost. Under the official equal-domain weighting, the only IOTA question loses .15130, contributing **-.01164** to the macro difference. Without this domain, the remaining mean difference becomes **+.00127**. This isolates the native sign change from the much larger losses across both independent datasets.
+
+| Instruction | Calls/query | Tokens/query | Scoring seconds/query | Queries per scoring second | Peak allocated GiB | GPU hours per 1,000 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Support | 3 | 1,302 | .185 | 5.41 | 1.81 | .0513 |
+| Temporal conflict | 3 | 1,320 | .184 | 5.43 | 1.81 | .0512 |
+| Entity/version conflict | 3 | 1,314 | .184 | 5.44 | 1.81 | .0511 |
+
+One RTX 4060 Laptop GPU processes **5,931** inputs and **2,594,262** prompt tokens in **390** batches. Synchronized scoring takes **364.22 seconds** and end-to-end time is **383.85 seconds**. The longest tokenized input contains **1,472** tokens and no input was truncated. The maximum reserved memory is **2.40 GiB**. Both support-plus-conflict comparisons therefore cost six additional model inputs per query and about **.102 GPU hours per thousand**, with zero generated tokens or paid API cost.
+
+An independent check reproduced the original action decisions, all per-domain edit counts and paired macro effects. Both new and prior methods retain the same ten documents. [Physical score bank](../results/analysis/head_conflict_checks_measurement_20261212.json.gz) · [Frozen ranking decisions](../results/analysis/head_conflict_checks_predictions_20261212.json.gz) · [Independent and native results](../results/analysis/head_conflict_checks_results_20261212.json.gz)
