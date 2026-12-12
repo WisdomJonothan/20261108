@@ -7,7 +7,9 @@ The official primary metric is **nDCG@10, averaged equally over 13 domains**.
 
 [当前进度（12 月 12 日）](docs/CURRENT_PROGRESS_20261211.md) · [研究进度详录](docs/RESEARCH_PROGRESS_20261203.md) · [当前系统论文 PDF](paper/system_revision_20261211.pdf) · [论文源稿](docs/PAPER_SYSTEM_REVISION_20261211.md) · [提交与复现手册](docs/SUBMISSION.md) · [复现与文档索引](docs/README.md)
 
-当前参赛系统在 519 道官方 dev 题上为 **0.40674**，比初版高 **0.04864**，13 域均提升。近期研究追踪相关文档从被读到、获得支持票到进入前十的过程。242 道官方 TRAIN 留出题的同批次回放中，三阶段精读从 14 扩至 60 篇提高 **0.01267**，去掉仅一道题的 IOTA 域后提高 **0.00577**。在完整 1,211 道官方 TRAIN 题上，用官方查询提示补齐 100 篇候选中的后 20 篇，Recall@100 从 **0.60018** 提到 **0.62219**。183 道 TRAIN 题的同预算重排显示，查询提示新增的 13 个相关文档中，2 个进入 BGE 的前十，0 个进入等权融合的前十。独立时间新闻集上，精读从 30 扩到 60 篇得分持平。正式 test 排序待生成。 [当前结果与队列](docs/CURRENT_PROGRESS_20261211.md) · [入榜归因](docs/MATCHED_WIDE_READER_MODELS_20261211.md#where-the-8b-only-admissions-disappeared) · [实测成本](docs/OFFICIAL_INFERENCE_COST_20261203.md)
+当前参赛系统在 519 道官方 dev 题上达到 **0.40674** domain-macro nDCG@10，较初版提高 **0.04864**，13 域均有提升。正式 test 排序待生成。 [官方 dev 复算](results/analysis/evidence_consensus_head_official_dev_20261126.json) · [当前结果与提交联调](docs/CURRENT_PROGRESS_20261211.md)
+
+研究围绕一个问题展开：新找到的证据怎样进入最终前十？官方 TRAIN 1,211 题上，用查询提示补齐 100 篇候选中的后 20 篇，Recall@100 从 **0.60018** 提到 **0.62219**。183 道 TRAIN 题的同预算对照中，13 个新增相关文档有 2 个进了 BGE 的前十，等权融合保留了 0 个。独立 BRIGHT 全库 1,384 题上，在固定召回下，使用 RETECO 微调重排器的融合得分提高 **0.01520**。 [同预算入榜分析](docs/OFFICIAL_QUERY_GUIDANCE_RETRIEVAL_20261212.md#reranking-results-on-183-train-questions) · [BRIGHT 独立结果](docs/BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) · [实测成本](docs/CURRENT_PROGRESS_20261211.md#实测推理成本)
 
 <details>
 <summary>展开历次实验、机制分析与协议</summary>
