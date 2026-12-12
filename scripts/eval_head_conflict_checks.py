@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter,defaultdict
 from pathlib import Path
-from statistics import mean
 from time import perf_counter
 
 from conditional_residual_retrieval import file_sha,load,save
@@ -30,8 +29,8 @@ def inputs(args):
         or reference["digest"]!=digest([reference["runs"][k] for k in ("panel_holdout","unseen_domain")])
         or reference["source_sha256"]!=file_sha(args.pair_scores) or reference["previous_sha256"]!=file_sha(args.prior_gate)):
         raise ValueError("The baseline must be the frozen two-candidate action experiment")
-    if (digest(measured["rows"])!=measured["rows_sha256"] or measured["lock_sha256"]!=source["identity"]["lock_sha256"]
-        or len(measured["rows"])!=len(source["rows"])!=659):
+    if (digest(measured["rows"])!=measured["rows_sha256"] or
+        measured["lock_sha256"]!=source["identity"]["lock_sha256"]):
         raise ValueError("The measured conflict inputs must use the original reader fixture")
     if len(measured["rows"])!=659 or len(source["rows"])!=659:
         raise ValueError("Expected all 659 measured topics")
