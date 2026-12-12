@@ -52,3 +52,19 @@ python scripts/audit_support_disjoint_width.py adjudicate --lock "$WORK.lock.jso
   --predictions "$WORK/predictions.json.gz" --results "$WORK/results.json.gz" \
   --output "$WORK/decision.json.gz"
 ```
+
+
+## Results on all 183 TRAIN questions
+
+| Comparison at fixed upstream lists | nDCG@10 | Candidate ideal nDCG@10 |
+| --- | ---: | ---: |
+| Archived 14-document execution | .33591 | — |
+| 14-document prefix of the measured 60 | .32899 | .55240 |
+| 30-document prefix | .32803 | .60936 |
+| All 60 documents | .32940 | .67335 |
+
+Widening from 14 to 60 in the shared score bank gives **+.00041 [−.00415, +.00444]**. The 60-document result is **.00651 below** the archived narrow execution. The registered width gate fails. Of **78** newly visible judged positives, **13** reach either reader ballot and **2** enter the final ten. The added documents cover **37** annotated evidence steps beyond the original reading prefix. No additional step from those documents reaches the final ten. Across all membership changes, one step is gained and one is lost.
+
+Three other preregistered comparisons used the locked grades. The membership-utility router gains **+.00062** over the unread-evidence allocation and **+.000004** over the equal-budget uniform allocation. With 22 explanations, the membership-utility policy gains **+.00053** over the possible-entry heuristic and **+.00002** over adding the next eight documents by original rank. Transferring explanation-selected membership onto the direct order changes nDCG@10 by **−.00326** against direct full-width scoring and **+.00585** against the fully explained ranking. All four advancement criteria fail. These comparisons distinguish opportunity from conversion by changing one assignment or ranking decision at a time.
+
+The 60-document execution used **180** logical judgments and **112,462** prompt tokens per query on average, across **1,379** forward batches. The RTX 3090 used **43.81 GPU seconds/query** at **.02282 queries/GPU-second**, with **12.28 GiB** peak allocated and **17.88 GiB** peak reserved. That is **12.17 GPU-hours per thousand queries**. Paid API cost is zero. The narrower and selective settings reuse this run and have separately recorded logical token budgets. [Frozen ranking manifest](../results/analysis/reading_width_183_20261212/frozen/manifest.json) · [Width outcomes](../results/analysis/reading_width_183_20261212/scored/width-results.json.gz) · [All preregistered decisions](../results/analysis/reading_width_183_20261212/scored/manifest.json)

@@ -1,0 +1,17 @@
+{
+  "kind": "native-183",
+  "frozen_manifest_sha256": "f1740e201838594d2415d17095ed6ec1ad854deb3d406511f3894a2fe29a6bc0",
+  "study_decisions": {
+    "fixed_width": false,
+    "width_allocation": false,
+    "explanation_budget": false,
+    "retained_rank": false
+  },
+  "files": {
+    "allocation-results.json.gz": "91c5b80ac3c2cb16e470aa5f7bb002d0b957a765a07a6599d74d63142106d00f",
+    "explanation-budget-results.json.gz": "b16ada01d949a1fe3e3e9af754446bd0ef1e9c840fa3414a60f955a599468289",
+    "retained-rank-results.json.gz": "2bd60cf73b7fc0656549fa1f1275a2a41899b182f7898267d60128dab0365bae",
+    "width-decision.json.gz": "c26cd871b5d5b0fea34ae54f7501fb01e2cdfa85fbf4889213a4923bf028dcb4",
+    "width-results.json.gz": "47a3bb7cf52eac78d3a12b30ca80965d77389e35c279d08922142edd2a59b671"
+  }
+}

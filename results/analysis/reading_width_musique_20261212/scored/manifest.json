@@ -1,0 +1,9 @@
+{
+  "kind": "external",
+  "dataset": "musique",
+  "frozen_manifest_sha256": "591533c498365148dba6a3e26f2a1ab47de86c2dfaf8e98c2e3d909a27b695da",
+  "meets_criterion": false,
+  "files": {
+    "results.json.gz": "33d4b3658915a1b017ca297138cd0a68f4642cee735e24e08c0a3f0e4a4d6b2b"
+  }
+}

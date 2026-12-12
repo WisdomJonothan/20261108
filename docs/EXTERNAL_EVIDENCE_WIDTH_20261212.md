@@ -27,7 +27,7 @@ The 42-query comparison uses the same two upstream rankings and the same 60-docu
 
 Reading 60 instead of 14 moved nDCG@10 by **+.00076**, with a paired shared-support 95% interval of **[.00000, +.00153]**. This missed the registered **+.005** advancement threshold. Reading 60 instead of 30 changed no per-query nDCG@10. The reading pool held more labeled evidence at 60, while top-ten evidence recall and all-support success stayed flat. This reproduces the distinction between reading an article and getting the article into the final result within an independent corpus.
 
-The full three-stage schedule on one RTX 3090 used **180** logical judgments and **93,977** prompt tokens per query in **31.66 GPU seconds**, or **.03158** queries per GPU-second. The run had **315** physical batches, with peak **8.65 GiB** allocated and **9.93 GiB** reserved. Cost was **8.80 GPU-hours per thousand queries** and zero paid API calls. The shorter results replay the same score bank. MuSiQue is in inference. [Frozen rankings](../results/analysis/external_evidence_width_multihop_news_predictions_20261212.json.gz) · [Scores and measured costs](../results/analysis/external_evidence_width_multihop_news_results_20261212.json.gz)
+The full three-stage schedule on one RTX 3090 used **180** logical judgments and **93,977** prompt tokens per query in **31.66 GPU seconds**, or **.03158** queries per GPU-second. The run had **315** physical batches, with peak **8.65 GiB** allocated and **9.93 GiB** reserved. Cost was **8.80 GPU-hours per thousand queries** and zero paid API calls. The shorter results replay the same score bank. The MuSiQue results appear below. [Frozen rankings](../results/analysis/external_evidence_width_multihop_news_predictions_20261212.json.gz) · [Scores and measured costs](../results/analysis/external_evidence_width_multihop_news_results_20261212.json.gz)
 
 ## Reproduction
 
@@ -56,3 +56,19 @@ python scripts/eval_external_evidence_width.py score --lock "$WORK.lock.json.gz"
   --archive-dir results/analysis --external "$EXTERNAL_LABEL_ROOT" \
   --predictions "$WORK/predictions.json.gz" --output "$WORK/results.json.gz"
 ```
+
+
+## MuSiQue results on all 192 questions
+
+Scores average the hop strata equally within this independent task.
+
+| Evidence policy | nDCG@10 | Top-ten evidence recall | All-support success | Candidate ideal nDCG@10 |
+| --- | ---: | ---: | ---: | ---: |
+| Tuned upstream ranking alone | .68863 | .70833 | .36979 | — |
+| Read 14 | .66967 | .72049 | .38542 | .81148 |
+| Read 30 | .67057 | .72483 | .39583 | .84716 |
+| Read 60 | .67211 | .72917 | .40625 | .86086 |
+
+Reading 60 instead of 14 raises nDCG@10 by **+.00244 [−.00153, +.00701]**. Relative to the tuned upstream list, reading 60 yields **3.65 percentage points** more all-support successes and **.01652 lower nDCG@10**. This is a measured trade-off between retrieving a complete evidence set and its discounted document order. The preregistered advancement gate fails.
+
+The measured 60-document Qwen3-4B run on one RTX 3090 used **180** logical judgments and **53,517** input tokens per query, across **1,440** batches. It used **27.81 GPU seconds/query**, or **.03596 queries/GPU-second**, with **8.72 GiB** peak allocated memory and **10.09 GiB** reserved. This is **7.72 GPU-hours per thousand queries**, with zero API charges. The narrower replays average **13,076** and **27,098** input tokens respectively with no additional model run. [Frozen predictions](../results/analysis/reading_width_musique_20261212/frozen/predictions.json.gz) · [Independent judgment join and measured costs](../results/analysis/reading_width_musique_20261212/scored/results.json.gz)
