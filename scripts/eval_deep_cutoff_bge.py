@@ -252,6 +252,9 @@ def freeze(args):
                     choices[name+"_guarded"] = winner if logits[winner] > logits[incumbent] else incumbent
                 record["incumbent"] = incumbent
                 record["nominees"] = choices
+                nominee = choices["semantic_deep10"]
+                record["admission_priority"] = dict(margin=logits[nominee]-logits[incumbent],
+                                                     absolute=logits[nominee])
             for arm, doc in choices.items():
                 docs = [*head, doc]
                 ledger = row["ledger"] | changed["ledger"]
@@ -274,9 +277,33 @@ def freeze(args):
             record["ranks"].setdefault("semantic200_slot_fusion", row["ranks"]["raw30_fusion"])
         record["logical_inputs"] = row["logical_inputs"]
         rows.append(record)
+    if shortlist_mode:
+        half_budget_orders(rows)
     save(args.output, dict(rows=rows, sha256=digest(rows), judges=b["judges"],
                           baseline_sha256=file_sha(args.baseline), prepared_sha256=file_sha(args.prepared),
                           physical_cost=costs, wall_seconds=perf_counter()-start))
+
+
+def half_budget_orders(rows):
+    by_domain = defaultdict(list)
+    for row in rows:
+        if row.get("admission_priority",{}).get("margin",0.) > 0:
+            by_domain[row["domain"]].append(row)
+    for priority in ("margin","absolute"):
+        chosen = {
+            key(row)
+            for entries in by_domain.values()
+            for row in sorted(entries,key=lambda r: (-r["admission_priority"][priority],str(r["qid"])))
+            [:(len(entries)+1)//2]
+        }
+        name = "semantic_half_"+priority
+        for row in rows:
+            active = key(row) in chosen
+            row["ranks"][name+"_fusion"] = row["ranks"]["semantic_deep10_fusion" if active else "raw30_fusion"]
+            if "nominees" in row:
+                row["nominees"][name] = row["nominees"]["semantic_deep10"] if active else row["incumbent"]
+                row["replacement_inputs"][name] = (row["replacement_inputs"]["semantic_deep10"] if active
+                                                    else row["logical_inputs"]["30"])
 
 
 def score(args):
@@ -322,6 +349,8 @@ def score(args):
     if "semantic_deep10_fusion" in arms:
         contrasts.extend([(f"semantic_deep10{suffix}_fusion",f"raw_deep10{suffix}_fusion")
                           for suffix in ("","_guarded")])
+    if "semantic_half_margin_fusion" in arms:
+        contrasts.append(("semantic_half_margin_fusion","semantic_half_absolute_fusion"))
     values = np.array([[r["ndcg"][a]-r["ndcg"][b] for a,b in contrasts] for r in scored])
     inference = paired_intervals(scored, [np.array(i) for i in groups.values()], values, list(groups),
                                  [f"{a}_vs_{b}" for a,b in contrasts], [r["component"] for r in scored])

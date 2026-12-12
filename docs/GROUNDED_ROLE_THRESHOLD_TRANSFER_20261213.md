@@ -18,6 +18,8 @@ For the topical instruction, the RETECO boundary reduces accepted unsupported cl
 
 As a label-aware check, even the best single boundary for the topical scores in each evaluated dataset would achieve **62.50%** on native and **67.50%** on MuSiQue. Allowing a different ideal boundary for each comparison gives **89.58%** and **90.00%**. When a correct score lies above the incorrect score, a boundary between them can separate both decisions. When the order reverses or ties, any threshold can get at most one of the two labels correct. These calculations diagnose the gap. The actual decisions use the pilot threshold. [Independent boundary audit](../results/analysis/support_boundary_gap_20261213.json.gz)
 
+At half coverage, choose which pairwise preferences to act on by the absolute difference between the two scores or by the larger raw score. Use the same budget for both rules and give fractional credit at the confidence tie on the boundary. With the topical instruction the margin gives **91.67%** vs **79.17%** selective accuracy on the strict native set, and **95.65%** vs **91.74%** on MuSiQue. These are matched coverage diagnostics, with the rank winner unchanged on every evaluated pair. Each corpus sets the budget from its own comparison count. [Paired results at four coverage levels](../results/analysis/support_boundary_coverage_20261213.json.gz)
+
 ## Measured costs
 
 | Separate measurement | Model inputs | Prompt tokens | Scoring seconds | Wall seconds including startup | Peak allocated | Scoring hours per thousand units |

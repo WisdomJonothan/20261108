@@ -1,7 +1,7 @@
 """Separate limits from score ordering and from a single decision boundary."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from math import isclose, nextafter, inf
 from pathlib import Path
@@ -28,6 +28,24 @@ def bounds(pairs, fitted):
     )
 
 
+def selective_accuracy(pairs, confidence, coverage):
+    bins = defaultdict(lambda: [0.,0.])
+    for a,b,w in pairs:
+        bucket = bins[confidence(a,b)]
+        bucket[0] += w
+        bucket[1] += w * (float(a>b)+.5*float(a==b))
+    target = sum(w for _,_,w in pairs)*coverage
+    remaining = target
+    correct = 0.
+    for _,(weight,hits) in sorted(bins.items(),reverse=True):
+        take = min(remaining,weight)
+        correct += take * hits/weight
+        remaining -= take
+        if remaining <= 1e-12:
+            break
+    return correct/target
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("native","native-results","external","external-results","external-lock","thresholds","output"):
@@ -47,6 +65,7 @@ def main():
     bank = {(r["qid"],r["docid"]):r["logits"] for r in external["rows"]}
     pairs_per_question = Counter((q,t) for q,t,_,_ in lock["cases"])
     output = {}
+    coverage = {}
     for arm,result in native["arms"].items():
         keep = [r for r in result["rows"] if not any(r["pilot_overlap"].values())]
         native_pairs = [(r["supported_score"],r["unsupported_score"],1.) for r in keep]
@@ -63,7 +82,15 @@ def main():
                                external_grade["metrics"][arm]["retained_threshold"]["balanced_accuracy"])):
             raise ValueError("The diagnostic does not reproduce the previously frozen grading")
         output[arm] = {"native":within,"musique":other}
+        coverage[arm] = {
+            task:{str(fraction):dict(
+                margin=selective_accuracy(pairs,lambda a,b: abs(a-b),fraction),
+                yes_level=selective_accuracy(pairs,max,fraction))
+                  for fraction in (.25,.50,.75,1.)}
+            for task,pairs in (("native",native_pairs),("musique",external_pairs))
+        }
     save(args.output,dict(results=output,
+                          coverage_analysis=coverage,
                           description="Test-label bounds for diagnosis only; thresholds are not chosen for decisions."))
     print(output,flush=True)
 
