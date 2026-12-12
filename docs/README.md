@@ -121,6 +121,7 @@
 | 20261212 | [Spend eight extra explanations on candidates that could enter the top ten](EXPLANATION_ADMISSION_BUDGET_20261212.md) | 说明 / 分析 |
 | 20261212 | [Allocate costly evidence reading by its expected contribution to the final ten](EXPECTED_MEMBERSHIP_READ_BUDGET_20261212.md) | 说明 / 分析 |
 | 20261212 | [Predict the value of admitting a deep candidate into a fixed reading slot](DEEP_CUTOFF_EXCHANGE_20261212.md) | 说明 / 分析 |
+| 20261212 | [Read deep challengers on the frozen slot-30 topics](DEEP_CUTOFF_READER_20261212.md) | 方案 / 复现 |
 | 20261212 | [Read same-source and cross-source candidate pairs](CUTOFF_SOURCE_COMPARISONS_20261212.md) | 说明 / 分析 |
 | 20261212 | [Compare newcomers and shared candidates at a five-document reading budget](CUTOFF_PROVENANCE_READER_20261212.md) | 说明 / 分析 |
 | 20261212 | [Isolate passage position in paired evidence judgments](CUTOFF_PASSAGE_POSITION_20261212.md) | 说明 / 分析 |
