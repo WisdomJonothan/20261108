@@ -164,14 +164,14 @@ Each query keeps its original top 30 and adds 10/20/40/70 documents sampled from
 
 ## 7. Depth-aware calibration (P1 probe)
 
-A cross-fitted logistic/linear LambdaRank calibrator was trained on out-of-fold features from the other folds and evaluated on the held-out fold, then aggregated over the 183 shared-support topics. Features include dense score/rank, BGE score/rank, rank disagreement, K, score margins and spreads, log query length, n windows, and domain one-hots. Scores are converted to within-query relevance probabilities and fused with dense by the fixed reference scale.
+A cross-fitted logistic/linear LambdaRank calibrator was trained on out-of-fold features from the other folds and evaluated on the held-out fold, over all **1,211** TRAIN topics. (The 183-topic shared-support set is used only for the exact decomposition in Sections 3 and 6; it is not the calibration support.) Features include dense score/rank, BGE score/rank, rank disagreement, score margins and spreads, log query length, n windows, and domain one-hots.
 
-| K | Fusion | BGE tuned | LogReg | LambdaRank |
+| K | Fusion | BGE tuned | LogReg (all features) | LambdaRank (all features) |
 |---:|---:|---:|---:|---:|
 | 30 | .26242 | .25644 | .26747 | **.27364** |
-| 100 | .27169 | .24314 | .27222 | .27343 |
+| 100 | .27169 | .24314 | .27195 | .26843 |
 
-At K=30, LambdaRank is +.01122 over fusion; LogReg is +.00505. At K=100 the gains collapse to +.00174 and +.00053.
+At K=30, LambdaRank is +.01122 over fusion and LogReg is +.00505. At K=100, LogReg is only +.00025 and LambdaRank is **−.00326**. The earlier draft's K=100 LambdaRank value (.27343) was a transcription error; the artifact value is .26843. The LambdaRank gain therefore does not survive the wider pool.
 
 **Robustness of the K=30 LambdaRank gain:**
 
@@ -180,9 +180,30 @@ At K=30, LambdaRank is +.01122 over fusion; LogReg is +.00505. At K=100 the gain
 - Leave-one-domain-out: all 13 re-fits remain positive on the remaining 12 domains, but the minimum is only +.00110 (workplace excluded) and the maximum is +.02074.
 - Coefficients are dominated by `log1p(query_tokens)` and `dense_spread`; the model is partly learning a query-length/heterogeneity prior, not a clean depth signal. `candidate K` and `window count` have small effects.
 
-**Verdict.** The calibration probe is a positive signal, not a result. It must not be reported as a method yet: the confidence interval is wide, the domain pattern is not stable, and the gain disappears at K=100. Before any paper claim, it needs (a) a held-out dataset not used for feature or threshold selection, (b) an equal-budget comparison against a global λ and a fixed-reference scale, and (c) a version without query-length features to test whether the gain is just a length prior.
+### 7.1 Lower-capacity score-only calibration
 
----
+Because the all-feature model is dominated by query-length proxies, I ran a stricter seven-feature logistic regression using only within-query score shape: dense z, BGE z, BGE margin to the tenth score, dense margin to the tenth, log spread ratio, z difference, and z product. It excludes query length, token counts, explicit rank, explicit K, and domain. Cross-fitting is the same three-fold split.
+
+| K | Equal-z fusion | Score-only LogReg | Delta | Domain-bootstrap 95% CI | Positive domains |
+|---:|---:|---:|---:|---:|---:|
+| 30 | .26242 | .26694 | **+.00453** | [−.00458, .01412] | 7/13 |
+| 50 | .26646 | .27347 | **+.00702** | [−.00096, .01572] | 8/13 |
+| 100 | .27169 | **.27859** | **+.00690** | [−.00057, .01575] | 8/13 |
+
+The gain is not just a query-length prior: removing those features makes K=100 better, not worse. It is, however, still small relative to the pre-registered +.005 bar with a positive interval; at K=30 the point estimate is below the bar, and every domain bootstrap interval crosses zero.
+
+**External BRIGHT test.** Fit the same seven-feature model on all 1,211 RETECO TRAIN queries at each width, then apply it without any BRIGHT fitting to the frozen BRIGHT mxbai + RETECO-tuned-BGE scores (1,384 questions, 12 collections). Equal-z fusion is the baseline.
+
+| BRIGHT width | Fusion | Score-only LogReg | Delta | Domain-bootstrap 95% CI | Positive collections |
+|---:|---:|---:|---:|---:|---:|
+| 30 | .15895 | .16198 | **+.00303** | [−.00076, .00698] | 7/12 |
+| 100 | .16732 | .16982 | **+.00250** | [−.00265, .00775] | 6/12 |
+
+The external point estimates are positive but below +.005 and the intervals cross zero. The transferable signal is real but not yet a method-level result.
+
+**Fixed-reference variant.** I also refit the score-only model with the dense spread computed over the top 100 while scoring only 30 BGE documents. On BRIGHT K=30 this gives **.16133**, below both plain fixed-reference scaling (.16169) and the within-30 score-only model (.16198). The fixed reference and the learned calibration are not additive, so this combination is rejected.
+
+**Verdict.** The calibration probe is a positive signal, not a result. The all-feature LambdaRank overfits a query-length prior and reverses at K=100; the lower-capacity score-only model survives at K=100 and transfers positively to BRIGHT, but neither clears the pre-registered external/robustness bar. Do not report either as a method yet. They need (a) a genuinely nested BGE retraining protocol rather than reusing OOF scores, (b) a held-out dataset not used for feature or threshold selection, and (c) an equal-budget comparison against the fixed-reference scale and global λ.
 
 ## 8. Wide candidate access (already completed; negative)
 
@@ -208,7 +229,7 @@ Primary contrast, guided vs raw with anchor scale: **−.000696**, 95% CI [−.0
 | Hypothesis | Evidence | Verdict |
 |---|---|---|
 | H1: high-scoring wrong documents cause exits as K grows | Tail maxima rise with K; BGE-alone exits rise sharply; fusion suppresses exits | **Supported as a mechanism, not yet causal** — unjudged labels confound the tail |
-| H2: CE reliability depends on first-stage depth | Calibration gains at K=30, but features dominated by query length/spread and CI includes zero | **Not established**; needs a clean depth-only feature test |
+| H2: CE reliability depends on first-stage depth | Depth-only calibration is worse than fusion; score-only calibration is positive in-domain and on BRIGHT but below the +.005/CI bar | **Not established as a depth effect**; score shape has a small transferable signal |
 | H3: K changes the implicit fusion weight | Fixed-scale arms change nDCG by up to +.00452 at fixed candidates; weight shuffle costs .00566 | **Supported**; query-specific λ however does not beat equal weights |
 | H4: train/test candidate-depth mismatch causes degradation | Fold-0 mixed-depth negatives: +.00324 domain-macro, 95% CI [−.00353, .00908], 7/13 domains negative; gain concentrated in 2-query IOTA and 8-query quant | **Rejected as a standalone fix** (P1 pilot negative) |
 | H5: more candidates alone hurt ranking | Random expansion is flat; BGE degradation disappears when pool/scale are controlled | **Rejected as a standalone explanation** |
@@ -218,10 +239,10 @@ Primary contrast, guided vs raw with anchor scale: **−.000696**, 95% CI [−.0
 ## 10. What this changes
 
 1. **Do not frame the paper as “more candidates hurt”.** The clean statement is: expansion changes which documents compete and the score scale; performance loss appears when the ranker cannot protect existing positives, and it is ranker-dependent. BGE-alone degrades; fusion improves.
-2. **The strongest simple intervention is scale calibration, not a new ranker.** Fixed ref100 at K=30 recovers 74% of the 30→100 fusion gain, but it still pays for 100 BGE scores and is below the .005 bar. This is the baseline any proposed method must beat.
-3. **The calibration probe is not yet a method.** Its K=30 gain is large but fragile; the K=100 collapse and the query-length coefficients are red flags. A paper claim needs an external, untouched test set and a depth-only ablation.
+2. **The strongest simple intervention is scale calibration, not a new ranker.** Fixed ref100 at K=30 recovers 74% of the 30→100 fusion gain, but it uses BGE statistics from 100 documents. Its 30-BGE analog (dense stats from 100, BGE stats from 30) reaches only .26522 (+.00280). The score-only calibrator reaches .26694 with 30 BGE scores, but its domain CI crosses zero and its BRIGHT transfer is only +.00303. Neither is a method-level result, and neither matches the 100-BGE .27169 target. This is the baseline any proposed method must beat.
+3. **The calibration probe is not yet a method.** The all-feature LambdaRank gain is fragile and reverses at K=100; a lower-capacity score-only logistic model is positive at K=100 in-domain (+.0069) and on BRIGHT (+.0025) but its domain intervals cross zero. A paper claim needs nested BGE retraining, an untouched external set, and a depth-only ablation.
 4. **Wide candidate access is closed as a negative result.** Do not spend more GPU on query-guided pools.
-5. **The next scientific question is train/inference depth mismatch.** The model was trained on shallow hard negatives and evaluated on deeper pools. The P1 pilot (mixed shallow/deep negatives, same group size and budget) is the right first test. It must beat an equal-budget standard hard-negative arm, not just the original baseline.
+5. **Train/inference depth mismatch is not a sufficient explanation.** The P1 pilot replaced half the negatives with dense-rank 101–300 documents at equal group size and budget; it gained only +.00324 with a CI crossing zero and 7/13 domains negative. The next method must target ranking calibration or selective deep scoring, not just retrain on deeper negatives.
 
 ---
 
@@ -241,6 +262,8 @@ Primary contrast, guided vs raw with anchor scale: **−.000696**, 95% CI [−.0
 | P1 deep-negative scores (256-word sensitivity) | `results/analysis/deepneg256_fold0_held_scores_20261213.json.gz` |
 | P1 paired evaluation | `results/analysis/deepneg64_fold0_eval_20261213.json` |
 | P1 group builder / evaluator | `scripts/build_ce_deep_groups.py`, `scripts/eval_ce_fold_arm.py` |
+| Calibration feature-group controls | `results/analysis/calibrate_depth_p1_variants_20261213.json.gz`, `scripts/calibrate_depth_p1_variants.py` |
+| BRIGHT calibration transfer | `results/analysis/bright_score_calibration_transfer_20261213.json.gz`, `scripts/bright_score_calibration_transfer.py` |
 
 The P0 replay reads the frozen base bank `results/analysis/deep_cutoff_bge_base_20261213.json.gz` (sha256 `94a03d74…6cd32d`) and the three OOF score archives. The identity checks in Section 1 are the guard against silent re-scoring.
 
