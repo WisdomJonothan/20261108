@@ -12,21 +12,30 @@ from eval_deep_cutoff_bge import indexed
 from score_query_fusion_ce import digest
 
 
-def estimated_ce_scales(rows, values):
+def scale_features(dense, ce):
+    visible = ce[:30]
+    ce_spread = max(visible.std(), 1e-6)
+    dense_spread = max(dense[:30].std(), 1e-6)
+    return [np.log(ce_spread), (visible[:10].mean()-visible[-10:].mean()) / ce_spread,
+            np.log(max(dense.std(), 1e-6) / dense_spread),
+            (max(visible) - np.median(visible)) / ce_spread]
+
+
+def scale_target(ce):
+    return np.log(max(ce.std(), 1e-6) / max(ce[:30].std(), 1e-6))
+
+
+def fit_scale(x, y):
     from sklearn.linear_model import Ridge
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
 
-    def features(dense, ce):
-        visible = ce[:30]
-        ce_spread = max(visible.std(), 1e-6)
-        dense_spread = max(dense[:30].std(), 1e-6)
-        return [np.log(ce_spread), (visible[:10].mean()-visible[-10:].mean()) / ce_spread,
-                np.log(max(dense.std(), 1e-6) / dense_spread),
-                (max(visible) - np.median(visible)) / ce_spread]
+    return make_pipeline(StandardScaler(), Ridge(alpha=10.)).fit(x, y)
 
-    x = np.array([features(*v) for v in values])
-    y = np.array([np.log(max(ce.std(), 1e-6) / max(ce[:30].std(), 1e-6)) for _, ce in values])
+
+def estimated_ce_scales(rows, values):
+    x = np.array([scale_features(*v) for v in values])
+    y = np.array([scale_target(ce) for _, ce in values])
     by_fold = np.array([r["fold"] for r in rows])
     scales = {}
     for f in np.unique(by_fold):
@@ -38,8 +47,7 @@ def estimated_ce_scales(rows, values):
             raise ValueError("A query-support component crosses folds")
         offset = float(np.median(y[fitting]))
         spans = np.quantile(y[fitting], [.02, .98])
-        model = make_pipeline(StandardScaler(), Ridge(alpha=10.))
-        model.fit(x[fitting], y[fitting])
+        model = fit_scale(x[fitting], y[fitting])
         predictions = np.clip(model.predict(x[held]), *spans)
         for i, estimate in zip(np.flatnonzero(held), predictions, strict=True):
             scales[i] = (offset, estimate)

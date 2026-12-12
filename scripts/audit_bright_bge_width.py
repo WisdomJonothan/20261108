@@ -13,13 +13,36 @@ from conditional_residual_retrieval import file_sha, load, save
 from cross_source_rank_roles import bright_labels, key
 from eval_deep_cutoff_bge import rank
 from eval_train_deep_candidate_compression import ideal
+from freeze_bge_width_normalization import fit_scale, scale_features, scale_target, scaled_shortlist
 from ir_metrics import ndcg_at_k
 from prepare_bright_full_pipeline import DOMAINS
 from score_query_fusion_ce import digest
 
 
+def native_scale(archive, crossfit):
+    x, y = [], []
+    frozen = load(archive / "deep_cutoff_bge_base_20261213.json.gz")
+    if digest(frozen["rows"]) != frozen["sha256"]:
+        raise ValueError("The native score-bank identity changed")
+    for fold, bank in frozen["folds"].items():
+        ce_path = archive / f"native_crossfit_fold{fold}_tuned_scores_20261203.json.gz"
+        dense_path = crossfit / f"fold{fold}" / "held-retrieval.json.gz"
+        if file_sha(ce_path) != bank["archive"] or file_sha(dense_path) != bank["retrieval"]:
+            raise ValueError("Scale training requires the same native out-of-fold banks")
+        for ce, dense in zip(load(ce_path)["rows"], load(dense_path)["rows"], strict=True):
+            if key(ce) != key(dense) or ce["docs"] != dense["docs"]:
+                raise ValueError("The native training scores do not align")
+            logits = np.array([item["score"] for item in ce["documents"]])
+            x.append(scale_features(np.array(dense["dense"]), logits))
+            y.append(scale_target(logits))
+    if len(y) != 1211:
+        raise ValueError("The native scale model requires the full frozen TRAIN bank")
+    return fit_scale(x, y), np.quantile(y, [.02, .98])
+
+
 def freeze(args):
     start = perf_counter()
+    transfer = native_scale(args.archive, args.native_crossfit) if args.native_crossfit else None
     rows, sources = [], {}
     for d in DOMAINS:
         folder = args.work / d
@@ -54,11 +77,21 @@ def freeze(args):
                     record["rankings"][name] = ranked[:10]
                     record["costs"][name] = [sum(ledger[doc][field] for doc in pool)
                                              for field in ("model_inputs", "input_tokens")]
+                if arm == "tuned" and transfer:
+                    model, spans = transfer
+                    vector_d = np.array([dense[doc] for doc in docs])
+                    vector_c = np.array([logits[doc] for doc in docs])
+                    estimate = np.clip(model.predict([scale_features(vector_d, vector_c)])[0], *spans)
+                    names = {"tuned30_dense100": 1., "tuned30_native_scale": np.exp(estimate)}
+                    for name, scale in names.items():
+                        record["rankings"][name] = scaled_shortlist(docs, vector_d, vector_c, 100, scale)
+                        record["costs"][name] = record["costs"]["tuned30"]
             rows.append(record)
         sources[d] = file_sha(original)
     if len(rows) != 1384 or len({key(r) for r in rows}) != 1384:
         raise ValueError("The complete independent BRIGHT roster is required")
-    save(args.output, dict(rows=rows, sha256=digest(rows), sources=sources, wall_seconds=perf_counter()-start))
+    save(args.output, dict(rows=rows, sha256=digest(rows), sources=sources, wall_seconds=perf_counter()-start,
+                          scale_fit="out-of-fold RETECO TRAIN logits, no relevance labels" if transfer else None))
 
 
 def score(args):
@@ -101,9 +134,15 @@ def score(args):
         scores = np.array([[r["scores"][arm] for arm in ("zero30","tuned30","zero100","tuned100","oracle30","oracle100")]
                            for r in chosen])
         zero30,tuned30,zero100,tuned100,oracle30,oracle100 = scores.T
-        paired = paired_intervals(chosen, groups, np.column_stack([tuned100-tuned30, (tuned100-zero100)
-                                  -(tuned30-zero30), oracle100-oracle30]), DOMAINS,
-                                  ["tuned_100_vs_30", "adaptation_difference", "oracle_100_vs_30"])
+        contrasts = {"tuned_100_vs_30": tuned100-tuned30,
+                     "adaptation_difference": (tuned100-zero100)-(tuned30-zero30),
+                     "oracle_100_vs_30": oracle100-oracle30}
+        if "tuned30_native_scale" in chosen[0]["scores"]:
+            transferred = np.array([r["scores"]["tuned30_native_scale"] for r in chosen])
+            dense = np.array([r["scores"]["tuned30_dense100"] for r in chosen])
+            contrasts.update(native_scale_vs_tuned30=transferred-tuned30, dense100_vs_tuned30=dense-tuned30,
+                             native_scale_vs_dense100=transferred-dense)
+        paired = paired_intervals(chosen, groups, np.column_stack(list(contrasts.values())), DOMAINS, list(contrasts))
         macros = {arm: mean(mean(chosen[i]["scores"][arm] for i in g) for g in groups)
                   for arm in chosen[0]["scores"]}
         panels[panel] = dict(queries=len(chosen), macros=macros, paired=paired)
@@ -124,6 +163,8 @@ def main():
             parser.add_argument("--"+name, type=Path, required=True)
         if stage == "score":
             parser.add_argument("--predictions", type=Path, required=True)
+        else:
+            parser.add_argument("--native-crossfit", type=Path)
     args = cli.parse_args()
     if args.output.exists():
         cli.error("Use a new output path")
