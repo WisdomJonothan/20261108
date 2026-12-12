@@ -5,3 +5,20 @@ The full training-side pool audit found 597 additional relevant query-document p
 Use original dense and five archived official query-guidance views, then derive weighted word overlap, ordered two-word overlap, and exact year overlap from the first 4,096 characters of the original corpus passages. The two action models predict whether an exchange adds a judged positive, leaves the count unchanged, or removes a judged positive. The context variant adds the difference in overlap with query terms that are uncommon in the 29 retained text prefixes. The pointwise model uses the same base signals to estimate relevance of each candidate and the incumbent separately. Train the three models on two of the frozen native component folds and predict the third, balancing fitting weights by domain. The two action models use identical weights emphasizing the marginal ideal DCG lift on their fitting questions. At ranking time no relevance or step judgments enter the decisions. Compare the context model with pointwise at equal per-domain and per-fold counts, pointwise on exactly the same edited questions, and the otherwise identical action model without context. Scores tie by mxbai candidate order and query identity.
 
 The primary desired effect is at least +.002 held-out domain-macro ideal nDCG@10 against pointwise, positive shared-evidence lower bound, and positive effect against keeping slot 30. Candidate scores alone provide a cheap admission screen. A passing result moves to the same-budget strong-reader comparison, and a failed result identifies how many of the theoretically useful edits remain inaccessible to this text preview. Official dev and test stay outside training, decisions, and grading. No cross-dataset claim is made by this native experiment.
+
+
+## Held-out results and opportunity audit
+
+Each policy makes **126** substitutions at the same domain and fold quotas. Against the raw mxbai 30-document pool's ideal nDCG@10 of **.55468**, pointwise reaches **.55470** with three relevant entrants and two losses. Both exchange fits reach **.55468** at the displayed precision and add one relevant document while removing one. Adding context leaves every scored movement identical to the exchange control. The primary context contrast against pointwise is **−.00002 [−.00033, +.00027]**. All **6,055** scores were independently verified. The lexical context and exchange objective miss the advancement criterion.
+
+| Label-guided gain allowed by the same one-slot action and quotas | Pointwise | Exchange | Context exchange |
+| --- | ---: | ---: | ---: |
+| Fix selected questions, choose any of the 200 candidates | +.01292 | +.01329 | +.01370 |
+| Fix the model's nominated candidate for each question, choose the questions | +.00663 | +.00349 | +.00362 |
+| Choose both questions and candidates | +.05574 | +.05574 | +.05574 |
+
+Across all TRAIN topics, 370 have a useful replacement within the original 200 deep candidates. The context policy selects 44 such questions, and its individual nominations supply a useful candidate on only ten questions in the full set. At the same fixed budget the gap from missing a relevant candidate is larger than the gap a better question gate can recover while the nomination remains unchanged. Both restrictions matter. This motivates collecting a genuinely new, semantic nomination signal on the already selected questions before changing the allocation rule.
+
+Feature preparation reads 173,606 unique document prefixes and 232.59 million characters, taking 156.85 elapsed seconds. Fold training and prediction take 33.29 elapsed seconds, and grading 2.96. The complete CPU-only experiment adds zero model calls to a neural inference service, zero prompt tokens, GPU time, and paid API charges. Classifier training and scoring use the recorded CPU time. The archive contains the complete predictions, fold allocation, and native judgments lineage.
+
+[Data and score archive](../results/analysis/deep_cutoff_exchange_results_20261212.json.gz) · [Exact opportunity decomposition](../results/analysis/deep_cutoff_exchange_allocation_20261212.json.gz)
