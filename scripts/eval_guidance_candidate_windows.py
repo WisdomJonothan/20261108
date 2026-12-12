@@ -179,19 +179,55 @@ def predict(args):
                           folds=spent, end_to_end_seconds=perf_counter()-start, paid_api_calls=0))
 
 
+
+def promotion_visibility(args):
+    """Force one new document to first by CE, keeping every other CE comparison."""
+    bank = load(args.source)
+    rows = []
+    for fold in FOLDS:
+        reference = bank["runs"][fold]
+        path = args.work / f"{fold}-measured.private.json.gz"
+        if file_sha(path) != reference["measurement_sha256"]:
+            raise ValueError("The source-rank measure changed")
+        rankings = load(path)["rows"]
+        for source, measured in zip(reference["rows"], rankings, strict=True):
+            if any(source[k] != measured[k] for k in ("domain", "qid")):
+                raise ValueError("Mismatched source-score rows")
+            pool, base = source["candidates"], source["original"]
+            novel = set(pool) - set(base)
+            scores = {d: item["score"] for d,item in zip(measured["docs"], measured["documents"], strict=True)}
+            forced_score = max(scores.values()) + 1.0
+            attainable = {method: [] for method in METHODS}
+            for doc in sorted(novel):
+                top = order_pool(pool, scores | {doc:forced_score}, source["source_ranks"], base)
+                for method in METHODS:
+                    if doc in top[method]:
+                        attainable[method].append(doc)
+            rows.append(dict(domain=source["domain"], qid=source["qid"], possible=attainable))
+    save(args.output, dict(rows=rows, rows_sha256=digest(rows), source_sha256=file_sha(args.source)))
+    print("Novel-document single promotion visibility",
+          {m: sum(len(r["possible"][m]) for r in rows) for m in METHODS}, flush=True)
+
+
 def score(args):
     predictions = load(args.predictions)
     if digest(predictions["rows"]) != predictions["rows_sha256"]:
         raise ValueError("Frozen predictions changed")
     paths = {r["domain"]: args.data_root/r["domain"]/"qrels_train.txt" for r in predictions["rows"]}
     labels = {d: load_qrels(p) for d, p in paths.items()}
+    visibility = load(args.visibility)
+    if (visibility["rows_sha256"] != digest(visibility["rows"]) or
+            visibility["source_sha256"] != predictions["source_sha256"]):
+        raise ValueError("Forced-promotion rows changed")
     groups, rows = defaultdict(list), []
     pairs = (("action", "head"), ("action", "question"), ("question", "head"))
     contrasts = [(a,b,m) for a,b in pairs for m in METHODS]
     names = [f"{a}_vs_{b}/{m}" for a,b,m in contrasts]
-    for row in predictions["rows"]:
+    for row, scope in zip(predictions["rows"], visibility["rows"], strict=True):
         domain, qid = row["domain"], row["qid"]
         gold = labels[domain][qid]
+        if (domain,qid) != (scope["domain"],scope["qid"]):
+            raise ValueError("Mismatched upper-bound promotion roster")
         novelty = set(row["novel_windows"])
         if novelty != set(row["candidates"]) - set(row["original"]):
             raise ValueError("Candidate provenance changed")
@@ -202,7 +238,8 @@ def score(args):
                    for name, (a,b,m) in zip(names, contrasts, strict=True)}
         groups[domain].append(len(rows))
         rows.append(dict(domain=domain, qid=qid, component=row["component"], scores=scores,
-                         novel_in_pool=len(gold & novelty), novel_found=novel_found, changes=changes))
+                         novel_in_pool=len(gold & novelty), novel_found=novel_found, changes=changes,
+                         promotable={m: len(gold.intersection(scope["possible"][m])) for m in METHODS}))
     deltas = [[r["scores"][a][m] - r["scores"][b][m] for a,b,m in contrasts] for r in rows]
     intervals = paired_intervals(rows, [np.asarray(v) for v in groups.values()], np.asarray(deltas),
                                  list(groups), names, [r["component"] for r in rows])
@@ -210,6 +247,8 @@ def score(args):
                  for m in METHODS} for v in VIEWS}
     novel_found = {v: {m: sum(row["novel_found"][v][m] for row in rows) for m in METHODS} for v in VIEWS}
     save(args.output, dict(rows=rows, macro=macro, intervals=intervals, novel_found=novel_found,
+                          promotable={m:sum(r["promotable"][m] for r in rows) for m in METHODS},
+                          visibility_sha256=file_sha(args.visibility),
                           label_sha256={d:file_sha(p) for d,p in paths.items()},
                           prediction_sha256=file_sha(args.predictions)))
     print(macro, novel_found, intervals["estimates"]["action_vs_question/ce"], flush=True)
@@ -219,11 +258,12 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="mode", required=True)
     for name, fn, specific in (
-        ("predict", predict, ("source", "retrieval", "work", "snapshots", "model")),
-        ("score", score, ("predictions",)),
+        ("predict", predict, ("source", "retrieval", "work", "snapshots", "model", "data-root")),
+        ("visibility", promotion_visibility, ("source", "work")),
+        ("score", score, ("predictions", "data-root", "visibility")),
     ):
         p = sub.add_parser(name)
-        for flag in (*specific, "data-root", "output"):
+        for flag in (*specific, "output"):
             p.add_argument("--"+flag, type=Path, required=True)
         p.set_defaults(fn=fn)
     args = cli.parse_args()
