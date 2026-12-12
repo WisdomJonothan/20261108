@@ -14,7 +14,7 @@
 | — | [仓库导航与维护约定](REPOSITORY_GUIDE.md) | 说明 / 分析 |
 | — | [Team Name at SemEval-2027 Task 1: Multi-evidence re-ranking with a frozen first stage (4-page system description draft)](PAPER_4PAGE.md) | 说明 / 分析 |
 | 20261211 | [From Candidate Evidence to the Final Top Ten in RETECO Track 1a](PAPER_SYSTEM_REVISION_20261211.md) | 说明 / 分析 |
-| 20261211 | [RETECO 当前进度 · 截至 2026 年 12 月 12 日](CURRENT_PROGRESS_20261211.md) | 说明 / 分析 |
+| 20261213 | [RETECO 当前进度 · 截至 2026 年 12 月 13 日](CURRENT_PROGRESS_20261211.md) | 说明 / 分析 |
 | 20261203 | [RETECO 研究进度（更新至 2026 年 12 月 11 日）](RESEARCH_PROGRESS_20261203.md) | 说明 / 分析 |
 | 20261203 | [Compute used by the maintained RETECO dev system](OFFICIAL_INFERENCE_COST_20261203.md) | 说明 / 分析 |
 | 20261202 | [Active research, 2026-12-02 night](RESEARCH_STATUS_20261202_NIGHT.md) | 说明 / 分析 |
@@ -122,6 +122,7 @@
 | 20261212 | [Allocate costly evidence reading by its expected contribution to the final ten](EXPECTED_MEMBERSHIP_READ_BUDGET_20261212.md) | 说明 / 分析 |
 | 20261212 | [Predict the value of admitting a deep candidate into a fixed reading slot](DEEP_CUTOFF_EXCHANGE_20261212.md) | 说明 / 分析 |
 | 20261212 | [Read deep challengers on the frozen slot-30 topics](DEEP_CUTOFF_READER_20261212.md) | 方案 / 复现 |
+| 20261213 | [Follow the admitted documents through a held-out BGE](DEEP_CUTOFF_BGE_20261213.md) | 对照 / 分析 |
 | 20261212 | [Read same-source and cross-source candidate pairs](CUTOFF_SOURCE_COMPARISONS_20261212.md) | 说明 / 分析 |
 | 20261212 | [Compare newcomers and shared candidates at a five-document reading budget](CUTOFF_PROVENANCE_READER_20261212.md) | 说明 / 分析 |
 | 20261212 | [Isolate passage position in paired evidence judgments](CUTOFF_PASSAGE_POSITION_20261212.md) | 说明 / 分析 |
