@@ -37,30 +37,37 @@ def explicit_preference(vote, base, slot):
     return old in pos and new in pos and pos[old]<pos[new]
 
 
-def inputs(archive,packet):
-    rows = []
+def reader_locks(archive,packet):
     joined = {}
     for panel,(_,lock_name) in ARCHIVES.items():
         path = archive/lock_name
         if file_sha(path)!=packet["manifests"][panel]["lock_sha256"]:
             raise ValueError("The archived reading lock changed")
         joined.update({keys(r | {"panel":panel}):r for r in load(path)["rows"]})
+    return joined
+
+
+def candidate_features(row,lock,slot,measurements):
+    _,via,decision,_ = measurements
+    layouts = row["probabilities"][slot-1]
+    source = all(explicit_preference(lock[v],row["base"],slot) for v in ("upstream","pointwise"))
+    x = [decision[slot-1],min(pair_score(v) for v in layouts.values()),via[slot-1],
+         row["grades"][slot]-row["grades"][0],int(source)]
+    if x[1]>x[0]+1e-10:
+        raise ValueError("Worst layout margin cannot exceed the pooled margin")
+    return x
+
+
+def inputs(archive,packet):
+    joined = reader_locks(archive,packet)
+    rows = []
     for r in packet["rows"]:
-        lock = joined[keys(r)]
         slot = r["slots"]["direct"]
         result = {k:r[k] for k in ("panel","domain","qid","base")} | dict(slot=slot, linked=bool(r["slots"]["linked"]))
         if slot:
-            _,via,decision,_ = evidence(r["probabilities"])
-            layouts = r["probabilities"][slot-1]
-            source = all(explicit_preference(lock[v],r["base"],slot) for v in ("upstream","pointwise"))
-            x = [decision[slot-1], min(pair_score(v) for v in layouts.values()), via[slot-1],
-                 r["grades"][slot]-r["grades"][0], int(source)]
-            if x[1]>x[0]+1e-10:
-                raise ValueError("Worst layout margin cannot exceed the pooled margin")
-            result["x"] = x
+            result["x"] = candidate_features(r,joined[keys(r)],slot,evidence(r["probabilities"]))
         rows.append(result)
     return rows
-
 
 def verify_isolation(args,rows):
     audit_path = args.archive/"evidence_cohort_overlap_20261211.json.gz"
