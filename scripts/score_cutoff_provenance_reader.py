@@ -17,6 +17,7 @@ from score_query_fusion_ce import digest
 MODEL_SHA = "5518577ec411e854485f0424a67dd93729a17c1f9f500200f4ce3438ee3477e1"
 TOKENIZER_SHA = "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
 SLATES = ("newcomer_priority", "mixed")
+SHORT_CONTEXT = 4096
 
 
 def alternating(docs, ce, source):
@@ -127,7 +128,10 @@ def measure(args):
         path = args.checkpoint/f"{group}.json.gz"
         if path.exists():
             record = load(path)
-            if record["identity"] != identity or digest(record["rows"]) != record["rows_sha256"]:
+            accepted = [identity]
+            if args.resume_code_sha:
+                accepted.append(identity | {"code":args.resume_code_sha})
+            if record["identity"] not in accepted or digest(record["rows"]) != record["rows_sha256"]:
                 raise ValueError("A partial score bank belongs to a different run")
         else:
             corpus_path = args.fixture.parent/"corpus"/group/"documents.jsonl"
@@ -145,18 +149,36 @@ def measure(args):
             torch.cuda.reset_peak_memory_stats()
             tick = perf_counter()
             values, individual = [], []
+            batch_count = long_singletons = 0
             with torch.inference_mode():
                 for i in range(0,len(prompts),args.batch):
-                    encoded = tokenizer(prompts[i:i+args.batch], padding=True, add_special_tokens=False, return_tensors="pt")
+                    subset = prompts[i:i+args.batch]
+                    encoded = tokenizer(subset, padding=True, add_special_tokens=False, return_tensors="pt")
                     lengths = encoded["attention_mask"].sum(1).tolist()
-                    if max(lengths) > 4096:
-                        raise ValueError("A frozen reading input would be truncated")
+                    if max(lengths) > model.config.max_position_embeddings:
+                        raise ValueError("A frozen reading input exceeds the checkpoint context")
                     individual.extend(lengths)
-                    logits = model(**encoded.to("cuda"), use_cache=False, logits_to_keep=1).logits[:,-1].float()
-                    values.extend((logits[:,yes[0]]-logits[:,no[0]]).cpu().tolist())
+                    if max(lengths) <= SHORT_CONTEXT:
+                        batches = [(list(range(len(subset))),encoded)]
+                    else:
+                        long_rows = [j for j,length in enumerate(lengths) if length > SHORT_CONTEXT]
+                        short_rows = [j for j,length in enumerate(lengths) if length <= SHORT_CONTEXT]
+                        parts = ([short_rows] if short_rows else []) + [[j] for j in long_rows]
+                        long_singletons += len(long_rows)
+                        torch.cuda.empty_cache()
+                        batches = [(part,tokenizer([subset[j] for j in part],padding=True,
+                                                   add_special_tokens=False,return_tensors="pt")) for part in parts]
+                    batch_values = [None]*len(subset)
+                    for positions, batch in batches:
+                        logits = model(**batch.to("cuda"), use_cache=False, logits_to_keep=1).logits[:,-1].float()
+                        for j, value in zip(positions,(logits[:,yes[0]]-logits[:,no[0]]).cpu().tolist(),strict=True):
+                            batch_values[j]=value
+                        batch_count+=1
+                    values.extend(batch_values)
             torch.cuda.synchronize()
             cost = dict(group=group, dataset=local[0]["dataset"], queries=len(local), calls=len(values),
-                        tokens=sum(individual), max_tokens=max(individual), batches=(len(prompts)+args.batch-1)//args.batch,
+                        tokens=sum(individual), max_tokens=max(individual), batches=batch_count,
+                        long_singletons=long_singletons,
                         seconds=perf_counter()-tick, peak_mib=torch.cuda.max_memory_allocated()/2**20,
                         reserved_mib=torch.cuda.max_memory_reserved()/2**20)
             exported, offset = [], 0
@@ -172,7 +194,8 @@ def measure(args):
         costs.append(record["cost"])
         print(group, len(measured), "/", len(rows), flush=True)
     save(args.output, dict(rows=measured, rows_sha256=digest(measured), identity=identity,
-                          costs=costs, wall_seconds=perf_counter()-start, paid_api_calls=0))
+                          costs=costs, resume_code_sha=args.resume_code_sha,
+                          wall_seconds=perf_counter()-start, paid_api_calls=0))
 
 
 def main():
@@ -187,6 +210,7 @@ def main():
             p.add_argument("--"+f,type=Path,required=True)
         if stage=="measure":
             p.add_argument("--batch",type=int,default=24)
+            p.add_argument("--resume-code-sha",help="Verified previous scorer digest, for identical completed groups")
         p.set_defaults(run=run)
     args=cli.parse_args()
     if args.output.exists() or (args.stage=="freeze" and args.fixture.exists()):
