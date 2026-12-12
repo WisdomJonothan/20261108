@@ -250,6 +250,7 @@ def score(args):
                            steps=coverage, total_steps=len(marks), changes=changes))
     contrasts = [(arm, "raw30_ce" if arm.endswith("_ce") else "raw30_fusion")
                  for arm in arms if not arm.startswith("raw30")]
+    contrasts += [(arm, "raw100_fusion") for arm in arms if arm.startswith("pool100_dense")]
     if "semantic200_fusion" in arms:
         contrasts.extend([("semantic200_fusion", "pointwise_fusion"),
                           ("semantic200_slot_fusion", "semantic200_fusion")])
