@@ -306,15 +306,17 @@ def half_budget_orders(rows):
                                                     else row["logical_inputs"]["30"])
 
 
-def score(args):
+def score(args, expected_topics=1211, references=None, extra_contrasts=()):
     from pytrec_eval import RelevanceEvaluator
 
     start = perf_counter()
     packet = load(args.predictions)
     rows = packet["rows"]
-    if len(rows) != 1211 or digest(rows) != packet["sha256"]:
+    if len(rows) != expected_topics or digest(rows) != packet["sha256"]:
         raise ValueError("Frozen decisions changed")
     arms = tuple(rows[0]["ranks"])
+    if references is None:
+        references = {arm: "raw30_ce" if arm.endswith("_ce") else "raw30_fusion" for arm in arms}
     paths = {d: args.data / d / "qrels_train.txt" for d in packet["judges"]}
     if {d: file_sha(p) for d, p in paths.items()} != packet["judges"]:
         raise ValueError("Official TRAIN judgments changed")
@@ -330,18 +332,16 @@ def score(args):
             raise ValueError("Every arm needs an ordered top ten for the same full roster")
         grades = {arm: ndcg_at_k(r, gold) for arm,r in ranks.items()}
         coverage = {arm: sum(bool(set(r) & g) for g in marks.values()) for arm,r in ranks.items()}
-        changes = {arm: movements(ranks["raw30_ce" if arm.endswith("_ce") else "raw30_fusion"], r, gold)
-                   for arm, r in ranks.items()}
+        changes = {arm: movements(ranks[references[arm]], r, gold) for arm, r in ranks.items()}
         for arm, change in changes.items():
             components = sum(change[k] for k in ("admission_ndcg", "departure_ndcg", "retained_ndcg"))
-            reference = grades["raw30_ce" if arm.endswith("_ce") else "raw30_fusion"]
+            reference = grades[references[arm]]
             if abs(grades[arm] - reference - components) > 1e-12:
                 raise ValueError("Evidence flow does not add up to the change in nDCG")
         groups[d].append(len(scored))
         scored.append(dict(domain=d, qid=q, component=row["component"], ndcg=grades,
                            steps=coverage, total_steps=len(marks), changes=changes))
-    contrasts = [(arm, "raw30_ce" if arm.endswith("_ce") else "raw30_fusion")
-                 for arm in arms if not arm.startswith("raw30")]
+    contrasts = [(arm, references[arm]) for arm in arms if arm != references[arm]]
     contrasts += [(arm, "raw100_fusion") for arm in arms if arm.startswith("pool100_dense")]
     if "semantic200_fusion" in arms:
         contrasts.extend([("semantic200_fusion", "pointwise_fusion"),
@@ -356,6 +356,7 @@ def score(args):
                          for policy in ("forced", "guarded"))
         contrasts.extend((f"{source}_{policy}", f"{source}_ordinary")
                          for source in ("raw_deep10", "semantic_deep10") for policy in ("forced", "guarded"))
+    contrasts.extend(extra_contrasts)
     values = np.array([[r["ndcg"][a]-r["ndcg"][b] for a,b in contrasts] for r in scored])
     inference = paired_intervals(scored, [np.array(i) for i in groups.values()], values, list(groups),
                                  [f"{a}_vs_{b}" for a,b in contrasts], [r["component"] for r in scored])
