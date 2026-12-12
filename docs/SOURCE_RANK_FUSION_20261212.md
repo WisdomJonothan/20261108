@@ -197,3 +197,27 @@ Freezing and scoring consumed **2.39 + 1.97** wall seconds on RETECO and **6.61 
 To test whether much of the recovered evidence is lost because of the document taken out, hold the starting ten, 100-document pools, CE outputs, and edit counts fixed. The starting ten has the slot-RRF membership in best-source order. An entrant must be present only in the guidance or adapted pool, and outside that ten. Fit a domain-balanced logistic model to binary judgments on the 183 discovery topics using two log rank features: CE rank and the best actual source rank. Use every document in each fixed hundred, with L2 regularization C=1. Train this low-capacity model once on the zero-shot discovery score bank, then apply the same coefficients to the 1,022 component-disjoint official TRAIN questions with out-of-fold CE scores and to independent BRIGHT. This is a new decision rule on previously evaluated rankings.
 
 For each query with a novel candidate, pick the one with the largest fitted probability. For each possible slot 8, 9 or 10, estimate its gain as the rank discount times the difference between the entrant's and incumbent's probabilities. Take at most one action and only when the best estimated gain is positive. In the primary matched control, use the same entrant on exactly the same questions and choose which incumbent leaves by maximizing the discounted difference in raw best-source RRF votes. Further controls put that entrant in slot ten or use RRF for both the entrant and the victim. All arms use exactly one exchange per edited query. This isolates the cost of choosing an incumbent and separates it from the eligibility decision. Report domain-macro nDCG, paired shared-support intervals, judged relevant documents added and lost, and three label-aware upper bounds: any eligible entrant on all queries, any eligible entrant on the edited queries, and the fixed nominated entrant on the edited queries. Score the seven-overlap-removed BRIGHT subset separately. Freeze the full predictions before joining evaluation labels. Advance the fitted rule only if it improves over both the primary control and the unchanged top ten in both datasets, with a positive paired 95% lower bound against the primary control on RETECO. New CE calls, input tokens, and GPU time are zero.
+
+### Matched displacement results
+
+| Cohort | Edited queries, all arms | Unchanged | Calibrated | Same entrant, RRF selects slot | Same entrant, slot ten | RRF selects entrant and slot |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 1,022 | 264 | .23619 | .23659 | .23629 | .23630 | .23604 |
+| Independent BRIGHT 1,384 | 355 | .16527 | .16458 | .16502 | .16502 | .16502 |
+
+The primary effect of calibration with the entrant and edit count held fixed is **+.00030** [−.00081, +.00197] on RETECO and **−.00044** [−.00099, −.00002] on BRIGHT, with shared-support paired intervals. Removing seven flagged BRIGHT questions gives **−.00044** [−.00098, −.00001]. On RETECO, the calibrated and same-entrant RRF arms both add 7 judged positives and remove 10, with small discounted differences from slot selection. On BRIGHT, the calibrated arm removes **14** judged positives versus **9** for the same-entrant RRF arm. Both again add the same number, **5**. The fitted policy misses the registered progression criterion.
+
+| Ideal gain over the unchanged ten | RETECO TRAIN | Independent BRIGHT |
+| --- | ---: | ---: |
+| Any eligible new document on every query | +.01234 | +.00719 |
+| Any eligible new document on the edited queries | +.00351 | +.00228 |
+| The selected entrant on those edited queries | +.00116 | +.00036 |
+
+The first row still permits only one edit into slots eight through ten. The drop to the second row measures the loss from the edit trigger. The drop to the last row measures opportunity lost by choosing the entrant before judging its relevance. With the edited queries and entrant fixed, the remaining opportunity for selecting a victim is small. More ambitious gains require a change to candidate or evidence quality, or to the set of ranks open to intervention.
+
+The two-feature fit used 18,300 documents with **355** judged positives from the 183 discovery topics. Loading the RETECO scores and fitting took **6.21 seconds**. Policy evaluation after loading scores took **.193 seconds** for RETECO and **.242 seconds** for BRIGHT, about **.189 ms** and **.175 ms per query**. Score evaluation took **1.80** and **9.77 seconds** respectively. The replay added zero CE calls, prompt tokens, GPU time or API charges. A separate verification reconstructed the paired macro differences from the per-query scores and checked every edit count, slot, and oracle inequality. [RETECO frozen edits](../results/analysis/reteco_displacement_predictions_20261212.json.gz) · [RETECO scoring](../results/analysis/reteco_displacement_results_20261212.json.gz) · [BRIGHT frozen edits](../results/analysis/bright_displacement_predictions_20261212.json.gz) · [BRIGHT scoring](../results/analysis/bright_displacement_results_20261212.json.gz)
+
+```bash
+python scripts/eval_novel_displacement.py freeze --discovery "$NATIVE_DISCOVERY" --heldout "$NATIVE_HELDOUT"   --work "$SOURCE_RANK_WORK" --data-root "$NATIVE_DATA" --bright-source "$BRIGHT_SOURCE"   --bright-work "$BRIGHT_WORK" --output "$WORK"
+python scripts/eval_novel_displacement.py score --predictions "$FROZEN_EDITS"   --data-root "$JUDGMENT_ROOT" --archive results/analysis --output "$WORK/displacement-scores.json.gz"
+```
