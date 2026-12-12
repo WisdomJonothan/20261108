@@ -7,3 +7,20 @@ Build a single fixed corpus from the author-published evidence snippets across a
 Evaluate all 2,000 author test questions. Freeze all rankings before joining the held evidence associations. Report nDCG@10 treating either annotated role as evidence, Recall@100, and whether the first ten or hundred contain at least one snippet for each role. Report the after, before and during subgroups and a sensitivity restricted to questions whose main and constraint snippet sets do not overlap. A single snippet can satisfy both roles when the author annotation places it in both. Treat the role retrieval metric as distinct from the author's question-answering performance.
 
 Use a no-training lexical reference with word and character TF-IDF and an alternating merged list. Keep the corpus, query text and evaluation split fixed when producing actual mxbai and native-trained dual reranking predictions. Use the same candidate budget in comparisons that change the reader or fusion. This discovery-free transfer introduces no external training data, documents or labels into the official RETECO system. Keep original source text files local and publish aggregate lineage, experimental code, hashes and metrics.
+
+
+## Fixed lexical reference
+
+The pinned author release yields **20,624** distinct snippets. All 2,000 author test questions retain both labeled roles, and the two sets of snippets are distinct on every question. The official relation counts are 1,324 during, 395 after, and 281 before.
+
+| Test retrieval | nDCG@10 | Recall@100 | Both evidence roles in first ten | Both roles in first hundred |
+| --- | ---: | ---: | ---: | ---: |
+| Word TF-IDF | .90464 | .98382 | 87.10% | 97.10% |
+| Character TF-IDF | .91495 | .98248 | 87.50% | 96.75% |
+| Alternating lexical lists | .92924 | .99090 | 93.15% | 98.45% |
+
+The merged lexical run retrieves both roles within ten on 94.43% of after questions, 93.24% of before questions and 92.75% of during questions. This high lexical reference quantifies the difficulty of the released snippet pool, where the questions were generated from the corresponding evidence. It provides a baseline for project-model transfer with a common fixed corpus. The outcome is specific to the pooled snippet retrieval diagnostic.
+
+Corpus preparation took **2.08 elapsed seconds** and lexical retrieval **32.62 elapsed seconds**, or **16.31 milliseconds per test question**. CPU retrieval time was **30.34 seconds**. There were zero neural inputs, prompt or generation tokens, GPU time, or paid API use. Independent pytrec_eval reproduced all **6,000** nDCG values.
+
+[Corpus and split hashes](../results/analysis/tiq_retrieval_pool_20261212.json.gz) · [Lexical ranking freeze](../results/analysis/tiq_lexical_test_prediction_lock_20261212.json.gz) · [Lexical scores and temporal subgroups](../results/analysis/tiq_lexical_retrieval_test_20261212.json.gz) · [Preparation and evaluation](../scripts/prepare_tiq_retrieval_transfer.py)
