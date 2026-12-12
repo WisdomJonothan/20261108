@@ -24,3 +24,12 @@ The merged lexical run retrieves both roles within ten on 94.43% of after questi
 Corpus preparation took **2.08 elapsed seconds** and lexical retrieval **32.62 elapsed seconds**, or **16.31 milliseconds per test question**. CPU retrieval time was **30.34 seconds**. There were zero neural inputs, prompt or generation tokens, GPU time, or paid API use. Independent pytrec_eval reproduced all **6,000** nDCG values.
 
 [Corpus and split hashes](../results/analysis/tiq_retrieval_pool_20261212.json.gz) · [Lexical ranking freeze](../results/analysis/tiq_lexical_test_prediction_lock_20261212.json.gz) · [Lexical scores and temporal subgroups](../results/analysis/tiq_lexical_retrieval_test_20261212.json.gz) · [Preparation and evaluation](../scripts/prepare_tiq_retrieval_transfer.py)
+
+
+## Native dense transfer
+
+The original mean-pooled mxbai checkpoint, using the unchanged RETECO query prefix, retrieves the full fixed snippet corpus at **.97382 nDCG@10**, **.99575 Recall@100**, and **97.05%** both-role coverage in the first ten. Across the same queries, those scores improve over the merged lexical reference by **+.04459 nDCG@10**, **+.00485 Recall@100**, and **3.90 percentage points** of both-role coverage. Both roles are present somewhere in the first hundred on **99.15%** of the test set. The first-ten role coverage is 98.48% on after, 98.22% on before, and 96.37% on during. An independent check reproduces all 2,000 nDCG scores and both role cutoffs. This is a result on the independent, pooled TIQ snippet task.
+
+On the RTX 4060 Laptop, query encoding uses **one input per query**, averaging **33.10 tokens**, with **125 batches**, **66,192** input tokens and **7.66 seconds** in total. This is **3.83 milliseconds per query**, **261** queries per encoding second, and about **.00106 GPU-hours per 1,000 queries** for encoding. Additional mean search latency is **0.505 milliseconds** per query. Peak encoder allocation is **830.13 MiB**. Corpus indexing is a separate one-time step. There were no generated tokens or paid API requests. The ongoing native BGE transfer uses the same dense hundred and unchanged equal-z fusion.
+
+[Dense ranking freeze and model hashes](../results/analysis/tiq_dense_test_prediction_lock_20261212.json.gz) · [Independent dense scores](../results/analysis/tiq_dense_retrieval_test_20261212.json.gz)

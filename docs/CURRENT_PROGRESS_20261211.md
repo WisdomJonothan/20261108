@@ -128,7 +128,7 @@
 | --- | --- |
 | MuSiQue、时间新闻 MultiHop-RAG 和 BRIGHT | 同候选、同预算对比常规两两多数、RRF60、RRF2 和 Borda。14 篇和 100 篇设置共六组，两两多数的点估计均最高。14 篇相对 RRF60，三套数据分别 **+.01459、+.02321、+.00264**，收益集中在把原有正例排得更靠前。BRIGHT 低于预设 **+.005** 的推进门槛。 [各数据集对照与区间](PAIRWISE_FUSION_READ_BUDGET_20261211.md#results) |
 | BRIGHT 第十名候补复读 | 1,384 题，每题读四篇候补和一篇在榜文档。混合候补相对优先读新增候补 **+.00161**。在同一混合候补上，Yuanbao 相对 BGE **+.00152**，相对保持原前十 **+.00192**。BRIGHT 已达到独立验证条件，Yuanbao 的 RETECO TRAIN 提升未达到预定 **+.002** 门槛。 [独立实验](CUTOFF_PROVENANCE_READER_20261212.md#measured-results-on-independent-bright) |
-| TIQ 隐含时间条件证据检索 | 以作者片段建独立的 **20,624** 篇候选库。2,000 道 test 题上，词与字符组合基线 nDCG@10 为 **.92924**，前十同时覆盖主问题与时间条件的比例为 **93.15%**。这是片段池内的检索诊断，mxbai 迁移正在单独实测。 [数据、词法基线与成本](TIQ_INDEPENDENT_RETRIEVAL_20261212.md) |
+| TIQ 隐含时间条件证据检索 | 以作者片段建独立的 **20,624** 篇候选库。2,000 道 test 题上，词与字符组合基线 nDCG@10 为 **.92924**，前十同时覆盖主问题与时间条件的比例为 **93.15%**。沿用 RETECO 的 mxbai 编码器后分别达到 **.97382** 和 **97.05%**。这是片段池内的独立检索诊断，同候选的原生 BGE 重排正在运行。 [数据、迁移结果与成本](TIQ_INDEPENDENT_RETRIEVAL_20261212.md) |
 | BRIGHT 全库检索 | 冻结召回排名，在 1,384 题和 12 套语料上，RETECO 微调后的重排器将融合 nDCG@10 从 **.15212** 提到 **.16732**。 [全库迁移与成本](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) |
 | MuSiQue 多跳检索 | 保持获准提拔的 18 篇文档相同，放到第三名相对放到第一名提高 **.01188** nDCG@10，95% 区间 **[+.00514, +.01979]**。 [对照结果](EXTERNAL_HEAD_TRANSFER_20261211.md) |
 | MultiHop-RAG 时间新闻子集 | 固定前十文档集合，只调整顺序，42 题提高 **.00815** nDCG@10，95% 区间 **[−.00035, +.03234]**。 [对照结果](TRUNCATED_RRF_CUTOFF_20261211.md#follow-up-crossing-membership-and-order) |
