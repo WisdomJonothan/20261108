@@ -64,9 +64,12 @@ def main():
         reference = original["ranks"]["raw30_fusion"]
         before = ndcg_at_k(reference,gold)
 
-        def admitted(doc, same_slot):
+        def admitted(doc, same_slot=False, best_grade=False, use_dense=True):
             values = dense | {doc:dense[incumbent]} if same_slot else dense
-            return rank([*head,doc],logits,values,True)[:10]
+            grades = logits
+            if best_grade:
+                grades = logits | {doc:max(logits[doc],max(logits[d] for d in head))}
+            return rank([*head,doc],grades,values,use_dense)[:10]
 
         per_arm = {}
         for arm,pool in question["shortlists"].items():
@@ -77,14 +80,22 @@ def main():
             positives = [doc for doc in pool if doc in gold]
             possible = [admitted(doc,False) for doc in positives]
             slot_variant = [admitted(doc,True) for doc in positives]
+            grade_variant = [admitted(doc,best_grade=True) for doc in positives]
+            both = [admitted(doc,same_slot=True,best_grade=True) for doc in positives]
+            ce_only = [admitted(doc,use_dense=False) for doc in positives]
+            def accessible(scenarios):
+                return any(doc in seq for doc,seq in zip(positives,scenarios,strict=True))
+
             per_arm[arm] = dict(
                 candidates_with_positive=bool(positives),
                 positive_above_incumbent=any(logits[doc]>logits[incumbent] for doc in positives),
                 positive_nominated=winner in gold,
                 positive_delivered=winner in gold and winner in final,
-                positive_returnable=any(doc in seq for doc,seq in zip(positives,possible,strict=True)),
-                positive_returnable_at_slot_score=any(
-                    doc in seq for doc,seq in zip(positives,slot_variant,strict=True)),
+                positive_returnable=accessible(possible),
+                positive_returnable_at_slot_score=accessible(slot_variant),
+                positive_returnable_at_best_ce_grade=accessible(grade_variant),
+                positive_returnable_at_both_anchor_scores=accessible(both),
+                positive_returnable_with_ce_only=accessible(ce_only),
                 actual_logit_oracle_gain=max([0.]+[ndcg_at_k(seq,gold)-before for seq in possible]),
                 slot_score_oracle_gain=max([0.]+[ndcg_at_k(seq,gold)-before for seq in slot_variant]))
         rows.append(dict(domain=d,qid=q,arms=per_arm))
