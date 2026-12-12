@@ -36,7 +36,7 @@ def documents(row):
     return (a["inc_text"],a["ch_text"],b["ch_text"])
 
 
-def infer(args):
+def infer(args, instructions=INSTRUCTIONS):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, __version__
     from run_qwen3_rerank import PREFIX, SUFFIX
@@ -53,6 +53,8 @@ def infer(args):
     identity=dict(weights=weights,tokenizer=file_sha(args.model/"tokenizer.json"),
                   fixture=file_sha(args.fixture),script=file_sha(Path(__file__)),batch=args.batch,
                   torch=str(torch.__version__),transformers=__version__,hardware=torch.cuda.get_device_name())
+    if instructions != INSTRUCTIONS:
+        identity["instructions"] = instructions
     model=AutoModelForCausalLM.from_pretrained(args.model,local_files_only=True,dtype=torch.float16).to("cuda").eval()
     yes,no=[tokenizer.encode(text,add_special_tokens=False) for text in ("yes","no")]
     if len(yes)!=1 or len(no)!=1 or yes==no:
@@ -74,7 +76,7 @@ def infer(args):
             scores=[dict(panel=r["panel"],domain=r["domain"],qid=r["qid"],docs=r["base"][:3],
                          logits={}) for r in rows]
             by_arm={}
-            for arm,instruction in INSTRUCTIONS.items():
+            for arm,instruction in instructions.items():
                 torch.cuda.reset_peak_memory_stats()
                 mark=perf_counter()
                 values,total_tokens,max_tokens,batches=[],0,0,0
@@ -113,16 +115,16 @@ def infer(args):
                           costs=costs,end_to_end_seconds=perf_counter()-begin,paid_api_calls=0))
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
+def inference_args(description):
+    p=argparse.ArgumentParser(description=description)
     for f in ("fixture","lock","model","checkpoint","output"):
         p.add_argument("--"+f,type=Path,required=True)
     p.add_argument("--batch",type=int,default=16)
     args=p.parse_args()
     if args.output.exists():
         p.error("Use a fresh score destination")
-    infer(args)
+    return args
 
 
 if __name__=="__main__":
-    main()
+    infer(inference_args(__doc__))
