@@ -199,7 +199,8 @@ def freeze(args):
     from conditional_residual_retrieval import file_sha, load, save
     from score_query_fusion_ce import digest
 
-    lock,live = load(args.lock),load(args.live)
+    lock = load(args.lock)
+    live = json.loads(args.live.read_text(encoding="utf-8"))
     if (live["identity"]["lock_sha256"]!=file_sha(args.lock) or
             [fixture_id(r) for r in live["rows"]]!=lock["rows"] or
             sum(c["model_calls"] for c in live["costs"])!=6*len(lock["rows"])):
