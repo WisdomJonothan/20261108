@@ -67,6 +67,8 @@ CLAIMS = {
 }
 SUPPORT = ("Given a claim, retrieve a passage that explicitly supports the stated event and time relation. "
            "The same date or duration associated with a different event is insufficient.")
+GENERIC = ("Given a claim, retrieve a passage that explicitly supports the stated facts. "
+           "Repeating words from the claim or discussing a related case is insufficient.")
 
 
 def source_rows(args):
@@ -89,8 +91,10 @@ def freeze(args):
         rows.append(dict(domain=d, qid=row["qid"], docid=row["docid"], role=row["role"],
                          supported=pos, unsupported=alternative, start=start, end=end,
                          excerpt_sha256=digest(body[start:end])))
+    instructions = (dict(generic_support=GENERIC) if args.generic_control
+                    else dict(topical=INSTRUCT, explicit_support=SUPPORT))
     save(args.output, dict(rows=rows, rows_sha256=digest(rows), review_sha256=file_sha(args.review),
-                          instructions=dict(topical=INSTRUCT, explicit_support=SUPPORT)))
+                          instructions=instructions))
 
 
 def run(args):
@@ -136,6 +140,8 @@ if __name__ == "__main__":
         sub = stages.add_parser(stage)
         for field in ("source","review","output")+(("frozen","model") if stage=="run" else ()):
             sub.add_argument("--"+field,type=Path,required=True)
+        if stage == "freeze":
+            sub.add_argument("--generic-control",action="store_true")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a fresh output path")
