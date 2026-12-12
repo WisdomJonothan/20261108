@@ -46,6 +46,18 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Fixed-victim admission calibration vs pointwise on 1022 official TRAIN questions", -.00023407,
+     lambda: jload("analysis/novel_admission_calibration_results_20261212.json.gz")["results"]["reteco"]
+     ["full"]["intervals"]["estimates"]["fixed_role_specific_vs_fixed_pointwise"]["point"],
+     "analysis/novel_admission_calibration_results_20261212.json.gz", False),
+    ("Fixed-victim oracle nDCG gain on 1022 official TRAIN questions", .00264277,
+     lambda: jload("analysis/novel_admission_calibration_results_20261212.json.gz")["results"]["reteco"]
+     ["full"]["oracle"]["fixed_queries_and_victims"],
+     "analysis/novel_admission_calibration_results_20261212.json.gz", False),
+    ("Relevant BRIGHT incumbents displaced after reallocated role-specific admission", 10,
+     lambda: jload("analysis/novel_admission_calibration_results_20261212.json.gz")["results"]["bright"]
+     ["full"]["evidence"]["allocated_role_specific"]["removed"],
+     "analysis/novel_admission_calibration_results_20261212.json.gz", False),
     ("Temporal linkage query-only loss on independent MuSiQue", -.0218248462,
      lambda: jload("analysis/head_query_nominee_cross_results_20261212.json.gz")["results"]["panel_holdout"]
      ["musique"]["intervals"]["estimates"]["event_time_query_only_vs_prior"]["point"],

@@ -22,8 +22,8 @@ from score_query_fusion_ce import digest
 
 READERS = ("pointwise", "symmetric", "role_specific", "rrf")
 ARMS = tuple(f"{mode}_{reader}" for mode in ("fixed", "allocated") for reader in READERS)
-CONTRASTS = tuple((f"{mode}_role_specific", f"{mode}_{ref}") for mode in ("fixed", "allocated")
-                  for ref in ("pointwise", "symmetric", "rrf", "base"))
+CONTRASTS = tuple((f"{mode}_role_specific", f"{mode}_{ref}" if ref != "base" else "base")
+                  for mode in ("fixed", "allocated") for ref in ("pointwise", "symmetric", "rrf", "base"))
 
 
 def enumerate_actions(row):
