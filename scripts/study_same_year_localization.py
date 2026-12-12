@@ -129,6 +129,35 @@ def prepare(source, work):
     print('Matched', len(rows), Counter(r['domain'] for r in rows), 'explicit', sum(r['exact_query_year'] for r in rows), flush=True)
 
 
+def audit_reciprocal(source, output):
+    source_hash = sha(source)
+    inventory = read_json(PUBLIC / 'grounded_time_pairs_manifest_20261202.json.gz')
+    if source_hash != inventory['private_packet_sha256'] or output.exists():
+        raise ValueError('Use the original grounding packet and a fresh output')
+    questions = defaultdict(set)
+    alternatives = defaultdict(lambda: defaultdict(set))
+    with gzip.open(source, 'rt', encoding='utf8') as stream:
+        for line in stream:
+            row = json.loads(line)
+            doc = (row['domain'], row['docid'])
+            questions[doc].add(row['qid'])
+            for case in select(row):
+                starts = tuple(window['start'] for window in case['windows'])
+                alternatives[(*doc, case['year'])][starts].add(row['qid'])
+    eligible = {(domain, doc) for domain, doc, _ in alternatives}
+    shared = {doc for doc, qids in questions.items() if len(qids) > 1}
+    reciprocal = Counter()
+    for (domain, _, _), supports in alternatives.items():
+        for (first, second), left in supports.items():
+            if first < second:
+                right = supports.get((second, first), set())
+                reciprocal[domain] += len({tuple(sorted((a, b))) for a in left for b in right if a != b})
+    write_json(output, dict(source_sha256=source_hash, source_documents=len(questions),
+                           shared_source_documents=len(shared), same_year_eligible_documents=len(eligible),
+                           shared_and_eligible=len(shared & eligible), reciprocal_cases=sum(reciprocal.values()),
+                           reciprocal_cases_by_domain={d: n for d, n in reciprocal.items() if n}))
+
+
 def features(query, window):
     q = words(query)
     valid = set(q) - STOP
@@ -416,15 +445,20 @@ def grade_visible_mask(prefix):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('stage', choices=('prepare', 'score', 'grade'))
+    cli.add_argument('stage', choices=('prepare', 'score', 'grade', 'audit-reciprocal'))
     cli.add_argument('--dataset', choices=('native', 'timeqa'), default='native')
     cli.add_argument('--matched-mask', action='store_true')
     cli.add_argument('--root', type=Path, default=ROOT)
+    cli.add_argument('--output', type=Path)
     args = cli.parse_args()
     base = args.root / 'experiments/same-year-localization-20261210'
     work = base if args.dataset == 'native' else base / 'timeqa'
     prefix = PREFIX if args.dataset == 'native' else TIMEQA
-    if args.stage == 'prepare' and args.dataset == 'timeqa':
+    if args.stage == 'audit-reciprocal':
+        if args.dataset != 'native' or args.output is None:
+            cli.error('audit-reciprocal requires the native dataset and --output')
+        audit_reciprocal(args.root / 'experiments/grounded-time-pairs-20261202/pairs.private.jsonl.gz', args.output)
+    elif args.stage == 'prepare' and args.dataset == 'timeqa':
         work.mkdir(exist_ok=True)
         prepare_timeqa(base / 'timeqa-annotated-test.json', work)
     elif args.stage == 'prepare':
