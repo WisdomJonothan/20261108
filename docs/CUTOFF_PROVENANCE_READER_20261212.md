@@ -38,7 +38,7 @@ The ideal equal-budget ranking gains on RETECO are identical when every existing
 | Newcomer-priority, reallocated queries | .23707 | .23551 | 9 / 6 |
 | Mixed sources, reallocated queries | .23764 | .23756 | 26 / 9 |
 
-Relative to newcomer priority, the mixed roster improves reallocated Yuanbao nDCG@10 by **+.00205**, with shared-support 95% interval **[+.00056, +.00381]**. The minimum point gain after omitting a domain is **+.00162**. With mixed candidates held fixed, Yuanbao changes nDCG@10 by **−.00007 [−.00250, +.00216]** against BGE. Its three additional labeled entrants raise the discounted entry contribution by **.00087**. A different set of nine lost documents raises the discounted loss by **.00094**, with the largest differences in Workplace and Politics. Against the unchanged ten, mixed Yuanbao gives **+.00138 [−.00076, +.00345]**. This is evidence for the choice of candidates in the reallocation setting. The primary reader comparison misses the registered criterion. BRIGHT is scored with the frozen method separately.
+Relative to newcomer priority, the mixed roster improves reallocated Yuanbao nDCG@10 by **+.00205**, with shared-support 95% interval **[+.00056, +.00381]**. The minimum point gain after omitting a domain is **+.00162**. With mixed candidates held fixed, Yuanbao changes nDCG@10 by **−.00007 [−.00250, +.00216]** against BGE. Its three additional labeled entrants raise the discounted entry contribution by **.00087**. A different set of nine lost documents raises the discounted loss by **.00094**, with the largest differences in Workplace and Politics. Against the unchanged ten, mixed Yuanbao gives **+.00138 [−.00076, +.00345]**. This is evidence for the choice of candidates in the reallocation setting. The primary reader comparison misses the registered RETECO criterion. The separately scored BRIGHT results follow.
 
 Among the **957** native topics with released positive step judgments, mixed Yuanbao adds **25** and loses **7** previously covered steps, increasing equal-domain step coverage by **.00638**. Mixed BGE adds **13** and loses **8**. The extra steps accompany higher discounted entries and a comparable primary nDCG score. The released step audit only counts steps supported by the chosen top ten. An independent implementation reproduced all **9,198** per-query nDCG scores using pytrec_eval.
 
@@ -54,7 +54,40 @@ Re-tokenizing the complete frozen workload verifies **16,841** inputs and **9,06
 
 These figures describe the input shapes from a **74.79-second CPU audit**. The original GPU attempt used contiguous order. Before interpreting the projection as a speedup, compare actual latency, logits and selected rank-ten swaps on identical inputs. A change in batch shape can change low-level numerical outputs. [Padding by domain](../results/analysis/cutoff_provenance_reader_padding_20261212.json.gz)
 
-The contiguous reader subsequently exited while processing Robotics. We retain the 1,022 native and 423 independent scores written before that exit. For unfinished domains, the recovery runner keeps the full inputs, weights, and scoring instruction and groups prompts by length with a 6,144 padded-token batch budget. A long prompt above 4,096 tokens receives its own batch. It writes a checkpoint after every batch and restores the original query–document order before ranking. The local volume filled during recovery, so the verified staging files were relocated to another volume. The final restart also releases unused CUDA cache when reservation exceeds 4 GiB. It reuses prior batch checkpoints only when their scorer code, model and exact token batch match. Candidate slates and evaluation rules were frozen before these changes. Costs for completed output will be reported by scoring schedule. The unfinished earlier attempts consumed compute outside that ledger.
+The contiguous reader subsequently exited while processing Robotics. We retain the 1,022 native and 423 independent scores written before that exit. For unfinished domains, the recovery runner keeps the full inputs, weights, and scoring instruction and groups prompts by length with a 6,144 padded-token batch budget. A long prompt above 4,096 tokens receives its own batch. It writes a checkpoint after every batch and restores the original query–document order before ranking. The local volume filled during recovery, so the verified staging files were relocated to another volume. The final restart also releases unused CUDA cache when reservation exceeds 4 GiB. It reuses prior batch checkpoints only when their scorer code, model and exact token batch match. Candidate slates and evaluation rules were frozen before these changes. The ledger below reports the cost by scoring schedule for completed output. The unfinished earlier attempts consumed additional compute.
+
+## Measured results on independent BRIGHT
+
+All 1,384 questions across the 12 BRIGHT collections use the original relevance judgments and exclusions. The unchanged ten score **.16527** with equal collection weights. The four decision rules in each column make exactly 355 replacements under the same collection-specific quotas.
+
+| Slate and decision | BGE nDCG@10 | Yuanbao nDCG@10 | Yuanbao relevant entries / losses |
+| --- | ---: | ---: | ---: |
+| Newcomer-priority, fixed queries | .16496 | .16522 | 8 / 9 |
+| Mixed sources, fixed queries | .16536 | .16646 | 22 / 9 |
+| Newcomer-priority, reallocated queries | .16506 | .16558 | 11 / 7 |
+| Mixed sources, reallocated queries | .16567 | .16719 | 33 / 10 |
+
+At the same edit budgets and with the same Yuanbao reader, the mixed slate gains **+.00161 [+.00044, +.00281]** over newcomer priority. Under the fixed query mask it gains **+.00124 [+.00049, +.00208]**. On the reallocated mixed slate, Yuanbao beats BGE by **+.00152 [+.00031, +.00276]** and beats the unchanged ten by **+.00192 [+.00089, +.00304]**. It admits 33 relevant documents versus BGE's 14 and removes 10 versus BGE's 11. Of its 33 relevant entrants, 31 were already retrievable by the original query. The intervals use the registered shared-support resampling. Excluding the seven flagged overlaps, the pre-specified fixed-query comparisons still give **+.00126 [+.00051, +.00210]** for mixed versus newcomer priority, and **+.00113 [+.00048, +.00190]** for Yuanbao versus BGE with mixed candidates. The reallocated numbers are from all 1,384 questions.
+
+**Decision.** Allocating some of the five-document reading budget to previously retrieved candidates improves the reallocated Yuanbao results over prioritizing newly retrieved candidates in both datasets. The matched reader comparison favors Yuanbao in BRIGHT and is essentially flat in RETECO TRAIN. The pre-specified cross-dataset promotion condition for the reader misses the native gain threshold of **+.002**. The official-dev scoring configuration remains the maintained one. Both research rosters had prior research exposure. Confirmation should use fresh support-disjoint questions with the comparison and edit budgets frozen in advance.
+
+## Completed scoring costs and independent verification
+
+| Panel and scoring schedule | Queries | Model inputs | Prompt tokens | Batches | Synchronized scoring seconds | Peak allocated / reserved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN, contiguous | 1,022 | 7,153 | 4,411,555 | 304 | 1,047.96 | 4.03 / 8.74 GiB |
+| BRIGHT, contiguous | 423 | 2,961 | 1,066,458 | 126 | 185.58 | 2.10 / 8.75 GiB |
+| BRIGHT, grouped by length | 961 | 6,727 | 3,589,087 | 638 | 1,721.05 | 10.43 / 10.65 GiB |
+| BRIGHT total | 1,384 | 9,688 | 4,655,545 | 764 | 1,906.63 | 10.43 / 10.65 GiB |
+| Both panels | 2,406 | 16,841 | 9,067,100 | 1,068 | 2,954.59 | 10.43 / 10.65 GiB |
+
+On BRIGHT each logical policy makes five decisions with an average of **2,377** input tokens for newcomer priority and **2,437** for mixed. The physical union runs **7.00** model inputs and **3,364** tokens per question at **1.378** scoring seconds per question, **0.726** questions per scoring second, or **.383** scoring hours per thousand questions. Local inference generates zero tokens and incurs zero paid API charges. For an equipment hourly rate, multiply the measured hours per thousand by that rate.
+
+A synchronized scoring interval includes CPU preparation and CUDA work. BRIGHT Robotics consumed **1,461.07** scoring seconds, about 77% of the independent total, including 23 singleton inputs longer than 4,096 tokens. The production of the complete archive used two batch schedules across different collections and restarts. The total is measured time for the retained output, with additional work from interrupted attempts excluded. The final resume wall clock was **1,338.63** seconds with earlier checkpoints reused. These runs do not provide a matched latency comparison of the two batch schedules.
+
+An independent pytrec_eval verifier reproduced **9,198** native and **12,456** BRIGHT per-query scores, confirmed all frozen candidate rosters and exact edit quotas, matched the cost ledger to the token audit, and reproduced the earlier native results exactly.
+
+[Measured score bank](../results/analysis/cutoff_provenance_reader_measurement_20261212.json.gz) · [Frozen predictions](../results/analysis/cutoff_provenance_reader_predictions_20261212.json.gz) · [Scored outcomes and cost ledger](../results/analysis/cutoff_provenance_reader_results_20261212.json.gz) · [Independent verifier](../scripts/verify_cutoff_provenance_reader.py)
 
 ## Reproduction
 
