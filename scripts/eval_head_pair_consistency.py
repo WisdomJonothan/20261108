@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 from hashlib import sha256
+import gzip
 import json
 from math import log, log2
 from pathlib import Path
@@ -97,7 +98,10 @@ def infer(args):
     from score_anchor_inference import file_sha, load, write_checkpoint
 
     begin = perf_counter()
-    lock, private = load(args.lock), load(args.fixture)
+    with gzip.open(args.lock,"rt",encoding="utf-8") as stream:
+        lock = json.load(stream)
+    with gzip.open(args.fixture,"rt",encoding="utf-8") as stream:
+        private = json.load(stream)
     if file_sha(args.fixture)!=lock["fixture_sha256"] or [fixture_id(r) for r in private["rows"]]!=lock["rows"]:
         raise ValueError("The pair fixture differs from the frozen prompt data")
     weights = {p.name:file_sha(p) for p in sorted(args.model.glob("*.safetensors"))}
