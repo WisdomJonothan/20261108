@@ -149,3 +149,24 @@ On the RTX 4060, three folds together used **117,740** model inputs, **43,529,92
 Begin with the fixed-ten best-source order in each existing 100-document pool. The unrestricted best-source top ten nominates entrants and identifies departed documents. Allocate entrants in challenger order to the vacated slots in baseline order. This is the all-admissions comparison. It preserves the exact positions of common documents. The veto preserves an incumbent when it is in the CE top ten and the paired entrant lacks strictly better CE rank. CE absence is sufficient to remove the protection from the incumbent. The rule requires no labels, tuned weights or additional model inputs.
 
 To isolate the veto from the reduction in edit count, compare with admitting the first equally many proposals under the original challenger order, with identical document pools and edit counts for every query. Keep the full best-source rankings and the no-admission fixed-ten order as reference policies. Report domain-macro nDCG@10, paired shared-support intervals and the numbers of judged positives added and lost. The primary comparison is against the matched-count control. Use the previously evaluated 1,022 RETECO TRAIN confirmation questions and the separate 1,384-question BRIGHT archive, with the 1,377-question overlap-removed sensitivity. This is a new policy replay on previously used cohorts. Freeze its rankings before joining labels and report the estimates as research diagnostics.
+
+### Matched-budget results and ideal limits
+
+| Cohort | Equal-count swaps per policy | CE veto nDCG@10 | Matched control nDCG@10 | CE veto minus matched control, shared-support 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 1,022 | 1,155 | .23823 | .23812 | +.00010 [−.00135, +.00160] |
+| Independent BRIGHT 1,384 | 1,620 | .16531 | .16568 | −.00037 [−.00104, +.00016] |
+| BRIGHT, seven overlaps removed | 1,614 | .16570 | .16608 | −.00037 [−.00104, +.00017] |
+
+Against the fixed-ten baseline, taking every proposal and applying the veto respectively gives **+.00203** and **+.00204** on RETECO, and **−.00031** and **+.00004** on BRIGHT. The veto preserves some prior positives and also blocks useful admissions. RETECO has **56** strictly useful and **59** harmful swaps among 1,460 fixed proposals. The veto rejects **8** useful and **10** harmful proposals. BRIGHT has **49** useful and **66** harmful swaps among 1,972 proposals. It vetoes **7** useful and **16** harmful proposals.
+
+With labels, choosing exactly the beneficial pair swaps from these independent vacated slots would improve the order-only baseline by **+.00870** on RETECO and **+.00498** on BRIGHT. The bound permits any number of beneficial swaps among the fixed proposals and does not charge an edit quota. It measures the entire remaining opportunity from this proposal list, before errors in the veto. The original 100-document scorer ran unchanged across the replay. There is no consistent advantage over matched selection at the evaluated budget. These results favor developing a proposal source with a larger evidence opportunity before spending more on these fixed veto decisions.
+
+The native freeze and score took **.71** and **2.30** wall seconds. BRIGHT took **.85** and **10.48** seconds. Added model calls, input tokens, GPU time and API cost were zero. An independent check verified the equal swap counts on every query and exhaustively enumerated valid subsets in a small example to verify the additive oracle. Rerunning the ranking comparison with the oracle audit retained all earlier estimates. [Native frozen rankings](../results/analysis/reteco_incumbent_ce_veto_predictions_20261212.json.gz) · [Native results](../results/analysis/reteco_incumbent_ce_veto_results_20261212.json.gz) · [BRIGHT frozen rankings](../results/analysis/bright_incumbent_ce_veto_predictions_20261212.json.gz) · [BRIGHT results](../results/analysis/bright_incumbent_ce_veto_results_20261212.json.gz)
+
+```bash
+python scripts/replay_incumbent_ce_veto.py freeze --source "$SOURCE_RANK_PREDICTIONS" \
+  --cross "$MEMBERSHIP_ORDER_PREDICTIONS" --output "$WORK/veto-predictions.json.gz"
+python scripts/replay_incumbent_ce_veto.py score --archive results/analysis --data-root "$JUDGMENT_ROOT" \
+  --predictions "$WORK/veto-predictions.json.gz" --output "$WORK/veto-results.json.gz"
+```

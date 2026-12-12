@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from math import log2
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
@@ -78,6 +79,23 @@ def freeze(args):
                           freeze_wall_seconds=perf_counter()-started,gpu_seconds=0,model_calls=0,input_tokens=0))
 
 
+def pair_opportunity(current,proposed,guarded,gold):
+    # Vacated-slot proposals have disjoint endpoints, so gains add exactly.
+    ideal=sum(1/log2(i+2) for i in range(min(10,len(gold)))) or 1.
+    counts=dict(useful=0,harmful=0,neutral=0,useful_vetoed=0,harmful_vetoed=0,oracle_gain=0.)
+    for i,(old,new) in enumerate(zip(current,proposed,strict=True)):
+        if old==new:
+            continue
+        label=int(new in gold)-int(old in gold)
+        verdict='useful' if label>0 else 'harmful' if label<0 else 'neutral'
+        counts[verdict]+=1
+        if label>0:
+            counts['oracle_gain']+=1/(log2(i+2)*ideal)
+        if label and guarded[i]==old:
+            counts[verdict+'_vetoed']+=1
+    return counts
+
+
 def summarize(rows,native):
     by=defaultdict(list)
     for i,r in enumerate(rows):
@@ -91,6 +109,9 @@ def summarize(rows,native):
                 scores={a:mean(mean(rows[i]['scores'][a] for i in g) for g in groups) for a in ARMS},
                 activity={a:{name:sum(r['activity'][a][name] for r in rows)
                              for name in ('swaps','changed_questions','entrants','departures')} for a in ARMS[1:]},
+                opportunity={name:sum(r['opportunity'][name] for r in rows) for name in (
+                    'useful','harmful','neutral','useful_vetoed','harmful_vetoed')},
+                oracle_gain=mean(mean(rows[i]['opportunity']['oracle_gain'] for i in g) for g in groups),
                 intervals=paired)
 
 
@@ -117,7 +138,10 @@ def score(args):
             raise ValueError('The two policies must make the same number of edits on each question')
         clusters={'component':r['component']} if native else {
             'corpus_sha256':r['corpus_sha256'],'positive_ids':sorted(gold)}
-        rows.append(dict(domain=d,qid=q,overlap=(d,q) in flags,activity=out,
+        oracle=pair_opportunity(current,ranks['all_swaps'],ranks['guarded'],gold)
+        if (oracle['useful']+oracle['harmful']+oracle['neutral'])!=out['all_swaps']['swaps']:
+            raise ValueError('Independent swap counts differ from the opportunity accounting')
+        rows.append(dict(domain=d,qid=q,overlap=(d,q) in flags,activity=out,opportunity=oracle,
                          scores={a:ndcg_at_k(ranks[a],gold) for a in ARMS})|clusters)
     full=summarize(rows,native)
     clean=None if native else summarize([r for r in rows if not r['overlap']],False)
