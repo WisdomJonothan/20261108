@@ -119,7 +119,7 @@ def grade(row, gold, steps):
                 lost=int(row["edited"] and base[9] in gold))
 
 
-def summarize(rows, support, clusters):
+def summarize(rows, support, clusters, arms=ARMS, contrasts=CONTRASTS):
     groups = defaultdict(list)
     for i,row in enumerate(rows):
         groups[row["domain"]].append(i)
@@ -127,19 +127,19 @@ def summarize(rows, support, clusters):
     def macro(values):
         return mean(mean(values[i] for i in ids) for ids in groups.values())
 
-    scores = {a:macro([r["scores"][a] for r in rows]) for a in (REFERENCE,*ARMS,"original")}
-    data = np.asarray([[r["scores"][a]-r["scores"][b] for a,b in CONTRASTS] for r in rows])
+    scores = {a:macro([r["scores"][a] for r in rows]) for a in (REFERENCE,*arms,"original")}
+    data = np.asarray([[r["scores"][a]-r["scores"][b] for a,b in contrasts] for r in rows])
     intervals = paired_intervals(support,[np.asarray(ids) for ids in groups.values()],data,list(groups),
-                                 [f"{a}_vs_{b}" for a,b in CONTRASTS],clusters)
+                                 [f"{a}_vs_{b}" for a,b in contrasts],clusters)
     annotations = [[i for i in g if rows[i]["steps"]] for g in groups.values()]
     step = {a:dict(gained=sum(r["steps"][a][0] for r in rows if r["steps"]),
                    lost=sum(r["steps"][a][1] for r in rows if r["steps"]),
                    change=mean(mean(rows[i]["steps"][a][2] for i in g) for g in annotations if g))
-            for a in (REFERENCE,*ARMS)} if any(annotations) else {}
-    acc = {a:[v for r in rows for v in r["informative_pairs"].get(a,[])] for a in (REFERENCE,*ARMS)}
+            for a in (REFERENCE,*arms)} if any(annotations) else {}
+    acc = {a:[v for r in rows for v in r["informative_pairs"].get(a,[])] for a in (REFERENCE,*arms)}
     return dict(queries=len(rows),edits=sum(r["edited"] for r in rows),scores=scores,paired=intervals,
-                admissions={a:sum(r["evidence"][a] for r in rows) for a in (REFERENCE,*ARMS)},
-                changed={a:sum(r["changed"][a] for r in rows) for a in ARMS},
+                admissions={a:sum(r["evidence"][a] for r in rows) for a in (REFERENCE,*arms)},
+                changed={a:sum(r["changed"][a] for r in rows) for a in arms},
                 losses=sum(r["lost"] for r in rows),steps=step,
                 within_source={a:dict(correct=sum(v), informative=len(v)) for a,v in acc.items()})
 
@@ -151,9 +151,13 @@ def score(args):
     if packet["panels_sha256"] != digest(packet["panels"]):
         raise ValueError("Frozen choices changed")
     out = {}
+    arms = packet.get("arms", ARMS)
+    contrasts = packet.get("contrasts", CONTRASTS)
+    old_pair = load(args.archive/"cutoff_source_comparison_results_20261212.json.gz") if "arms" in packet else None
     for name,panel in packet["panels"].items():
         gold,exclusions,flags = judgments(args,name,panel)
         previous = {key(r):r for r in old["results"][name]["rows"]}
+        paired_prior = {key(r):r["scores"] for r in old_pair["datasets"][name]["rows"]} if old_pair else {}
         step_labels = {d:read_steps(args.native_data/d/"qrels_steps_train.txt") for d in gold} if name=="reteco" else {}
         graded, support = [], []
         for row in panel:
@@ -167,19 +171,22 @@ def score(args):
             if hist["edit"] != row["edited"] or not isclose(archive["base"]+hist["gain"],
                                                             result["scores"][REFERENCE],abs_tol=1e-12):
                 raise ValueError("Archived pointwise reference was not reproduced")
+            if paired_prior and any(result["scores"][f"{arm}_first"] != paired_prior[d,q][arm] for arm in ARMS):
+                raise ValueError("The target-first ranking did not match the original paired experiment")
             graded.append(result)
             support.append(dict(corpus_sha256=row["corpus_sha256"],positive_ids=sorted(g)))
-        summary = summarize(graded,support,[r["component"] for r in panel] if name=="reteco" else None)
+        summary = summarize(graded,support,[r["component"] for r in panel] if name=="reteco" else None,arms,contrasts)
         if flags:
             keep = [i for i,r in enumerate(panel) if key(r) not in flags]
             if len(keep)!=1377:
                 raise ValueError("BRIGHT overlap roster drifted")
-            summary["overlap_removed"] = summarize([graded[i] for i in keep],[support[i] for i in keep],None)
+            summary["overlap_removed"] = summarize([graded[i] for i in keep],[support[i] for i in keep],None,arms,contrasts)
         out[name] = summary | {"rows":graded}
         print(name,summary["scores"],summary["within_source"],flush=True)
     save(args.output,dict(datasets=out, costs=packet["costs"], scoring_wall=packet["scoring_wall"],
                           predictions_sha256=file_sha(args.predictions),
-                          evaluation_seconds=perf_counter()-start,cpu_seconds=process_time()-cpu))
+                          evaluation_seconds=perf_counter()-start,cpu_seconds=process_time()-cpu,
+                          position_audit=packet.get("position_audit")))
 
 
 def main():
