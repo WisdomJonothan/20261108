@@ -52,7 +52,7 @@ The native measurement used **7,153** deduplicated model inputs, **4,411,555** p
 
 Re-tokenizing the complete frozen workload verifies **16,841** inputs and **9,067,100** nonpadding tokens. The token totals and batch counts agree exactly with all completed domain checkpoints. With the current contiguous schedule, the inputs occupy **16,026,514** padded token positions. Grouping the same inputs by length within each domain at the same batch cap, while keeping the 23 exceptional long inputs in their own batches, uses **9,451,075** padded positions, **41.03%** fewer. History alone goes from **4,533,918** to **2,480,988** padded positions. Robotics goes from **1,128,223** to **621,192**. The full text, document IDs, model and valid token counts remain identical in these two schedules.
 
-These figures describe the input shapes from a **74.79-second CPU audit**. The running GPU job continues with the registered schedule. Before reusing the alternate grouping, compare actual latency, logits and selected rank-ten swaps in a paired GPU replay. A change in batch shape can change low-level numerical outputs. [Padding by domain](../results/analysis/cutoff_provenance_reader_padding_20261212.json.gz)
+These figures describe the input shapes from a **74.79-second CPU audit**. The original GPU attempt used contiguous order. Before interpreting the projection as a speedup, compare actual latency, logits and selected rank-ten swaps on identical inputs. A change in batch shape can change low-level numerical outputs. [Padding by domain](../results/analysis/cutoff_provenance_reader_padding_20261212.json.gz)
 
 The contiguous reader subsequently exited while processing Robotics. We retain the 1,022 native and 423 independent scores written before that exit. For unfinished domains, the recovery runner keeps the full inputs, weights, and scoring instruction and groups prompts by length with a 6,144 padded-token batch budget. A long prompt above 4,096 tokens receives its own batch. It writes a checkpoint after every batch and restores the original query–document order before ranking. Candidate slates and evaluation rules were frozen before this recovery. Costs for completed output will be reported by scoring schedule. The unfinished earlier attempts consumed compute outside that ledger.
 
@@ -75,6 +75,18 @@ python scripts/eval_cutoff_provenance_reader.py freeze --lock "$WORK/slates.json
 python scripts/eval_cutoff_provenance_reader.py score --source "$WORK/predictions.json.gz" \
   --archive results/analysis --native-data "$RETECO_DATA" --bright-work "$BRIGHT_WORK" \
   --output "$WORK/results.json.gz"
+~~~
+
+The recovery command uses the same fixture and completed-domain checkpoint directory.
+
+~~~bash
+python scripts/resume_cutoff_provenance_reader.py --lock "$WORK/slates.json.gz" \
+  --fixture "$WORK/reading.private.json.gz" --model "$YUANBAO" \
+  --checkpoint "$WORK/checkpoints" --output "$WORK/measured.json.gz" --max-padded-tokens 6144
+python scripts/verify_cutoff_provenance_reader.py --archive results/analysis \
+  --native-data "$RETECO_DATA" --bright-work "$BRIGHT_WORK" --lock "$WORK/slates.json.gz" \
+  --measured "$WORK/measured.json.gz" --predictions "$WORK/predictions.json.gz" --result "$WORK/results.json.gz" \
+  --native results/analysis/cutoff_provenance_reader_native_results_20261212.json.gz --padding "$WORK/padding.json.gz"
 ~~~
 
 The two oracle stages take the public slate manifest as their source. Run them with fresh output paths.
