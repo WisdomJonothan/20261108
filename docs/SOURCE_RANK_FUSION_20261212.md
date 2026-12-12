@@ -170,3 +170,9 @@ python scripts/replay_incumbent_ce_veto.py freeze --source "$SOURCE_RANK_PREDICT
 python scripts/replay_incumbent_ce_veto.py score --archive results/analysis --data-root "$JUDGMENT_ROOT" \
   --predictions "$WORK/veto-predictions.json.gz" --output "$WORK/veto-results.json.gz"
 ```
+
+## Four nominations for the tenth slot
+
+The preceding veto replay held the proposal list fixed. This follow-up holds each 100-document pool, archived CE scores, and the first nine positions fixed. Every policy nominates exactly four distinct documents outside the same starting ten. The starting ten is the slot-RRF membership in best-source order. The primary contrast compares the four best fused outsiders with a directional list that keeps the top two fused outsiders and then takes one outsider favored most by CE and one favored most by retrieval, measured by the signed difference between their reciprocal-rank votes. Further controls nominate four by CE rank, four by best retrieval rank, or alternate between CE and retrieval. Nomination neither reads a new document nor uses judgments.
+
+The primary endpoint is the paired difference in the ideal nDCG@10 increment from replacing only rank ten with at most one of the four nominees. Also report the ideal increment if any of the 90 outsiders were available, the number of questions with a useful nominee, and a decision replay that swaps in the highest-CE nominee only if its CE rank beats the incumbent. CE-only nomination necessarily includes the top-CE outsider, so its decision replay serves as a reference for the existing score. The oracle measures opportunity under the proposal budget. Evaluate this retrospective on the 1,022 official TRAIN questions with out-of-fold CE scores and on the 1,384 independently scored BRIGHT questions, with a 1,377-question overlap-excluded sensitivity. Freeze both slates before recomputing any scores. No official dev or test questions enter this experiment.

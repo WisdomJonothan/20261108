@@ -27,7 +27,7 @@ def key(row):
     return row['domain'], str(row['qid'])
 
 
-def cross(row, measured, source_ranks):
+def full_ranks(row, measured, source_ranks):
     pool, original = row['candidates'], row['original']
     if key(row) != key(measured) or not set(pool) <= set(measured['docs']):
         raise ValueError('Measured CE scores do not match the candidate pool')
@@ -36,6 +36,12 @@ def cross(row, measured, source_ranks):
     existing = row['ranks']
     if any(ranks[a][:10] != existing[a] for a in (BASE, *CHALLENGERS)):
         raise ValueError('An original top ten failed replay')
+    return ranks
+
+
+def cross(row, measured, source_ranks):
+    ranks = full_ranks(row, measured, source_ranks)
+    existing = row['ranks']
     baseline = existing[BASE]
     crossing = {}
     for arm in CHALLENGERS:
@@ -51,7 +57,7 @@ def cross(row, measured, source_ranks):
     return dict(domain=row['domain'],qid=str(row['qid']),baseline=baseline,crossing=crossing)
 
 
-def native(args, source):
+def native(args, source, transform=cross):
     rows = []
     for fold, bank in source['runs'].items():
         path = args.work/f'{fold}-measured.private.json.gz'
@@ -59,13 +65,13 @@ def native(args, source):
             raise ValueError(f'The native score export changed for {fold}')
         observed = load(path)['rows']
         for r,x in zip(bank['rows'],observed,strict=True):
-            rows.append(cross(r,x,r['source_ranks']) | {'component':r['component']})
+            rows.append(transform(r,x,r['source_ranks']) | {'component':r['component']})
     if len(rows) not in (183,1022):
         raise ValueError('Run the role audit on the complete discovery or complete confirmation roster')
     return rows
 
 
-def bright(args, source):
+def bright(args, source, transform=cross):
     groups = defaultdict(list)
     for row in source['rows']:
         groups[row['domain']].append(row)
@@ -82,7 +88,7 @@ def bright(args, source):
             pool = [*first[:80], *[d for d in alternative if d not in first[:80]][:20]]
             if key(retr) != key(r) or first != r['original'] or pool != r['candidates']:
                 raise ValueError('The cached BRIGHT retrieval positions changed')
-            rows.append(cross(r,x,source_ranks) | {'corpus_sha256':archived['corpus_sha256']})
+            rows.append(transform(r,x,source_ranks) | {'corpus_sha256':archived['corpus_sha256']})
     if len(rows) != 1384:
         raise ValueError('Run the role audit on the complete BRIGHT cohort')
     return rows
