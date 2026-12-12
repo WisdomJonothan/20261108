@@ -1,0 +1,256 @@
+{
+  "schema": "reteco-semeval2027-freeze-v1",
+  "freeze_tag": "semeval2027-dev-freeze-0.40674",
+  "generated_at_utc": "2026-12-12T22:12:24.491402+00:00",
+  "status": "dev-artifact-frozen",
+  "evaluation_window": {
+    "open": "2027-01-10",
+    "latest_close": "2027-01-31"
+  },
+  "test_predictions_present": false,
+  "public_rebuildable": false,
+  "source_commit": "9f0dc75fb96fc70f2331834c3313deac47ffd241",
+  "source_commit_subject": "Add selective deep-scoring cost-accuracy curve",
+  "reproducibility": [
+    {
+      "id": "L0",
+      "claim": "official dev 0.40674 over 519 queries / 13 domains / 5,190 rows",
+      "status": "verified",
+      "method": "committed official-scorer validation + 13 TREC files; this script checks row counts, hashes and score identity, not a fresh scorer run",
+      "evidence": "results/analysis/maintained_dev_run_validation_20261203.json"
+    },
+    {
+      "id": "L1",
+      "claim": "archive replay rebuilds all 5,190 TREC rows byte for byte",
+      "status": "verified",
+      "method": "committed replay report: 256 accepted + 263 fallback, 15,570/31,140/7,266 ordered positions, 0 qrels reads, 0 new model calls",
+      "evidence": "results/analysis/maintained_pipeline_replay_20261211.json"
+    },
+    {
+      "id": "L2",
+      "claim": "new-topic live rehearsal on locked shortlist inputs",
+      "status": "partial",
+      "method": "26 topics: final top-10 set 20/26, exact order 14/26, 1,560 scores and 213/260 positions; generated explanations are the main order-changing source",
+      "evidence": "results/analysis/live_consensus_chain_comparison_20261211.json"
+    },
+    {
+      "id": "L3",
+      "claim": "public from-scratch rebuild on a clean checkout",
+      "status": "blocked",
+      "method": "six 1,082 MB cross-encoder checkpoints are not published; md5 values identify them but do not substitute for the weights",
+      "evidence": "results/CHECKPOINTS.md"
+    }
+  ],
+  "known_gaps": [
+    "Six checkpoints (1,082 MB each) are unpublished; L3 public rebuild is blocked.",
+    "The 26-topic live rehearsal matches 20/26 final top-10 sets and 14/26 exact orders; explanation generation is the main source of order drift.",
+    "A full fresh-topic rehearsal with the original competition checkpoints and 80-token generation setting is still outstanding.",
+    "Official test predictions cannot exist before the 2027-01-10 evaluation window opens."
+  ],
+  "next_actions": [
+    "Publish v2m3_pool8_e2/best with md5 ff2b4ab8ebe61d0ce787310a91cdf890 and a one-command rerank snippet.",
+    "Repeat the 26-topic live rehearsal three times, then extend to >=100 topics and record order-stability counts.",
+    "Freeze the test command and run it unchanged inside the 2027-01-10..31 window."
+  ],
+  "evidence": {
+    "dev_rankings": {
+      "directory": "runs/maintained_consensus_dev",
+      "domains": 13,
+      "total_rows": 5190,
+      "aggregate_sha256": "b00e8c26b8b356a10be079caf9f2253931d39dfe5d54ef2a963f05a636c5f290",
+      "files": {
+        "bitcoin.trec": {
+          "rows": 300,
+          "sha256": "8a7d177377dacbd43e9777469820ad6527e32c64a88aeb115216cea4dee72146"
+        },
+        "cardano.trec": {
+          "rows": 150,
+          "sha256": "6382d806454784e78372bb833fcb89d63c9b4a72325a73b5d33dbd9d8b774b31"
+        },
+        "economics.trec": {
+          "rows": 250,
+          "sha256": "6c273a0721f9757ac8bdb5bd283452fb551021445028067e0cbb8d8f058afeb5"
+        },
+        "genealogy.trec": {
+          "rows": 350,
+          "sha256": "740b50dfdc174ce7293a5cbd1a5329207075f9883fb9fa29ebcb65b717d330cd"
+        },
+        "history.trec": {
+          "rows": 2400,
+          "sha256": "a2843ecd77dc169d97418dc2cc5816ae55ead10779fb79ce6882bae085080bdb"
+        },
+        "hsm.trec": {
+          "rows": 450,
+          "sha256": "6cb98fc166b7d90ca010ac05fce4809827eba4fce42ea0eac24e0f6379da1631"
+        },
+        "iota.trec": {
+          "rows": 30,
+          "sha256": "b5b0c1bb012ec3698343428b76d54d9cc5be0e5288155072a832911b12b42a6e"
+        },
+        "law.trec": {
+          "rows": 110,
+          "sha256": "503f4433ac2d6f03d307e366b38b9b443fcacf6c708adb5c1cc2ea355c6ba850"
+        },
+        "monero.trec": {
+          "rows": 190,
+          "sha256": "29a0e6a7581c10f009807830def586a18a6b5836dcebe9c586c8467ccdd51747"
+        },
+        "politics.trec": {
+          "rows": 450,
+          "sha256": "b254f093f40f175774ec49f49eae1432a327fa48b4658ac67fcba3431e4b46e4"
+        },
+        "quant.trec": {
+          "rows": 100,
+          "sha256": "64ac90ae7753c2179c20b5d38521aa4a0dabbc4e0d4182d39fbc35f186a1ea8a"
+        },
+        "travel.trec": {
+          "rows": 300,
+          "sha256": "a9e8be29acfc17114b3fd16b92f5ea5cc7eacfa03ae560e3a911bf918037945f"
+        },
+        "workplace.trec": {
+          "rows": 110,
+          "sha256": "df6d4b58a70ab4fa2cc31471bb6d45a16bb0bd0ea262a6c1964ff320d871db10"
+        }
+      }
+    },
+    "official_dev": {
+      "score": 0.40674178096988606,
+      "rounded_5dp": 0.40674,
+      "queries": 519,
+      "domains": 13,
+      "rank_rows": 5190,
+      "scope": "From archived pointwise and evidence observations above the restored reference, on public dev only. All ordered top tens match previous release, no reselection.",
+      "validation_sha256": "b6ad59c1fc0ce69372028fc7a0568d8a987e5223f63593e9324891c0da887ade"
+    },
+    "reference_model": {
+      "schema": "reteco-restore-0-v1",
+      "train_queries": 186,
+      "coefficients": [
+        0.4133240087858741,
+        0.8861533574126802,
+        0.30632705879510014,
+        0.17233157518352113,
+        -0.1208982348388827,
+        0.7204551036563904,
+        -0.027344666070802014,
+        0.4527660613594323,
+        0.5453481653870719,
+        0.5516783088615865
+      ],
+      "intercept": -4.227353409055124,
+      "sha256": "6cebab2b42991d56696335b2a2282c59ce81bb8f74c59155f68d19257bb591ed"
+    },
+    "preflight": {
+      "split": "dev",
+      "files": 13,
+      "total_errors": 0,
+      "exact_count": 10,
+      "qrels_enabled": false,
+      "sha256": "6922fb6aa22f93b1bd757ff3760b8f6566cc79bad08afe37852cec9dcacb6d93"
+    },
+    "archive_replay": {
+      "topics": 519,
+      "domains": 13,
+      "accepted": 256,
+      "fallback": 263,
+      "exact_positions": {
+        "reference30": 15570,
+        "wide60": 31140,
+        "reasoner14": 7266
+      },
+      "byte_identical_trec_rows": 5190,
+      "qrels_reads": 0,
+      "new_model_calls": 0,
+      "sha256": "b9ed16579643090a3e131f9a3c827f854196c1691414c262e4cf5e1ce49b170c"
+    },
+    "live_rehearsal": {
+      "queries": 26,
+      "totals": {
+        "exact_reference": 17,
+        "exact_evidence_order": 17,
+        "exact_evidence_set": 24,
+        "exact_final_order": 14,
+        "exact_final_set": 20
+      },
+      "lock_sha256": "f50edaea26d93c3213e9baef52bb7eb70e691da9faf112641258f84418feacd5",
+      "paid_api_cost": 0,
+      "sha256": "ed3e2cdebe4a076cb4a441e13ccf831585ae8f2412f0a585fe0d1b7373beb7e3"
+    },
+    "checkpoints": {
+      "v2m3_pool8_e2": {
+        "path": "results/ce_ft/v2m3_pool8_e2/best/model.safetensors",
+        "epoch_selected": "epoch1",
+        "md5": "ff2b4ab8ebe61d0ce787310a91cdf890",
+        "size_mb": 1082,
+        "published": false
+      },
+      "lx_possum": {
+        "path": "results/ce_ft/lx_possum/best/model.safetensors",
+        "epoch_selected": "epoch2",
+        "md5": "64da23087e1022c688dd0dffd04c34ba",
+        "size_mb": 1082,
+        "published": false
+      },
+      "cx_qv": {
+        "path": "results/ce_ft/cx_qv/best/model.safetensors",
+        "epoch_selected": "epoch1",
+        "md5": "2b9df379e10e31c79a10ffa5997f24f6",
+        "size_mb": 1082,
+        "published": false
+      },
+      "cx_bf": {
+        "path": "results/ce_ft/cx_bf/best/model.safetensors",
+        "epoch_selected": "epoch2",
+        "md5": "1afa779cb5467ea04b3fba2bff3fc07e",
+        "size_mb": 1082,
+        "published": false
+      },
+      "sx_l03": {
+        "path": "results/ce_ft/sx_l03/best/model.safetensors",
+        "epoch_selected": "epoch2",
+        "md5": "64396bd2650983dfc3c430ca76d68c17",
+        "size_mb": 1082,
+        "published": false
+      },
+      "sx_l10": {
+        "path": "results/ce_ft/sx_l10/best/model.safetensors",
+        "epoch_selected": "epoch2",
+        "md5": "a7801545bd7033cc040b6da6d951abbe",
+        "size_mb": 1082,
+        "published": false
+      }
+    },
+    "artifacts": {
+      "maintained_dev_run_validation_20261203.json": {
+        "path": "results/analysis/maintained_dev_run_validation_20261203.json",
+        "sha256": "b6ad59c1fc0ce69372028fc7a0568d8a987e5223f63593e9324891c0da887ade",
+        "bytes": 5965
+      },
+      "maintained_reference_model_20261203.json": {
+        "path": "results/analysis/maintained_reference_model_20261203.json",
+        "sha256": "6cebab2b42991d56696335b2a2282c59ce81bb8f74c59155f68d19257bb591ed",
+        "bytes": 1707
+      },
+      "maintained_submission_preflight_20261205.json": {
+        "path": "results/analysis/maintained_submission_preflight_20261205.json",
+        "sha256": "6922fb6aa22f93b1bd757ff3760b8f6566cc79bad08afe37852cec9dcacb6d93",
+        "bytes": 3345
+      },
+      "maintained_pipeline_replay_20261211.json": {
+        "path": "results/analysis/maintained_pipeline_replay_20261211.json",
+        "sha256": "b9ed16579643090a3e131f9a3c827f854196c1691414c262e4cf5e1ce49b170c",
+        "bytes": 15101
+      },
+      "live_consensus_chain_comparison_20261211.json": {
+        "path": "results/analysis/live_consensus_chain_comparison_20261211.json",
+        "sha256": "ed3e2cdebe4a076cb4a441e13ccf831585ae8f2412f0a585fe0d1b7373beb7e3",
+        "bytes": 32454
+      },
+      "CHECKPOINTS.md": {
+        "path": "results/CHECKPOINTS.md",
+        "sha256": "1734ce34a695eee27b296bacb70db18863da327cb6caa4096dee176eac2d7da3",
+        "bytes": 2086
+      }
+    }
+  }
+}
