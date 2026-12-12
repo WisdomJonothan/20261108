@@ -26,7 +26,7 @@ Keep the frozen mxbai order and the same BGE scores used in the earlier full-cor
 
 Removing the seven recognized overlap queries gives +.00839 for widening with the tuned BGE. The tuning gain is .00994 at 30 and .01520 at 100. The difference of **+.00526** has a shared-support interval of **[+.00247,+.00817]**. On both retrieval tasks, opening the larger pool expands the ideal gain by about .15, while the tuned fused ranking delivers about .009. This comparison uses fixed transferred BGE scores. The newly measured deep candidate policy has its own native evaluation. [Existing full-corpus transfer](BRIGHT_FULL_PIPELINE_RESULTS_20261203.md) · [Frozen independent rankings](../results/analysis/bright_bge_width_predictions_20261213.json.gz) · [Scores, overlap check and costs](../results/analysis/bright_bge_width_results_20261213.json.gz)
 
-The two widths use **81,581 and 264,997** logical BGE window inputs and **28,770,009 and 93,069,354** input tokens per model, averaged across the full collection evaluation. The paired archive replay spends 11.75 seconds freezing rank lists and 10.69 seconds scoring, and independently checks **5,536** nDCG values. The replay adds zero new GPU inputs, GPU seconds or paid calls.
+Across all 1,384 questions, the two widths use **81,581 and 264,997** logical BGE window inputs and **28,770,009 and 93,069,354** input tokens per model. The paired archive replay spends 11.76 seconds freezing rank lists and 10.69 seconds scoring, and independently checks **5,536** nDCG values. The replay adds zero new GPU inputs, GPU seconds or paid calls.
 
 ## Conditional test of matched thirty-document lists
 
