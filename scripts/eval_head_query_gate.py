@@ -152,9 +152,19 @@ def freeze(args):
              "musique":"pooled_train","multihop_news":"pooled_train"}
     ordered=[]
     for p, members in target.items():
-        ordered.extend(choose(members,fits[routing[p]]))
+        if not args.unseen_domain or p not in NATIVE:
+            ordered.extend(choose(members,fits[routing[p]]))
+            continue
+        by_domain = defaultdict(list)
+        for row in members:
+            by_domain[row["domain"]].append(row)
+        for domain, held in by_domain.items():
+            train = [r for r in target[routing[p]] if r["domain"]!=domain]
+            name = f"{routing[p]}/without-{domain}"
+            fits[name] = fit_model(train,labels)
+            ordered.extend(choose(held,fits[name]))
     save(args.output,dict(rows=ordered,rows_sha256=digest(ordered),fit={p:f[3] for p,f in fits.items()},
-                          routing=routing,source_sha256=file_sha(args.source),manifests=packet["manifests"],
+                          routing=routing,unseen_domain=args.unseen_domain,source_sha256=file_sha(args.source),manifests=packet["manifests"],
                           support_audit_sha256=audit,freeze_seconds=perf_counter()-start))
     print("Frozen",len(ordered),"fixed-proposal decisions; estimators", {p:f[3]["classes"] for p,f in fits.items()},flush=True)
 
@@ -237,6 +247,8 @@ def main():
         p=sub.add_parser(stage)
         for f in (*params,"output"):
             p.add_argument("--"+f,type=Path,required=True)
+        if stage == "freeze":
+            p.add_argument("--unseen-domain",action="store_true")
         p.set_defaults(run=run)
     args=cli.parse_args()
     if args.output.exists():
