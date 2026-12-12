@@ -48,6 +48,12 @@ The native measurement used **7,153** deduplicated model inputs, **4,411,555** p
 
 [Native score bank](../results/analysis/cutoff_provenance_reader_native_measurement_20261212.json.gz) · [Native frozen predictions](../results/analysis/cutoff_provenance_reader_native_predictions_20261212.json.gz) · [Native outcomes, step coverage and paired intervals](../results/analysis/cutoff_provenance_reader_native_results_20261212.json.gz)
 
+## Input padding with the same full text
+
+Re-tokenizing the complete frozen workload verifies **16,841** inputs and **9,067,100** nonpadding tokens. The token totals and batch counts agree exactly with all completed domain checkpoints. With the current contiguous schedule, the inputs occupy **16,026,514** padded token positions. Grouping the same inputs by length within each domain at the same batch cap, while keeping the 23 exceptional long inputs in their own batches, uses **9,451,075** padded positions, **41.03%** fewer. History alone goes from **4,533,918** to **2,480,988** padded positions. Robotics goes from **1,128,223** to **621,192**. The full text, document IDs, model and valid token counts remain identical in these two schedules.
+
+These figures describe the input shapes from a **74.79-second CPU audit**. The running GPU job continues with the registered schedule. Before reusing the alternate grouping, compare actual latency, logits and selected rank-ten swaps in a paired GPU replay. A change in batch shape can change low-level numerical outputs. [Padding by domain](../results/analysis/cutoff_provenance_reader_padding_20261212.json.gz)
+
 ## Reproduction
 
 Use the native and BRIGHT archives from the earlier displacement experiment. The private fixture directory receives only the corpus records needed for the two slates. Its hash and the hashes of the staged corpus files bind the local inputs. BRIGHT judging uses the same original Parquet release and PyArrow-compatible environment as the displacement experiment.
@@ -77,4 +83,7 @@ python scripts/eval_cutoff_provenance_reader.py oracle --source "$WORK/slates.js
   --output "$WORK/oracle.json.gz"
 python scripts/eval_cutoff_provenance_reader.py step-oracle --source "$WORK/slates.json.gz" \
   --native-data "$RETECO_DATA" --output "$WORK/step-oracle.json.gz"
+python scripts/audit_cutoff_reader_padding.py --fixture "$WORK/reading.private.json.gz" \
+  --lock "$WORK/slates.json.gz" --tokenizer "$YUANBAO/tokenizer.json" \
+  --output "$WORK/padding.json.gz"
 ~~~

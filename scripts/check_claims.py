@@ -46,6 +46,14 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Padded cutoff reader token positions in the registered schedule", 16026514,
+     lambda: sum(r["contiguous"]["padded_tokens"] for r in
+                 jload("analysis/cutoff_provenance_reader_padding_20261212.json.gz")["groups"].values()),
+     "analysis/cutoff_provenance_reader_padding_20261212.json.gz", False),
+    ("Padded positions for the same inputs grouped by length", 9451075,
+     lambda: sum(r["length_order"]["padded_tokens"] for r in
+                 jload("analysis/cutoff_provenance_reader_padding_20261212.json.gz")["groups"].values()),
+     "analysis/cutoff_provenance_reader_padding_20261212.json.gz", False),
     ("Native Yuanbao mixed candidates vs newcomer-priority candidates at identical quota", .00205162,
      lambda: jload("analysis/cutoff_provenance_reader_native_results_20261212.json.gz")["results"]["reteco"]["full"]
      ["intervals"]["estimates"]["allocated_mixed_yuanbao_vs_allocated_newcomer_priority_yuanbao"]["point"],
