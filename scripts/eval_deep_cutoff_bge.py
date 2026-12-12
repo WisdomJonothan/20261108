@@ -351,6 +351,11 @@ def score(args):
                           for suffix in ("","_guarded")])
     if "semantic_half_margin_fusion" in arms:
         contrasts.append(("semantic_half_margin_fusion","semantic_half_absolute_fusion"))
+    if "semantic_deep10_forced" in arms:
+        contrasts.extend((f"semantic_deep10_{policy}", f"raw_deep10_{policy}")
+                         for policy in ("forced", "guarded"))
+        contrasts.extend((f"{source}_{policy}", f"{source}_ordinary")
+                         for source in ("raw_deep10", "semantic_deep10") for policy in ("forced", "guarded"))
     values = np.array([[r["ndcg"][a]-r["ndcg"][b] for a,b in contrasts] for r in scored])
     inference = paired_intervals(scored, [np.array(i) for i in groups.values()], values, list(groups),
                                  [f"{a}_vs_{b}" for a,b in contrasts], [r["component"] for r in scored])
