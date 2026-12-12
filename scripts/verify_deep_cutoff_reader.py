@@ -10,7 +10,6 @@ from pytrec_eval import RelevanceEvaluator
 
 from conditional_residual_retrieval import file_sha, load
 from cross_source_rank_roles import key
-from eval_deep_cutoff_reader import ARMS
 
 
 def main():
@@ -52,7 +51,7 @@ def main():
         if len(rated) != len(model_by_domain[domain]) or set(rated) != edit_ids:
             raise ValueError("A semantic measurement was missing or duplicated")
 
-        for arm in ("mxbai", *ARMS):
+        for arm in ("mxbai", *scored["summary"]):
             runs = {}
             for row in rows:
                 _, topic = key(row)

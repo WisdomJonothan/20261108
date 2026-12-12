@@ -136,7 +136,7 @@ def fit(kind, rows, gold):
     return scaler,model
 
 
-def predicted(kind, fitted, row):
+def candidate_values(kind, fitted, row):
     scaler,model=fitted
     probabilities=model.predict_proba(scaler.transform(matrices(row)[kind]))
     if kind==0:
@@ -144,6 +144,11 @@ def predicted(kind, fitted, row):
         values=rel[1:]-rel[0]
     else:
         values=probabilities @ model.classes_
+    return values
+
+
+def predicted(kind, fitted, row):
+    values = candidate_values(kind, fitted, row)
     i=int(np.argmax(values))
     return row["docs"][HEAD+1+i],float(values[i])
 

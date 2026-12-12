@@ -21,6 +21,7 @@ from score_query_fusion_ce import digest
 
 
 ARMS = ("pointwise", "semantic50", "semantic200")
+PRESCREEN = "lexical50_then_semantic"
 
 
 def prepare(args):
@@ -80,6 +81,15 @@ def freeze(args):
     fixed={key(r):r["documents"] for r in lock["datasets"]["reteco"]}
     if set(observed)!=set(fixed) or len(observed)!=126 or costs!=126*201:
         raise ValueError("Missing measured challengers or incumbents")
+    prescreen = {}
+    if args.prescreen:
+        packet = load(args.prescreen)
+        if packet["lock_sha256"] != file_sha(args.lock) or packet["sha256"] != digest(packet["rows"]):
+            raise ValueError("The frozen matched prescreen changed")
+        prescreen = {key(row): set(row["documents"]) for row in packet["rows"]}
+        if set(prescreen) != set(fixed) or len(packet["rows"]) != len(fixed):
+            raise ValueError("The prescreen changed the edit mask")
+    token_counts = defaultdict(int)
     out=[]
     for r in original["rows"]:
         d,q=key(r)
@@ -95,12 +105,21 @@ def freeze(args):
             scores["pointwise"]=r["edits"]["pointwise_same_queries"]
             scores["semantic50"]=max(docs[1:51],key=logits.__getitem__)
             scores["semantic200"]=max(docs[1:],key=logits.__getitem__)
+            token_counts["semantic50"] += sum(m["tokens"][doc] for doc in docs[1:51])
+            token_counts["semantic200"] += sum(m["tokens"][doc] for doc in docs[1:])
+            if prescreen:
+                shortlist = prescreen[d,q]
+                if len(shortlist) != 50 or not shortlist.issubset(docs[1:]):
+                    raise ValueError("The prescreen changed the challenger budget")
+                scores[PRESCREEN] = max((doc for doc in docs[1:] if doc in shortlist), key=logits.__getitem__)
+                token_counts[PRESCREEN] += sum(m["tokens"][doc] for doc in shortlist)
         out.append(dict(domain=d,qid=q,component=r["component"],fold=r["fold"],
                         docs=r["docs"],choices=scores))
     save(args.output,dict(rows=out,sha256=digest(out),measurement_sha256=file_sha(args.measured),
                           source_sha256=file_sha(args.source),judges=original["judges"],cost=stats,
                           scoring_wall=measured["wall_seconds"],prepare_seconds=lock["elapsed_seconds"],
-                          freeze_seconds=perf_counter()-start))
+                          freeze_seconds=perf_counter()-start, logical_tokens=dict(token_counts),
+                          prescreen_sha256=file_sha(args.prescreen) if args.prescreen else None))
 
 
 def score(args):
@@ -109,6 +128,7 @@ def score(args):
     original=load(args.previous)
     if p["sha256"]!=digest(p["rows"]) or p["source_sha256"]!=original["predictions_sha256"]:
         raise ValueError("The inference or original experiment changed")
+    arms = (*ARMS, PRESCREEN) if p["prescreen_sha256"] else ARMS
     exact={key(r):r for r in original["rows"]}
     groups=defaultdict(list)
     for r in p["rows"]:
@@ -132,7 +152,7 @@ def score(args):
             if not isclose(base,stored["baseline"],abs_tol=1e-12) or bool(r["choices"])!=stored["values"]["context_swap"]["edit"]:
                 raise ValueError("Baseline or fixed question allocation drifted")
             v={}
-            for arm in ARMS:
+            for arm in arms:
                 choice=r["choices"].get(arm)
                 hit=choice in relevant
                 dropped=bool(choice) and victim
@@ -145,18 +165,21 @@ def score(args):
             labels.append(r["component"])
     def macro(values):
         return mean(mean(values[i] for i in group) for group in domains.values())
-    scores={a:np.asarray([r["arms"][a]["delta"] for r in graded]) for a in ARMS}
+    scores={a:np.asarray([r["arms"][a]["delta"] for r in graded]) for a in arms}
     contrast=[("semantic200","pointwise"),("semantic50","pointwise"),("semantic200","semantic50")]
-    values=np.column_stack([*(scores[a]-scores[b] for a,b in contrast),*(scores[a] for a in ARMS)])
+    if p["prescreen_sha256"]:
+        contrast.extend(((PRESCREEN, "semantic50"), (PRESCREEN, "semantic200")))
+    values=np.column_stack([*(scores[a]-scores[b] for a,b in contrast),*(scores[a] for a in arms)])
     paired=paired_intervals(graded,[np.asarray(x) for x in domains.values()],values,list(domains),
-                           [*(f"{a}_vs_{b}" for a,b in contrast),*(f"{a}_vs_unchanged" for a in ARMS)],labels)
+                           [*(f"{a}_vs_{b}" for a,b in contrast),*(f"{a}_vs_unchanged" for a in arms)],labels)
     base=macro([r["baseline"] for r in graded])
     summary={a:dict(oracle30=base+macro(scores[a]),delta=macro(scores[a]),
                     admitted=sum(r["arms"][a]["admitted"] for r in graded),
-                    lost=sum(r["arms"][a]["lost"] for r in graded)) for a in ARMS}
+                    lost=sum(r["arms"][a]["lost"] for r in graded)) for a in arms}
     save(args.output,dict(baseline=base,summary=summary,paired=paired,rows=graded,
                           predictions_sha256=file_sha(args.predictions),cost=p["cost"],scoring_wall=p["scoring_wall"],
-                          prepare_seconds=p["prepare_seconds"],evaluation_seconds=perf_counter()-start))
+                          prepare_seconds=p["prepare_seconds"],logical_tokens=p["logical_tokens"],
+                          evaluation_seconds=perf_counter()-start))
     print(base,summary,flush=True)
 
 
@@ -168,6 +191,8 @@ def main():
         p = stages.add_parser(stage)
         for k in (*fields,"output"):
             p.add_argument("--"+k,type=Path,required=True)
+        if stage == "freeze":
+            p.add_argument("--prescreen", type=Path)
     args=cli.parse_args()
     if args.output.exists() or args.stage=="prepare" and args.fixture.exists():
         cli.error("Use fresh output paths")
