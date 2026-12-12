@@ -46,6 +46,8 @@ def check_scores(args, name, predictions, result):
             if arm!="base" and used!=result["full"]["quotas"][d]:
                 raise ValueError("Edit budget changed")
             values=evaluator.evaluate(run)
+            if set(values)!=set(run):
+                raise ValueError("The reference scorer omitted a query")
             for q,item in values.items():
                 reference=observed[d,q]
                 expected=reference["base"]+reference["outcomes"].get(arm,{}).get("gain",0.)
@@ -84,6 +86,8 @@ def main():
             calls[g],tokens[g]
         )!=(pad["groups"][g]["inputs"],pad["groups"][g]["contiguous"]["input_tokens"]):
             raise ValueError(f"Physical measurement or input tokens drifted for {g}")
+    if len(m["costs"])!=len(calls) or {c["group"] for c in m["costs"]}!=set(calls):
+        raise ValueError("The physical ledger is missing a domain or counts one twice")
     for name,panel in p["datasets"].items():
         if digest(panel["rows"])!=panel["rows_sha256"]:
             raise ValueError("Frozen prediction records changed")

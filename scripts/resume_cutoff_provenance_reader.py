@@ -48,6 +48,7 @@ def main():
         cli.add_argument("--"+name,type=Path,required=True)
     cli.add_argument("--batch",type=int,default=24)
     cli.add_argument("--max-padded-tokens",type=int,default=6144)
+    cli.add_argument("--resume-code-sha",help="A prior version with the same token batches and scoring")
     args = cli.parse_args()
     if args.output.exists() or args.batch < 1 or args.max_padded_tokens < SHORT_CONTEXT:
         cli.error("Use a fresh output and a valid batch budget")
@@ -78,6 +79,7 @@ def main():
                     batch=args.batch,max_padded_tokens=args.max_padded_tokens,torch=str(torch.__version__),
                     transformers=__version__,hardware=torch.cuda.get_device_name(),dtype="bfloat16",
                     instruction=TEMPORAL_INSTRUCT,schedule="length_bucket")
+    compatible = identity | {"code":args.resume_code_sha} if args.resume_code_sha else identity
     groups=defaultdict(list)
     for r in fixture["rows"]:
         groups[r["group"]].append(r)
@@ -112,15 +114,19 @@ def main():
             with torch.inference_mode():
                 for number,indices in enumerate(plan):
                     partial=fragments/f"{group}-{number:05d}.json.gz"
-                    fingerprint=digest([identity,group,indices,[ids[i] for i in indices]])
+                    tokens = [ids[i] for i in indices]
+                    fingerprint=digest([identity,group,indices,tokens])
                     if partial.exists():
                         batch=load(partial)
-                        if batch["fingerprint"]!=fingerprint:
+                        old_fingerprint=digest([compatible,group,indices,tokens])
+                        if batch["fingerprint"] not in (fingerprint,old_fingerprint):
                             raise ValueError("A batch checkpoint belongs to a different schedule")
                     else:
                         tick=perf_counter()
+                        if torch.cuda.memory_reserved() > 4*1024**3:
+                            torch.cuda.empty_cache()
                         torch.cuda.reset_peak_memory_stats()
-                        inputs=tokenizer.pad({"input_ids":[ids[i] for i in indices]},return_tensors="pt").to("cuda")
+                        inputs=tokenizer.pad({"input_ids":tokens},return_tensors="pt").to("cuda")
                         logits=model(**inputs,use_cache=False,logits_to_keep=1).logits[:,-1].float()
                         values=(logits[:,yes[0]]-logits[:,no[0]]).cpu().tolist()
                         batch=dict(fingerprint=fingerprint,values=values,seconds=perf_counter()-tick,
@@ -156,6 +162,7 @@ def main():
                                 costs=[records[group]["cost"] for group in groups],
                                 wall_seconds=perf_counter()-start,
                                 prior_scorer_codes=sorted({r["identity"]["code"] for r in records.values()}),
+                                resumed_batch_code=args.resume_code_sha,
                                 paid_api_calls=0))
 
 
