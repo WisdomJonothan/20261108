@@ -11,3 +11,47 @@ The primary model comparison is the allocated Yuanbao arm against allocated BGE 
 After predictions are frozen, audit steps on native queries with positive step annotations. Hold the first nine documents fixed and count which steps the last-place document uniquely supplies. Report newly covered and lost steps and equal-domain coverage. These secondary measures use the organizer's released step judgments.
 
 On the frozen slates, compute the best fixed-quota nDCG gain among replacements that preserve every annotated step uniquely supported by the incumbent. Treat a query with no such released step as unrestricted for this diagnostic. Record queries on the historical fixed mask with no feasible step-preserving candidate. Step labels are used exclusively for the two coverage diagnostics.
+
+## Frozen slate and step-retention limits
+
+| Panel | Queries with a useful newcomer-priority candidate | Queries with a useful mixed-slate candidate | Newcomer-priority oracle with reallocation | Mixed oracle with reallocation | All 90 outsiders with reallocation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RETECO TRAIN 1,022 | 47 | 134 | +.00563 | +.01372 | +.04113 |
+| Independent BRIGHT 1,384 | 41 | 121 | +.00299 | +.00961 | +.04026 |
+
+These gains are above the unchanged ten at exactly the archived domain edit budgets, 264 native and 355 independent. With the original edited questions fixed, the mixed-slate effects are **+.00297** and **+.00171**. The larger values with reallocation identify the available candidates and the choice of questions as separate parts of the opportunity. Every shortlist contains four outsiders. One native newcomer-priority list uses a shared outsider because only three newcomers are available. The two logical five-document lists share the incumbent and normally two challengers. Their union contains 7,153 native and 9,688 independent query–document inputs.
+
+The ideal equal-budget ranking gains on RETECO are identical when every existing uniquely covered step must be preserved. The archived fixed mask includes **four** questions with no safe replacement, even among all 90 outsiders. Reallocating the edits in the same domains makes the full quota feasible and preserves the relevance optimum. This establishes compatibility of the two objectives in these fixed pools under label-guided selection. Actual reader outcomes are evaluated separately.
+
+[Frozen slate manifest](../results/analysis/cutoff_provenance_reader_lock_20261212.json.gz) · [Equal-quota nDCG limits](../results/analysis/cutoff_provenance_reader_oracle_20261212.json.gz) · [Step-preserving limits](../results/analysis/cutoff_provenance_reader_step_oracle_20261212.json.gz)
+
+## Reproduction
+
+Use the native and BRIGHT archives from the earlier displacement experiment. The private fixture directory receives only the corpus records needed for the two slates. Its hash and the hashes of the staged corpus files bind the local inputs. BRIGHT judging uses the same original Parquet release and PyArrow-compatible environment as the displacement experiment.
+
+~~~bash
+python scripts/score_cutoff_provenance_reader.py freeze \
+  --native-source results/analysis/source_rank_fusion_confirmation_predictions_20261212.json.gz \
+  --bright-source results/analysis/bright_source_rank_fusion_predictions_20261212.json.gz \
+  --previous results/analysis/novel_admission_calibration_predictions_20261212.json.gz \
+  --native-work "$SOURCE_RANK_WORK" --bright-work "$BRIGHT_WORK" --native-data "$RETECO_DATA" \
+  --fixture "$WORK/reading.private.json.gz" --output "$WORK/slates.json.gz"
+python scripts/score_cutoff_provenance_reader.py measure --lock "$WORK/slates.json.gz" \
+  --fixture "$WORK/reading.private.json.gz" --model "$YUANBAO" \
+  --checkpoint "$WORK/checkpoints" --output "$WORK/measured.json.gz"
+python scripts/eval_cutoff_provenance_reader.py freeze --lock "$WORK/slates.json.gz" \
+  --measured "$WORK/measured.json.gz" --output "$WORK/predictions.json.gz"
+python scripts/eval_cutoff_provenance_reader.py score --source "$WORK/predictions.json.gz" \
+  --archive results/analysis --native-data "$RETECO_DATA" --bright-work "$BRIGHT_WORK" \
+  --output "$WORK/results.json.gz"
+~~~
+
+The two oracle stages take the public slate manifest as their source. Run them with fresh output paths.
+
+~~~bash
+python scripts/eval_cutoff_provenance_reader.py oracle --source "$WORK/slates.json.gz" \
+  --archive results/analysis --native-data "$RETECO_DATA" --bright-work "$BRIGHT_WORK" \
+  --output "$WORK/oracle.json.gz"
+python scripts/eval_cutoff_provenance_reader.py step-oracle --source "$WORK/slates.json.gz" \
+  --native-data "$RETECO_DATA" --output "$WORK/step-oracle.json.gz"
+~~~

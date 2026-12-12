@@ -46,6 +46,18 @@ def md_number(p, needle):
 
 
 CLAIMS = [
+    ("Mixed four-candidate cutoff oracle on official TRAIN under the archived edit quotas", .01371837,
+     lambda: jload("analysis/cutoff_provenance_reader_oracle_20261212.json.gz")["results"]["reteco"]
+     ["full"]["oracle"]["mixed"]["allocated"],
+     "analysis/cutoff_provenance_reader_oracle_20261212.json.gz", False),
+    ("Mixed four-candidate cutoff oracle on independent BRIGHT", .00960732,
+     lambda: jload("analysis/cutoff_provenance_reader_oracle_20261212.json.gz")["results"]["bright"]
+     ["full"]["oracle"]["mixed"]["allocated"],
+     "analysis/cutoff_provenance_reader_oracle_20261212.json.gz", False),
+    ("Archived cutoff edits with no step-retaining alternative among all outsiders", 4,
+     lambda: jload("analysis/cutoff_provenance_reader_step_oracle_20261212.json.gz")["oracle"]["all_outsiders"]
+     ["fixed_edits_with_no_safe_candidate"],
+     "analysis/cutoff_provenance_reader_step_oracle_20261212.json.gz", False),
     ("Fixed-victim admission calibration vs pointwise on 1022 official TRAIN questions", -.00023407,
      lambda: jload("analysis/novel_admission_calibration_results_20261212.json.gz")["results"]["reteco"]
      ["full"]["intervals"]["estimates"]["fixed_role_specific_vs_fixed_pointwise"]["point"],
