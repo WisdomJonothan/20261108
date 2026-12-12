@@ -172,6 +172,7 @@ def step_movements(root, rows):
     paths = {d:root/d/"qrels_steps_train.txt" for d in {r["domain"] for r in rows}}
     steps = {d:read_steps(path) for d,path in paths.items()}
     totals = defaultdict(list)
+    components = defaultdict(list)
     for row in rows:
         d,q = key(row)
         annotation = steps[d].get(q)
@@ -186,6 +187,7 @@ def step_movements(root, rows):
             incoming = {s for s in unfilled if doc in annotation[s]} if doc is not None else covered
             scores[arm] = (len(incoming-covered),len(covered-incoming))
         totals[d].append((len(annotation),len(annotation)-len(unfilled)+len(covered),scores))
+        components[d].append(row["component"])
     baseline = mean(mean(base/n for n,base,_ in group) for group in totals.values())
     outcome = {}
     for arm in ARMS:
@@ -193,8 +195,18 @@ def step_movements(root, rows):
         delta = mean(mean((r[arm][0]-r[arm][1])/n for n,_,r in group) for group in totals.values())
         outcome[arm] = dict(new_steps=sum(a for a,b in gains), lost_steps=sum(b for a,b in gains),
                             macro_coverage=baseline+delta, macro_change=delta)
+    contrasts = (("allocated_mixed_yuanbao","allocated_mixed_bge"),
+                 ("allocated_mixed_yuanbao","allocated_newcomer_priority_yuanbao"))
+    values, groups, source_components = [], [], []
+    for domain, group in totals.items():
+        groups.append(np.arange(len(values),len(values)+len(group)))
+        for n,_,scores in group:
+            values.append([(scores[a][0]-scores[a][1]-scores[b][0]+scores[b][1])/n for a,b in contrasts])
+        source_components.extend(components[domain])
+    intervals = paired_intervals([{}]*len(values),groups,np.asarray(values),list(totals),
+                                 [f"{a}_vs_{b}" for a,b in contrasts],source_components)
     return dict(annotated_queries=sum(map(len,totals.values())), baseline=baseline, arms=outcome,
-                source_sha256={d:file_sha(path) for d,path in paths.items()})
+                intervals=intervals, source_sha256={d:file_sha(path) for d,path in paths.items()})
 
 
 def step_oracle(args):
