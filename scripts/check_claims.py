@@ -1708,6 +1708,14 @@ def check_current_paper():
     bright_influence = jload("analysis/bright_source_rank_influence_20261212.json.gz")["full"]
     order_effect = "all_source_rrf/order_only_gain"
 
+    provenance = jload("analysis/cutoff_provenance_reader_results_20261212.json.gz")["results"]
+    mixed = "allocated_mixed_yuanbao_vs_allocated_newcomer_priority_yuanbao"
+    reader = "allocated_mixed_yuanbao_vs_allocated_mixed_bge"
+    position = jload("analysis/cutoff_position_results_20261212.json.gz")
+    position_contrast = "same_source_last_vs_same_source_matched_first"
+    tiq_dense = jload("analysis/tiq_dense_retrieval_test_20261212.json.gz")["scores"]["dense"]
+    tiq_lexical = jload("analysis/tiq_lexical_retrieval_test_20261212.json.gz")["scores"]["mixed"]
+
     llm = jload("analysis/official_llm_path_cost_20261203.json")
     encoders = jload("analysis/official_source_encoder_cost_20261203.json")["totals"]
     full = llm["archived_full_score_banks"]
@@ -1759,6 +1767,26 @@ def check_current_paper():
          bright_roles["overlap_removed"]["paired"]["estimates"][order_effect]["point"]),
         ("BRIGHT rank-one cutoff contribution", "+.00119", bright_influence["cutoff_macro"]["first"]),
 
+        ("Native source-mix gain at fixed reading quota", "+.00205",
+         provenance["reteco"]["full"]["intervals"]["estimates"][mixed]["point"]),
+        ("Independent BRIGHT source-mix gain", "+.00161",
+         provenance["bright"]["full"]["intervals"]["estimates"][mixed]["point"]),
+        ("Native matched reader change", "−.00007",
+         provenance["reteco"]["full"]["intervals"]["estimates"][reader]["point"]),
+        ("Native same-source target-position effect", "+.00200",
+         position["datasets"]["reteco"]["paired"]["estimates"][position_contrast]["point"]),
+        ("Independent BRIGHT same-source target-position effect", "+.00168",
+         position["datasets"]["bright"]["paired"]["estimates"][position_contrast]["point"]),
+        ("Independent TIQ corpus size", "20,624",
+         jload("analysis/tiq_retrieval_pool_20261212.json.gz")["documents"]),
+        ("Independent TIQ dense score", ".97382", tiq_dense["ndcg10"]),
+        ("Independent TIQ lexical score", ".92924", tiq_lexical["ndcg10"]),
+        ("Independent TIQ dense both-role coverage", "97.05", 100*tiq_dense["both10"]),
+        ("Independent TIQ lexical both-role coverage", "93.15", 100*tiq_lexical["both10"]),
+        ("Matched position new calls", "6,117", sum(r["calls"] for r in position["costs"])),
+        ("Matched position new input tokens", "4,737,225", sum(r["tokens"] for r in position["costs"])),
+        ("Matched position synchronized seconds", "477.84", sum(r["seconds"] for r in position["costs"])),
+        ("Matched position peak allocated GiB", "4.42", max(r["peak_mib"] for r in position["costs"])/1024),
         ("Full LLM decisions per query", "456", full["llm_logical_calls_per_query"]),
         ("Full LLM input tokens per query", "257,305", full["llm_input_tokens_per_query"]),
         ("Six-comparison LLM decisions per query", "432", llm["released_policy"]["llm_logical_calls_per_query"]),
@@ -1769,7 +1797,7 @@ def check_current_paper():
     )
     ok = True
     for label, printed, measured in rows:
-        expected = printed.replace(",", "")
+        expected = printed.replace(",", "").replace("−", "-")
         precision = len(expected.partition(".")[2])
         if printed not in paper or round(float(measured), precision) != float(expected):
             print(f"Current draft MISMATCH {label}: draft {printed}, artefact {measured}")
