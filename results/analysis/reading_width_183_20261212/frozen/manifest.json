@@ -1,0 +1,14 @@
+{
+  "kind": "native-183",
+  "inputs": {
+    "lock": "8aef7c1bd42d9d60d04227dcef99ea300a55236c2e851f5db5bdfdd64987dab3",
+    "physical_measurement": "97ff7ea7ccb6696d97a9badeaedf98061e7861f4a74aee9c1f804604c2c85892",
+    "allocation_fit": "c0063b816a80a4b6f7a91ca726ff4109f2bed071ef587bad69cadd5f9a305ff5"
+  },
+  "predictions": {
+    "width-predictions.json.gz": "ff1f671bd360584a0cd38ccf76a869551bf468eff4479f78f9f1f2a4e60107d2",
+    "width-allocations.json.gz": "69abca145f263a2ee623a4b6e18ae85d470b083f9e1d0e80d6e3bd709c47ef9b",
+    "explanation-budget-predictions.json.gz": "22e51aa1bc0824cc5dd7db006fa41dd80fb15d5da457ae941ff05286a2fdf260",
+    "explanation-retained-rank-predictions.json.gz": "3e6d747ac225154a8bae8a20aa1ac501ee8d365db2699f7596130ab573280230"
+  }
+}

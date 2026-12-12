@@ -1,0 +1,10 @@
+{
+  "kind": "external",
+  "inputs": {
+    "lock": "7116f6fafa4eab8df932872116f564ddd6f9ffc711e1d7e18851a02e24ad4954",
+    "physical_measurement": "83abe3092da88d7d7b0d0946fab0c7e74e4870eb5231d34769935f59667e7665"
+  },
+  "predictions": {
+    "predictions.json.gz": "1e2082b13964f052afb279a25a211a2ea26fb6618f0d179dfd1c9ae3e9be70b6"
+  }
+}
