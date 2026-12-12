@@ -1,13 +1,13 @@
 """Compare direct and indirect paired preferences for the same top-three documents."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import gzip
 import json
 from math import log, log2
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 from time import perf_counter
 
 
@@ -191,7 +191,8 @@ def select(row):
         rank[0],rank[i] = rank[i],rank[0]
         ranks[a] = rank
     return fixture_id(row) | dict(ranks=ranks,slots=slots,cycle=cycle,
-                                  balanced_log_odds=direct,indirect_log_odds=via)
+                                  balanced_log_odds=direct,indirect_log_odds=via,
+                                  probabilities=row["probabilities"])
 
 
 def freeze(args):
@@ -233,9 +234,21 @@ def score(args):
                                    argparse.Namespace(data_root=args.data_root if panel.startswith("reteco")
                                                       else args.external,archive=args.archive))
         groups, outcomes, clusters = defaultdict(list),[],[]
+        diagnostics = Counter()
         for r in rows:
             q = (r["domain"],r["qid"])
             gold = judged[q]
+            for i,(direct,path) in enumerate(zip(r["balanced_log_odds"],r["indirect_log_odds"],strict=True),1):
+                diagnostics["head_pairs"] += 1
+                diagnostics["direct_indirect_disagree"] += (direct * path < 0)
+                p = r["probabilities"][i-1]
+                winners = [max(p[k],key=p[k].get) for k in ("fwd","rev")]
+                diagnostics["opposite_display_winners"] += set(winners) == {"incumbent","challenger"}
+                change = int(r["base"][i] in gold)-int(r["base"][0] in gold)
+                if change:
+                    diagnostics["unequal_relevance"] += 1
+                    diagnostics["direct_correct"] += direct * change > 0
+                    diagnostics["indirect_correct"] += path * change > 0
             ranks = {"base":r["base"]} | r["ranks"]
             if any(len(rank)!=10 or set(rank)!=set(r["base"]) for rank in ranks.values()) or not (
                 bool(r["slots"]["linked"])==bool(r["slots"]["matched_direct"])==bool(r["slots"]["matched_pointwise"])
@@ -270,6 +283,8 @@ def score(args):
                                              corrected=sum(r["first"][a]>0 for r in outcomes),
                                              lost=sum(r["first"][a]<0 for r in outcomes)) for a in ARMS},
                               oracle=macro(lambda r:r["oracle"]),intervals=paired,rows=outcomes,
+                              pair_diagnostics=dict(diagnostics) | {
+                                  "median_absolute_cycle_log_odds":median(abs(r["cycle"]) for r in rows)},
                               cost=dict(model_calls=sum(c["model_calls"] for c in ledger),
                                         prompt_tokens=sum(c["prompt_tokens"] for c in ledger),
                                         batches=sum(c["batches"] for c in ledger),gpu_seconds=seconds,
