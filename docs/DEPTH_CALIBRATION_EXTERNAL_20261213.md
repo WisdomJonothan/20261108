@@ -1,6 +1,6 @@
 # Why Does Deeper Reranking Help? External Validation, GPU Cost, and SemEval Freeze Stability
 
-**Date:** 2026-12-13
+**Date:** 2026-12-14
 
 **Status:** empirical report; not a paper draft and not a submission claim.
 
@@ -18,13 +18,14 @@ This report replaces the earlier informal claim that reranking depth gives a sta
 - The effect is **model-pair dependent**: a BM25 first stage reverses NFCorpus (+.00768 vs +.00012) and enlarges FiQA (+.01672 vs +.00228). On frozen mxbai pools, Qwen3-Reranker-0.6B leaves the SciFact/NFCorpus totals null but gives FiQA +.00430 [+.00112,+.00783]; on BM25 pools it gives SciFact +.00940 (ns), NFCorpus +.01016 [+.00403,+.01694], and FiQA +.02022 [+.01461,+.02626]. Qwen's FiQA absolute level is below BGE, and its normalization component is positive on all three datasets (NFCorpus Qwen−BGE scale +.00402 [+.00002,+.00792]).
 - A random 100-case audit of deep non-gold entrants finds 17 relevant, 58 partial, 25 off-topic (90% agreement, κ=.824); the extreme-tail 4/8/8 rate is not the population rate.
 - FiQA's deep-relevant count was corrected to 238 documents over 187 queries (13.95% of judged relevant documents); the earlier 658/347/38.6% figures counted relevant documents that were not in the retrieved top-100. RETECO's top-10 flow is 329 distinct deep non-gold entrants and 25 displaced shallow positives over 24 queries; 120/15 are the 499-query subset, not the full set.
-- Candidate-source × first-stage-score 2×2s on SciFact, NFCorpus, and FiQA show that z-normalization does not make mxbai and BM25 scores interchangeable (D−A −.0652 [−.0924,−.0380], −.0664 [−.0841,−.0495], and −.1687 [−.1912,−.1470]); the effective raw-weight diagnostic is separate from the deployed z-fusion and is reported as an in-sample check, not a method.
+- Candidate-source × first-stage-score 2×2s on SciFact, NFCorpus, and FiQA show that z-normalization does not make mxbai and BM25 scores interchangeable (D−A −.0752 [−.1026,−.0479], −.0665 [−.0842,−.0493], and −.1704 [−.1932,−.1487]); the depth gain itself follows the candidate source, not the score. The effective raw-weight diagnostic is separate from the deployed z-fusion and is reported as an in-sample check, not a method.
 
-Three process corrections are recorded here so they are not repeated:
+Four process corrections are recorded here so they are not repeated:
 
 1. The first SciFact run was invalid: `--lambdas 0,0.05,3` was parsed as `start=0, stop=0.05, step=3`, leaving only λ=0. The corrected parser is `start,step,stop` with `np.arange(start, stop + 1e-9, step)`. All numbers below use the corrected run.
 2. An earlier audit said the SemEval live repeat was blocked because the six cross-encoder checkpoints were unpublished. They are present locally with pinned MD5s. The actual blocker is different: the full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is present under `/homeB`, but the 4B-Instruct and Qwen3-Reranker-4B entries under `/homeC/wujiaheng/RETECO/models` are empty directories, and the Qwen3-Reranker-8B and Yuanbao checkpoints are absent. No live-repeat claim is made.
 3. The Qwen FiQA reports' internal `cross` blocks were computed with candidate-local `rel`; that inflates the ideal DCG and makes A/D look about .038 higher on the mxbai pool. Against the full FiQA qrels, mxbai A .511646→.473608 and D .516372→.477909. Every Qwen FiQA number in this report — on mxbai and BM25 pools — uses the full-qrels recomputation in `results/analysis/qwen_fiqa_analysis_20261213.json` and `results/analysis/qwen_bm25_fiqa_analysis_20261213.json`; the raw reports are kept only as run logs.
+4. The earlier candidate×score 2×2 used a tokenization mismatch and the wrong BGE-score map for cell B; its B/C/D cells were invalid. The corrected script counts BM25 query terms as a set, reads BGE from the matching candidate-pool report (`missing_bge=0`), and reproduces both the dense and BM25 diagonals exactly (all four diagonal checks have diff 0.0). This report uses only `cross_*_fixed_*` and `cross_depth_*`; the earlier `cross_scifact_20261213` / `cross_nfcorpus_20261213` / `cross_fiqa_20261213` artifacts are superseded.
 
 ## 1. Questions and decision rules
 
@@ -174,6 +175,19 @@ A natural explanation for the flat external results is that the first 30 documen
 
 The FiQA separability check makes the score-identification mechanism concrete. Under mxbai, 238 deep relevant documents occur over 187 queries, but only 7 of them (2.94%) enter the full-100 equal-z top-10; the query-macro rate at which BGE scores a deep positive above a shallow non-gold document is 48.1% (pair-weighted 47.2%). Under BM25 the deep set is smaller (183 documents over 152 queries), yet 43 (23.50%) enter the top-10 and the win rate is 78.2% (pair-weighted 78.1%). The difference is therefore not candidate availability alone: BM25 leaves fewer deep positives, but they are much more separable by BGE. This is consistent with the candidate×score 2×2 and with FiQA's reversal under BM25. Artifact: `results/analysis/fiqa_separability_20261213.json`; script: `scripts/fiqa_separability.py`.
 
+#### Common-query separability and candidate-role decomposition
+
+The 238-vs-183 comparison above pools different queries. To control query difficulty, we restrict to queries where **both** first stages have at least one deep positive (rank 31–100, gold) and at least one shallow non-gold competitor (rank 1–30); this yields 68 FiQA queries and 120 NFCorpus queries (SciFact has only 1). On this common set we cross the source of the deep positive with the source of the shallow competitor, keeping BGE or Qwen fixed. A = mxbai positive/mxbai competitor, B = mxbai/BM25, C = BM25/mxbai, D = BM25/BM25; the score is the pairwise win rate of the deep positive over the shallow competitor. The average effects are `positive=((C−A)+(D−B))/2` and `competitor=((B−A)+(D−C))/2`; ties count 0 initially.
+
+| Dataset | Reranker | Queries | A | B | C | D | Positive source | Competitor source |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| FiQA | BGE | 68 | .506 | .543 | .701 | .715 | **+.1834 [+.1202,+.2494]** | +.0253 [−.0051,+.0569] |
+| FiQA | Qwen | 68 | .552 | .667 | .695 | .790 | **+.1332 [+.0802,+.1873]** | **+.1053 [+.0763,+.1342]** |
+| NFCorpus | BGE | 120 | .334 | .397 | .423 | .477 | **+.0846 [+.0442,+.1236]** | **+.0584 [+.0299,+.0865]** |
+| NFCorpus | Qwen | 120 | .319 | .475 | .385 | .516 | **+.0539 [+.0144,+.0919]** | **+.1430 [+.1128,+.1725]** |
+
+Even on the same queries, BM25's deep positives are easier for both rerankers to separate: the D−A total is +.2087 on FiQA/BGE, +.2386 on FiQA/Qwen, +.1429 on NFCorpus/BGE, and +.1970 on NFCorpus/Qwen. The decomposition differs by reranker. On FiQA, BGE's gain is mostly the positive source (+.1834) with a small competitor term; Qwen also gains from a harder competitor set (+.1053). On NFCorpus, Qwen is more competitor-sensitive (+.1430) than BGE (+.0584). The Qwen−BGE difference in the competitor effect is **+.0800 [+.0541,+.1064]** on FiQA and **+.0846 [+.0619,+.1089]** on NFCorpus; the positive-effect difference is negative, −.0502 [−.1055,+.0038] and −.0307 [−.0610,−.0005]. With ties counted as 0.5 the pattern is unchanged. This is exploratory: the common-query filter selects easier/denser cases, SciFact has no power, and the intervals are paired query bootstrap without multiplicity correction. It supports the mechanism but does not establish a general law.
+
 Pool alignment check: the same 300/323 query rows and the same top-100 candidate sets are used throughout. Recomputing dense-only nDCG from `retrieval.first[:K]` gives SciFact .747279 and NFCorpus .394606; re-sorting the frozen dense scores gives .746049 and .392629 because 115 SciFact pairs are near-ties with tiny score inversions. The fusion curves sort the dense scores, so the tables and text use the score-sorted values; the candidate set is identical either way.
 
 The P0 curve’s `candidate_recall` is a query mean (.5331 at K30, .7016 at K100); the table above uses a domain macro (.4963/.6611). Both are computed from the same 100-document pool.
@@ -218,22 +232,34 @@ With BM25 candidates, Qwen's SciFact total is still unresolved (+.009404), but N
 
 #### Candidate source × first-stage score (SciFact, NFCorpus, FiQA)
 
-The BM25 experiment changes the candidate source and the first-stage score at once. To separate them, we ran a 2×2 on SciFact, NFCorpus, and FiQA with the BGE reranker fixed. The table shows SciFact and NFCorpus; FiQA is summarized below to keep the table readable. A = mxbai candidates + mxbai first-stage score; B = mxbai candidates + BM25 score; C = BM25 candidates + mxbai score; D = BM25 candidates + BM25 score. Each cell z-scores its own first-stage score and BGE over the scored pool, then fuses with λ=1; missing BGE scores for the mixed pools are recomputed, not copied. This is a diagnostic, not a deployable hybrid retriever.
+The BM25 experiment changes the candidate source and the first-stage score at once. To separate them, we ran a 2×2 on SciFact, NFCorpus, and FiQA with the BGE reranker fixed. A = mxbai candidates + mxbai first-stage score; B = mxbai candidates + BM25 score; C = BM25 candidates + mxbai score; D = BM25 candidates + BM25 score. Each cell z-scores its own first-stage score over its scored pool, z-scores BGE over the candidate pool, and fuses with λ=1. The BGE scores are read from the corresponding dense or BM25 report; every cell has a BGE score for every candidate (`missing_bge=0`), so no value is imputed. This is a diagnostic, not a deployable hybrid retriever.
 
 | Cell | Candidates | First-stage score | SciFact K30 | SciFact K100 | Depth gain | NFCorpus K30 | NFCorpus K100 | Depth gain |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | A | mxbai | mxbai | .772548 | .773250 | +.000701 [−.004040,+.006168] | .397469 | .397591 | +.000122 [−.004189,+.004549] |
-| B | mxbai | BM25 | .735092 | .727917 | −.007175 [−.016375,+.003459] | .363889 | .352748 | −.011141 [−.020496,−.001847] |
-| C | BM25 | mxbai | .733402 | .742605 | +.009203 [−.003418,+.023549] | .347073 | .352872 | +.005799 [−.000493,+.012157] |
-| D | BM25 | BM25 | .698449 | .708045 | +.009596 [+.002356,+.018237] | .322721 | .331153 | +.008433 [+.004110,+.013238] |
+| B | mxbai | BM25 | .736027 | .728974 | −.007052 [−.015917,+.003345] | .364392 | .353387 | −.011005 [−.020371,−.001902] |
+| C | BM25 | mxbai | .732172 | .742605 | +.010433 [−.002132,+.024636] | .347208 | .352978 | +.005771 [−.000480,+.012019] |
+| D | BM25 | BM25 | .697421 | .698057 | +.000636 [−.003914,+.005594] | .323439 | .331118 | +.007679 [.003343,+.012571] |
 
-The decomposition is dominated by incompatibility, not by a portable candidate or score effect. On SciFact, replacing the first-stage score at fixed candidates loses −.045332 [−.065948,−.026120] on mxbai candidates and −.034560 [−.053690,−.016550] on BM25 candidates; replacing candidates at a fixed score loses −.030644 [−.050358,−.011816] under mxbai scoring and −.019872 [−.035920,−.002651] under BM25 scoring. The average score effect is −.039946 [−.057058,−.023702], the average candidate effect is −.025258 [−.040761,−.009884], and D−A is −.065205 [−.092444,−.038047]. NFCorpus shows the same sign pattern and an even larger penalty: average score effect −.033281 [−.043387,−.023414], average candidate effect −.033156 [−.044009,−.022885], and D−A −.066437 [−.084078,−.049510]. FiQA is more extreme still: A .484358→.486642, B .439987→.411563, C .357286→.405727, D .300438→.317896; average score effect −.081455 [−.095395,−.068017], average candidate effect −.087291 [−.101321,−.073457], and D−A −.168746 [−.191176,−.147019]. The only cell with a positive, resolved depth gain on all three datasets is D, the BM25+BGE system already reported above; A is flat (SciFact) or unresolved (NFCorpus, FiQA). A simple z-score is not a common calibration across score families, so “use the other retriever’s candidates” or “use its scores” is not a free intervention. The positive D depth gain also coexists with a much lower absolute nDCG than A, which is why a depth gain alone is not evidence for a better retriever.
+For FiQA the four cells are A .484358→.486642 (+.002284 [−.000607,+.005438]), B .438650→.411312 (−.027338 [−.036275,−.018468]), C .357286→.405695 (+.048409 [.035066,.063163]), and D .299486→.316202 (+.016716 [.011726,.022142]).
+
+The informative quantity is not the level of D but how each intervention changes the **depth gain** `G_X = nDCG_X(K100) − nDCG_X(K30)`. Writing `candidate = ((G_C−G_A)+(G_D−G_B))/2` and `score = ((G_B−G_A)+(G_D−G_C))/2`, SciFact gives candidate +.008710 [−.001656,+.018975], score −.008776 [−.015747,−.001966], total −.000066 [−.007019,+.006923]; NFCorpus gives candidate +.012166 [+.004721,+.019548], score −.004609 [−.010254,+.000950], total +.007557 [+.001129,+.013839]; FiQA gives candidate +.045089 [+.035321,+.055388], score −.030657 [−.038633,−.023278], total +.014432 [+.008490,+.020702]. Thus the depth gain tracks the **candidate pool**, not the first-stage score. The score swap goes the other way: moving from mxbai to BM25 scores at fixed candidates *loses* depth gain on all three datasets, significantly so on SciFact and FiQA.
+
+This also corrects the earlier claim that only D has a resolved positive depth gain. On FiQA, C (BM25 candidates + **mxbai** scores) gains +.048409 [.035066,.063163], larger than D's +.016716 [.011726,.022142]; the BM25 score is not what makes the deep FiQA documents recoverable. SciFact's total is flat because a positive candidate-source point estimate is cancelled by a significantly negative score effect. The absolute nDCG of B/C/D remains far below A (for example FiQA A .4844 vs D .2995), so a depth gain is not evidence for a better retriever. A z-score is not a common calibration across score families: changing the candidate source can help, but borrowing the other retriever's scores is not a free intervention.
 
 #### Effective fusion weight and depth
 
-The deployed fusion is `z(dense)+λ·z(BGE)` with λ=1, so the standardized weight is fixed by construction. The raw score scale ratio `σ_dense/σ_BGE` is small (median K30→K100: SciFact .01415→.01511, NFCorpus .01107→.01271, FiQA .00846→.00904), but per-query z-scoring absorbs it; there is no hidden λ drift in the deployed rule. Rank churn from K30 to K100 is nevertheless real: mean top-10 symmetric difference is 8.9% (SciFact), 16.2% (NFCorpus), and 9.9% (FiQA) under z-fusion; under raw-score fusion with the cell’s own λ_eff it is 5.9%, 8.9%, and 6.2%.
+The deployed fusion is `z(dense)+λ·z(BGE)` with λ=1. The standardized weight is fixed, but that does **not** mean the effective weight in raw score space is fixed: ranking by equal-z is equivalent to ranking by
 
-A raw-score fusion at the median K100 λ_eff is a useful stress test, but the λ is chosen on the same queries and is therefore in-sample. It gives K30→K100 .773686→.774253 on SciFact (depth +.000567 [−.003027,+.004912]), .393990→.398193 on NFCorpus (+.004203 [+.001203,+.007801]), and .486657→.488659 on FiQA (+.002002 [−.000306,+.004707]). The K100 levels are close to or slightly above equal-z, but NFCorpus starts .0035 lower, so this is a change of baseline, not evidence that holding a global effective weight creates the depth gain. The diagnostic does not rescue a calibration method.
+`d + (σ_d/σ_b)·b`
+
+so the relative raw weight is the ratio `σ_d/σ_b` and can drift as the pool grows. The median per-query change from K30 to K100 is **+7.17%** on SciFact, **+13.01%** on NFCorpus, and **+8.61%** on FiQA (script `lambda_eff_analysis.py`, output `lambda_eff_dense_v4_20261214.json`). The drift is real and largest on NFCorpus.
+
+To test whether the drift drives the depth result, we froze each query’s K30 effective weight, expanded the candidate set to 100, and recomputed nDCG@10 with raw scores. The query-level gains are +.000915 [−.000312,+.003155] on SciFact, +.002398 [−.000642,+.005498] on NFCorpus, and +.001260 [−.000136,+.002980] on FiQA. None is resolved. This is the same intervention as the C cell of the normalization 2×2 when the K30 statistics are held fixed (the C cell uses K100 candidates with K30 statistics), and it agrees with the C−A direction: freezing the K30 weight does not create the depth gain. The drift can therefore contribute to the ranking changes, but it is not sufficient to explain the gain; the earlier claim that standardization completely absorbs the ratio was wrong.
+
+Rank churn is also real: the mean share of top-10 positions replaced from K30 to K100 is 4.5% (SciFact), 8.1% (NFCorpus), and 4.9% (FiQA) under z-fusion; under raw-score fusion with the cell’s own λ_eff it is 3.0%, 4.4%, and 3.1%. (The earlier 8.9/16.2/9.9 figures double-counted each replacement—an exit and an entry—and are superseded.)
+
+A raw-score fusion at the median K100 λ_eff is an in-sample stress test. It gives K30→K100 .773686→.774253 on SciFact (depth +.000567 [−.003027,+.004912]), .393990→.398193 on NFCorpus (+.004203 [+.001203,+.007801]), and .486657→.488659 on FiQA (+.002002 [−.000306,+.004707]). The K100 levels are close to or slightly above equal-z, but NFCorpus starts .0035 lower, so this is a change of baseline, not evidence that a deployable global weight recovers the gain.
 
 ## 5. Normalization decomposition
 
@@ -399,7 +425,7 @@ The user subsequently directed that this step be skipped so the remaining work c
 | H11: depth headroom is sufficient for a depth gain | **Rejected** | NFCorpus oracle +.1120, fusion +.00012; FiQA oracle +.1140, fusion +.00228; SciFact oracle +.0167, fusion +.00070 |
 | H12: the depth effect is invariant to first-stage choice | **Rejected** | BM25 vs mxbai: SciFact total +.00064 vs +.00070; NFCorpus +.00768 vs +.00012 (BM25−dense +.00756 [+.00113,+.01384]); FiQA +.01672 vs +.00228 (BM25−dense +.01443 [+.00851,+.02070]) |
 | H13: the depth effect is invariant to reranker choice | **Rejected** | On mxbai pools, Qwen totals +.00364 [−.00188,+.00978] (SciFact), +.00135 [−.00319,+.00590] (NFCorpus), +.00430 [+.00112,+.00783] (FiQA); on BM25 pools, +.00940 (ns), +.01016 [+.00403,+.01694], and +.02022 [+.01461,+.02626]. Qwen−BGE scale +.00402 [+.00002,+.00792] on NFCorpus (mxbai), while BGE scale is −.00278 there |
-| H14: candidate source and first-stage score can be exchanged by z-normalization | **Rejected** | SciFact 2×2 D−A −.065205 [−.092444,−.038047]; score swap −.039946, candidate swap −.025258. NFCorpus D−A −.066437 [−.084078,−.049510]; score swap −.033281, candidate swap −.033156. FiQA D−A −.168746 [−.191176,−.147019]; score swap −.081455, candidate swap −.087291 |
+| H14: candidate source and first-stage score can be exchanged by z-normalization | **Rejected** | Final-nDCG 2×2: SciFact D−A −.075192 [−.102649,−.047914], score −.044412, candidate −.030781; NFCorpus −.066473 [−.084175,−.049259], score −.033032, candidate −.033441; FiQA −.170440 [−.193161,−.148726], score −.082411, candidate −.088028. Depth-gain decomposition: candidate +.0087 (ns), +.0122 [+.0047,+.0195], +.0451 [+.0353,+.0554]; score −.0088, −.0046 (ns), −.0307. |
 | H15: depth gain is explained by drift in the effective raw fusion weight | **Not supported** | z-fusion keeps standardized λ=1; raw λ_eff changes only 6–16% in top-10 churn; raw fixed-λ depth gains are SciFact +.00057 (CI crosses), NFCorpus +.00420 [+.00120,+.00780], FiQA +.00200 (CI crosses), but λ is in-sample and K30 baselines differ |
 
 ### 9.1 Deep-positive competition
@@ -477,8 +503,8 @@ PYTHONUTF8=1 python scripts/fiqa_untouched_eval.py   --data /homeC/wujiaheng/RET
 PYTHONUTF8=1 python scripts/analyze_fiqa_official.py   --report results/analysis/fiqa_untouched_20261213.json.gz   --qrels D:/RETECO/data/fiqa/qrels/test.tsv   --out results/analysis/fiqa_official_analysis_20261213.json
 
 # BM25 first-stage rerun on the BEIR collections (same public BGE-M3)
-PYTHONUTF8=1 python scripts/bm25_depth_transfer.py   --dataset scifact --zip ../experiments/second-retriever-scifact-20261203/scifact.zip   --model ../models/bge-reranker-v2-m3   --out results/analysis/bm25_scifact_v2_20261213.json.gz --batch 16
-PYTHONUTF8=1 python scripts/bm25_depth_transfer.py   --dataset nfcorpus --zip ../experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip   --model ../models/bge-reranker-v2-m3   --out results/analysis/bm25_nfcorpus_v2_20261213.json.gz --batch 16
+PYTHONUTF8=1 python scripts/bm25_depth_transfer.py   --dataset scifact --zip ../experiments/second-retriever-scifact-20261203/scifact.zip --work /tmp/bm25_scifact_work   --model ../models/bge-reranker-v2-m3   --out results/analysis/bm25_scifact_v2_20261213.json.gz --batch 16
+PYTHONUTF8=1 python scripts/bm25_depth_transfer.py   --dataset nfcorpus --zip ../experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip --work /tmp/bm25_nfcorpus_work   --model ../models/bge-reranker-v2-m3   --out results/analysis/bm25_nfcorpus_v2_20261213.json.gz --batch 16
 PYTHONUTF8=1 python scripts/bm25_depth_transfer.py   --dataset fiqa --data /homeC/wujiaheng/RETECO/work/fiqa/fiqa   --model ../models/bge-reranker-v2-m3   --out results/analysis/bm25_fiqa_v2_20261213.json.gz --batch 16
 
 # BM25 vs dense paired analysis
@@ -502,13 +528,18 @@ PYTHONUTF8=1 python scripts/analyze_qwen_transfer.py   --qwen results/analysis/q
 PYTHONUTF8=1 python scripts/analyze_qwen_transfer.py   --qwen results/analysis/qwen_bm25_nfcorpus_20261213.json.gz   --baseline results/analysis/bm25_nfcorpus_v2_20261213.json.gz   --out results/analysis/qwen_bm25_nfcorpus_analysis_20261213.json
 PYTHONUTF8=1 python scripts/analyze_qwen_transfer.py   --qwen results/analysis/qwen_bm25_fiqa_20261213.json.gz   --baseline results/analysis/bm25_fiqa_v2_20261213.json.gz   --out results/analysis/qwen_bm25_fiqa_analysis_20261213.json
 
-# Candidate-source x first-stage-score 2x2 (BGE fixed; missing cross scores recomputed)
-PYTHONUTF8=1 python scripts/cross_candidate_score.py   --dataset scifact --dense-report results/analysis/scifact_official_depth_20261213.json.gz   --bm25-report results/analysis/bm25_scifact_v2_20261213.json.gz   --zip ../experiments/second-retriever-scifact-20261203/scifact.zip   --dense-model ../models/mxbai-embed-large-v1   --out results/analysis/cross_scifact_20261213.json.gz
-PYTHONUTF8=1 python scripts/cross_candidate_score.py   --dataset nfcorpus --dense-report results/analysis/nfcorpus_official_depth_20261213.json.gz   --bm25-report results/analysis/bm25_nfcorpus_v2_20261213.json.gz   --zip ../experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip   --dense-model ../models/mxbai-embed-large-v1   --out results/analysis/cross_nfcorpus_20261213.json.gz
-PYTHONUTF8=1 python scripts/cross_candidate_score.py   --dataset fiqa --dense-report results/analysis/fiqa_untouched_20261213.json.gz   --bm25-report results/analysis/bm25_fiqa_v2_20261213.json.gz   --data /homeC/wujiaheng/RETECO/work/fiqa/fiqa   --dense-model ../models/mxbai-embed-large-v1   --out results/analysis/cross_fiqa_20261213.json.gz
+# Candidate-source x first-stage-score 2x2 (BGE fixed; BGE read from each source report, missing=0)
+PYTHONUTF8=1 python scripts/cross_candidate_score.py   --dataset scifact --dense-report results/analysis/scifact_official_depth_20261213.json.gz   --bm25-report results/analysis/bm25_scifact_v2_20261213.json.gz   --zip ../experiments/second-retriever-scifact-20261203/scifact.zip   --dense-model ../models/mxbai-embed-large-v1   --out results/analysis/cross_scifact_fixed_20261213.json.gz
+PYTHONUTF8=1 python scripts/cross_candidate_score.py   --dataset nfcorpus --dense-report results/analysis/nfcorpus_official_depth_20261213.json.gz   --bm25-report results/analysis/bm25_nfcorpus_v2_20261213.json.gz   --zip ../experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip   --dense-model ../models/mxbai-embed-large-v1   --out results/analysis/cross_nfcorpus_fixed_20261213.json.gz
+PYTHONUTF8=1 python scripts/cross_candidate_score.py   --dataset fiqa --dense-report results/analysis/fiqa_untouched_20261213.json.gz   --bm25-report results/analysis/bm25_fiqa_v2_20261213.json.gz   --data /homeC/wujiaheng/RETECO/work/fiqa/fiqa   --dense-model ../models/mxbai-embed-large-v1   --out results/analysis/cross_fiqa_fixed_20261214.json.gz
+
+# Depth-gain decomposition of the same 2x2 (diagonal checks must all be zero)
+PYTHONUTF8=1 python scripts/cross_depth_effects.py   --cross results/analysis/cross_scifact_fixed_20261213.json.gz   --standard-dense results/analysis/scifact_official_depth_20261213.json.gz   --standard-bm25 results/analysis/bm25_scifact_v2_20261213.json.gz   --out results/analysis/cross_depth_scifact_20261214.json
+PYTHONUTF8=1 python scripts/cross_depth_effects.py   --cross results/analysis/cross_nfcorpus_fixed_20261213.json.gz   --standard-dense results/analysis/nfcorpus_official_depth_20261213.json.gz   --standard-bm25 results/analysis/bm25_nfcorpus_v2_20261213.json.gz   --out results/analysis/cross_depth_nfcorpus_20261214.json
+PYTHONUTF8=1 python scripts/cross_depth_effects.py   --cross results/analysis/cross_fiqa_fixed_20261214.json.gz   --standard-dense results/analysis/fiqa_official_analysis_20261213.json   --standard-bm25 results/analysis/bm25_fiqa_v2_20261213.json.gz   --out results/analysis/cross_depth_fiqa_20261214.json
 
 # Effective raw-weight diagnostic (in-sample)
-PYTHONUTF8=1 python scripts/lambda_eff_analysis.py   --out results/analysis/lambda_eff_dense_v3_20261213.json
+PYTHONUTF8=1 python scripts/lambda_eff_analysis.py   --out results/analysis/lambda_eff_dense_v4_20261214.json   --reports scifact=results/analysis/scifact_official_depth_20261213.json.gz:results/analysis/bm25_scifact_v2_20261213.json.gz:../experiments/second-retriever-scifact-20261203/scifact.zip nfcorpus=results/analysis/nfcorpus_official_depth_20261213.json.gz:results/analysis/bm25_nfcorpus_v2_20261213.json.gz:../experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip fiqa=results/analysis/fiqa_untouched_20261213.json.gz:results/analysis/bm25_fiqa_v2_20261213.json.gz:/homeC/wujiaheng/RETECO/work/fiqa/fiqa
 PYTHONUTF8=1 python scripts/fiqa_separability.py
 
 # Random two-annotator audit (sample and agreement)
@@ -544,16 +575,18 @@ The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,ste
 | BM25 vs dense paired analysis | `results/analysis/bm25_depth_analysis_v5_20261213.json` |
 | Qwen3-Reranker-0.6B depth reports | mxbai pools: `results/analysis/qwen_scifact_20261213.json.gz`, `qwen_nfcorpus_20261213.json.gz`, `qwen_fiqa_20261213.json.gz`; BM25 pools: `qwen_bm25_scifact_20261213.json.gz`, `qwen_bm25_nfcorpus_20261213.json.gz`, `qwen_bm25_fiqa_20261213.json.gz` |
 | Qwen vs BGE analyses | mxbai pools: `qwen_scifact_analysis_20261213.json`, `qwen_nfcorpus_analysis_20261213.json`, `qwen_fiqa_analysis_20261213.json`; BM25 pools: `qwen_bm25_scifact_analysis_20261213.json`, `qwen_bm25_nfcorpus_analysis_20261213.json`, `qwen_bm25_fiqa_analysis_20261213.json` |
-| Candidate×score 2×2 | `results/analysis/cross_scifact_20261213.json.gz`, `cross_nfcorpus_20261213.json.gz`, `cross_fiqa_20261213.json.gz` |
+| Candidate×score 2×2 (corrected) | `results/analysis/cross_scifact_fixed_20261213.json.gz`, `cross_nfcorpus_fixed_20261213.json.gz`, `cross_fiqa_fixed_20261214.json.gz` |
+| Depth-gain decomposition | `results/analysis/cross_depth_scifact_20261214.json`, `cross_depth_nfcorpus_20261214.json`, `cross_depth_fiqa_20261214.json` |
+| Common-query separability | `results/analysis/separability_common_20261214.json`; `scripts/separability_common.py` |
 | FiQA deep separability | `results/analysis/fiqa_separability_20261213.json`; `scripts/fiqa_separability.py` |
-| Effective-weight diagnostic | `results/analysis/lambda_eff_dense_v3_20261213.json` |
+| Effective-weight diagnostic | `results/analysis/lambda_eff_dense_v4_20261214.json` |
 | Random-100 audit sample/pool/key | `results/analysis/deep_audit_random100_20261213.json`, `deep_audit_pool_20261213.json`, `deep_audit_key_20261213.json` |
 | Random-100 audit labels | `results/analysis/deep_audit_A_labels.jsonl`, `deep_audit_B_labels.jsonl`, `deep_audit_adjudicated_20261213.jsonl`, `deep_audit_agreement_20261213.json` |
 | Generated tables | `docs/EXTERNAL_TABLES_GENERATED_20261213.md` |
 | This report | `docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md` |
 | Paper draft | `docs/PAPER_DRAFT_DEPTH_20261213.md` |
 
-Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analysis.py`, `scripts/beir_metrics.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`, `scripts/deep_positive_competition.py`, `scripts/fiqa_untouched_eval.py`, `scripts/analyze_fiqa_official.py`, `scripts/k75_equivalence.py`, `scripts/bm25_depth_transfer.py`, `scripts/analyze_bm25_transfer.py`, `scripts/qwen_reranker_depth.py`, `scripts/analyze_qwen_transfer.py`, `scripts/cross_candidate_score.py`, `scripts/lambda_eff_analysis.py`, `scripts/sample_deep_audit.py`, `scripts/summarize_deep_audit.py`.
+Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analysis.py`, `scripts/beir_metrics.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`, `scripts/deep_positive_competition.py`, `scripts/fiqa_untouched_eval.py`, `scripts/analyze_fiqa_official.py`, `scripts/k75_equivalence.py`, `scripts/bm25_depth_transfer.py`, `scripts/analyze_bm25_transfer.py`, `scripts/qwen_reranker_depth.py`, `scripts/analyze_qwen_transfer.py`, `scripts/cross_candidate_score.py`, `scripts/cross_depth_effects.py`, `scripts/separability_common.py`, `scripts/lambda_eff_analysis.py`, `scripts/sample_deep_audit.py`, `scripts/summarize_deep_audit.py`.
 
 ## 14. Decision and next steps
 
@@ -563,12 +596,13 @@ Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analys
 
 1. **Headroom diagnostic (completed).** Candidate availability separates SciFact (ceiling) from RETECO, but not NFCorpus or FiQA: NFCorpus has +.112 oracle headroom and captures only 0.1%; FiQA has +.114 and captures 2.0%. A simple pre-depth headroom statistic is therefore not a deployable selector; the next test should be a measure of whether deep candidates receive *separated* BGE scores, not merely whether they exist.
 2. **Model-pair transfer (completed).** BM25 reverses NFCorpus (+.00768 vs +.00012) and produces a larger FiQA gain (+.01672 vs +.00228), while SciFact stays flat. On mxbai pools, Qwen3-Reranker-0.6B produces positive but non-significant SciFact/NFCorpus totals and a resolved +.00430 FiQA gain; on BM25 pools it produces +.00940 (ns) on SciFact, +.01016 on NFCorpus, and +.02022 on FiQA. Qwen's FiQA absolute level is below BGE, and Qwen−BGE total differences are unresolved; the same reranker therefore gives different depth decompositions on different candidate pools. The flat external result is not a single-BGE artifact; it is a model-pair interaction.
-3. **Random two-annotator audit (completed).** 100 of 329 deep non-gold entrants: 17 relevant, 58 partial, 25 off-topic; observed agreement 90%, κ=.824. The estimate is AI-assisted and truncation-biased; a human replication is still required before a prevalence claim.
-4. **SemEval live repeats.** Once the missing 4B-Instruct, Qwen3-Reranker-4B/8B and Yuanbao weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision. The current push skips this step at the user’s request.
-5. **Do not retrain** until a mechanism test produces a positive, interval-supported signal. The deep-negative pilot already failed its gate.
+3. **Candidate source versus first-stage score (completed).** Crossing mxbai/BM25 candidates with mxbai/BM25 scores shows that the depth gain follows the candidate pool, not the score. FiQA candidate effect +.04509 [+.03532,+.05539], score −.03066 [−.03863,−.02328]; FiQA C (BM25 candidates + mxbai scores) gains +.04841 [.03507,.06316], more than D's +.01672 [.01173,.02214]. NFCorpus candidate +.01217 [+.00472,+.01955], score −.00461 (ns). SciFact candidate +.0087 (ns), score −.0088, total null. Absolute nDCG drops sharply in the mixed cells, and z-scores are not interchangeable across score families.
+4. **Random two-annotator audit (completed).** 100 of 329 deep non-gold entrants: 17 relevant, 58 partial, 25 off-topic; observed agreement 90%, κ=.824. The estimate is AI-assisted and truncation-biased; a human replication is still required before a prevalence claim.
+5. **SemEval live repeats.** Once the missing 4B-Instruct, Qwen3-Reranker-4B/8B and Yuanbao weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision. The current push skips this step at the user’s request.
+6. **Do not retrain** until a mechanism test produces a positive, interval-supported signal. The deep-negative pilot already failed its gate.
 
 The project should not present the current K50/K60 frontier as a deployable method. It is an in-domain cost-accuracy observation whose quality retention failed on all three untouched datasets.
 
 ---
 
-*Report generated 2026-12-13. All numbers above were recomputed from the artifacts in §13; the earlier invalid SciFact pass and the earlier “unpublished CE checkpoints” blocker are superseded by this note.*
+*Report generated 2026-12-14. All numbers above were recomputed from the artifacts in §13; the earlier invalid SciFact pass, invalid candidate×score pass, and earlier “unpublished CE checkpoints” blocker are superseded by this note.*

@@ -113,12 +113,13 @@ def main():
             # the raw-scale ratio only matters if one fuses raw scores.
             a = set(fused_rank(docs[:30], src[:30], bge[:30], 1.0)[:10])
             b = set(fused_rank(docs, src, bge, 1.0)[:10])
-            vals["z_top10_changed"] = len(a ^ b) / 10.0
+            vals["z_top10_changed"] = len(a - b) / 10.0
             vals["z_top10_jaccard"] = len(a & b) / len(a | b) if (a | b) else 1.0
             if vals["lambda_eff30"] and vals["lambda_eff100"]:
+                vals["lambda_eff_change"] = vals["lambda_eff100"] / vals["lambda_eff30"] - 1.0
                 ra = set(fused_rank_raw(docs, src, bge, vals["lambda_eff30"])[:10])
                 rb = set(fused_rank_raw(docs, src, bge, vals["lambda_eff100"])[:10])
-                vals["raw_top10_changed"] = len(ra ^ rb) / 10.0
+                vals["raw_top10_changed"] = len(ra - rb) / 10.0
                 vals["raw_top10_jaccard"] = len(ra & rb) / len(ra | rb) if (ra | rb) else 1.0
             else:
                 vals["raw_top10_changed"] = None
@@ -126,19 +127,25 @@ def main():
             per.append(vals)
         lam_fixed = float(np.median([r["lambda_eff100"] for r in per if r["lambda_eff100"]]))
         raw_fixed30, raw_fixed100 = [], []
+        frozen30_30, frozen30_100 = [], []
         for r, vals in zip(rows.values(), per):
             docs = [str(x) for x in r["docs"][:100]]
             src = np.asarray(r["dense"][:100], dtype=float)
             bge = np.asarray(r["bge"][:100], dtype=float)
             raw_fixed30.append(ndcg_at_10(fused_rank_raw(docs[:30], src[:30], bge[:30], lam_fixed), qrels.get(vals["qid"], {})))
             raw_fixed100.append(ndcg_at_10(fused_rank_raw(docs, src, bge, lam_fixed), qrels.get(vals["qid"], {})))
+            frozen30_30.append(ndcg_at_10(fused_rank_raw(docs[:30], src[:30], bge[:30], vals["lambda_eff30"]), qrels.get(vals["qid"], {})))
+            frozen30_100.append(ndcg_at_10(fused_rank_raw(docs, src, bge, vals["lambda_eff30"]), qrels.get(vals["qid"], {})))
         v = np.asarray(raw_fixed100) - np.asarray(raw_fixed30)
+        vf = np.asarray(frozen30_100) - np.asarray(frozen30_30)
         result["datasets"][name] = {
             "queries": len(per),
             "median_lambda_eff30": float(np.nanmedian([r["lambda_eff30"] for r in per])),
             "median_lambda_eff100": float(np.nanmedian([r["lambda_eff100"] for r in per])),
             "iqr_lambda_eff30": [float(np.nanpercentile([r["lambda_eff30"] for r in per], 25)), float(np.nanpercentile([r["lambda_eff30"] for r in per], 75))],
             "iqr_lambda_eff100": [float(np.nanpercentile([r["lambda_eff100"] for r in per], 25)), float(np.nanpercentile([r["lambda_eff100"] for r in per], 75))],
+            "median_lambda_eff_change": float(np.nanmedian([r["lambda_eff_change"] for r in per])),
+            "mean_lambda_eff_change": float(np.nanmean([r["lambda_eff_change"] for r in per])),
             "mean_z_top10_changed": float(np.nanmean([r["z_top10_changed"] for r in per])),
             "mean_z_top10_jaccard": float(np.nanmean([r["z_top10_jaccard"] for r in per])),
             "mean_raw_top10_changed": float(np.nanmean([r["raw_top10_changed"] for r in per])),
@@ -150,6 +157,10 @@ def main():
             "raw_fixed100": float(np.mean(raw_fixed100)),
             "raw_fixed_depth_gain": float(v.mean()),
             "raw_fixed_depth_gain_ci": boot(v),
+            "frozen30_30": float(np.mean(frozen30_30)),
+            "frozen30_100": float(np.mean(frozen30_100)),
+            "frozen30_depth_gain": float(vf.mean()),
+            "frozen30_depth_gain_ci": boot(vf),
             "per_query": per,
         }
         print(name, json.dumps({k: x for k, x in result["datasets"][name].items() if k != "per_query"}, indent=2))

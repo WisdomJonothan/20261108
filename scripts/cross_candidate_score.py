@@ -90,13 +90,13 @@ def load_dataset(dataset, data, zip_path):
         return corpus, queries, qrels
     zf = zipfile.ZipFile(zip_path)
     prefix = dataset
-    corpus = [json.loads(x) for x in zf.read(f"{prefix}/corpus.jsonl").decode("utf-8").splitlines() if x.strip()]
+    corpus = [json.loads(x) for x in zf.read(prefix + "/corpus.jsonl").decode("utf-8").splitlines() if x.strip()]
     queries = {}
-    for x in zf.read(f"{prefix}/queries.jsonl").decode("utf-8").splitlines():
+    for x in zf.read(prefix + "/queries.jsonl").decode("utf-8").splitlines():
         if x.strip():
             q = json.loads(x)
             queries[str(q["_id"])] = q.get("text", "")
-    qrels = load_qrels_from_zip(zf, f"{prefix}/qrels/test.tsv")
+    qrels = load_qrels_from_zip(zf, prefix + "/qrels/test.tsv")
     return corpus, queries, qrels
 
 
@@ -130,7 +130,7 @@ def build_bm25(corpus):
 
 def bm25_one(query, docid, docs, idf, avgdl, k1=0.9, b=0.4):
     toks, tf, dl = docs[docid]
-    q = TOKEN_RE.findall(query.lower())
+    q = set(TOKEN_RE.findall(query.lower()))
     denom_norm = k1 * (1.0 - b + b * dl / avgdl)
     score = 0.0
     for t in q:
@@ -217,6 +217,9 @@ def main():
     # both exist and measure any disagreement.
     bge_dense = {q: dict(zip(drows[q]["docs"], drows[q]["bge"])) for q in qids}
     bge_bm25 = {q: dict(zip(brows[q]["docs"], brows[q]["bge"])) for q in qids}
+    # Cache the standard BM25 scores so the diagonal cell D reproduces the
+    # standalone BM25 run exactly; only off-diagonal cells recompute scores.
+    bm25_cached = {q: dict(zip(brows[q]["docs"], brows[q]["dense"])) for q in qids}
     diffs = []
     for q in qids:
         for d in set(bge_dense[q]) & set(bge_bm25[q]):
@@ -228,7 +231,6 @@ def main():
     for qi, q in enumerate(qids):
         d_docs = dense_docs[q]
         b_docs = bm25_docs[q]
-        bge = {**bge_bm25[q], **bge_dense[q]}
         vals = {}
         for K in (30, 100):
             groups = {
@@ -239,18 +241,24 @@ def main():
             }
             for name, (docs_k, kind) in groups.items():
                 if kind == "dense":
-                    src = [float(drows[q]["dense"][drows[q]["docs"].index(d)]) if d in drows[q]["docs"] else float(scores[qi, index[d]]) for d in docs_k]
+                    src = [float(drows[q]["dense"][drows[q]["docs"].index(d)]) for d in docs_k]
                 elif kind == "bm25":
-                    src = [bm25_one(queries.get(q, ""), d, docs, idf, avgdl) for d in docs_k]
+                    # D must use the cached standalone BM25 scores; B is an
+                    # off-diagonal cell and recomputes with the same tokenizer.
+                    src = [float(bm25_cached[q][d]) if name == "D" and d in bm25_cached[q] else bm25_one(queries.get(q, ""), d, docs, idf, avgdl) for d in docs_k]
                 else:
                     src = [float(scores[qi, index[d]]) for d in docs_k]
+                # BGE must come from the report that owns the candidate list:
+                # A/B are dense candidates, C/D are BM25 candidates.  Using a
+                # single map would silently zero-fill the other list.
+                bge_src = bge_dense[q] if name in ("A", "B") else bge_bm25[q]
                 bvals = []
                 for d in docs_k:
-                    if d not in bge:
+                    if d not in bge_src:
                         missing_bge += 1
                         bvals.append(0.0)
                     else:
-                        bvals.append(float(bge[d]))
+                        bvals.append(float(bge_src[d]))
                 fused = z(src) + z(bvals)
                 order = [docs_k[i] for i in rank(fused)]
                 vals[f"{name}{K}"] = ndcg_at_10(order, qrels.get(q, {}))
