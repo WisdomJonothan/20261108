@@ -43,12 +43,13 @@ def main():
     ap.add_argument("--data", type=Path, default=Path("D:/RETECO/data/track1_tempo"))
     ap.add_argument("--model", type=Path, default=Path("D:/RETECO/models/bge-reranker-v2-m3"))
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--queries", type=int, default=30)
-    ap.add_argument("--ks", default="50,60,100")
+    ap.add_argument("--queries", type=int, default=100)
+    ap.add_argument("--ks", default="30,50,60,75,100")
     ap.add_argument("--batch", type=int, default=8)
-    ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--fp16", action="store_true")
     args = ap.parse_args()
 
     ks = [int(x) for x in args.ks.split(",")]
@@ -85,11 +86,10 @@ def main():
 
     device = torch.device(args.device)
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
-    model = (
-        AutoModelForSequenceClassification.from_pretrained(args.model, local_files_only=True)
-        .eval()
-        .to(device)
-    )
+    model = AutoModelForSequenceClassification.from_pretrained(args.model, local_files_only=True).eval()
+    if args.fp16:
+        model = model.half()
+    model = model.to(device)
 
     def one_run(k, pairs_subset):
         torch.cuda.synchronize()
@@ -108,32 +108,50 @@ def main():
                 model(**enc)
         torch.cuda.synchronize()
         seconds = time.perf_counter() - started
-        return seconds, tokens, torch.cuda.max_memory_allocated() / 2**20
+        return seconds, tokens, torch.cuda.max_memory_allocated() / 2**20, torch.cuda.max_memory_reserved() / 2**20
 
     # warm up on the first 32 pairs
     one_run(min(ks), pairs[:32])
     report = {"queries": len(selected), "pairs_per_query": 100, "batch": args.batch,
               "device": torch.cuda.get_device_name(), "gpu_total_mib": torch.cuda.get_device_properties(0).total_memory / 2**20,
-              "ks": {}}
+              "fp16": bool(args.fp16), "repeats": args.repeats, "ks": {}, "schedule": []}
+    subsets = {}
     for k in ks:
         subset = []
         for qi in range(len(selected)):
             subset.extend(pairs[qi * 100 : qi * 100 + k])
-        runs = [one_run(k, subset) for _ in range(args.repeats)]
-        seconds = float(np.median([r[0] for r in runs]))
-        tokens = int(np.median([r[1] for r in runs]))
-        peak = float(np.median([r[2] for r in runs]))
-        report["ks"][str(k)] = {
-            "pairs": len(subset),
+        subsets[k] = subset
+    # Interleave depths: every repeat visits all K values in a rotated order,
+    # so a thermal or background-load drift does not favour one depth.
+    rng = np.random.default_rng(17)
+    for repeat in range(args.repeats):
+        order = list(ks)
+        rng.shuffle(order)
+        for k in order:
+            seconds, tokens, peak, reserved = one_run(k, subsets[k])
+            report["schedule"].append({"repeat": repeat, "k": k, "seconds": seconds, "tokens": tokens})
+            cell = report["ks"].setdefault(str(k), {
+                "pairs": len(subsets[k]), "runs": [],
+            })
+            cell["runs"].append({"seconds": seconds, "tokens": tokens, "peak_mib": peak, "reserved_mib": reserved})
+            print(f"repeat {repeat+1}/{args.repeats} k={k} sec={seconds:.3f} tokens={tokens}", flush=True)
+    for k in ks:
+        cell = report["ks"][str(k)]
+        runs = cell["runs"]
+        seconds = float(np.median([r["seconds"] for r in runs]))
+        tokens = int(np.median([r["tokens"] for r in runs]))
+        peak = float(np.median([r["peak_mib"] for r in runs]))
+        reserved = float(np.median([r["reserved_mib"] for r in runs]))
+        cell.update({
             "tokens": tokens,
             "seconds": seconds,
-            "pairs_per_second": len(subset) / seconds,
+            "pairs_per_second": cell["pairs"] / seconds,
             "tokens_per_second": tokens / seconds,
-            "seconds_per_1000_pairs": 1000.0 * seconds / len(subset),
+            "seconds_per_1000_pairs": 1000.0 * seconds / cell["pairs"],
             "peak_mib": peak,
-            "runs": [{"seconds": r[0], "tokens": r[1], "peak_mib": r[2]} for r in runs],
-        }
-        print(k, report["ks"][str(k)], flush=True)
+            "reserved_mib": reserved,
+        })
+        print(k, {kk: cell[kk] for kk in ("pairs","tokens","seconds","pairs_per_second","seconds_per_1000_pairs","peak_mib","reserved_mib")}, flush=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"wrote {args.out}", flush=True)

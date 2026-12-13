@@ -31,6 +31,8 @@ import numpy as np
 import torch
 from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
 
+from beir_metrics import ndcg_at_10 as official_ndcg_at_10
+
 
 PREFIX = "Represent this sentence for searching relevant passages: "
 
@@ -129,19 +131,13 @@ def zscore(x):
     return (x - x.mean()) / sd
 
 
-def ndcg_at_10(ranking, rel):
-    dcg = 0.0
-    for rank, doc in enumerate(ranking[:10], start=1):
-        grade = rel.get(doc, 0.0)
-        if grade:
-            dcg += (2.0 ** grade - 1.0) / math.log2(rank + 1)
-    ideal = sorted(rel.values(), reverse=True)[:10]
-    idcg = sum((2.0 ** grade - 1.0) / math.log2(i + 2) for i, grade in enumerate(ideal))
-    return dcg / idcg if idcg else 0.0
+def ndcg_at_10(ranking, rel, exponential=False):
+    """trec_eval-compatible graded nDCG; exponential is sensitivity-only."""
+    return official_ndcg_at_10(ranking, rel, exponential=exponential)
 
 
-def evaluate_order(order, docs, rel):
-    return ndcg_at_10([docs[i] for i in order], rel)
+def evaluate_order(order, docs, rel, exponential=False):
+    return ndcg_at_10([docs[i] for i in order], rel, exponential=exponential)
 
 
 def order_by(scores):
@@ -153,18 +149,14 @@ def build_case(qid, dense, bge, docs, rel, k, lambda_value, stats_k=None):
     dense = np.asarray(dense, dtype=float)
     bge = np.asarray(bge, dtype=float)
     stats_k = k if stats_k is None else stats_k
-    stats_idx = np.arange(stats_k)
-    idx = np.arange(k)
-    zd_stats = zscore(dense[stats_idx])
-    zb_stats = zscore(bge[stats_idx])
-    # Recompute the top-k scores with the requested reference statistics.
-    if stats_k == k:
-        fused = zd_stats + lambda_value * zb_stats
-    else:
-        z_all = (dense[stats_idx] - dense[stats_idx].mean()) / (dense[stats_idx].std() or 1.0)
-        b_all = (bge[stats_idx] - bge[stats_idx].mean()) / (bge[stats_idx].std() or 1.0)
-        fused = z_all[:k] + lambda_value * b_all[:k]
-    return evaluate_order(order_by(fused), docs, rel)
+    dense_ref = dense[:stats_k]
+    bge_ref = bge[:stats_k]
+    dense_sd = dense_ref.std()
+    bge_sd = bge_ref.std()
+    zd = (dense[:k] - dense_ref.mean()) / (dense_sd if dense_sd else 1.0)
+    zb = (bge[:k] - bge_ref.mean()) / (bge_sd if bge_sd else 1.0)
+    fused = zd + lambda_value * zb
+    return evaluate_order(order_by(fused), docs[:k], rel)
 
 
 def fit_lambda(rows, k, lambdas):
@@ -189,6 +181,7 @@ def main():
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--max-queries", type=int, default=0)
     ap.add_argument("--dense-topk", type=int, default=100)
+    ap.add_argument("--retrieval", type=Path, help="Optional frozen retrieval rows; use row['first'][:topk] as the candidate pool")
     ap.add_argument("--lambdas", default="0,0.05,3")
     ap.add_argument("--retreco-lambdas", default="30:1.45,50:1.70,60:1.65,75:1.65,100:1.80")
     args = ap.parse_args()
@@ -211,7 +204,13 @@ def main():
     corpus_text = [
         (d.get("title", "") + " " + d.get("text", "")).strip() for d in corpus
     ]
-    print(f"dataset={args.zip.name} corpus={len(corpus)} queries={len(qids)}", flush=True)
+    corpus_index = {doc: i for i, doc in enumerate(corpus_ids)}
+    frozen = {}
+    if args.retrieval:
+        with gzip.open(args.retrieval, "rt", encoding="utf-8") as stream:
+            for row in json.load(stream)["rows"]:
+                frozen[str(row["qid"])] = [str(d) for d in row["first"][: args.dense_topk]]
+    print(f"dataset={args.zip.name} corpus={len(corpus)} queries={len(qids)} frozen_pool={bool(frozen)}", flush=True)
 
     dense_model = (
         AutoModel.from_pretrained(
@@ -235,11 +234,24 @@ def main():
     del dense_model
     torch.cuda.empty_cache()
 
-    # cosine similarity is already normalized; top-k per query
-    sims = query_emb @ docs_emb.T
     topk = min(args.dense_topk, len(corpus_ids))
-    dense_idx = np.argsort(-sims, axis=1, kind="mergesort")[:, :topk]
-    dense_scores = np.take_along_axis(sims, dense_idx, axis=1)
+    if frozen:
+        dense_idx = []
+        dense_scores = []
+        for qi, q in enumerate(qids):
+            pool = frozen.get(str(q), [])[:topk]
+            if len(pool) < topk:
+                raise SystemExit(f"frozen pool for qid {q} has {len(pool)} docs, need {topk}")
+            idx = np.asarray([corpus_index[d] for d in pool], dtype=np.int64)
+            dense_idx.append(idx)
+            dense_scores.append((docs_emb[idx] * query_emb[qi]).sum(axis=1))
+        dense_idx = np.stack(dense_idx)
+        dense_scores = np.stack(dense_scores)
+    else:
+        # cosine similarity is already normalized; top-k per query
+        sims = query_emb @ docs_emb.T
+        dense_idx = np.argsort(-sims, axis=1, kind="mergesort")[:, :topk]
+        dense_scores = np.take_along_axis(sims, dense_idx, axis=1)
 
     ce_model = (
         AutoModelForSequenceClassification.from_pretrained(
@@ -292,6 +304,8 @@ def main():
         "queries": len(qids),
         "dense_topk": topk,
         "device": str(device),
+        "metric": "trec_eval ndcg_cut.10 (linear qrels gain)",
+        "pool_source": "frozen retrieval.first[:topk]" if frozen else "recomputed mxbai top-k",
         "dense_seconds": {"documents": dense_doc_seconds, "queries": dense_query_seconds},
         "ce_seconds_top100": ce_seconds,
         "ce_input_tokens_top100": ce_tokens,
@@ -304,6 +318,7 @@ def main():
         },
         "curves": {},
         "per_query": {},
+        "rows": rows,
     }
 
     for k in ks:
@@ -368,14 +383,36 @@ def main():
         }
         report["per_query"][str(k)] = {
             "equal_z": equal,
-            "dense_raw": [r["dense"] for r in base_rows[:5]],
-            "bge_raw": [r["bge"] for r in base_rows[:5]],
-            "docs_raw": [r["docs"] for r in base_rows[:5]],
             "global_cv": cv_scores.tolist(),
             "retreco_transfer": None if transfer_vals is None else transfer_vals,
             "fixed_ref_30": fixed_ref_vals,
+            "rankings": {
+                "dense_only": [[r["docs"][i] for i in order_by(r["dense"])] for r in base_rows],
+                "bge_only": [[r["docs"][i] for i in order_by(r["bge"])] for r in base_rows],
+                "equal_z": [[r["docs"][i] for i in order_by(
+                    (np.asarray(r["dense"]) - np.mean(r["dense"])) / (np.std(r["dense"]) or 1.0)
+                    + (np.asarray(r["bge"]) - np.mean(r["bge"])) / (np.std(r["bge"]) or 1.0)
+                )] for r in base_rows],
+            },
         }
         print(k, report["curves"][str(k)], flush=True)
+
+    # A/B/C/D: the 2x2 candidate-range x normalization-statistics design.
+    if topk >= 100:
+        A = float(np.mean([build_case(**r, k=30, lambda_value=1.0, stats_k=30) for r in rows]))
+        B = float(np.mean([build_case(**r, k=30, lambda_value=1.0, stats_k=100) for r in rows]))
+        C = float(np.mean([build_case(**r, k=100, lambda_value=1.0, stats_k=30) for r in rows]))
+        D = float(np.mean([build_case(**r, k=100, lambda_value=1.0, stats_k=100) for r in rows]))
+        report["cross"] = {
+            "A_rank30_stats30": A,
+            "B_rank30_stats100": B,
+            "C_rank100_stats30": C,
+            "D_rank100_stats100": D,
+            "scale_effect": ((B - A) + (D - C)) / 2.0,
+            "candidate_effect": ((C - A) + (D - B)) / 2.0,
+            "interaction": D - C - B + A,
+            "total": D - A,
+        }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(args.out, "wt", encoding="utf-8") as stream:

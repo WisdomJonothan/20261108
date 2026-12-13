@@ -4,22 +4,22 @@
 
 **Status:** empirical report; not a paper draft and not a submission claim.
 
-**Scope:** RETECO TRAIN (1,211 topics), BRIGHT (1,384), BEIR SciFact (300), BEIR NFCorpus (323), plus the frozen SemEval-2027 DEV system (519 topics).
+**Scope:** RETECO TRAIN (1,211 topics), BRIGHT (1,384), BEIR SciFact (300), BEIR NFCorpus (323), BEIR FiQA (648), plus the frozen SemEval-2027 DEV system (519 topics).
 
 ## 0. Revision note
 
 This report replaces the earlier informal claim that reranking depth gives a stable gain and that a global fusion weight can recover most of it. The corrected position is narrower:
 
-- Depth helps on RETECO and BRIGHT, but **not** on the two untouched BEIR datasets.
+- Depth helps on RETECO and BRIGHT. On the untouched BEIR datasets the point estimates are small and the paired intervals all include zero: SciFact +.00070 [−.00404,+.00617], NFCorpus +.00012 [−.00419,+.00455], FiQA +.00228 [−.00068,+.00537].
 - A RETECO-fitted global weight **does not transfer**; on NFCorpus it is significantly worse than equal weighting.
 - Fixed-reference normalization is worth about half of the RETECO depth gain and about half of the BRIGHT 2×2 depth decomposition, but is negligible or negative externally.
 - The frozen SemEval artifact is deterministic on replay; the live system has not been shown stable.
-- A headroom diagnostic now separates the SciFact ceiling effect from NFCorpus, where relevant documents exist beyond rank 30 but BGE does not score them highly enough to realise the gain.
+- A headroom diagnostic now separates the SciFact ceiling effect from NFCorpus and FiQA, where relevant documents exist beyond rank 30 but BGE does not score them highly enough to realise the gain.
 
 Two process corrections are recorded here so they are not repeated:
 
 1. The first SciFact run was invalid: `--lambdas 0,0.05,3` was parsed as `start=0, stop=0.05, step=3`, leaving only λ=0. The corrected parser is `start,step,stop` with `np.arange(start, stop + 1e-9, step)`. All numbers below use the corrected run.
-2. An earlier audit said the SemEval live repeat was blocked because the six cross-encoder checkpoints were unpublished. They are present locally with pinned MD5s. The actual blocker is different: the full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is present on the server, but the 4B-Instruct, Qwen3-Reranker-4B, Qwen3-Reranker-8B and Yuanbao checkpoints are absent. No live-repeat claim is made.
+2. An earlier audit said the SemEval live repeat was blocked because the six cross-encoder checkpoints were unpublished. They are present locally with pinned MD5s. The actual blocker is different: the full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is present under `/homeB`, but the 4B-Instruct and Qwen3-Reranker-4B entries under `/homeC/wujiaheng/RETECO/models` are empty directories, and the Qwen3-Reranker-8B and Yuanbao checkpoints are absent. No live-repeat claim is made.
 
 ## 1. Questions and decision rules
 
@@ -42,7 +42,7 @@ Decision rules used here, fixed before the external runs were interpreted:
 - A cost frontier is called deployable only if quality is statistically indistinguishable from K=100 on at least two datasets while tokens or time fall materially.
 - “Not significant” means the interval includes zero. It does not mean the effect is zero; it means this sample does not establish it.
 
-These rules are deliberately conservative. Four datasets with different qrel densities and candidate headroom are not enough to support a universal law.
+These rules are deliberately conservative. Five datasets with different qrel densities and candidate headroom are not enough to support a universal law.
 
 ## 2. Protocol
 
@@ -53,119 +53,127 @@ These rules are deliberately conservative. Four datasets with different qrel den
 | RETECO | TRAIN, 3-fold OOF | 1,211 | 13 domains | graded qrels, domain macro | in-domain development |
 | BRIGHT | full released set | 1,384 | 12 collections | binary/graded per collection | reused external replication |
 | BEIR SciFact | test | 300 | 5,183 | qrels/test.tsv, 0/1 | untouched external |
-| BEIR NFCorpus | test | 323 | 3,633 | qrels/test.tsv, 0/1 | untouched external |
+| BEIR NFCorpus | test | 323 | 3,633 | graded qrels/test.tsv | untouched external |
+| BEIR FiQA | test | 648 | 57,638 | binary qrels/test.tsv | untouched external |
 
-RETECO and BRIGHT were used in the earlier P0 analysis. SciFact and NFCorpus were not used to choose the depth, λ, or normalization rules in this report. They are therefore the only clean external checks here.
+RETECO and BRIGHT were used in the earlier P0 analysis. SciFact, NFCorpus, and FiQA were not used to choose the depth, λ, or normalization rules in this report; they are the untouched external checks here, although all are public and may appear in encoder pretraining data.
 
 For BEIR, retrieval uses the corpus and queries only. Qrels are read after the ranking is fixed, for nDCG@10, and for the out-of-fold global-CV λ selection described below; the query's own label does not enter its own score or its fold's λ. No qrel or gold label enters dense retrieval, BGE scoring, or fixed-reference statistics. The RETECO-λ transfer uses no BEIR qrels at all.
 
 ### 2.2 Ranking pipeline
 
 1. Dense retrieval: `mxbai-embed-large-v1`, cosine similarity, top-100 per query. The query prefix is `Represent this sentence for searching relevant passages: `; documents are mean-pooled without a prefix.
-2. Reranking: `BAAI/bge-reranker-v2-m3` cross-encoder, fp16, max length 512, one window, batch 16 on the RTX 3090 timing run. The earlier RETECO/BRIGHT banks use the frozen tuned cross-encoder; the BEIR runs use the public base checkpoint, not a RETECO-finetuned one.
+2. Reranking: `BAAI/bge-reranker-v2-m3` cross-encoder, fp16, max length 512, one window; the official BEIR depth runs use batch 8, and the 100-query timing benchmark uses batch 8. The earlier RETECO/BRIGHT banks use the frozen tuned cross-encoder; the BEIR runs use the public base checkpoint, not a RETECO-finetuned one.
 3. Fusion: per query, z-score the dense score and the BGE score over the scored candidate set, then sum with weight λ on BGE:
    `score = z(dense) + λ · z(bge)`.
    Equal-z means λ=1.
 4. Fixed-reference: standardize BGE scores with the top-30 mean/std and dense scores with the top-100 mean/std, then sum. This isolates the score-scale change from the candidate-set change.
 5. Global CV: one λ per K, selected on the other two RETECO folds (or, on BEIR, selected by 3-fold CV over queries), then applied out-of-fold. It is a single global number, not a per-query or per-domain weight.
-6. RETECO-λ transfer: the λ selected on RETECO at the same K, applied unchanged to BRIGHT/SciFact/NFCorpus. This is a transfer test, not a refit.
+6. RETECO-λ transfer: the λ selected on RETECO at the same K, applied unchanged to BRIGHT/SciFact/NFCorpus/FiQA. This is a transfer test, not a refit.
 7. Oracle: λ selected on the same evaluation queries. It is an upper bound only and is never presented as deployable.
 
 ### 2.3 Metrics and uncertainty
 
-The metric is nDCG@10 with all judged positives in the ideal DCG. Dataset scores are macro-averages over queries; RETECO is additionally macro over 13 domains. Intervals are paired query bootstrap (4,000 draws) for the external BEIR runs, and the previously documented paired/domain bootstrap for RETECO/BRIGHT. Domain-macro point estimates and query-level intervals answer different questions; both are reported where available.
+The metric is `trec_eval`-style nDCG@10 with **linear qrels gains** and every judged relevant document in the ideal DCG (`scripts/beir_metrics.py`). Dataset scores are macro-averages over queries; RETECO is additionally macro over 13 domains. Intervals are paired query bootstrap (4,000 draws, seed 17) for the external BEIR runs, and the previously documented paired/domain bootstrap for RETECO/BRIGHT. Domain-macro point estimates and query-level intervals answer different questions; both are reported where available.
 
 ## 3. Headline cross-dataset result
 
-| Dataset | N | Equal-z K30 | Equal-z K100 | Depth Δ (K30→K100) | 95% CI | Fixed-ref Δ at K30 | Best global CV Δ | RETECO-λ transfer |
-|---|---:|---:|---:|---:|---|---:|---:|---:|
-| RETECO TRAIN | 1,211 | .262416 | .271695 | **+.009278** | [+.004498, +.015005] | +.004525 | +.005520 (K50) | same as CV (in-domain) |
-| BRIGHT | 1,384 | .158945 | .167307 | **+.008362** | not computed | +.004098 (2×2 scale) | — | +.004452 (K60) |
-| BEIR SciFact | 300 | .772548 | .773250 | +.000701 | [−.004107, +.006272] | +.000134 | +.000067 (K30) | +.000940 (K30) |
-| BEIR NFCorpus | 323 | .399844 | .400400 | +.000556 | [−.003906, +.005159] | **−.002923** | +.003818 (K50) | **−.010458** (K100) |
+All BEIR numbers below use **trec_eval-style `ndcg_cut_10` with linear qrels grades** (`scripts/beir_metrics.py`). This matters for NFCorpus, whose qrels are graded; the exponential-gain implementation used in the earlier draft inflated its absolute nDCG.
+
+| Dataset | N | Equal-z K30 | Equal-z K100 | Depth Δ (K30→K100) | 95% CI | Scale effect | Candidate effect |
+|---|---:|---:|---:|---:|---|---:|---:|
+| RETECO TRAIN | 1,211 | .262416 | .271695 | **+.009278** | [+.004498, +.015005] | +.00524 | +.00404 |
+| BRIGHT | 1,384 | .158945 | .167307 | **+.008362** | not computed | +.004098 | +.004264 |
+| BEIR SciFact | 300 | .772548 | .773250 | +.000701 | [−.004040, +.006168] | −.000040 | +.000741 |
+| BEIR NFCorpus | 323 | .397469 | .397591 | +.000122 | [−.004189, +.004549] | **−.002781** | +.002903 |
+| BEIR FiQA | 648 | .484358 | .486642 | +.002284 | [−.000682, +.005374] | +.000993 | +.001291 |
 
 Notes:
 
-- RETECO fixed-ref Δ is the K30 fixed-reference gain over equal-z. BRIGHT’s +.004098 is the scale component of the 2×2 rank/stat decomposition, not the same estimator; do not compare the two shares mechanically.
-- BRIGHT has no paired depth interval in the current artifact, so the point estimate is reported without a CI.
-- The RETECO interval is the shared-support bootstrap 95% interval; the external intervals are paired query bootstrap. The RETECO CV gain at K50 is in-domain and cross-fitted over the existing folds; it is not an external transfer result.
-- The NFCorpus CV gain at K50 has interval [−.000710, +.008960]; it includes zero. The RETECO-λ transfer at K100 is negative with an interval that excludes zero.
+- RETECO and BRIGHT scale/candidate effects are the 2×2 decomposition defined in §5; their CIs are not paired against K100 in the current artifact.
+- BEIR scale and candidate effects are equal-weight averages of the two 2×2 contrasts. Their paired query bootstrap intervals are reported in §5. The interaction term is zero by construction of the average, but the two underlying contrasts need not agree.
+- The RETECO interval is the shared-support bootstrap; the external intervals are paired query bootstrap. Do not compare interval widths mechanically across datasets.
+- The scale/candidate columns are averages of the two 2×2 orderings, so they sum exactly to the total (no separate interaction term). The scale share is 56.4% on RETECO and 49.0% on BRIGHT. The fixed-reference intervention at K30 is a different, single-path quantity: it recovers +.004525, or 48.8% of the RETECO gain. Do not use 48.8% and 56.4% interchangeably.
 
-The direction is clear. The depth gain that motivated the project is real on RETECO and BRIGHT, but it is **not reproduced** on SciFact or NFCorpus. On those datasets the point estimate is less than one thousandth of nDCG and the interval spans zero.
+The direction is clear. The depth gain that motivated the project is real on RETECO and BRIGHT, but it is **not established** on any untouched BEIR dataset. On SciFact the candidate effect is positive but small and the total interval spans zero. On NFCorpus the candidate effect is positive, while the scale effect is significantly negative and cancels it. FiQA has the largest untouched point estimate (+.00228) and the largest oracle gain, but its interval still includes zero and its scale/candidate components are individually uncertain. The three failures have different mechanisms; “external datasets have no headroom” is not a sufficient explanation.
 
 ## 4. External datasets in detail
 
 ### 4.1 SciFact
 
-SciFact has 300 test queries and 5,183 documents. Dense top-30 already gives .747279. Equal-z fusion raises that to .772548 at K30, a +.025269 gain over dense alone. The oracle over K and λ is only .774039 at K30, so the remaining ranking headroom is about .0015.
+SciFact has 300 test queries and 5,183 documents. Dense top-30 gives .746049 when re-sorted by the dense score (the retrieval-order variant is .747279; 115 near-tie inversions, same candidate set). Equal-z fusion raises that to .772548 at K30, a +.026499 gain over dense alone. The oracle over K and λ is only .774039 at K30, so the remaining ranking headroom is about .0015.
 
-| K | BGE only | Equal-z | Global CV | RETECO-λ transfer | Oracle λ | Oracle |
+| K | BGE only | Equal-z | Fixed-ref100 | RETECO-λ transfer | Oracle λ | Oracle |
 |---:|---:|---:|---:|---:|---:|---:|
-| 30 | .745438 | .772548 | .772615 | .773488 | 1.35 | .774039 |
-| 50 | .737870 | .773547 | .769342 | .769041 | 1.10 | .773684 |
-| 60 | .738282 | .773549 | .769482 | .768124 | 1.10 | .773675 |
-| 75 | .736924 | .775127 | .773211 | .769746 | 1.00 | .775127 |
-| 100 | .732601 | .773250 | .769760 | .770544 | 0.80 | .774856 |
+| 30 | .745438 | .772548 | .772683 | .773548 | 1.35 | .774039 |
+| 50 | .737870 | .773547 | .771583 | .769041 | 1.10 | .773684 |
+| 60 | .738358 | .773549 | .771583 | .767976 | 1.10 | .773675 |
+| 75 | .736924 | .775127 | .773250 | .769746 | 1.00 | .775127 |
+| 100 | .732601 | .773250 | .773250 | .770313 | 0.80 | .774856 |
 
 Three observations:
 
 - BGE alone **degrades** from .745438 at K30 to .732601 at K100 (−.012837). This is the same qualitative failure seen on RETECO.
-- Fusion is flat: .772548 → .773250, +.000701, CI [−.004107, +.006272]. The K75 point is .775127, but that is a single point on a flat surface, not a trend.
-- Global CV is worse than equal-z at K50–K100 (for example −.004204 at K50). The RETECO-fitted λ is also worse at K50–K100. At K30 the transfer gain is only +.000940. The global weight is not buying anything here.
+- Fusion is flat: .772548 → .773250, +.000701, CI [−.004040, +.006168]. The K75 point is .775127, but that is a single point on a flat surface, not a trend.
+- Fixed-reference at K30 gives .772683, +.000134, paired CI [−.003122, +.003699]. That is negligible.
 
-Fixed-reference at K30 gives .772683, +.000134, CI [−.003024, +.003635]. That is negligible. The dense and BGE score spreads on this short-document corpus are apparently close enough that changing the reference does not move the ranking.
+The RETECO-λ transfer is +.001000 at K30, CI [−.001521, +.004347], but negative at K50–K100 (K100 −.002936). No external SciFact cell supports a calibration gain.
 
 ### 4.2 NFCorpus
 
-NFCorpus has 323 test queries and 3,633 documents. Dense top-30 is .394642; equal-z at K30 is .399844; the in-sample oracle is .403285. Again the headroom is small.
+NFCorpus has 323 test queries and 3,633 documents. Dense top-30 is .392629 when re-sorted by the dense score (retrieval order .394606); equal-z at K30 is .397469; the in-sample oracle is .403285.
 
-| K | BGE only | Equal-z | Global CV | RETECO-λ transfer | Oracle λ | Oracle |
+| K | BGE only | Equal-z | Fixed-ref100 | RETECO-λ transfer | Oracle λ | Oracle |
 |---:|---:|---:|---:|---:|---:|---:|
-| 30 | .364323 | .399844 | .401797 | .394456 | 0.75 | .403285 |
-| 50 | .359063 | .398762 | .402580 | .394229 | 0.75 | .403340 |
-| 60 | .356226 | .399303 | .399447 | .394319 | 0.60 | .403238 |
-| 75 | .353377 | .401064 | .398062 | .393895 | 0.65 | .403447 |
-| 100 | .346971 | .400400 | .396750 | .389942 | 0.65 | .404004 |
+| 30 | .362927 | .397469 | .394183 | .391992 | 0.75 | .403285 |
+| 50 | .357598 | .396320 | .396213 | .391817 | 0.75 | .403340 |
+| 60 | .354496 | .396286 | .396852 | .391995 | 0.60 | .403238 |
+| 75 | .351548 | .398702 | .397901 | .391753 | 0.65 | .403447 |
+| 100 | .344749 | .397591 | .397591 | .387100 | 0.65 | .404004 |
 
-BGE alone falls from .364323 to .346971 (−.017352). Fusion is again flat: +.000556, CI [−.003906, +.005159]. Fixed-reference at K30 is **.396921, −.002923, CI [−.005402, −.000592]** — significantly worse than equal-z. This is the clearest external failure of the fixed-reference rule.
+BGE alone falls from .362927 to .344749 (−.018178). Fusion is again flat: +.000122, CI [−.004189, +.004549]. Fixed-reference at K30 is **.394183, −.003286, paired CI [−.005811, −.000950]** — significantly worse than equal-z. This is the clearest external failure of the fixed-reference rule.
 
-Global CV at K50 is +.003818 over equal-z, but its interval [−.000710, +.008960] includes zero, and the K75/K100 CV values are negative. The RETECO-λ transfer is negative at every K; at K100 it is −.010458, CI [−.017053, −.004427]. The RETECO weight is too large for this data.
+The RETECO-λ transfer is negative at every K; at K100 it is −.010491, CI [−.016710, −.004419]. The RETECO weight is too large for this data.
 
-### 4.3 What replicates and what does not
+### 4.3 FiQA
 
-**Replicates:** BGE-alone degradation under deeper candidates. RETECO tuned BGE loses .013300 from K30 to K100; SciFact loses .012837; NFCorpus loses .017352. The sign is consistent on all three datasets where the arm was run. Fusion protects against this loss: on RETECO fusion gains .009278, on SciFact it is flat, on NFCorpus it is flat rather than negative. The protective role of fusion is the most stable empirical pattern in the project.
+FiQA has 648 test queries and 57,638 documents, with binary qrels. Dense score-order nDCG@10 is .446757 at K30; equal-z fusion at K30 is .484358, and BGE alone is .457840. Equal-z rises to .486642 at K100, a gain of +.002284 with 95% CI [−.000682, +.005374]. The BGE-only arm falls by .014960 over the same range. The 2×2 components are scale +.000993 [−.001437, +.003593] and candidates +.001291 [−.000216, +.003085]; both are positive but neither is resolved.
 
-**Does not replicate:** fusion gain from depth. RETECO +.009278 and BRIGHT +.008362 are positive; SciFact +.000701 and NFCorpus +.000556 are statistically indistinguishable from zero. Depth is not a universal free improvement.
+The RETECO-λ transfer is +.000069 at K30 [−.004239, +.004309] and −.000121 at K100 [−.005983, +.005919]. FiQA thus gives no transfer gain and no significant depth gain, despite having the largest oracle gain of the external sets: the depth oracle rises .698433→.812468 (+.114035), recall rises .6546→.7811, 347 of 648 queries have a relevant document beyond rank 30, and 658 of 1,706 judged relevant documents are deep. Fusion captures 2.0% of that oracle gain.
 
-**Does not replicate:** the value of fixed-reference normalization. It recovers 48.8% of the RETECO depth gain and about half of the BRIGHT 2×2 decomposition, but is +.000134 on SciFact and −.002923 on NFCorpus. The normalization gain is not a property of “depth” as such; it is a property of the particular score distributions and candidate pools.
+### 4.4 What replicates and what does not
 
-### 4.4 Depth headroom: candidate availability is necessary, not sufficient
+**Replicates:** BGE-alone degradation under deeper candidates. RETECO tuned BGE loses .013295 from K30 to K100; SciFact loses .012837; NFCorpus loses .018178; FiQA (public BGE) loses .014960. The sign is consistent on all four datasets where the arm was run. Fusion protects against this loss: on RETECO fusion gains .009278, on SciFact, NFCorpus, and FiQA it is flat-to-small-positive rather than negative.
 
-A natural explanation for the flat external results is that the first 30 documents already contain nearly all relevant material. To test that, `scripts/headroom_diagnostic.py` computes a **true depth-oracle nDCG@10** from the retrieved pool: relevant documents in the pool are placed first, and the ideal DCG uses every judged relevant document in the qrels, so relevant documents missing from the pool are penalised. This is deliberately harsher than an “oracle over the pool only” calculation. It measures what *added candidates* can contribute, not the total ranking-quality ceiling: even at K30 the oracle can be far above the actual ranker. The script also reports domain-macro candidate recall and the share of relevant documents that appear in ranks 31–100.
+**Does not replicate:** a positive depth gain from fusion. RETECO +.009278 and BRIGHT +.008362 are positive; SciFact +.000701, NFCorpus +.000122, and FiQA +.002284 all have intervals spanning zero. Depth is not a universal free improvement.
+
+**Does not replicate:** the value of fixed-reference normalization. It recovers 48.8% of the RETECO depth gain and about half of the BRIGHT 2×2 decomposition, but is +.000134 on SciFact and −.003286 on NFCorpus. The FiQA fixed-reference path (B−A) is +.000962, but it is not separately bootstrapped and is small relative to the untouched uncertainty. The normalization gain is not a property of “depth” as such; it is a property of the particular score distributions and candidate pools.
+
+**The three untouched cases have different mechanisms.** SciFact has almost no depth-specific headroom: only 1.7% of its judged relevant documents are at ranks 31–100. NFCorpus has 10.1% deep relevant documents and its scale effect is negative. FiQA has 38.6% deep relevant documents and +.114 oracle headroom, yet captures only 2.0%; its scale and candidate components are both small and uncertain. This distinction is the reason the paper needs the headroom diagnostic and the decomposition, not just a cross-dataset table.
+
+### 4.5 Depth headroom: candidate availability is necessary, not sufficient
+
+A natural explanation for the flat external results is that the first 30 documents already contain nearly all relevant material. To test that, `scripts/headroom_diagnostic.py` computes a **true depth-oracle nDCG@10** from the retrieved pool: relevant documents in the pool are placed first, and the ideal DCG uses every judged relevant document in the qrels, so relevant documents missing from the pool are penalised. This is deliberately harsher than an “oracle over the pool only” calculation.
 
 | Dataset | Queries | Depth oracle@10, K30→K100 | Recall@30→@100 (domain macro) | Deep relevant share | BGE@10, K30→K100 | Fusion@10, K30→K100 | Fusion capture |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RETECO TRAIN | 1,211 | .554684→.711659 (+.156975) | .4963→.6611 | 16.5% | .256438→.243143 (−.013295) | .262416→.271695 (+.009278) | 5.9% |
 | BEIR SciFact | 300 | .945377→.962044 (+.016667) | .9450→.9617 | 1.7% | .745438→.732601 (−.012837) | .772548→.773250 (+.000701) | 4.2% |
-| BEIR NFCorpus | 323 | .586784→.696963 (+.110179) | .2746→.3761 | 10.1% | .364323→.346971 (−.017352) | .399844→.400400 (+.000556) | 0.5% |
+| BEIR NFCorpus | 323 | .584934→.696897 (+.111963) | .2746→.3761 | 10.1% | .362927→.344749 (−.018178) | .397469→.397591 (+.000122) | 0.1% |
+| BEIR FiQA | 648 | .698433→.812468 (+.114035) | .6546→.7811 | 38.6% | .457840→.442880 (−.014960) | .484358→.486642 (+.002284) | 2.0% |
 
-The table separates two cases that the aggregate nDCG alone conflates:
+1. **SciFact has little *depth-specific* headroom.** The top 30 already contain 94.5% of judged relevant documents; adding ranks 31–100 can raise the depth oracle only +.0167. Only 5 of 300 SciFact queries have any deep relevant document, so the dataset has little power to detect a depth effect. This is **not** a claim that SciFact ranking is near-perfect: its K30 depth oracle is .945 while fusion is .773, leaving .172 of ordinary ranking headroom that better scoring could target.
+2. **NFCorpus has substantial depth headroom but does not realise it.** The depth oracle rises +.1120 and candidate recall rises +.1015, yet fusion gains only +.000122. BGE-alone simultaneously loses .018178. The deep relevant documents exist, but the BGE scores do not identify them, and the scale correction is negative.
+3. **FiQA has the largest external headroom and still captures almost none of it.** Its depth oracle rises +.1140, recall rises +.1265, 38.6% of judged relevant documents are deep, and 347 of 648 queries have at least one; fusion gains +.002284 (2.0% capture) with an interval spanning zero. This rules out “no deep positives” as the explanation for FiQA and again points to score identification.
+4. **RETECO has both.** It has .1570 depth headroom and a positive, if modest, fusion gain (+.009278), while BGE-alone still degrades.
 
-BGE@10 is the cross-fitted tuned BGE for RETECO and public BGE-M3 for SciFact/NFCorpus. Do not compare absolute BGE levels across those models; the comparable quantity is the sign and size of the K30→K100 change within a dataset.
+Pool alignment check: the same 300/323 query rows and the same top-100 candidate sets are used throughout. Recomputing dense-only nDCG from `retrieval.first[:K]` gives SciFact .747279 and NFCorpus .394606; re-sorting the frozen dense scores gives .746049 and .392629 because 115 SciFact pairs are near-ties with tiny score inversions. The fusion curves sort the dense scores, so the tables and text use the score-sorted values; the candidate set is identical either way.
 
-1. **SciFact has little *depth-specific* headroom.** The top 30 already contain 94.5% of judged relevant documents; adding ranks 31–100 can raise the depth oracle only +.0167. A flat fusion result from extra candidates is therefore expected. This is **not** a claim that SciFact ranking is near-perfect: its K30 depth oracle is .945 while fusion is .773, leaving .172 of ordinary ranking headroom that better scoring could target. The ceiling is on candidate expansion, not on reranking in general.
-2. **NFCorpus has substantial depth headroom but does not realise it.** The depth oracle rises +.1102 and candidate recall rises +.1015, yet fusion gains only +.000556 (0.5% of that depth headroom). BGE-alone simultaneously loses .017352. The deep relevant documents exist, but the BGE scores do not identify them; adding candidates mostly adds high-scoring non-relevant documents.
-3. **RETECO has both.** It has .1570 depth headroom and a positive, if modest, fusion gain (+.009278), while BGE-alone still degrades. Fusion is what converts part of the available depth headroom into nDCG.
-
-The diagnostic therefore rejects a simple “external datasets have no headroom” story: it fits SciFact’s candidate-expansion ceiling, but not NFCorpus. The remaining bottleneck is **score identifiability of deep relevant documents**, not candidate availability alone. This is descriptive evidence over three datasets; it does not identify a causal mechanism, and the RETECO depth oracle is an upper bound computed against sparse TRAIN qrels.
-
-Pool alignment check: recomputing dense-only nDCG from `retrieval.first[:K]` reproduces the external calibration artifact (SciFact .747279 at both K30 and K100; NFCorpus .394606/.394606 vs the artifact’s .394642/.394642, a difference from query filtering). The oracle therefore uses the same candidate ordering as the curves, not the separate BGE score packet from the second-retriever experiment.
-
-The P0 curve’s `candidate_recall` is a query mean (.5331 at K30, .7016 at K100); the table above uses a domain macro (.4963/.6611), which is why the two values differ. Both are computed from the same 100-document pool.
+The P0 curve’s `candidate_recall` is a query mean (.5331 at K30, .7016 at K100); the table above uses a domain macro (.4963/.6611). Both are computed from the same 100-document pool.
 
 ## 5. Normalization decomposition
 
-For RETECO, the fixed-reference intervention at K30 is the cleanest test: keep the 30 candidates and change only the reference used to standardize BGE and dense scores. Equal-z K30 is .262416; fixed-reference K30 is .266941. The gain is +.004525, or **48.8%** of the +.009278 depth gain.
+For RETECO, the fixed-reference intervention at K30 keeps the 30 candidates and changes only the reference used to standardize BGE and dense scores. Equal-z K30 is .262416; fixed-reference K30 is .266941. The gain is +.004525, or **48.8%** of the +.009278 depth gain.
 
 For BRIGHT, the 2×2 decomposition is:
 
@@ -176,9 +184,17 @@ For BRIGHT, the 2×2 decomposition is:
 | top-100 | top-30 | .162256 |
 | top-100 | top-100 | .167307 |
 
-Candidate-order component: +.004264. Scale component: +.004098. Total: +.008362. Scale share: **49.0%**. The two datasets agree on the approximate size of the scale component when depth actually helps.
+Candidate-order component: +.004264. Scale component: +.004098. Total: +.008362. Scale share: **49.0%**.
 
-For SciFact, the fixed-reference gain at K30 is +.000134, CI [−.003024, +.003635]; for NFCorpus it is −.002923, CI [−.005402, −.000592]. There is no stable “about half” rule. A paper should report the decomposition per dataset and explicitly reject a universal share.
+For BEIR, the same 2×2 decomposition under the official linear-gain metric is:
+
+| Dataset | A: 30/30 | B: 30/100 stats | C: 100/30 stats | D: 100/100 | Scale | Candidate | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SciFact | .772548 | .772683 | .773464 | .773250 | −.000040 [−.003514,+.003693] | +.000741 [−.001542,+.004029] | +.000701 [−.004040,+.006168] |
+| NFCorpus | .397469 | .394183 | .399867 | .397591 | −.002781 [−.005330,−.000348] | +.002903 [−.000368,+.006257] | +.000122 [−.004189,+.004549] |
+| FiQA | .484358 | .485320 | .485618 | .486642 | +.000993 [−.001437,+.003593] | +.001291 [−.000216,+.003085] | +.002284 [−.000682,+.005374] |
+
+The intervals are paired query bootstrap over the per-query 2×2 contrasts. On NFCorpus the scale effect is **significantly negative**, and the candidate effect is positive but uncertain. On FiQA both components are positive but neither interval excludes zero. There is no stable “about half” rule. A paper should report the decomposition per dataset and explicitly reject a universal share.
 
 The practical implication is narrower than the earlier draft: if one is already paying for K=100 on RETECO/BRIGHT, fixed-reference scaling is a cheap way to recover part of the gain at K=30. It is not a reason to expect the same on a new corpus. On NFCorpus it is actively harmful.
 
@@ -201,18 +217,22 @@ At K50 the global CV weight reaches .271975, slightly above K100 equal-z .271695
 
 ### 6.2 External transfer
 
-| Dataset | K | Equal-z | Global CV Δ | RETECO-λ Δ |
+The external transfer test fixes the RETECO cross-fitted global weight for each K and applies it without refitting on the target dataset. Under the official linear-gain metric:
+
+| Dataset | K | Equal-z | RETECO-λ | Δ with 95% CI |
 |---|---:|---:|---:|---:|
-| SciFact | 30 | .772548 | +.000067 | +.000940 |
-| SciFact | 50 | .773547 | −.004204 | −.004505 |
-| SciFact | 100 | .773250 | −.003489 | −.002705 |
-| NFCorpus | 30 | .399844 | +.001953 | −.005388 |
-| NFCorpus | 50 | .398762 | +.003818 | −.004533 |
-| NFCorpus | 100 | .400400 | −.003650 | −.010458 |
+| SciFact | 30 | .772548 | .773548 | +.001000 [−.001521, +.004347] |
+| SciFact | 50 | .773547 | .769041 | −.004505 [−.010850, +.001030] |
+| SciFact | 100 | .773250 | .770313 | −.002936 [−.008777, +.002383] |
+| NFCorpus | 30 | .397469 | .391992 | −.005477 [−.008925, −.002211] |
+| NFCorpus | 50 | .396320 | .391817 | −.004503 [−.010202, +.000897] |
+| NFCorpus | 100 | .397591 | .387100 | −.010491 [−.016710, −.004419] |
+| FiQA | 30 | .484358 | .484427 | +.000069 [−.004239, +.004309] |
+| FiQA | 100 | .486642 | .486521 | −.000121 [−.005983, +.005919] |
 
-No cell has a positive point estimate with an interval that excludes zero, for either the global CV or the RETECO-λ transfer. The NFCorpus K30 transfer is negative with interval [−.008937, −.002100]; the K100 transfer is negative with [−.017053, −.004427]. A λ learned on long RETECO passages is too aggressive on short NFCorpus documents.
+Only SciFact K30 has a positive point estimate of non-trivial size; its interval crosses zero. FiQA is effectively zero at both ends. Every negative interval that excludes zero is on NFCorpus, where the RETECO weight is too large for short documents. This is the central negative result for the calibration branch: **a global fusion weight is an in-domain tuning knob, not a depth substitute**. It cannot be sold as “cheap calibration replaces expensive reranking” without dataset-specific fitting, and dataset-specific fitting is itself a cost and a leakage risk.
 
-This is the central negative result for the calibration branch: **a global fusion weight is an in-domain tuning knob, not a depth substitute**. It cannot be sold as “cheap calibration replaces expensive reranking” without dataset-specific fitting, and dataset-specific fitting is itself a cost and a leakage risk.
+The earlier draft also listed “global CV” external numbers. Those were computed under a different metric path and are removed here rather than mixed with the official-metric table.
 
 ### 6.3 What would be needed for a calibration claim
 
@@ -228,19 +248,23 @@ None of the current global-weight results meet that bar. Per-query weights were 
 
 ## 7. RTX 3090 cost
 
-Benchmark: 30 RETECO queries, dense top-100 fixed, BGE-M3 fp16, one window, max length 512, batch 16, three runs per K, median reported. Peak memory is reserved memory from the timing script.
+Benchmark: 100 RETECO TRAIN queries, dense top-100 fixed, BGE-M3 fp16, one window, max length 512, batch 8, five interleaved repeats on one RTX 3090. These numbers were collected on a **shared** GPU while other users were running; the spread is therefore part of the measurement, not noise to hide. Medians are reported with the full range in parentheses.
 
-| K | Pairs | Tokens | Median seconds | s/query | s/1000 pairs | Relative time | Tokens/query | Peak MiB |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 50 | 1,500 | 608,769 | 56.18 | 1.873 | 37.5 | 0.523× | 20,292 | 2,530 |
-| 60 | 1,800 | 730,239 | 64.48 | 2.149 | 35.8 | 0.601× | 24,341 | 2,530 |
-| 100 | 3,000 | 1,221,289 | 107.35 | 3.578 | 35.8 | 1.000× | 40,710 | 2,530 |
+| K | Pairs | Tokens | Median seconds (range) | s/query | Tokens/query | Peak MiB | Time vs K100 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 3,000 | 1,219,755 | 28.09 (24.24–37.32) | 0.281 | 12,198 | 1,181 | 0.316× |
+| 50 | 5,000 | 2,036,713 | 54.77 (41.42–62.17) | 0.548 | 20,367 | 1,181 | 0.616× |
+| 60 | 6,000 | 2,445,770 | 73.31 (47.24–76.00) | 0.733 | 24,458 | 1,181 | 0.825× |
+| 75 | 7,500 | 3,058,394 | 72.21 (63.12–93.15) | 0.722 | 30,584 | 1,181 | 0.813× |
+| 100 | 10,000 | 4,096,778 | 88.87 (82.16–122.36) | 0.889 | 40,968 | 1,181 | 1.000× |
 
-K50 uses 52.3% of K100 wall time and 49.9% of its tokens; K60 uses 60.1% and 59.8%. Peak memory is unchanged because the batch shape, not K, controls it. Per-pair throughput is essentially flat at K60/K100 (35.8 s per 1,000 pairs) and slightly worse at K50 (37.5), consistent with fixed batching overhead.
+K50 uses **49.7%** of K100’s tokens and 61.6% of its median wall time; K60 uses **59.7%** of the tokens and 82.5% of the median wall time. The K75 median is below K60 because of scheduling noise; the runs are not independent enough to treat that inversion as a real cost curve. Peak memory is flat at about 1.18 GiB because the batch shape, not K, controls it.
 
-On a full BEIR run (short documents, batch 16), SciFact K100 took 269.62 s for 30,000 pairs (11,712,652 tokens), and NFCorpus took 285.57 s for 32,300 pairs (12,783,087 tokens), both at 1,271 MiB peak. These are about 0.88–0.90 s/query at K100, much cheaper per query than the long-document RETECO benchmark. Do not quote one number as the system cost without the workload.
+The earlier 30-query/three-repeat benchmark gave K50 56.18 s, K60 64.48 s, K100 107.35 s at batch 16; that run had a different workload and less contention. It is superseded for the paper by this 100-query, five-repeat run, but the qualitative ratio is the same.
 
-What this supports: a 40–48% reranker-stage cost reduction at K50/K60 is real on a 3090. What it does not support: that the reduced budget preserves quality on a new dataset. The quality side failed on SciFact and NFCorpus, so the cost frontier is conditional, not deployable.
+On full BEIR runs (300/323/648 queries, 30,000/32,300/64,800 pairs, one window), SciFact K100 took 559.3 s for 11,713,075 tokens and NFCorpus took 616.6 s for 12,784,267 tokens, both at 1,271 MiB peak. FiQA K100 took 746.3 s for 15,466,380 tokens; its peak memory was not recorded, so do not quote a FiQA peak. These are the reranker timings reported by each run; dense retrieval and corpus embedding are separate, so they are not directly comparable to the RETECO per-pair benchmark. Do not quote one number as “the system cost” without the workload.
+
+What this supports: a **40–50% reranker-token reduction at K50** and a **40% token reduction at K60** are real on a 3090. What it does not support: that the reduced budget preserves quality on a new dataset. The quality side failed on SciFact, NFCorpus, and FiQA (all depth-gain intervals cross zero), so the cost frontier is conditional, not deployable.
 
 ## 8. SemEval freeze and stability
 
@@ -259,7 +283,7 @@ Verified levels:
 
 `scripts/semeval_stability_audit.py` reads the frozen archive three times for a 100-question subset. The three reads are byte-identical, with sample SHA-256 `701604848f1ce92cc0bb6756e8b2387b85fdfa3a911e9c1b0409c616c8b58008`.
 
-This is a replay determinism check. It is not a neural stability check: no model is invoked, and the archive is read-only. It cannot tell us whether a second live run would reproduce the first.
+This is a replay determinism check. It is not a neural stability check: no model is invoked, and the archive is read-only. It cannot tell us whether a second live run would reproduce the first, so it is reported as an artifact-level result only.
 
 ### 8.3 Blocker
 
@@ -274,127 +298,137 @@ This is a replay determinism check. It is not a neural stability check: no model
 | sx_l03 | 64396bd2… |
 | sx_l10 | a7801545… |
 
-The full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is on the server at `/homeB/wujiaheng/scratch/ntl-qwen3-8b-base-49e3418` (five safetensors shards), but the `Qwen3-4B-Instruct-2507` and `Qwen3-Reranker-4B` symlinks under `/homeC/wujiaheng/RETECO/models` point to missing `/tmp/reteco/models` targets, and no Qwen3-Reranker-8B or Yuanbao checkpoint is present. The local `models/qwen` directory is a 1.5B model, not an 8B model. Therefore the three-repeat 26-topic run and the planned 100-topic run cannot be executed now, and no claim of live stability is made.
-
-The blocker is concrete and was rechecked on 2026-12-13:
+The full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. Rechecked on 2026-12-13:
 
 | Requirement | Status |
 |---|---|
-| Qwen3-8B anchor | present on server, 16 GB, five shards |
-| Qwen3-4B-Instruct-2507 | missing; symlink target `/tmp/reteco/models/...` does not exist |
-| Qwen3-Reranker-4B | missing; same broken symlink |
+| Qwen3-8B anchor | not at `models/Qwen3-8B`; a 16 GB base checkpoint exists at `/homeB/wujiaheng/scratch/ntl-qwen3-8b-base-49e3418` |
+| Qwen3-4B-Instruct-2507 | empty directory under `/homeC/wujiaheng/RETECO/models` (`du` = 0) |
+| Qwen3-Reranker-4B | empty directory under the same models root (`du` = 0) |
 | Qwen3-Reranker-8B | missing locally and on server |
 | Yuanbao-Reranker-0.6B | present locally, not on server |
 | six RETECO CE checkpoints | present locally with pinned MD5s; not public |
-| server disk | `/homeC` 47 GB free (100% used), `/homeB` 3.3 GB free |
-| server GPU | 4×RTX 3090; largest free block ≈15 GB, others 4–5 GB |
+| server disk | `/homeC` 26 GB free (100% used), `/homeB` 3.3 GB free |
+| server GPU | 4×RTX 3090; free memory blocks 1.9–14.7 GB during the check |
 | network | `huggingface.co` and `hf-mirror.com` both time out; no download proxy is running |
 
-An 8B reranker in FP16 needs roughly 16 GB before activations, so it would not fit in the current free block even if downloaded. The 4B components would fit, but their weights are absent. Using a smaller substitute would change the system and would not test the frozen 0.40674 pipeline. This is why the live repeat is blocked rather than merely unfinished.
+An 8B reranker in FP16 needs roughly 16 GB before activations. It would not fit in the free blocks observed even if downloaded; the 8B base checkpoint is a generator/anchor model, not the missing reranker. The 4B components would fit, but their weights are absent. Using a smaller substitute would change the system and would not test the frozen 0.40674 pipeline. The live-repeat task is therefore recorded as **not executable with the available artifacts**, not as a failed stability result.
 
-The SemEval submission itself remains frozen at 0.40674. No new predictions have been generated.
+The user subsequently directed that this step be skipped so the remaining work could proceed. The SemEval submission remains frozen at 0.40674; no new predictions were generated.
 
 ## 9. Verdicts
 
 | Hypothesis | Verdict | Evidence |
 |---|---|---|
-| H1: reranking depth gives a universal gain | **Rejected** | RETECO +.00928 and BRIGHT +.00836; SciFact +.00070 [−.00411,+.00627], NFCorpus +.00056 [−.00391,+.00516] |
-| H2: normalization contributes about half of the depth gain | **Rejected as universal** | RETECO 48.8%, BRIGHT 49.0%; SciFact +.00013, NFCorpus −.00292 |
-| H3: a global fusion weight transfers across datasets | **Rejected** | RETECO CV helps at K40–K75; SciFact K≥50 negative; NFCorpus RETECO-λ negative at every K, K100 −.01046 |
-| H4: cheap calibration can replace deeper reranking | **Not supported** | no external CV or transfer cell with a positive interval; per-query weights already lost in P0 |
-| H5: BGE alone is sensitive to deeper non-gold candidates | **Supported** | RETECO −.01330; SciFact −.01284; NFCorpus −.01735 |
-| H6: fusion protects against that sensitivity | **Supported** | fusion flat on SciFact/NFCorpus, positive on RETECO/BRIGHT, while BGE alone falls on all |
-| H7: K50/K60 is a deployable cost frontier | **Conditional, not established** | 40–48% cost saving is real; quality retention holds on RETECO/BRIGHT but not on SciFact/NFCorpus |
+| H1: reranking depth gives a universal gain | **Rejected** | RETECO +.00928 and BRIGHT +.00836; SciFact +.00070 [−.00404,+.00617], NFCorpus +.00012 [−.00419,+.00455], FiQA +.00228 [−.00068,+.00537] |
+| H2: normalization contributes about half of the depth gain | **Rejected as universal** | RETECO 56.4% scale share (fixed-reference path 48.8%), BRIGHT 49.0%; SciFact −.00004, NFCorpus −.00278 (significant negative), FiQA +.00099 (CI crosses zero) |
+| H3: a global fusion weight transfers across datasets | **Rejected** | RETECO CV helps at K40–K75; SciFact K≥50 negative; NFCorpus RETECO-λ negative at every K, K100 −.01049; FiQA transfer is zero |
+| H4: cheap calibration can replace deeper reranking | **Not supported** | no external transfer cell with a positive interval; per-query weights already lost in P0 |
+| H5: BGE alone is sensitive to deeper non-gold candidates | **Supported** | RETECO −.01330; SciFact −.01284; NFCorpus −.01818; FiQA −.01496 |
+| H6: fusion protects against that sensitivity | **Supported** | fusion flat-to-small-positive on SciFact/NFCorpus/FiQA, positive on RETECO/BRIGHT, while BGE alone falls on all four |
+| H7: K50/K60 is a deployable cost frontier | **Conditional, not established** | 40–50% token saving is real; quality retention holds on RETECO/BRIGHT but not on SciFact/NFCorpus/FiQA |
 | H8: the frozen SemEval artifact is deterministic | **Supported at artifact level** | 5,190/5,190 replay; 100-question three-read byte identity |
-| H9: the live SemEval chain is stable | **Not established** | one live run; 20/26 final-set, 14/26 final-order; live repeats blocked |
+| H9: the live SemEval chain is stable | **Not established** | one live run; 20/26 final-set, 14/26 final-order; live repeats blocked by missing weights |
+| H10: deep positives systematically outrank shallow non-gold documents | **Rejected as a universal statement** | domain-macro P(win)=.5526, pair-weighted .5009, query CI [.4970,.5486]; only 4.9% of deep positives enter top-10 |
+| H11: depth headroom is sufficient for a depth gain | **Rejected** | NFCorpus oracle +.1120, fusion +.00012; FiQA oracle +.1140, fusion +.00228; SciFact oracle +.0167, fusion +.00070 |
+
+### 9.1 Deep-positive competition
+
+The aggregate curve says that added candidates change nDCG; it does not say whether deep positives are strong. `scripts/deep_positive_competition.py` compares each deep relevant document (dense rank 31–100) with the shallow top-30 pool on the tuned BGE score.
+
+- 1,211 queries; 499 have at least one deep relevant document; 821 deep relevant documents.
+- Domain-macro P(deep positive beats a shallow non-gold document) = **.5526**; query mean .5222; pair-weighted .5009; query bootstrap CI [.4970, .5486].
+- P(deep positive beats a shallow relevant document) = .3021; P(deep positive beats the shallow 10th BGE score) = .3967.
+- Deep positives enter the final top-10 at rate **.0485** (query mean .0518, CI [.0347, .0701]).
+- Totals: **37** deep positives enter the top-10 over 35 queries; **120** deep non-gold documents enter; **11** shallow positives are displaced over 11 queries. 329 deep non-gold documents enter at least one top-10.
+- Per-domain P(win) ranges from .358 (travel) to .660 (hsm); bitcoin .443, monero .455, history .497. Entry rate is zero in bitcoin, cardano, iota, monero, and workplace; highest in hsm (.181).
+
+Deep positives are therefore **not** systematically stronger than shallow non-gold documents. They win about half the pairwise comparisons, clear the shallow boundary about 40% of the time, and enter the top-10 about 5% of the time. The aggregate effect is a competition between a small number of strong deep positives, many high-scoring deep non-gold documents, and the score-scale shift. This is descriptive, not causal: “non-gold” is not “non-relevant,” and the 37/120/11 counts use TRAIN qrels.
+
+The extreme-tail audit (`docs/DEEP_HIGH_SCORE_AUDIT_20261213.md`) samples 20 deep non-gold documents that actually entered a full-100 fusion top-10, at most two per domain. Labels are 4 relevant, 8 partial, 8 off-topic. This is a **tail** sample chosen to find failures, not a prevalence estimate; it is also a single AI annotator, not human adjudication. A random two-annotator audit of the 329 entering non-gold documents is still needed before making a false-positive-rate claim.
 
 ## 10. What this means for the paper
 
-A paper claiming “more candidates improve reranking” would be contradicted by two of four datasets. A paper claiming “calibration replaces depth” would be contradicted by the external transfer table. The defensible paper is an analysis paper:
+A paper claiming “more candidates improve reranking” would be contradicted by the flat SciFact/NFCorpus/FiQA results. A paper claiming “calibration replaces depth” would be contradicted by the external transfer table. The defensible paper is an analysis paper:
 
 **Depth gains are dataset-dependent. The stable effect is not depth itself but the interaction between candidate order, score scale, and the reranker's treatment of deep non-gold documents. Fusion protects against the reranker's deep-candidate failure; whether depth adds anything depends on the candidate headroom and score distribution of the corpus.**
 
-That is a narrower contribution than the original plan, but it is supported by four datasets and a real GPU cost measurement. It also explains why the earlier RETECO-only claims looked stronger than they were.
+That is a narrower contribution than the original plan, but it is supported by five datasets and a real GPU cost measurement. It also explains why the earlier RETECO-only claims looked stronger than they were.
 
 For SIGIR Short, the contribution would need a sharper predictive diagnostic: given a corpus and a K=30 ranking, can we tell whether K=100 will help before paying for it? The current report does not provide that diagnostic. Oracle and candidate headroom are obvious candidates, but they have not been tested as predictors. Without that, the paper is a negative/audit paper, not a method paper.
 
 ## 11. Limitations
 
-- RETECO and BRIGHT are reused, not blind. Only SciFact and NFCorpus are untouched external checks, and both are small (300/323 queries).
-- BEIR relevance is binary; RETECO/BRIGHT use graded qrels. nDCG@10 is not directly comparable in absolute value across datasets.
+- RETECO and BRIGHT are reused, not blind. SciFact, NFCorpus, and FiQA are untouched external checks; SciFact/NFCorpus are small (300/323 queries), FiQA is larger but binary and public.
+- BEIR relevance is binary for SciFact/FiQA and graded for NFCorpus; RETECO/BRIGHT use graded qrels. nDCG@10 is not directly comparable in absolute value across datasets.
 - The external runs use the public BGE-M3 checkpoint, while RETECO/BRIGHT use the frozen tuned checkpoint. The transfer test is therefore a checkpoint-and-dataset transfer, not a clean dataset-only transfer.
 - The λ grid is 0–3 step .05. The oracle λ is an in-sample upper bound and is not deployable.
-- The external intervals are paired query bootstrap, not domain-cluster bootstrap. Domain-level uncertainty is not estimated.
-- SciFact/NFCorpus retrieval uses mxbai dense top-100 only. Other first-stage retrievers, hybrid retrieval, and other rerankers are untested.
-- No qrels enter representation, BGE scoring, or the per-query ranking; qrels are used only for out-of-fold λ selection and evaluation. SciFact/NFCorpus are public benchmarks and may be in the pretraining data of mxbai/BGE. This is a contamination caveat, not a measured effect.
-- The GPU timing uses 30 RETECO queries and one window; long-document multi-window scoring and full-system latency are not measured.
+- The external intervals are paired query bootstrap, not domain-cluster bootstrap. Domain-level uncertainty is not estimated for SciFact/NFCorpus/FiQA.
+- SciFact/NFCorpus/FiQA retrieval uses mxbai dense top-100 only. Other first-stage retrievers, hybrid retrieval, and other rerankers are untested.
+- No qrels enter representation, BGE scoring, or the per-query ranking; qrels are used only for out-of-fold λ selection and evaluation. SciFact/NFCorpus/FiQA are public benchmarks and may be in the pretraining data of mxbai/BGE. This is a contamination caveat, not a measured effect.
+- The GPU timing uses 100 RETECO queries, five interleaved repeats, one window, batch 8; long-document multi-window scoring and full-system latency are not measured. The shared GPU adds scheduling variance, so medians are reported with ranges.
 - The SemEval live chain cannot be repeated without the missing Qwen weights. The 26-topic L2 numbers are one run, not a distribution.
 - The frozen SemEval result is a DEV result. Test predictions must wait until the 2027-01-10 window.
 
 ## 12. Reproduce
 
-All commands assume the repository root and a CUDA machine. On the server, the venv is `/homeC/wujiaheng/RETECO/.venv` and the model root is `/homeC/wujiaheng/RETECO/models`.
+All commands assume the repository root and a CUDA machine. On the server, the venv is `/homeC/wujiaheng/RETECO/.venv` and the model root is `/homeC/wujiaheng/RETECO/models`. Relative output paths below are the canonical artifacts.
 
 ```bash
-# SciFact / NFCorpus reranking and calibration
-PYTHONUTF8=1 python scripts/external_depth_calibration.py \
-  --zip incoming/scifact.zip --work results/analysis/external_work/scifact \
-  --out results/analysis/scifact_depth_calibration_20261213.json.gz \
-  --dense-model models/mxbai-embed-large-v1 \
-  --ce-model models/bge-reranker-v2-m3 \
-  --queries 300 --widths 30,50,60,75,100 --folds 3 --bootstrap 4000 \
-  --lambdas 0,0.05,3 --seed 20261213 --fp16
+# Public-BGE depth runs on BEIR (frozen dense pool inside the script)
+PYTHONUTF8=1 python scripts/external_depth_calibration.py   --zip incoming/scifact.zip --work experiments/_official_scifact_work   --out results/analysis/scifact_official_depth_20261213.json.gz   --dense-model models/mxbai-embed-large-v1 --ce-model models/bge-reranker-v2-m3   --max-queries 300 --dense-topk 100 --lambdas 0,0.05,3 --fp16
 
-PYTHONUTF8=1 python scripts/external_depth_calibration.py \
-  --zip incoming/nfcorpus.zip --work results/analysis/external_work/nfcorpus \
-  --out results/analysis/nfcorpus_depth_calibration_20261213.json.gz \
-  --dense-model models/mxbai-embed-large-v1 \
-  --ce-model models/bge-reranker-v2-m3 \
-  --queries 323 --widths 30,50,60,75,100 --folds 3 --bootstrap 4000 \
-  --lambdas 0,0.05,3 --seed 20261213 --fp16
+PYTHONUTF8=1 python scripts/external_depth_calibration.py   --zip incoming/nfcorpus.zip --work experiments/_official_nfcorpus_work   --out results/analysis/nfcorpus_official_depth_20261213.json.gz   --dense-model models/mxbai-embed-large-v1 --ce-model models/bge-reranker-v2-m3   --max-queries 323 --dense-topk 100 --lambdas 0,0.05,3 --fp16
 
-# Merge and analyze
-PYTHONUTF8=1 python scripts/analyze_external_depth.py \
-  --input results/analysis/scifact_depth_calibration_20261213.json.gz \
-  --input results/analysis/nfcorpus_depth_calibration_20261213.json.gz \
-  --out results/analysis/external_depth_analysis_20261213.json
+# Tuned-BGE scores on the same frozen pool (fold-0 trainable snapshot)
+PYTHONUTF8=1 python scripts/external_tuned_bge_depth.py   --zip incoming/scifact.zip --work experiments/_official_scifact_tuned_work   --dense-report results/analysis/scifact_official_depth_20261213.json.gz   --model models/bge-reranker-v2-m3   --trainable-snapshot experiments/native-crossfit-20261203/fold0/results/ce_ft/crossfit/epoch1-trainable.safetensors   --out results/analysis/scifact_tuned_bge_official_20261213.json.gz   --single-window --max-length 512
 
-# Markdown tables
-python scripts/render_external_tables.py
+PYTHONUTF8=1 python scripts/external_tuned_bge_depth.py   --zip incoming/nfcorpus.zip --work experiments/_official_nfcorpus_tuned_work   --dense-report results/analysis/nfcorpus_official_depth_20261213.json.gz   --model models/bge-reranker-v2-m3   --trainable-snapshot experiments/native-crossfit-20261203/fold0/results/ce_ft/crossfit/epoch1-trainable.safetensors   --out results/analysis/nfcorpus_tuned_bge_official_20261213.json.gz   --single-window --max-length 512
 
-# True-oracle headroom diagnostic
-PYTHONUTF8=1 python scripts/headroom_diagnostic.py \
-  --out results/analysis/headroom_diagnostic_20261213.json
+# Canonical official-gain summary and Markdown tables
+PYTHONUTF8=1 python scripts/render_external_tables.py
 
-# GPU timing (server)
-PYTHONUTF8=1 python scripts/ce_depth_timing.py \
-  --rows results/analysis/deep_cutoff_bge_base_20261213.json.gz \
-  --data /homeC/wujiaheng/RETECO/data/track1_tempo \
-  --model /homeC/wujiaheng/RETECO/models/bge-reranker-v2-m3 \
-  --out results/analysis/ce_depth_timing_3090_20261213.json \
-  --queries 30 --ks 50,60,100 --batch 16 --repeats 3 --max-length 512
+# Official-gain headroom diagnostic
+PYTHONUTF8=1 python scripts/headroom_diagnostic.py   --out results/analysis/headroom_diagnostic_20261213.json
+
+# Deep-positive competition
+PYTHONUTF8=1 python scripts/deep_positive_competition.py   --out results/analysis/deep_positive_competition_20261213.json.gz
+
+# GPU timing (server; 100 queries, five interleaved repeats)
+PYTHONUTF8=1 python scripts/ce_depth_timing.py   --rows results/analysis/deep_cutoff_bge_base_20261213.json.gz   --data /homeC/wujiaheng/RETECO/data/track1_tempo   --model /homeC/wujiaheng/RETECO/models/bge-reranker-v2-m3   --out results/analysis/ce_depth_timing_3090_20261213.json   --queries 100 --ks 30,50,60,75,100 --batch 8 --repeats 5 --max-length 512 --fp16
+
+# FiQA untouched evaluation (server; repo script)
+PYTHONUTF8=1 python scripts/fiqa_untouched_eval.py   --data /homeC/wujiaheng/RETECO/work/fiqa/fiqa   --dense-model /homeC/wujiaheng/RETECO/models/mxbai-embed-large-v1   --reranker /homeC/wujiaheng/RETECO/models/bge-reranker-v2-m3   --out results/analysis/fiqa_untouched_20261213.json.gz   --batch 64 --score-batch 8
+
+# FiQA official-gain analysis (full qrels, 2x2, oracle/recall)
+PYTHONUTF8=1 python scripts/analyze_fiqa_official.py   --report results/analysis/fiqa_untouched_20261213.json.gz   --qrels D:/RETECO/data/fiqa/qrels/test.tsv   --out results/analysis/fiqa_official_analysis_20261213.json
 
 # SemEval frozen-artifact audit (no model calls)
-PYTHONUTF8=1 python scripts/semeval_stability_audit.py \
-  --root . --out results/analysis/semeval_stability_audit_20261213.json
+PYTHONUTF8=1 python scripts/semeval_stability_audit.py   --root . --out results/analysis/semeval_stability_audit_20261213.json
 ```
 
-The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,step` and silently collapsed the grid to λ=0; that output is invalid and has been overwritten.
+The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,step` and silently collapsed the grid to λ=0; that output is invalid and has been overwritten. The earlier commands in this report used stale flags (`--queries`, `--folds`, `--bootstrap`) that are not in the current parser; the commands above are the ones that reproduce the canonical artifacts.
 
 ## 13. Artifacts
 
 | Artifact | Path |
 |---|---|
-| SciFact depth/calibration | `results/analysis/scifact_depth_calibration_20261213.json.gz` |
-| NFCorpus depth/calibration | `results/analysis/nfcorpus_depth_calibration_20261213.json.gz` |
-| Combined external analysis | `results/analysis/external_depth_analysis_combined_20261213.json` |
+| SciFact public-BGE depth | `results/analysis/scifact_official_depth_20261213.json.gz` |
+| NFCorpus public-BGE depth | `results/analysis/nfcorpus_official_depth_20261213.json.gz` |
+| SciFact tuned-BGE depth | `results/analysis/scifact_tuned_bge_official_20261213.json.gz` |
+| NFCorpus tuned-BGE depth | `results/analysis/nfcorpus_tuned_bge_official_20261213.json.gz` |
+| FiQA full per-query cache | `results/analysis/fiqa_untouched_20261213.json.gz` |
+| FiQA official-gain analysis | `results/analysis/fiqa_official_analysis_20261213.json` |
+| Canonical external summary | `results/analysis/external_official_summary_20261213.json` |
 | GPU timing | `results/analysis/ce_depth_timing_3090_20261213.json` |
 | SemEval stability audit | `results/analysis/semeval_stability_audit_20261213.json` |
 | Headroom diagnostic | `results/analysis/headroom_diagnostic_20261213.json` |
+| Deep-positive competition | `results/analysis/deep_positive_competition_20261213.json.gz` |
 | Generated tables | `docs/EXTERNAL_TABLES_GENERATED_20261213.md` |
 | This report | `docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md` |
+| Paper draft | `docs/PAPER_DRAFT_DEPTH_20261213.md` |
 
-Scripts: `scripts/external_depth_calibration.py`, `scripts/analyze_external_depth.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`.
+Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analysis.py`, `scripts/beir_metrics.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`, `scripts/deep_positive_competition.py`, `scripts/fiqa_untouched_eval.py`, `scripts/analyze_fiqa_official.py`.
 
 ## 14. Decision and next steps
 
@@ -402,12 +436,12 @@ Scripts: `scripts/external_depth_calibration.py`, `scripts/analyze_external_dept
 
 **Next, in order:**
 
-1. **Headroom diagnostic (completed).** Candidate availability separates SciFact (ceiling) from RETECO, but not NFCorpus: NFCorpus has +.110 oracle headroom and still captures only 0.5% of it. A simple pre-depth headroom statistic is therefore not a deployable selector; the next test should be a measure of whether deep candidates receive *separated* BGE scores, not merely whether they exist.
-2. **Model-pair transfer.** Repeat SciFact/NFCorpus with BM25+BGE and with a different reranker (Qwen3-Reranker-0.6B if available). If the flat result persists, it is not a BGE artifact.
+1. **Headroom diagnostic (completed).** Candidate availability separates SciFact (ceiling) from RETECO, but not NFCorpus or FiQA: NFCorpus has +.112 oracle headroom and captures only 0.1%; FiQA has +.114 and captures 2.0%. A simple pre-depth headroom statistic is therefore not a deployable selector; the next test should be a measure of whether deep candidates receive *separated* BGE scores, not merely whether they exist.
+2. **Model-pair transfer.** Repeat SciFact/NFCorpus/FiQA with BM25+BGE and with a different reranker (Qwen3-Reranker-0.6B if available). If the flat result persists, it is not a BGE artifact.
 3. **SemEval live repeats.** Once the missing 4B-Instruct, Qwen3-Reranker-4B/8B and Yuanbao weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision. The current push skips this step at the user’s request.
 4. **Do not retrain** until 1–2 produce a positive, interval-supported signal. The deep-negative pilot already failed its gate.
 
-The project should not present the current K50/K60 frontier as a deployable method. It is an in-domain cost-accuracy observation whose quality retention failed on the only untouched datasets.
+The project should not present the current K50/K60 frontier as a deployable method. It is an in-domain cost-accuracy observation whose quality retention failed on all three untouched datasets.
 
 ---
 

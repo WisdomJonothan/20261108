@@ -27,6 +27,8 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 
+import numpy as np
+
 K_SHALLOW = 30
 K_DEEP = 100
 CUT = 10
@@ -59,12 +61,11 @@ def qrels_from_zip(path: Path, dataset: str):
     return qrels
 
 
-def dcg(grades):
-    return math.fsum((2.0**g - 1.0) / math.log2(i + 2) for i, g in enumerate(grades))
+from beir_metrics import dcg, ndcg_at_10
 
 
 def oracle_ndcg(ranking, rel, cut=CUT):
-    """Best possible nDCG@cut from the retrieved ranking, against all qrels."""
+    """Best possible trec_eval nDCG@cut from the retrieved ranking, against all qrels."""
     if not rel:
         return None
     ordered = sorted(ranking, key=lambda d: rel.get(d, 0.0), reverse=True)[:cut]
@@ -148,17 +149,21 @@ def summarize(cases, fusion_shallow, fusion_deep, bge_shallow, bge_deep, label):
             if recall is not None:
                 by_domain[case["domain"]][f"recall_{k}"].append(recall)
         deep = case["docs"][K_DEEP][K_SHALLOW:]
-        deep_share = sum(d in case["rel"] for d in deep) / len(case["rel"]) if case["rel"] else None
+        deep_hits = sum(1 for d in deep if d in case["rel"])
+        deep_share = deep_hits / len(case["rel"]) if case["rel"] else None
         if deep_share is not None:
             by_domain[case["domain"]]["deep_share"].append(deep_share)
+        oracle30 = oracle_ndcg(case["docs"][K_SHALLOW], case["rel"])
+        oracle100 = oracle_ndcg(case["docs"][K_DEEP], case["rel"])
         rows.append(
             dict(
                 domain=case["domain"],
                 qid=case["qid"],
-                oracle30=oracle_ndcg(case["docs"][K_SHALLOW], case["rel"]),
-                oracle100=oracle_ndcg(case["docs"][K_DEEP], case["rel"]),
+                oracle30=oracle30,
+                oracle100=oracle100,
                 recall30=candidate_recall(case["docs"][K_SHALLOW], case["rel"], K_SHALLOW),
                 recall100=candidate_recall(case["docs"][K_DEEP], case["rel"], K_DEEP),
+                deep_hits=deep_hits,
                 deep_share=deep_share,
                 relevant=len(case["rel"]),
             )
@@ -175,6 +180,13 @@ def summarize(cases, fusion_shallow, fusion_deep, bge_shallow, bge_deep, label):
     return dict(
         dataset=label,
         queries=len(cases),
+        queries_with_deep_relevant=sum(1 for r in rows if (r["deep_hits"] or 0) > 0),
+        queries_with_oracle_gain=sum(
+            1 for r in rows
+            if r["oracle30"] is not None and r["oracle100"] is not None
+            and r["oracle100"] - r["oracle30"] > 1e-12
+        ),
+        mean_deep_relevant=float(np.mean([r["deep_hits"] for r in rows])),
         domains=len(by_domain),
         oracle30=oracle30,
         oracle100=oracle100,
@@ -216,8 +228,8 @@ def main():
         type=Path,
         default=Path("../experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip"),
     )
-    ap.add_argument("--scifact-calibration", type=Path, default=Path("results/analysis/scifact_depth_calibration_20261213.json.gz"))
-    ap.add_argument("--nfcorpus-calibration", type=Path, default=Path("results/analysis/nfcorpus_depth_calibration_20261213.json.gz"))
+    ap.add_argument("--scifact-calibration", type=Path, default=Path("results/analysis/scifact_official_depth_20261213.json.gz"))
+    ap.add_argument("--nfcorpus-calibration", type=Path, default=Path("results/analysis/nfcorpus_official_depth_20261213.json.gz"))
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
 
