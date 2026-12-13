@@ -251,6 +251,22 @@ This is a replay determinism check. It is not a neural stability check: no model
 
 The full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is on the server at `/homeB/wujiaheng/scratch/ntl-qwen3-8b-base-49e3418` (five safetensors shards), but the `Qwen3-4B-Instruct-2507` and `Qwen3-Reranker-4B` symlinks under `/homeC/wujiaheng/RETECO/models` point to missing `/tmp/reteco/models` targets, and no Qwen3-Reranker-8B or Yuanbao checkpoint is present. The local `models/qwen` directory is a 1.5B model, not an 8B model. Therefore the three-repeat 26-topic run and the planned 100-topic run cannot be executed now, and no claim of live stability is made.
 
+The blocker is concrete and was rechecked on 2026-12-13:
+
+| Requirement | Status |
+|---|---|
+| Qwen3-8B anchor | present on server, 16 GB, five shards |
+| Qwen3-4B-Instruct-2507 | missing; symlink target `/tmp/reteco/models/...` does not exist |
+| Qwen3-Reranker-4B | missing; same broken symlink |
+| Qwen3-Reranker-8B | missing locally and on server |
+| Yuanbao-Reranker-0.6B | present locally, not on server |
+| six RETECO CE checkpoints | present locally with pinned MD5s; not public |
+| server disk | `/homeC` 47 GB free (100% used), `/homeB` 3.3 GB free |
+| server GPU | 4×RTX 3090; largest free block ≈15 GB, others 4–5 GB |
+| network | `huggingface.co` and `hf-mirror.com` both time out; no download proxy is running |
+
+An 8B reranker in FP16 needs roughly 16 GB before activations, so it would not fit in the current free block even if downloaded. The 4B components would fit, but their weights are absent. Using a smaller substitute would change the system and would not test the frozen 0.40674 pipeline. This is why the live repeat is blocked rather than merely unfinished.
+
 The SemEval submission itself remains frozen at 0.40674. No new predictions have been generated.
 
 ## 9. Verdicts
