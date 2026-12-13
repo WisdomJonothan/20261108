@@ -1,0 +1,99 @@
+{
+  "cases": 100,
+  "annotators": "two independent AI annotators; not human annotators",
+  "agreement": {
+    "observed": 0.9,
+    "expected": 0.432,
+    "cohen_kappa": 0.823943661971831
+  },
+  "label_counts": {
+    "partial": 58,
+    "off-topic": 25,
+    "relevant": 17
+  },
+  "strict_relevant_share": 0.17,
+  "strict_relevant_wilson95": [
+    0.10893566114059931,
+    0.25548004767601123
+  ],
+  "relevant_or_partial_share": 0.75,
+  "relevant_or_partial_wilson95": [
+    0.656955364519384,
+    0.8245478863771232
+  ],
+  "adjudicated_cases": [
+    "case_005",
+    "case_011",
+    "case_029",
+    "case_036",
+    "case_042",
+    "case_062",
+    "case_071",
+    "case_075",
+    "case_076",
+    "case_091"
+  ],
+  "per_domain": {
+    "bitcoin": {
+      "relevant": 5,
+      "off-topic": 2,
+      "partial": 2
+    },
+    "cardano": {
+      "partial": 2,
+      "off-topic": 1
+    },
+    "economics": {
+      "relevant": 1,
+      "partial": 2,
+      "off-topic": 1
+    },
+    "genealogy": {
+      "partial": 4,
+      "off-topic": 7,
+      "relevant": 1
+    },
+    "history": {
+      "partial": 20,
+      "off-topic": 9,
+      "relevant": 2
+    },
+    "hsm": {
+      "relevant": 1,
+      "off-topic": 2,
+      "partial": 10
+    },
+    "iota": {
+      "partial": 2
+    },
+    "law": {
+      "partial": 1
+    },
+    "monero": {
+      "partial": 4
+    },
+    "politics": {
+      "partial": 6,
+      "relevant": 4,
+      "off-topic": 1
+    },
+    "quant": {
+      "off-topic": 1,
+      "relevant": 1,
+      "partial": 1
+    },
+    "travel": {
+      "partial": 3,
+      "relevant": 2,
+      "off-topic": 1
+    },
+    "workplace": {
+      "partial": 1
+    }
+  },
+  "limitations": [
+    "The pool is the extreme tail of deep non-gold documents that entered the full-100 fusion top-10, not a random sample of all candidates.",
+    "Documents were truncated to 2,500 characters for annotation; truncation inflates partial labels.",
+    "Labels are model-assisted, not human adjudication."
+  ]
+}

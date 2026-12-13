@@ -101,6 +101,13 @@ def main():
     head = json.loads((root / "results/analysis/headroom_diagnostic_20261213.json").read_text())
     fiqa_path = root / "results/analysis/fiqa_official_analysis_20261213.json"
     fiqa = json.loads(fiqa_path.read_text()) if fiqa_path.exists() else None
+    bm25_path = root / "results/analysis/bm25_depth_analysis_all_v3_20261213.json"
+    bm25 = json.loads(bm25_path.read_text()) if bm25_path.exists() else None
+    qwen = {}
+    for key in ("scifact", "nfcorpus"):
+        path = root / f"results/analysis/qwen_{key}_analysis_20261213.json"
+        if path.exists():
+            qwen[key] = json.loads(path.read_text())
 
     summary = {"metric": "trec_eval ndcg_cut_10 with linear qrels grades", "datasets": {}}
     for key, label in DATASETS:
@@ -214,6 +221,28 @@ def main():
                   f"{eff['scale']:+.5f} {ci(eff['scale_ci'])} | "
                   f"{eff['candidates']:+.5f} {ci(eff['candidates_ci'])} | "
                   f"{eff['total']:+.5f} {ci(eff['total_ci'])} |", ""]
+
+    if bm25 is not None or qwen:
+        lines += ["", "## Model-pair transfer (official gain, paired query bootstrap)", "",
+                  "| Dataset | First stage | Reranker | A: 30/30 | D: 100/100 | Scale | Candidate | Total |",
+                  "|---|---|---|---:|---:|---:|---:|---:|"]
+        labels = {"scifact": "SciFact", "nfcorpus": "NFCorpus", "fiqa": "FiQA"}
+        if bm25 is not None:
+            for key in ("scifact", "nfcorpus", "fiqa"):
+                if key not in bm25["datasets"]:
+                    continue
+                x = bm25["datasets"][key]["bm25"]
+                lines.append(f"| {labels[key]} | BM25 | BGE-M3 | {fmt(x['A'][0])} | {fmt(x['D'][0])} | "
+                             f"{x['scale'][0]:+.5f} {ci(x['scale'][1])} | "
+                             f"{x['candidates'][0]:+.5f} {ci(x['candidates'][1])} | "
+                             f"{x['total'][0]:+.5f} {ci(x['total'][1])} |")
+        for key, q in qwen.items():
+            x = q["qwen"]
+            lines.append(f"| {labels[key]} | mxbai | Qwen3-Reranker-0.6B | {fmt(x['A'][0])} | {fmt(x['D'][0])} | "
+                         f"{x['scale'][0]:+.5f} {ci(x['scale'][1])} | "
+                         f"{x['candidates'][0]:+.5f} {ci(x['candidates'][1])} | "
+                         f"{x['total'][0]:+.5f} {ci(x['total'][1])} |")
+        lines.append("")
 
     lines += ["", "## RTX 3090 reranker cost (100 RETECO queries, five repeats, batch 8)", "",
               "| K | Pairs | Tokens | Median seconds | s / query | s / 1000 pairs | Relative time | Tokens / query | Peak MiB |",

@@ -31,3 +31,6 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/_build/
 scripts/_patch_*.py
+
+# local run logs
+logs/

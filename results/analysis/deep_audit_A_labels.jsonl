@@ -1,0 +1,100 @@
+{"case_id": "case_001", "label": "partial", "reason": "Reference list only; sources named but no service record availability."}
+{"case_id": "case_002", "label": "off-topic", "reason": "Naval cannon firing procedure; nothing on carrying backup flintlock pistols."}
+{"case_id": "case_003", "label": "partial", "reason": "Stalingrad battle overview; excerpt lacks the 24-hour lifespan claim."}
+{"case_id": "case_004", "label": "partial", "reason": "Lists Vietnam-era protests but no evidence they changed government decisions."}
+{"case_id": "case_005", "label": "off-topic", "reason": "Binomial option pricing tree; nothing on time to reach short strikes."}
+{"case_id": "case_006", "label": "relevant", "reason": "Explains RBF raises confirmation priority, implying non-RBF are not confirmed sooner."}
+{"case_id": "case_007", "label": "partial", "reason": "Ossendowski and Ungern Mongolia context; does not assess the treasure story."}
+{"case_id": "case_008", "label": "partial", "reason": "Gives the 3-month EU entry rule, but not UK return requirements."}
+{"case_id": "case_009", "label": "partial", "reason": "Historical census and parish methodology; no surname-frequency resources named."}
+{"case_id": "case_010", "label": "off-topic", "reason": "1854 Hamburg passenger list; nothing on French Republican calendar dates."}
+{"case_id": "case_011", "label": "off-topic", "reason": "Archaeoastronomy artifacts; no cairn or mound identification."}
+{"case_id": "case_012", "label": "partial", "reason": "Google antitrust and default-search evidence; not Android versus Windows Phone timing."}
+{"case_id": "case_013", "label": "partial", "reason": "Book on 1923 exchange, but excerpt is front matter without the reason."}
+{"case_id": "case_014", "label": "relevant", "reason": "SJ disruption notice directs readers to Entur for accurate Norwegian timetable data."}
+{"case_id": "case_015", "label": "relevant", "reason": "1761 transit of Venus expeditions cited as an early international scientific collaboration."}
+{"case_id": "case_016", "label": "off-topic", "reason": "Leibniz dy/dx notation; unrelated to the mapsto arrow notation."}
+{"case_id": "case_017", "label": "partial", "reason": "Ethereum transaction submission steps; no confirmation threshold explained."}
+{"case_id": "case_018", "label": "partial", "reason": "Chain-layer slot and time notes; no answer on configuring sync start slot."}
+{"case_id": "case_019", "label": "off-topic", "reason": "Voss family obituary; unrelated to Ludwig Schermer."}
+{"case_id": "case_020", "label": "partial", "reason": "EU flight compensation rules, not Canadian CTA or ATCSCC messages."}
+{"case_id": "case_021", "label": "partial", "reason": "General sodomy history; no meaning of the 1719 pretending-sodomy charge."}
+{"case_id": "case_022", "label": "partial", "reason": "Executive-power abuses and internment; not examples of presidential rhetoric."}
+{"case_id": "case_023", "label": "partial", "reason": "FLT history; no when or whom for the last-theorem name."}
+{"case_id": "case_024", "label": "relevant", "reason": "States inflation became negative, called deflation, during the Great Depression."}
+{"case_id": "case_025", "label": "partial", "reason": "Difficulty-adjustment mechanics; no mining-reward or long block-time answer."}
+{"case_id": "case_026", "label": "partial", "reason": "Defines mathematical abstraction; no historical when or how."}
+{"case_id": "case_027", "label": "partial", "reason": "IOTA TPS and lambda simulation; no answer on explorer rate or future increase."}
+{"case_id": "case_028", "label": "partial", "reason": "Generic IP and public-domain background; no answer on secret game copies."}
+{"case_id": "case_029", "label": "off-topic", "reason": "Timelock confirmation; does not address a maximum block height."}
+{"case_id": "case_030", "label": "relevant", "reason": "Explicitly distinguishes slave as property from serf as bonded labour."}
+{"case_id": "case_031", "label": "off-topic", "reason": "Protestation Returns 1641; unrelated to Marriage Duty Act returns."}
+{"case_id": "case_032", "label": "relevant", "reason": "Traces when starvation sieges became frowned upon, 1919 through AP I 1970s."}
+{"case_id": "case_033", "label": "off-topic", "reason": "Irish genealogy blog; unrelated to Catherine Cowin."}
+{"case_id": "case_034", "label": "partial", "reason": "Oral tradition to writing history; does not explain the modern recordkeeping shift."}
+{"case_id": "case_035", "label": "partial", "reason": "Visa rejection reasons table; no answer on unused e-visa consequences."}
+{"case_id": "case_036", "label": "partial", "reason": "Viete and Descartes symbolic notation history; not Lagrange's formal algebra."}
+{"case_id": "case_037", "label": "partial", "reason": "UK gilt holdings by bank sector; not shares or FRED guidance."}
+{"case_id": "case_038", "label": "partial", "reason": "Rome-China comparison book front matter; no substantive bureaucracy answer."}
+{"case_id": "case_039", "label": "partial", "reason": "Lists modern miners such as CGMiner; no pre-2010 software."}
+{"case_id": "case_040", "label": "partial", "reason": "Russia's unchanged war aims; does not explain the 2022 U-turn."}
+{"case_id": "case_041", "label": "relevant", "reason": "Business Travel Urgency is listed as a valid expedite reason."}
+{"case_id": "case_042", "label": "off-topic", "reason": "Rubio Senate succession; no residency deadline or vice-presidential question."}
+{"case_id": "case_043", "label": "partial", "reason": "FLT timeline; no comparison with Greek problems or Guinness rationale."}
+{"case_id": "case_044", "label": "partial", "reason": "Blockfrost and hydra sync config; no block load retrieval method."}
+{"case_id": "case_045", "label": "off-topic", "reason": "Hitler's Courland no-withdrawal policy; unrelated Cold War question."}
+{"case_id": "case_046", "label": "off-topic", "reason": "Frankfurt transfer experience; unrelated O'Hare 45-minute connection."}
+{"case_id": "case_047", "label": "partial", "reason": "Lamarr biography; no scientific education details."}
+{"case_id": "case_048", "label": "partial", "reason": "Florentine politics book; no English knowledge of the Ciompi revolt."}
+{"case_id": "case_049", "label": "partial", "reason": "Zermelo 1908 extensionality history; no account of its canonicity."}
+{"case_id": "case_050", "label": "partial", "reason": "Euclid straightedge-compass basics; no history of compass-only research."}
+{"case_id": "case_051", "label": "partial", "reason": "General immigration research strategies; nothing on Richard Dugdale."}
+{"case_id": "case_052", "label": "partial", "reason": "Relative lock-time BIP; related but not post-hoc transaction expiry."}
+{"case_id": "case_053", "label": "relevant", "reason": "Explains Sharpe ratio flaws, supporting the misleading-measure claim."}
+{"case_id": "case_054", "label": "off-topic", "reason": "Solana node operation; unrelated Cardano downtime question."}
+{"case_id": "case_055", "label": "partial", "reason": "Project glossary defines team; no history of the term."}
+{"case_id": "case_056", "label": "relevant", "reason": "Consecutive army numbers cited as evidence brothers joined together."}
+{"case_id": "case_057", "label": "off-topic", "reason": "French SFIO resistance history; nothing on SAREMCI founders."}
+{"case_id": "case_058", "label": "off-topic", "reason": "Different Davies and Cousins family; not Mary Richardson's 1891 census."}
+{"case_id": "case_059", "label": "relevant", "reason": "Describes 2014 Donbas war origins, the conflict the claim references."}
+{"case_id": "case_060", "label": "partial", "reason": "Jeremiah and Babylon defeating Egypt; not a prophet opposing an Egypt alliance."}
+{"case_id": "case_061", "label": "partial", "reason": "UK record databases list; no death or burial record for Kitty Rouse."}
+{"case_id": "case_062", "label": "off-topic", "reason": "Electoral systems and plural societies; not supermajority governments."}
+{"case_id": "case_063", "label": "partial", "reason": "Range proof basics; no M_0 adjustment forecast."}
+{"case_id": "case_064", "label": "partial", "reason": "Indian mathematics timeline; no manuscript discovery or transmission details."}
+{"case_id": "case_065", "label": "off-topic", "reason": "US seal symbolism; unrelated 1936 Olympics pin."}
+{"case_id": "case_066", "label": "partial", "reason": "Bolshevik revolution history; no active efforts to foment European revolution."}
+{"case_id": "case_067", "label": "partial", "reason": "Red Guard ethnic composition; no Lenin bodyguard makeup that day."}
+{"case_id": "case_068", "label": "relevant", "reason": "Argues miners will not quit because fees supplement the declining subsidy."}
+{"case_id": "case_069", "label": "off-topic", "reason": "Civilization VI naval unit stats; not historical siege effectiveness."}
+{"case_id": "case_070", "label": "partial", "reason": "Generic yield curve definition; no cross-country historical data sources."}
+{"case_id": "case_071", "label": "partial", "reason": "Allied rank badge anecdote; no British general uniform choice."}
+{"case_id": "case_072", "label": "relevant", "reason": "Explains median-voter shifts keep party balance despite urbanization."}
+{"case_id": "case_073", "label": "partial", "reason": "Soviet collapse and Gorbachev resignation context; no legal status or impeachment analysis."}
+{"case_id": "case_074", "label": "relevant", "reason": "Directly analyzes mining incentives, fees, and security once block rewards decline."}
+{"case_id": "case_075", "label": "partial", "reason": "Explains half-Jewish classification consequences; does not address approved-for-citizenship status specifically."}
+{"case_id": "case_076", "label": "off-topic", "reason": "Democratization theory and China; nothing on economic gaps between regime types."}
+{"case_id": "case_077", "label": "partial", "reason": "Discusses FamilySearch transcripts and record quality; no answer on added ages."}
+{"case_id": "case_078", "label": "partial", "reason": "Babylonian Akkadian artifact context; does not identify the statue."}
+{"case_id": "case_079", "label": "relevant", "reason": "Assesses Vietnam protest impact, including claims they swayed government decisions."}
+{"case_id": "case_080", "label": "partial", "reason": "Monero GUI restore-height example; not Monerujo view-only wallet specifics."}
+{"case_id": "case_081", "label": "partial", "reason": "Urban-rural political divide excerpt; does not explain persistence amid urbanization."}
+{"case_id": "case_082", "label": "off-topic", "reason": "New York subway station list; unrelated to 1940 phone book suffixes."}
+{"case_id": "case_083", "label": "partial", "reason": "Gives 1971-72 M1 and M2 figures but no explanation of 1970s inflation."}
+{"case_id": "case_084", "label": "relevant", "reason": "Explains block timestamp rules, median-time-past, and the two-hour limit."}
+{"case_id": "case_085", "label": "off-topic", "reason": "Yorkshire parish constable anecdotes; nothing on South Australian police records."}
+{"case_id": "case_086", "label": "partial", "reason": "Rubio Senate biography; no residency deadline or resignation answer."}
+{"case_id": "case_087", "label": "partial", "reason": "WWI Allied credit to Italy; not the 1953 London Debt Agreement remission."}
+{"case_id": "case_088", "label": "off-topic", "reason": "Virginia genealogy bibliography; nothing on Samuel Trigg's entries."}
+{"case_id": "case_089", "label": "partial", "reason": "Vicksburg campaign importance and surrender context; no Lincoln quote or date."}
+{"case_id": "case_090", "label": "partial", "reason": "Discusses Galileo's use of paradox in physics; no origins of the infinite-set paradox."}
+{"case_id": "case_091", "label": "partial", "reason": "CPU mining profitability sketches; no break-even calculation or block time history."}
+{"case_id": "case_092", "label": "partial", "reason": "Linear algebra and matrix history; not 0,1-matrix relation representation origins."}
+{"case_id": "case_093", "label": "off-topic", "reason": "Lewis and Clark Lolo Trail narrative; nothing on Verne or Long's Peak."}
+{"case_id": "case_094", "label": "partial", "reason": "Renaissance mathematics and Tartaglia context; no evidence on inferiority to ancients."}
+{"case_id": "case_095", "label": "relevant", "reason": "Explains education-driven urban-rural value divide and party divergence."}
+{"case_id": "case_096", "label": "off-topic", "reason": "Langevin equation in stochastic processes; not the Langevin function's first publication."}
+{"case_id": "case_097", "label": "partial", "reason": "Explains Godel numbering generally; does not address who coined the term."}
+{"case_id": "case_098", "label": "off-topic", "reason": "Mining difficulty and scalability; nothing on Bitcoin Core sync progress."}
+{"case_id": "case_099", "label": "partial", "reason": "Scottish troops sent to France and Bauge victory; no Scot count at Bauge."}
+{"case_id": "case_100", "label": "relevant", "reason": "Describes difficulty-adjustment attacks exploiting miners switching chains."}

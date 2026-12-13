@@ -41,4 +41,24 @@
 - Eight of 20 are clearly off-topic despite high BGE scores, including entity confusions (Napoleon vs Verne; two different Samuels), notation confusions (Leibniz `dy/dx` vs arrow notation), and template/navigation text. These are ranking-competition failures, not label noise.
 - Because the sample is the extreme tail, the 40% off-topic rate cannot be extrapolated to all 329 deep non-gold top-10 entrants. It does establish that high-scoring deep intruders are heterogeneous and require document-level adjudication.
 - For the paper, this supports the distinction between **candidate availability** (deep positives exist), **score competition** (deep positives beat shallow non-gold only about half the time), and **answer-level errors** (a subset of high-scoring deep intruders are genuinely off-topic).
-- Follow-up needed for a publishable claim: a random sample of all 329 entrants, two human annotators, and an agreement statistic. The current 20-case audit is diagnostic only.
+- The 20-case audit is diagnostic and deliberately extreme-tail; it is **not** a prevalence estimate.
+
+## Random 100-case audit (follow-up)
+
+The review asked for a random two-annotator audit rather than another extreme-tail spot check. We sampled 100 of the 329 deep non-gold top-10 entrants (263 queries, seed 20261213), gave two independent AI annotators identical query/document sheets with documents truncated to 2,500 characters, and had a third pass adjudicate every disagreement. The annotators did not see qrels, scores, rankings, the sample key, or each other's labels.
+
+| Item | Value |
+|---|---:|
+| Sampled entrants | 100 (of 329) |
+| Queries represented | 263 |
+| Observed agreement | 90/100 = 90% |
+| Cohen's κ (3 labels) | 0.824 |
+| Adjudicated disagreements | 10 |
+| Final `relevant` | 17% (Wilson 95% 10.9–25.5%) |
+| Final `partial` | 58% |
+| Final `off-topic` | 25% |
+| Final `relevant` or `partial` | 75% (Wilson 95% 65.7–82.5%) |
+
+The random audit is less optimistic than the extreme-tail 20-case audit (17% strict relevant versus 20%), but it reaches the same qualitative conclusion: the deep entrants are heterogeneous. Most are topically related, a substantial minority are directly useful, and one quarter are genuinely off-topic. The 17% strict-relevant share is a **model-assisted** estimate for this particular entrant pool, not a human-adjudicated prevalence estimate; the truncation likely biases borderline cases toward `partial`, and the pool is conditional on entering the full-100 fusion top-10. A human two-annotator replication is still required before treating the number as a benchmark.
+
+Artifacts: `results/analysis/deep_audit_random100_20261213.json`, `deep_audit_{A,B}_labels.jsonl`, `deep_audit_adjudicated_20261213.jsonl`, and `deep_audit_agreement_20261213.json`.

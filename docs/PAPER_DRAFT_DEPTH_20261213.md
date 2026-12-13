@@ -10,7 +10,7 @@
 
 ## Abstract
 
-Multi-stage retrieval systems commonly rerank a fixed top-*K* candidates with a cross-encoder. Increasing *K* is often assumed to improve nDCG@10, but the evidence is usually reported on one dataset and one retriever. We decompose the 30→100 depth change into a candidate-order effect and a score-normalization effect, and evaluate the decomposition on five collections: RETECO TRAIN (1,211 queries, 13 domains), BRIGHT (1,384), and the untouched BEIR test sets SciFact (300), NFCorpus (323), and FiQA (648). On RETECO and BRIGHT, depth improves nDCG@10 by +.0093 and +.0084. On SciFact, NFCorpus, and FiQA the changes are +.0007, +.0001, and +.0023, all with intervals crossing zero. A fixed-reference normalization recovers about half of the in-domain gain, but is negligible or negative externally. A RETECO-fitted global fusion weight is worse than equal weighting on NFCorpus at every depth (K100: −.0105, 95% CI [−.0167, −.0044]). Depth is therefore conditional, not a free accuracy knob. We further show that candidate headroom alone does not predict the gain: NFCorpus has +.112 oracle headroom yet the fusion gain is +.0001, because deep relevant documents receive BGE scores that are not separated from shallow non-gold documents. A 100-query, five-repeat RTX 3090 measurement shows that K50 uses 49.7% of K100 tokens and 61.6% of its median wall time, but the quality side of that frontier does not transfer. We release the decomposition, the negative transfer results, and the cost protocol; we do not claim a deployable selector.
+Multi-stage retrieval systems commonly rerank a fixed top-*K* candidates with a cross-encoder. Increasing *K* is often assumed to improve nDCG@10, but the evidence is usually reported on one dataset and one retriever. We decompose the 30→100 depth change into a candidate-order effect and a score-normalization effect, and evaluate the decomposition on five collections: RETECO TRAIN (1,211 queries, 13 domains), BRIGHT (1,384), and the untouched BEIR test sets SciFact (300), NFCorpus (323), and FiQA (648). On RETECO and BRIGHT, depth improves nDCG@10 by +.0093 and +.0084. On SciFact, NFCorpus, and FiQA the changes are +.0007, +.0001, and +.0023, all with intervals crossing zero. A fixed-reference normalization recovers about half of the in-domain gain, but is negligible or negative externally. A RETECO-fitted global fusion weight is worse than equal weighting on NFCorpus at every depth (K100: −.0105, 95% CI [−.0167, −.0044]). Depth is therefore conditional, not a free accuracy knob, and it is model-pair dependent: a BM25 first stage reverses NFCorpus (+.0077) and produces a larger FiQA gain (+.0167), while a Qwen3-Reranker-0.6B leaves both totals null but flips the normalization component to +.0040 [+.00002,+.0079] on NFCorpus. We further show that candidate headroom alone does not predict the gain: NFCorpus has +.112 oracle headroom yet the fusion gain is +.0001, because deep relevant documents receive BGE scores that are not separated from shallow non-gold documents. A 100-query, five-repeat RTX 3090 measurement shows that K50 uses 49.7% of K100 tokens and 61.6% of its median wall time, but the quality side of that frontier does not transfer. A random 100-case audit of deep non-gold entrants finds 17% strictly relevant and 25% off-topic, so the extreme-tail failure rate is not the population rate. We release the decomposition, the negative transfer results, and the cost protocol; we do not claim a deployable selector.
 
 **Keywords:** multi-stage retrieval, cross-encoder reranking, candidate depth, score normalization, negative results, reproducibility
 
@@ -116,6 +116,18 @@ The two components are averages over the two orderings of the 2×2, so they sum 
 
 This is the paper’s central measurement. A system that increases depth and keeps the old normalization reference is not measuring the same intervention as one that re-standardizes the larger pool. Both are legitimate; they answer different questions.
 
+**The effect also depends on the first stage.** Replacing mxbai with Okapi BM25 (k1=0.9, b=0.4), keeping the public BGE-M3 reranker and the same metric, leaves SciFact flat (+.00064 [−.00406,+.00571]) but reverses NFCorpus (+.00768 [+.00334,+.01257]) and produces a much larger FiQA gain (+.01672 [+.01183,+.02233]). The paired BM25−dense total-effect differences are +.00756 [+.00113,+.01384] on NFCorpus and +.01443 [+.00851,+.02070] on FiQA; both intervals exclude zero. The BM25 system is weaker in absolute nDCG (e.g. FiQA .316 vs dense .486), so the result is not “BM25 is better.” It means a weaker first stage leaves a deeper set in which BGE can recover additional positives, while the stronger dense first stage already places most recoverable material in the top 30 or makes the deep set redundant. This is a model-pair interaction; it is not explained by corpus headroom alone.
+
+**It also depends on the reranker.** On the same frozen mxbai pools, Qwen3-Reranker-0.6B (official yes/no logits, 1,024-token truncation) gives SciFact A `.770299` → D `.773937` (total +.003638 [−.001884,+.009778]) and NFCorpus `.404596` → `.405942` (+.001346 [−.003194,+.005899]). Neither total is established, and the Qwen−BGE total differences are also null. The informative difference is the normalization component: Qwen's scale effect is +.002295 on SciFact and +.001240 on NFCorpus, versus BGE's −.000040 and −.002781; the Qwen−BGE scale difference on NFCorpus is **+.004021 [+.000022,+.007920]**. The scale sign is reranker-dependent, not a corpus constant. Qwen itself also degrades with depth (SciFact .772451→.767880, NFCorpus .394885→.391558), so the small positive fusion totals are again competition effects, not a better reranker.
+
+| Dataset | First stage | Reranker | A: 30/30 | D: 100/100 | Total (95% CI) | Total vs mxbai+BGE |
+|---|---|---|---:|---:|---|---|
+| SciFact | BM25 | BGE-M3 | .697421 | .698057 | +.000636 [−.004059,+.005715] | −.000066 |
+| NFCorpus | BM25 | BGE-M3 | .323439 | .331118 | +.007679 [+.003343,+.012571] | +.007557 [+.001129,+.013839] |
+| FiQA | BM25 | BGE-M3 | .299486 | .316202 | +.016716 [+.011832,+.022334] | +.014432 [+.008506,+.020704] |
+| SciFact | mxbai | Qwen3-Reranker-0.6B | .770299 | .773937 | +.003638 [−.001884,+.009778] | +.002936 [−.003225,+.009446] |
+| NFCorpus | mxbai | Qwen3-Reranker-0.6B | .404596 | .405942 | +.001346 [−.003194,+.005899] | +.001224 [−.003094,+.005491] |
+
 ### 4.3 Calibration does not transfer
 
 A single global λ per K, selected on the other RETECO folds, helps in-domain at K40–K75:
@@ -179,6 +191,8 @@ The deep-positive competition confirms this at document level. On RETECO, a deep
 
 An extreme-tail audit of 20 deep non-gold documents that actually entered a full-100 top-10 found 4 relevant, 8 partial, and 8 off-topic. This is a failure-finding sample, not a prevalence estimate, and it is a single AI annotator, not human adjudication.
 
+A follow-up random audit sampled 100 of the 329 entering non-gold documents (263 queries, seed 20261213). Two independent AI annotators saw only the query and a 2,500-character excerpt; a third pass adjudicated the 10 disagreements. Observed agreement is 90% (Cohen's κ=.824), and the final labels are 17 relevant, 58 partial, 25 off-topic: 17% strict relevant (Wilson 95% 10.9–25.5%) and 75% relevant-or-partial (65.7–82.5%). The random entrant pool is therefore mostly topically related, but a quarter is genuinely off-topic; the extreme-tail 4/8/8 rate is not the population rate. The estimate is model-assisted, truncation-biased toward `partial`, and conditional on entering the full-100 top-10. A human two-annotator replication is still required for a benchmark claim.
+
 ---
 
 ## 5. What Would a Method Need?
@@ -218,16 +232,17 @@ We therefore leave adaptive depth as an open problem and do not present a method
 - The external runs use the public BGE-M3 checkpoint, while RETECO/BRIGHT use the frozen tuned checkpoint. The transfer is checkpoint-and-dataset, not dataset-only.
 - The λ grid is 0–3 step .05. The oracle λ is in-sample and not deployable.
 - External intervals are paired query bootstrap, not domain-cluster bootstrap. Domain-level uncertainty is not estimated for BEIR.
-- SciFact/NFCorpus/FiQA retrieval uses mxbai dense top-100 only; other first-stage retrievers, hybrid retrieval, and other rerankers are untested.
+- SciFact/NFCorpus/FiQA primary retrieval uses mxbai dense top-100. The model-pair checks use one BM25 configuration and one Qwen3-Reranker-0.6B configuration; hybrid retrieval, other dense retrievers, and other reranker sizes are untested.
+- The 100-case audit uses two AI annotators and truncated excerpts; it is not human adjudication and not a prevalence estimate over all deep candidates.
 - The GPU timing uses 100 RETECO queries, one window, batch 8, on a shared 3090; long-document multi-window scoring and full-system latency are not measured.
 - The SemEval frozen system is a separate artifact; its live chain has not been shown stable. It is not used as evidence for the depth claim.
-- The deep-tail audit is a single annotator and a failure-enriched sample.
+- The 20-case extreme-tail audit is single-annotator and failure-enriched.
 
 ---
 
 ## 8. Conclusion
 
-Depth is not a free accuracy knob. On two collections, 30→100 reranking gives a small positive nDCG@10 gain; on three untouched BEIR collections it gives a null result, with every 95% interval crossing zero. The gain decomposes into a candidate-order effect and a score-scale effect that can have opposite signs. A global calibration weight selected in-domain does not transfer, and candidate headroom alone does not predict whether depth will help. The honest conclusion is conditional: deeper reranking helps when the new candidates are both available and separable, and current systems do not know either condition before paying for the scores.
+Depth is not a free accuracy knob. On two collections, 30→100 reranking gives a small positive nDCG@10 gain; on three untouched BEIR collections it gives a null result, with every 95% interval crossing zero. The gain decomposes into a candidate-order effect and a score-scale effect that can have opposite signs. A global calibration weight selected in-domain does not transfer, and candidate headroom alone does not predict whether depth will help. Replacing the first stage with BM25 changes the sign on NFCorpus and enlarges the FiQA gain, while Qwen3-Reranker-0.6B leaves the totals null but changes the sign of the scale component, so the boundary is a property of the retriever–reranker pair, not the corpus alone. The honest conclusion is conditional: deeper reranking helps when the new candidates are both available and separable under the specific scoring pair, and current systems do not know either condition before paying for the scores.
 
 We release the decomposition, the negative transfer results, and the cost protocol so that future depth/calibration claims can be checked against the same 2×2 design.
 
@@ -239,7 +254,8 @@ Artifacts and commands are listed in `docs/DEPTH_CALIBRATION_EXTERNAL_20261213.m
 
 ## Appendix B. Open items before submission
 
-- Add a random two-annotator audit of the 329 deep non-gold entrants, and a second retriever/reranker pair (BM25+BGE, Qwen3-Reranker-0.6B) on the three untouched datasets.
+- Replace the AI audit with a human two-annotator replication of the 100-case random sample, and report a human prevalence estimate with the same sampling frame.
+- Add a second BM25 configuration and a second dense retriever to test whether the model-pair reversal is specific to the chosen first stages.
 - Add citations and a related-work paragraph for multi-stage retrieval, score fusion, and budgeted reranking.
 - Decide whether the paper is a short analysis paper (current draft) or a method paper; the latter requires a validated selector, which this draft does not have.
 - Add the SemEval artifact as a separate system paper, not as a contribution of this paper.

@@ -80,6 +80,17 @@ Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_offi
 | 0.48436 | 0.48532 | 0.48562 | 0.48664 | +0.00099 [-0.00144, +0.00359] | +0.00129 [-0.00022, +0.00308] | +0.00228 [-0.00068, +0.00537] |
 
 
+## Model-pair transfer (official gain, paired query bootstrap)
+
+| Dataset | First stage | Reranker | A: 30/30 | D: 100/100 | Scale | Candidate | Total |
+|---|---|---|---:|---:|---:|---:|---:|
+| SciFact | BM25 | BGE-M3 | 0.69742 | 0.69806 | -0.00294 [-0.00649, -0.00049] | +0.00357 [+0.00034, +0.00827] | +0.00064 [-0.00406, +0.00571] |
+| NFCorpus | BM25 | BGE-M3 | 0.32344 | 0.33112 | +0.00292 [+0.00028, +0.00567] | +0.00476 [+0.00150, +0.00866] | +0.00768 [+0.00334, +0.01257] |
+| FiQA | BM25 | BGE-M3 | 0.29949 | 0.31620 | +0.00475 [+0.00164, +0.00817] | +0.01197 [+0.00815, +0.01645] | +0.01672 [+0.01183, +0.02233] |
+| SciFact | mxbai | Qwen3-Reranker-0.6B | 0.77030 | 0.77394 | +0.00230 [-0.00221, +0.00731] | +0.00134 [-0.00172, +0.00549] | +0.00364 [-0.00188, +0.00978] |
+| NFCorpus | mxbai | Qwen3-Reranker-0.6B | 0.40460 | 0.40594 | +0.00124 [-0.00229, +0.00471] | +0.00011 [-0.00416, +0.00404] | +0.00135 [-0.00319, +0.00590] |
+
+
 ## RTX 3090 reranker cost (100 RETECO queries, five repeats, batch 8)
 
 | K | Pairs | Tokens | Median seconds | s / query | s / 1000 pairs | Relative time | Tokens / query | Peak MiB |

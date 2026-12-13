@@ -1,0 +1,1005 @@
+{
+  "seed": 20261213,
+  "cases": [
+    {
+      "case_id": "case_001",
+      "qid": "63380_574",
+      "domain": "history",
+      "docid": "history/480c4a8a_312788.txt",
+      "fusion_rank": 10,
+      "dense_rank": 55,
+      "bge": -2.150390625,
+      "margin": 2.333984375
+    },
+    {
+      "case_id": "case_002",
+      "qid": "69260_359",
+      "domain": "history",
+      "docid": "history/f2df9ce4_64454.txt",
+      "fusion_rank": 9,
+      "dense_rank": 65,
+      "bge": 0.2330322265625,
+      "margin": 3.7701416015625
+    },
+    {
+      "case_id": "case_003",
+      "qid": "63425_571",
+      "domain": "history",
+      "docid": "history/65ee1c27_58317.txt",
+      "fusion_rank": 9,
+      "dense_rank": 53,
+      "bge": 0.28564453125,
+      "margin": 2.45556640625
+    },
+    {
+      "case_id": "case_004",
+      "qid": "89501_948",
+      "domain": "politics",
+      "docid": "politics/89501_9a48185e766ce96c_7.txt",
+      "fusion_rank": 10,
+      "dense_rank": 35,
+      "bge": -0.93896484375,
+      "margin": 0.83642578125
+    },
+    {
+      "case_id": "case_005",
+      "qid": "77685_1073",
+      "domain": "quant",
+      "docid": "quant/80937_cefc04f23f421222_477.txt",
+      "fusion_rank": 7,
+      "dense_rank": 31,
+      "bge": -1.9208984375,
+      "margin": 1.3740234375
+    },
+    {
+      "case_id": "case_006",
+      "qid": "120496_37",
+      "domain": "bitcoin",
+      "docid": "bitcoin/7474d586_16981.txt",
+      "fusion_rank": 8,
+      "dense_rank": 32,
+      "bge": 1.470703125,
+      "margin": 2.4931640625
+    },
+    {
+      "case_id": "case_007",
+      "qid": "77574_32",
+      "domain": "history",
+      "docid": "history/d016fd61_3290.txt",
+      "fusion_rank": 10,
+      "dense_rank": 37,
+      "bge": -0.14404296875,
+      "margin": 1.61474609375
+    },
+    {
+      "case_id": "case_008",
+      "qid": "191819_1126",
+      "domain": "travel",
+      "docid": "travel/192167_0e38eb10d917ad72_0.txt",
+      "fusion_rank": 10,
+      "dense_rank": 34,
+      "bge": 0.7783203125,
+      "margin": 1.09326171875
+    },
+    {
+      "case_id": "case_009",
+      "qid": "14210_262",
+      "domain": "genealogy",
+      "docid": "genealogy/9c3fc72b_152674.txt",
+      "fusion_rank": 8,
+      "dense_rank": 49,
+      "bge": -0.3779296875,
+      "margin": 1.8662109375
+    },
+    {
+      "case_id": "case_010",
+      "qid": "2468_330",
+      "domain": "genealogy",
+      "docid": "genealogy/2191_37c23480823592bb_13.txt",
+      "fusion_rank": 10,
+      "dense_rank": 53,
+      "bge": 0.453125,
+      "margin": 1.78125
+    },
+    {
+      "case_id": "case_011",
+      "qid": "68818_382",
+      "domain": "history",
+      "docid": "history/13d4256c_55888.txt",
+      "fusion_rank": 6,
+      "dense_rank": 38,
+      "bge": -1.9931640625,
+      "margin": 1.3525390625
+    },
+    {
+      "case_id": "case_012",
+      "qid": "56614_730",
+      "domain": "history",
+      "docid": "history/81329af8_103441.txt",
+      "fusion_rank": 10,
+      "dense_rank": 41,
+      "bge": -0.146728515625,
+      "margin": 3.005615234375
+    },
+    {
+      "case_id": "case_013",
+      "qid": "66392_471",
+      "domain": "history",
+      "docid": "history/41c2a789_64265.txt",
+      "fusion_rank": 6,
+      "dense_rank": 38,
+      "bge": 1.138671875,
+      "margin": 3.046875
+    },
+    {
+      "case_id": "case_014",
+      "qid": "188820_1147",
+      "domain": "travel",
+      "docid": "travel/488dc262_16061.txt",
+      "fusion_rank": 6,
+      "dense_rank": 39,
+      "bge": 0.28857421875,
+      "margin": 2.35888671875
+    },
+    {
+      "case_id": "case_015",
+      "qid": "13583_715",
+      "domain": "hsm",
+      "docid": "hsm/13583_ae453c0777101a93_0.txt",
+      "fusion_rank": 8,
+      "dense_rank": 74,
+      "bge": 1.72265625,
+      "margin": 3.4658203125
+    },
+    {
+      "case_id": "case_016",
+      "qid": "5772_746",
+      "domain": "hsm",
+      "docid": "hsm/0add1ad6_15060.txt",
+      "fusion_rank": 4,
+      "dense_rank": 45,
+      "bge": 1.3740234375,
+      "margin": 3.4892578125
+    },
+    {
+      "case_id": "case_017",
+      "qid": "311_807",
+      "domain": "iota",
+      "docid": "iota/311_abde77d43fc167ed_10.txt",
+      "fusion_rank": 3,
+      "dense_rank": 32,
+      "bge": -0.77783203125,
+      "margin": 2.17529296875
+    },
+    {
+      "case_id": "case_018",
+      "qid": "8152_112",
+      "domain": "cardano",
+      "docid": "cardano/4befe63c_85305.txt",
+      "fusion_rank": 8,
+      "dense_rank": 34,
+      "bge": -0.81689453125,
+      "margin": 2.91162109375
+    },
+    {
+      "case_id": "case_019",
+      "qid": "13302_273",
+      "domain": "genealogy",
+      "docid": "genealogy/12242_2eb12b0ce114b84f_29.txt",
+      "fusion_rank": 5,
+      "dense_rank": 31,
+      "bge": -2.388671875,
+      "margin": 2.458984375
+    },
+    {
+      "case_id": "case_020",
+      "qid": "185556_1172",
+      "domain": "travel",
+      "docid": "travel/78ac3c00_11315.txt",
+      "fusion_rank": 7,
+      "dense_rank": 32,
+      "bge": 2.158203125,
+      "margin": 1.901123046875
+    },
+    {
+      "case_id": "case_021",
+      "qid": "69114_369",
+      "domain": "history",
+      "docid": "history/83624cf3_33145.txt",
+      "fusion_rank": 9,
+      "dense_rank": 36,
+      "bge": -0.8779296875,
+      "margin": 1.6904296875
+    },
+    {
+      "case_id": "case_022",
+      "qid": "88363_962",
+      "domain": "politics",
+      "docid": "politics/93884_6cb9ed1d89283df6_5.txt",
+      "fusion_rank": 6,
+      "dense_rank": 59,
+      "bge": 0.28759765625,
+      "margin": 2.58447265625
+    },
+    {
+      "case_id": "case_023",
+      "qid": "3332_759",
+      "domain": "hsm",
+      "docid": "hsm/78deca6b_11967.txt",
+      "fusion_rank": 9,
+      "dense_rank": 43,
+      "bge": 1.92578125,
+      "margin": 1.21923828125
+    },
+    {
+      "case_id": "case_024",
+      "qid": "59435_161",
+      "domain": "economics",
+      "docid": "economics/cc248e40_0780.txt",
+      "fusion_rank": 9,
+      "dense_rank": 34,
+      "bge": 2.322265625,
+      "margin": 2.24334716796875
+    },
+    {
+      "case_id": "case_025",
+      "qid": "10083_870",
+      "domain": "monero",
+      "docid": "monero/26685dd2_4825.txt",
+      "fusion_rank": 6,
+      "dense_rank": 34,
+      "bge": -1.82421875,
+      "margin": 2.6484375
+    },
+    {
+      "case_id": "case_026",
+      "qid": "14438_699",
+      "domain": "hsm",
+      "docid": "hsm/2694_c6b9bd509cd1e803_21.txt",
+      "fusion_rank": 4,
+      "dense_rank": 61,
+      "bge": 2.005859375,
+      "margin": 3.2783203125
+    },
+    {
+      "case_id": "case_027",
+      "qid": "470_804",
+      "domain": "iota",
+      "docid": "iota/460c9507_9715.txt",
+      "fusion_rank": 10,
+      "dense_rank": 60,
+      "bge": 2.263671875,
+      "margin": 4.0966796875
+    },
+    {
+      "case_id": "case_028",
+      "qid": "103412_835",
+      "domain": "law",
+      "docid": "law/98cb6a57_6496.txt",
+      "fusion_rank": 10,
+      "dense_rank": 39,
+      "bge": -2.279296875,
+      "margin": 1.30078125
+    },
+    {
+      "case_id": "case_029",
+      "qid": "119223_53",
+      "domain": "bitcoin",
+      "docid": "bitcoin/494e4ecc_152359.txt",
+      "fusion_rank": 10,
+      "dense_rank": 49,
+      "bge": -1.359375,
+      "margin": 2.3359375
+    },
+    {
+      "case_id": "case_030",
+      "qid": "72697_145",
+      "domain": "history",
+      "docid": "history/eae43966_89106.txt",
+      "fusion_rank": 6,
+      "dense_rank": 41,
+      "bge": -0.1785888671875,
+      "margin": 3.3116455078125
+    },
+    {
+      "case_id": "case_031",
+      "qid": "10586_306",
+      "domain": "genealogy",
+      "docid": "genealogy/10531f6d_4724.txt",
+      "fusion_rank": 8,
+      "dense_rank": 48,
+      "bge": 0.98046875,
+      "margin": 2.654296875
+    },
+    {
+      "case_id": "case_032",
+      "qid": "68532_402",
+      "domain": "history",
+      "docid": "history/c6fc1c97_54198.txt",
+      "fusion_rank": 3,
+      "dense_rank": 40,
+      "bge": 2.490234375,
+      "margin": 3.8271484375
+    },
+    {
+      "case_id": "case_033",
+      "qid": "13492_270",
+      "domain": "genealogy",
+      "docid": "genealogy/3152_98d2ece1ae8a0fbd_102.txt",
+      "fusion_rank": 10,
+      "dense_rank": 33,
+      "bge": -1.5517578125,
+      "margin": 0.9169921875
+    },
+    {
+      "case_id": "case_034",
+      "qid": "58568_672",
+      "domain": "history",
+      "docid": "history/98609fc3_79613.txt",
+      "fusion_rank": 6,
+      "dense_rank": 41,
+      "bge": -1.29296875,
+      "margin": 2.076171875
+    },
+    {
+      "case_id": "case_035",
+      "qid": "187688_1153",
+      "domain": "travel",
+      "docid": "travel/c9a1f03e_174472.txt",
+      "fusion_rank": 10,
+      "dense_rank": 36,
+      "bge": -1.83203125,
+      "margin": 1.388671875
+    },
+    {
+      "case_id": "case_036",
+      "qid": "2035_791",
+      "domain": "hsm",
+      "docid": "hsm/17718_0bb3fb71c7d73812_14.txt",
+      "fusion_rank": 7,
+      "dense_rank": 31,
+      "bge": -0.2069091796875,
+      "margin": 1.0743408203125
+    },
+    {
+      "case_id": "case_037",
+      "qid": "53973_186",
+      "domain": "economics",
+      "docid": "economics/43853_08f1976e72e281ca_65.txt",
+      "fusion_rank": 8,
+      "dense_rank": 35,
+      "bge": -0.0721435546875,
+      "margin": 1.5762939453125
+    },
+    {
+      "case_id": "case_038",
+      "qid": "72704_143",
+      "domain": "history",
+      "docid": "history/4b7688c1_107164.txt",
+      "fusion_rank": 4,
+      "dense_rank": 43,
+      "bge": 2.322265625,
+      "margin": 3.5439453125
+    },
+    {
+      "case_id": "case_039",
+      "qid": "122302_21",
+      "domain": "bitcoin",
+      "docid": "bitcoin/1538ade8_5049.txt",
+      "fusion_rank": 7,
+      "dense_rank": 34,
+      "bge": 0.85546875,
+      "margin": 2.39453125
+    },
+    {
+      "case_id": "case_040",
+      "qid": "91024_927",
+      "domain": "politics",
+      "docid": "politics/93525_dbcf79c7a536e067_94.txt",
+      "fusion_rank": 9,
+      "dense_rank": 34,
+      "bge": 1.3447265625,
+      "margin": 0.8671875
+    },
+    {
+      "case_id": "case_041",
+      "qid": "183717_1190",
+      "domain": "travel",
+      "docid": "travel/307de708_177483.txt",
+      "fusion_rank": 10,
+      "dense_rank": 48,
+      "bge": 0.1593017578125,
+      "margin": 1.8594970703125
+    },
+    {
+      "case_id": "case_042",
+      "qid": "87950_969",
+      "domain": "politics",
+      "docid": "politics/a01cac3f_6738.txt",
+      "fusion_rank": 10,
+      "dense_rank": 54,
+      "bge": -0.63232421875,
+      "margin": 2.12939453125
+    },
+    {
+      "case_id": "case_043",
+      "qid": "2435_787",
+      "domain": "hsm",
+      "docid": "hsm/874c3ad3_15035.txt",
+      "fusion_rank": 5,
+      "dense_rank": 31,
+      "bge": -0.05364990234375,
+      "margin": 1.85650634765625
+    },
+    {
+      "case_id": "case_044",
+      "qid": "8285_110",
+      "domain": "cardano",
+      "docid": "cardano/fa018de3_3257.txt",
+      "fusion_rank": 10,
+      "dense_rank": 58,
+      "bge": -1.46484375,
+      "margin": 2.171875
+    },
+    {
+      "case_id": "case_045",
+      "qid": "71778_195",
+      "domain": "history",
+      "docid": "history/6942fa56_335985.txt",
+      "fusion_rank": 8,
+      "dense_rank": 36,
+      "bge": -0.0270843505859375,
+      "margin": 1.7473297119140625
+    },
+    {
+      "case_id": "case_046",
+      "qid": "201618_1092",
+      "domain": "travel",
+      "docid": "travel/201507_84d542a8c0931e93_3.txt",
+      "fusion_rank": 10,
+      "dense_rank": 37,
+      "bge": -0.56396484375,
+      "margin": 1.79150390625
+    },
+    {
+      "case_id": "case_047",
+      "qid": "68520_403",
+      "domain": "history",
+      "docid": "history/4a7322ab_250224.txt",
+      "fusion_rank": 8,
+      "dense_rank": 33,
+      "bge": 0.32666015625,
+      "margin": 1.2900390625
+    },
+    {
+      "case_id": "case_048",
+      "qid": "59236_630",
+      "domain": "history",
+      "docid": "history/f9cf2088_90839.txt",
+      "fusion_rank": 10,
+      "dense_rank": 33,
+      "bge": -0.955078125,
+      "margin": 1.734375
+    },
+    {
+      "case_id": "case_049",
+      "qid": "18176_673",
+      "domain": "hsm",
+      "docid": "hsm/2694_c65f3a4c728113d1_266.txt",
+      "fusion_rank": 7,
+      "dense_rank": 49,
+      "bge": -1.0732421875,
+      "margin": 1.6865234375
+    },
+    {
+      "case_id": "case_050",
+      "qid": "287_796",
+      "domain": "hsm",
+      "docid": "hsm/2035_62f08b4973fc8733_168.txt",
+      "fusion_rank": 8,
+      "dense_rank": 32,
+      "bge": 0.14794921875,
+      "margin": 1.34619140625
+    },
+    {
+      "case_id": "case_051",
+      "qid": "13156_274",
+      "domain": "genealogy",
+      "docid": "genealogy/21be7d58_11024.txt",
+      "fusion_rank": 10,
+      "dense_rank": 64,
+      "bge": -0.281982421875,
+      "margin": 2.182861328125
+    },
+    {
+      "case_id": "case_052",
+      "qid": "123021_17",
+      "domain": "bitcoin",
+      "docid": "bitcoin/9d996147_146923.txt",
+      "fusion_rank": 6,
+      "dense_rank": 79,
+      "bge": 1.6669921875,
+      "margin": 4.2490234375
+    },
+    {
+      "case_id": "case_053",
+      "qid": "81021_1060",
+      "domain": "quant",
+      "docid": "quant/4edf127a_2322.txt",
+      "fusion_rank": 5,
+      "dense_rank": 35,
+      "bge": 0.97802734375,
+      "margin": 1.51025390625
+    },
+    {
+      "case_id": "case_054",
+      "qid": "9155_105",
+      "domain": "cardano",
+      "docid": "cardano/92_c1b673b963b9a089_0.txt",
+      "fusion_rank": 10,
+      "dense_rank": 37,
+      "bge": -1.8154296875,
+      "margin": 1.7412109375
+    },
+    {
+      "case_id": "case_055",
+      "qid": "184964_1207",
+      "domain": "workplace",
+      "docid": "workplace/c9ca2a6a_3297.txt",
+      "fusion_rank": 10,
+      "dense_rank": 66,
+      "bge": -3.08984375,
+      "margin": 1.62109375
+    },
+    {
+      "case_id": "case_056",
+      "qid": "12209_292",
+      "domain": "genealogy",
+      "docid": "genealogy/12525_e5f65355bb9d28a0_791.txt",
+      "fusion_rank": 9,
+      "dense_rank": 41,
+      "bge": -1.9609375,
+      "margin": 1.845703125
+    },
+    {
+      "case_id": "case_057",
+      "qid": "72151_176",
+      "domain": "history",
+      "docid": "history/b96c08d5_111576.txt",
+      "fusion_rank": 10,
+      "dense_rank": 39,
+      "bge": -1.6982421875,
+      "margin": 2.5869140625
+    },
+    {
+      "case_id": "case_058",
+      "qid": "11749_302",
+      "domain": "genealogy",
+      "docid": "genealogy/2828_70106c50f386216c_459.txt",
+      "fusion_rank": 9,
+      "dense_rank": 45,
+      "bge": -0.6962890625,
+      "margin": 1.3818359375
+    },
+    {
+      "case_id": "case_059",
+      "qid": "74135_1056",
+      "domain": "politics",
+      "docid": "politics/82104_14dc7b4cb253fa73_2.txt",
+      "fusion_rank": 9,
+      "dense_rank": 33,
+      "bge": 0.509765625,
+      "margin": 1.46435546875
+    },
+    {
+      "case_id": "case_060",
+      "qid": "56153_762",
+      "domain": "history",
+      "docid": "history/16aa1c32_74351.txt",
+      "fusion_rank": 10,
+      "dense_rank": 70,
+      "bge": 0.4833984375,
+      "margin": 2.064453125
+    },
+    {
+      "case_id": "case_061",
+      "qid": "16178_250",
+      "domain": "genealogy",
+      "docid": "genealogy/9808_75002918dda0b602_12.txt",
+      "fusion_rank": 6,
+      "dense_rank": 39,
+      "bge": -1.34375,
+      "margin": 2.43359375
+    },
+    {
+      "case_id": "case_062",
+      "qid": "74997_1043",
+      "domain": "politics",
+      "docid": "politics/93430_396f4f0e5762ac18_92.txt",
+      "fusion_rank": 9,
+      "dense_rank": 34,
+      "bge": -0.2144775390625,
+      "margin": 1.2884521484375
+    },
+    {
+      "case_id": "case_063",
+      "qid": "4235_894",
+      "domain": "monero",
+      "docid": "monero/85bfae40_83404.txt",
+      "fusion_rank": 9,
+      "dense_rank": 74,
+      "bge": -0.277587890625,
+      "margin": 3.716552734375
+    },
+    {
+      "case_id": "case_064",
+      "qid": "58998_646",
+      "domain": "history",
+      "docid": "history/61da81b8_78009.txt",
+      "fusion_rank": 10,
+      "dense_rank": 35,
+      "bge": -0.51416015625,
+      "margin": 1.18017578125
+    },
+    {
+      "case_id": "case_065",
+      "qid": "77520_34",
+      "domain": "history",
+      "docid": "history/3974c98a_226430.txt",
+      "fusion_rank": 10,
+      "dense_rank": 35,
+      "bge": -1.7998046875,
+      "margin": 1.1357421875
+    },
+    {
+      "case_id": "case_066",
+      "qid": "72661_148",
+      "domain": "history",
+      "docid": "history/6d0ebd1c_26505.txt",
+      "fusion_rank": 8,
+      "dense_rank": 38,
+      "bge": 1.169921875,
+      "margin": 1.23455810546875
+    },
+    {
+      "case_id": "case_067",
+      "qid": "58846_655",
+      "domain": "history",
+      "docid": "history/ea264b67_333653.txt",
+      "fusion_rank": 10,
+      "dense_rank": 33,
+      "bge": -0.763671875,
+      "margin": 1.666015625
+    },
+    {
+      "case_id": "case_068",
+      "qid": "121084_33",
+      "domain": "bitcoin",
+      "docid": "bitcoin/240b1af9_13896.txt",
+      "fusion_rank": 6,
+      "dense_rank": 33,
+      "bge": 1.140625,
+      "margin": 1.050048828125
+    },
+    {
+      "case_id": "case_069",
+      "qid": "70947_245",
+      "domain": "history",
+      "docid": "history/c957507f_34208.txt",
+      "fusion_rank": 4,
+      "dense_rank": 73,
+      "bge": 0.15625,
+      "margin": 2.75
+    },
+    {
+      "case_id": "case_070",
+      "qid": "69659_1090",
+      "domain": "quant",
+      "docid": "quant/dc598fac_28085.txt",
+      "fusion_rank": 10,
+      "dense_rank": 39,
+      "bge": 0.7685546875,
+      "margin": 1.3857421875
+    },
+    {
+      "case_id": "case_071",
+      "qid": "59392_614",
+      "domain": "history",
+      "docid": "history/57b0f8c1_209299.txt",
+      "fusion_rank": 9,
+      "dense_rank": 37,
+      "bge": 0.02374267578125,
+      "margin": 1.48565673828125
+    },
+    {
+      "case_id": "case_072",
+      "qid": "77959_1025",
+      "domain": "politics",
+      "docid": "politics/6cdaf41b_24325.txt",
+      "fusion_rank": 6,
+      "dense_rank": 81,
+      "bge": -1.0615234375,
+      "margin": 2.5595703125
+    },
+    {
+      "case_id": "case_073",
+      "qid": "69724_337",
+      "domain": "history",
+      "docid": "history/139787a7_69133.txt",
+      "fusion_rank": 7,
+      "dense_rank": 58,
+      "bge": 0.71142578125,
+      "margin": 1.58642578125
+    },
+    {
+      "case_id": "case_074",
+      "qid": "93210_98",
+      "domain": "bitcoin",
+      "docid": "bitcoin/5d1dcb78_20779.txt",
+      "fusion_rank": 9,
+      "dense_rank": 40,
+      "bge": 0.450439453125,
+      "margin": 1.098876953125
+    },
+    {
+      "case_id": "case_075",
+      "qid": "69971_310",
+      "domain": "history",
+      "docid": "history/00dcf000_64220.txt",
+      "fusion_rank": 7,
+      "dense_rank": 40,
+      "bge": 0.08135986328125,
+      "margin": 1.26788330078125
+    },
+    {
+      "case_id": "case_076",
+      "qid": "43490_232",
+      "domain": "economics",
+      "docid": "economics/43490_aa10ebae1443156b_3.txt",
+      "fusion_rank": 10,
+      "dense_rank": 31,
+      "bge": -0.52197265625,
+      "margin": 1.36669921875
+    },
+    {
+      "case_id": "case_077",
+      "qid": "3440_317",
+      "domain": "genealogy",
+      "docid": "genealogy/8555f69f_10808.txt",
+      "fusion_rank": 7,
+      "dense_rank": 38,
+      "bge": -0.978515625,
+      "margin": 1.63671875
+    },
+    {
+      "case_id": "case_078",
+      "qid": "77118_62",
+      "domain": "history",
+      "docid": "history/2c73f43f_23832.txt",
+      "fusion_rank": 7,
+      "dense_rank": 32,
+      "bge": 1.21484375,
+      "margin": 3.1904296875
+    },
+    {
+      "case_id": "case_079",
+      "qid": "89501_948",
+      "domain": "politics",
+      "docid": "politics/89501_3343c292e8a6b35f_1.txt",
+      "fusion_rank": 2,
+      "dense_rank": 39,
+      "bge": 2.001953125,
+      "margin": 3.77734375
+    },
+    {
+      "case_id": "case_080",
+      "qid": "6899_883",
+      "domain": "monero",
+      "docid": "monero/92933ae8_7433.txt",
+      "fusion_rank": 8,
+      "dense_rank": 42,
+      "bge": -0.712890625,
+      "margin": 1.72265625
+    },
+    {
+      "case_id": "case_081",
+      "qid": "77959_1025",
+      "domain": "politics",
+      "docid": "politics/77959_950cf2c99257194d_156.txt",
+      "fusion_rank": 5,
+      "dense_rank": 71,
+      "bge": -1.2333984375,
+      "margin": 2.3876953125
+    },
+    {
+      "case_id": "case_082",
+      "qid": "59399_613",
+      "domain": "history",
+      "docid": "history/54d66caf_17673.txt",
+      "fusion_rank": 10,
+      "dense_rank": 39,
+      "bge": -2.94140625,
+      "margin": 1.515625
+    },
+    {
+      "case_id": "case_083",
+      "qid": "58265_169",
+      "domain": "economics",
+      "docid": "economics/93041580_88104.txt",
+      "fusion_rank": 8,
+      "dense_rank": 31,
+      "bge": -0.480224609375,
+      "margin": 1.734619140625
+    },
+    {
+      "case_id": "case_084",
+      "qid": "119677_48",
+      "domain": "bitcoin",
+      "docid": "bitcoin/a10675e5_145526.txt",
+      "fusion_rank": 6,
+      "dense_rank": 32,
+      "bge": 0.7119140625,
+      "margin": 2.248046875
+    },
+    {
+      "case_id": "case_085",
+      "qid": "13008_277",
+      "domain": "genealogy",
+      "docid": "genealogy/12525_c4093ffe07f3f113_329.txt",
+      "fusion_rank": 6,
+      "dense_rank": 31,
+      "bge": -0.337890625,
+      "margin": 1.83203125
+    },
+    {
+      "case_id": "case_086",
+      "qid": "87950_969",
+      "domain": "politics",
+      "docid": "politics/87950_efa7a1d1b7be337f_4.txt",
+      "fusion_rank": 7,
+      "dense_rank": 37,
+      "bge": -0.07025146484375,
+      "margin": 2.69146728515625
+    },
+    {
+      "case_id": "case_087",
+      "qid": "58627_668",
+      "domain": "history",
+      "docid": "history/33bd03eb_57507.txt",
+      "fusion_rank": 8,
+      "dense_rank": 31,
+      "bge": -0.422119140625,
+      "margin": 2.542724609375
+    },
+    {
+      "case_id": "case_088",
+      "qid": "13836_264",
+      "domain": "genealogy",
+      "docid": "genealogy/2182_7d4a2b50eca4a53d_138.txt",
+      "fusion_rank": 9,
+      "dense_rank": 31,
+      "bge": -2.783203125,
+      "margin": 1.580078125
+    },
+    {
+      "case_id": "case_089",
+      "qid": "68405_411",
+      "domain": "history",
+      "docid": "history/dd219c55_65532.txt",
+      "fusion_rank": 10,
+      "dense_rank": 33,
+      "bge": 0.0494384765625,
+      "margin": 0.8101806640625
+    },
+    {
+      "case_id": "case_090",
+      "qid": "5712_749",
+      "domain": "hsm",
+      "docid": "hsm/18894_9e5245224ac77c07_116.txt",
+      "fusion_rank": 10,
+      "dense_rank": 34,
+      "bge": 0.47998046875,
+      "margin": 1.59130859375
+    },
+    {
+      "case_id": "case_091",
+      "qid": "3586_902",
+      "domain": "monero",
+      "docid": "monero/bfb16b94_13549.txt",
+      "fusion_rank": 8,
+      "dense_rank": 40,
+      "bge": 0.11102294921875,
+      "margin": 4.12664794921875
+    },
+    {
+      "case_id": "case_092",
+      "qid": "17718_689",
+      "domain": "hsm",
+      "docid": "hsm/7764a08d_7143.txt",
+      "fusion_rank": 10,
+      "dense_rank": 66,
+      "bge": -0.226806640625,
+      "margin": 1.827880859375
+    },
+    {
+      "case_id": "case_093",
+      "qid": "77639_30",
+      "domain": "history",
+      "docid": "history/6fc20901_25266.txt",
+      "fusion_rank": 10,
+      "dense_rank": 42,
+      "bge": -2.0859375,
+      "margin": 2.0078125
+    },
+    {
+      "case_id": "case_094",
+      "qid": "11097_741",
+      "domain": "hsm",
+      "docid": "hsm/3024_03d003aedfc760ca_102.txt",
+      "fusion_rank": 6,
+      "dense_rank": 31,
+      "bge": -0.8671875,
+      "margin": 1.697265625
+    },
+    {
+      "case_id": "case_095",
+      "qid": "77959_1025",
+      "domain": "politics",
+      "docid": "politics/77959_62545a9e2a01c6bb_26.txt",
+      "fusion_rank": 10,
+      "dense_rank": 32,
+      "bge": -2.671875,
+      "margin": 0.94921875
+    },
+    {
+      "case_id": "case_096",
+      "qid": "13217_727",
+      "domain": "hsm",
+      "docid": "hsm/14388_a99b5a2798782e0f_278.txt",
+      "fusion_rank": 10,
+      "dense_rank": 55,
+      "bge": -0.96240234375,
+      "margin": 1.79931640625
+    },
+    {
+      "case_id": "case_097",
+      "qid": "18810_656",
+      "domain": "hsm",
+      "docid": "hsm/a19c7658_207908.txt",
+      "fusion_rank": 6,
+      "dense_rank": 59,
+      "bge": 1.0322265625,
+      "margin": 2.69140625
+    },
+    {
+      "case_id": "case_098",
+      "qid": "123279_14",
+      "domain": "bitcoin",
+      "docid": "bitcoin/112862_5221ba6b311fa32a_18.txt",
+      "fusion_rank": 10,
+      "dense_rank": 37,
+      "bge": -3.32421875,
+      "margin": 0.91015625
+    },
+    {
+      "case_id": "case_099",
+      "qid": "66233_487",
+      "domain": "history",
+      "docid": "history/f025d9e0_58603.txt",
+      "fusion_rank": 4,
+      "dense_rank": 33,
+      "bge": 2.791015625,
+      "margin": 2.86334228515625
+    },
+    {
+      "case_id": "case_100",
+      "qid": "121678_27",
+      "domain": "bitcoin",
+      "docid": "bitcoin/119677_c99ca4c850e7ca55_175.txt",
+      "fusion_rank": 10,
+      "dense_rank": 52,
+      "bge": -1.5048828125,
+      "margin": 2.6669921875
+    }
+  ]
+}
