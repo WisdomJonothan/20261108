@@ -18,7 +18,7 @@ This report replaces the earlier informal claim that reranking depth gives a sta
 Two process corrections are recorded here so they are not repeated:
 
 1. The first SciFact run was invalid: `--lambdas 0,0.05,3` was parsed as `start=0, stop=0.05, step=3`, leaving only λ=0. The corrected parser is `start,step,stop` with `np.arange(start, stop + 1e-9, step)`. All numbers below use the corrected run.
-2. An earlier audit said the SemEval live repeat was blocked because the six cross-encoder checkpoints were unpublished. They are present locally with pinned MD5s. The actual blocker is different: the full live chain also needs the original Qwen3-8B/4B and 8B-scale reranker weights, which are absent. No live-repeat claim is made.
+2. An earlier audit said the SemEval live repeat was blocked because the six cross-encoder checkpoints were unpublished. They are present locally with pinned MD5s. The actual blocker is different: the full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is present on the server, but the 4B-Instruct, Qwen3-Reranker-4B, Qwen3-Reranker-8B and Yuanbao checkpoints are absent. No live-repeat claim is made.
 
 ## 1. Questions and decision rules
 
@@ -249,7 +249,7 @@ This is a replay determinism check. It is not a neural stability check: no model
 | sx_l03 | 64396bd2… |
 | sx_l10 | a7801545… |
 
-The full live chain also needs the original Qwen3-8B/4B and 8B-scale reranker weights. Those are not present locally or on the server. The local `models/qwen` directory is a 1.5B model, not an 8B model. Therefore the three-repeat 26-topic run and the planned 100-topic run cannot be executed now, and no claim of live stability is made.
+The full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is on the server at `/homeB/wujiaheng/scratch/ntl-qwen3-8b-base-49e3418` (five safetensors shards), but the `Qwen3-4B-Instruct-2507` and `Qwen3-Reranker-4B` symlinks under `/homeC/wujiaheng/RETECO/models` point to missing `/tmp/reteco/models` targets, and no Qwen3-Reranker-8B or Yuanbao checkpoint is present. The local `models/qwen` directory is a 1.5B model, not an 8B model. Therefore the three-repeat 26-topic run and the planned 100-topic run cannot be executed now, and no claim of live stability is made.
 
 The SemEval submission itself remains frozen at 0.40674. No new predictions have been generated.
 
@@ -358,7 +358,7 @@ Scripts: `scripts/external_depth_calibration.py`, `scripts/analyze_external_dept
 
 1. **Headroom diagnostic.** On SciFact/NFCorpus, test whether a cheap pre-depth statistic (candidate recall proxy, dense score gap, oracle@K) predicts the sign of the depth effect. This is the only route from an audit to a method.
 2. **Model-pair transfer.** Repeat SciFact/NFCorpus with BM25+BGE and with a different reranker (Qwen3-Reranker-0.6B if available). If the flat result persists, it is not a BGE artifact.
-3. **SemEval live repeats.** Once the Qwen3-8B/4B and 8B reranker weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision.
+3. **SemEval live repeats.** Once the missing 4B-Instruct, Qwen3-Reranker-4B/8B and Yuanbao weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision.
 4. **Do not retrain** until 1–2 produce a positive, interval-supported signal. The deep-negative pilot already failed its gate.
 
 The project should not present the current K50/K60 frontier as a deployable method. It is an in-domain cost-accuracy observation whose quality retention failed on the only untouched datasets.
