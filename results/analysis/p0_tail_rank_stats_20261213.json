@@ -1,0 +1,83 @@
+{
+  "arms": {
+    "100": {
+      "bge_tuned": {
+        "mean_relevant_top10": 1.7113133940182055,
+        "mean_unjudged_before_first_relevant": 2.167750325097529,
+        "mean_unjudged_top10": 8.288686605981795,
+        "p_any_unjudged_before_first_relevant": 0.6215864759427828,
+        "p_domain_macro": 0.680249499009373,
+        "queries_used": 769
+      },
+      "bge_zero": {
+        "mean_relevant_top10": 1.6909581646423752,
+        "mean_unjudged_before_first_relevant": 2.360323886639676,
+        "mean_unjudged_top10": 8.309041835357625,
+        "p_any_unjudged_before_first_relevant": 0.6788124156545209,
+        "p_domain_macro": 0.6963674004529122,
+        "queries_used": 741
+      },
+      "fusion_tuned": {
+        "mean_relevant_top10": 1.7652068126520681,
+        "mean_unjudged_before_first_relevant": 2.2068126520681264,
+        "mean_unjudged_top10": 8.234793187347933,
+        "p_any_unjudged_before_first_relevant": 0.6824817518248175,
+        "p_domain_macro": 0.7018062310189689,
+        "queries_used": 822
+      }
+    },
+    "30": {
+      "bge_tuned": {
+        "mean_relevant_top10": 1.7541191381495564,
+        "mean_unjudged_before_first_relevant": 2.2015209125475286,
+        "mean_unjudged_top10": 8.245880861850443,
+        "p_any_unjudged_before_first_relevant": 0.6349809885931559,
+        "p_domain_macro": 0.6455516634376587,
+        "queries_used": 789
+      },
+      "bge_zero": {
+        "mean_relevant_top10": 1.7109375,
+        "mean_unjudged_before_first_relevant": 2.40234375,
+        "mean_unjudged_top10": 8.2890625,
+        "p_any_unjudged_before_first_relevant": 0.6875,
+        "p_domain_macro": 0.6989498789822147,
+        "queries_used": 768
+      },
+      "fusion_tuned": {
+        "mean_relevant_top10": 1.76625,
+        "mean_unjudged_before_first_relevant": 2.14,
+        "mean_unjudged_top10": 8.23375,
+        "p_any_unjudged_before_first_relevant": 0.68,
+        "p_domain_macro": 0.7007511123797516,
+        "queries_used": 800
+      }
+    }
+  },
+  "definition": {
+    "mean_unjudged_before_first_relevant": "mean number of unjudged candidates above the first relevant",
+    "mean_unjudged_top10": "mean unjudged documents in the top 10",
+    "p_any_unjudged_before_first_relevant": "fraction of queries where at least one unjudged candidate is ranked above the first judged-relevant candidate"
+  },
+  "paired_top1_blocking": {
+    "bge_tuned": {
+      "delta": 0.021216407355021217,
+      "k100": 0.6138613861386139,
+      "k30": 0.5926449787835927,
+      "queries": 707
+    },
+    "bge_zero": {
+      "delta": 0.019174041297935103,
+      "k100": 0.6666666666666666,
+      "k30": 0.6474926253687315,
+      "queries": 678
+    },
+    "fusion_tuned": {
+      "delta": -0.00628140703517588,
+      "k100": 0.6721105527638191,
+      "k30": 0.678391959798995,
+      "queries": 796
+    }
+  },
+  "questions": 1211,
+  "source": "results/analysis/candidate_width_p0_full_v2_20261213.json.gz"
+}

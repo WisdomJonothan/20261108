@@ -4,6 +4,8 @@
 **Scope:** frozen RETECO TRAIN banks, 1,211 topics, 13 domains, domain-macro nDCG@10.  
 **Status:** P0 replay and analysis complete; no new neural training in this report. All numbers below are candidate-depth effects under one fixed dense retriever (mxbai) and one fixed cross-encoder family (BGE-M3), unless stated otherwise.
 
+**Revision 2026-12-13b:** corrected the K=100 Dense cell, the 30→100 gain, the 1,211-topic support, the fixed-reference share, the global-weight interpretation, and the random-expansion conclusion; added the BRIGHT external replication in Section 5.1.
+
 This report supersedes the 30→100 figures in `docs/DEEP_CUTOFF_BGE_20261213.md`. The earlier report used a narrower support set; the numbers here replay the complete frozen TRAIN banks with one protocol.
 
 ---
@@ -20,10 +22,10 @@ S(d) = z(s_dense(d)) + z(s_bge(d))
 
 Two supports are reported:
 
-- **1,211 topics** for the depth curve and fixed-scale arms.
-- **183 topics** for decomposition, tails, random expansion and calibration, where every topic has a non-empty top-30 support and the same gold labels across arms. This keeps the decomposition an exact identity.
+- **1,211 topics** for the depth curve, decomposition, tails, random expansion, fixed-scale arms, and calibration. Every arm uses the same frozen scores and the same gold labels, so the decomposition is an exact identity.
+- **183 topics** only for the wide-candidate delivery experiment in Section 8, where the three candidate arms share a restricted support.
 
-The 183-topic support is not a random sample of the 1,211; it is the subset with complete shared support. Absolute values on the two supports are therefore not interchangeable.
+The wide-candidate 183-topic support is not a random sample of the 1,211; it is the subset with complete shared support for those three arms. Absolute values on the two supports are therefore not interchangeable.
 
 Identity checks: `30/fusion_tuned = 0.2624164`, `100/fusion_tuned = 0.2716945`, `30/bge_tuned = 0.2564383`, `100/bge_tuned = 0.2431431`. These reproduce the archived values exactly.
 
@@ -31,31 +33,31 @@ Identity checks: `30/fusion_tuned = 0.2624164`, `100/fusion_tuned = 0.2716945`, 
 
 ## 2. Depth curve
 
-| K | Dense | Fusion (zero) | BGE zero | BGE tuned | Oracle | Candidate recall |
-|---:|---:|---:|---:|---:|---:|---:|
-| 10 | .23498 | .24129 | .23282 | .23877 | .36786 | .3422 |
-| 15 | .23498 | .25483 | .24645 | .25829 | .44417 | .4171 |
-| 20 | .23498 | .25408 | .24295 | .25646 | .48982 | .4658 |
-| 30 | .23498 | .25799 | .23658 | .25644 | .55468 | .5331 |
-| 40 | .23498 | .25982 | .23972 | .25692 | .59900 | .5769 |
-| 50 | .23498 | .25959 | .23743 | .25247 | .63109 | .6104 |
-| 60 | .23498 | .25967 | .23422 | .24815 | .65246 | .6332 |
-| 75 | .23498 | .26086 | .23352 | .24881 | .68602 | .6682 |
-| 90 | .23498 | .25997 | .23167 | .24654 | .70384 | .6897 |
-| 100 | .26120 | .26120 | .22702 | .24314 | .71166 | .7016 |
+| K | Dense | Fusion (zero) | Fusion (tuned) | BGE zero | BGE tuned | Oracle | Candidate recall |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | .23498 | .24129 | .24322 | .23282 | .23877 | .36786 | .3422 |
+| 15 | .23498 | .25483 | .25677 | .24645 | .25829 | .44417 | .4171 |
+| 20 | .23498 | .25408 | .25972 | .24295 | .25646 | .48982 | .4658 |
+| 30 | .23498 | .25799 | .26242 | .23658 | .25644 | .55468 | .5331 |
+| 40 | .23498 | .25982 | .26524 | .23972 | .25692 | .59900 | .5769 |
+| 50 | .23498 | .25959 | .26646 | .23743 | .25247 | .63109 | .6104 |
+| 60 | .23498 | .25967 | .26735 | .23422 | .24815 | .65246 | .6332 |
+| 75 | .23498 | .26086 | .26987 | .23352 | .24881 | .68602 | .6682 |
+| 90 | .23498 | .25997 | .26971 | .23167 | .24654 | .70384 | .6897 |
+| 100 | .23498 | .26120 | .27169 | .22702 | .24314 | .71166 | .7016 |
 
-Dense is constant by construction because truncating a deeper list does not change the dense order inside the shallower prefix. It becomes `fusion_zero` at K=100 only because the fusion arm at K=100 has both signals available; the dense column is the first-stage ranking, not a fusion arm.
+Dense is constant by construction because truncating a deeper list does not change the dense order inside the shallower prefix; it is the first-stage ranking, not a fusion arm.
 
 **Findings.**
 
-1. Fusion keeps improving through 100: +.01370 over K=30, with a monotone-ish plateau after 75. It does **not** peak at 30.
+1. Tuned fusion improves from .26242 at K=30 to .27169 at K=100: **+.00928**, with a plateau after 75. It does **not** peak at 30.
 2. BGE-alone peaks around 15–30 (.25829/.25644), then falls to .24314 at 100 (−.01330 from 30). The decline is not a small fluctuation; it is the clearest degradation signal in the study.
 3. Candidate recall rises from .5331 at 30 to .7016 at 100 (+.1685), while oracle rises from .55468 to .71166 (+.15698). The ranker captures only a small part of that headroom.
-4. At K=100 fusion is only .01055 above BGE-alone, whereas at K=30 fusion is +.00604. The gap widens because BGE-alone loses ground, not because fusion gains disproportionately.
+4. At K=30 tuned fusion is +.00604 above BGE-alone; at K=100 the gap is +.02855. The gap widens because BGE-alone loses ground, not because fusion gains disproportionately.
 
 ---
 
-## 3. Where the change comes from (183-topic exact decomposition)
+## 3. Where the change comes from (1,211-topic exact decomposition)
 
 For `T_30` and `T_100`, partition the relevant documents into admissions `A = T_100 \ T_30`, departures `B = T_30 \ T_100`, and retained `C = T_30 ∩ T_100`. Under the same gold labels:
 
@@ -92,7 +94,7 @@ The equal-weight z-score fusion estimates the dense and BGE means/standard devia
 
 **Findings.**
 
-1. At K=30, using the 100-document reference scale raises fusion from .26242 to .26694 (**+.00452**, about 74% of the full K=100 fusion score). This is the strongest simple intervention in P0.
+1. At K=30, using the 100-document reference scale raises fusion from .26242 to .26694 (**+.00452**, about 48.8% of the full 30→100 fusion gain of .00928). This is the strongest simple intervention in P0.
 2. The gain is not free: it requires BGE scores/statistics from the wider pool even when only 30 documents are ranked. If the goal is “only rerank 30”, a fixed *BGE* reference scale (the last row) gives .26159 at K=30, i.e. it does **not** work. The gain comes mostly from the dense-side scale, which is cheap (dense scores already exist), but the BGE-side scale must also be estimated.
 3. A fixed reference is not a substitute for expansion at K=100: ref100 reaches the same .27169 as the full arm because at K=100 the reference is the candidate set. The advantage is concentrated at shallow K.
 4. The .00452 gain is below the pre-registered .005 threshold for advancing a method. It is a strong baseline, not a standalone contribution.
@@ -103,68 +105,103 @@ The equal-weight z-score fusion estimates the dense and BGE means/standard devia
 
 ## 5. Fusion weights
 
-At K=100:
+The cross-fitted arm searches **one global scalar** λ on the other two folds and applies it to the held-out fold. It is not a per-query predictor.
+
+| K | Equal-z | Cross-fitted global λ | Δ | Global oracle λ | Oracle weight | BGE tokens |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | .26242 | .26106 | −.00135 | .26695 | 1.45 | 31,467,981 |
+| 40 | .26524 | .26755 | +.00232 | .27169 | 1.50 | 44,420,722 |
+| 50 | .26646 | **.27198** | **+.00552** | .27296 | 1.70 | 55,793,326 |
+| 60 | .26735 | **.27178** | **+.00442** | .27245 | 1.65 | 66,861,225 |
+| 75 | .26987 | **.27251** | **+.00264** | .27322 | 1.65 | 85,626,081 |
+| 100 | .27169 | .27057 | −.00112 | .27293 | 1.80 | 114,901,262 |
+
+At K=100, the query-weight diagnostic is:
 
 | Arm | nDCG@10 |
 |---|---:|
 | Equal weight (current) | .27169 |
-| Cross-fitted per-query weight (CV) | .27057 |
-| Global oracle weight (λ=1.8, grid edge) | .27293 |
+| Cross-fitted global fixed weight | .27057 |
+| Global oracle weight (λ=1.8, interior of 0–3 grid) | .27293 |
 | Query-permuted weights (mean of 20 shuffles) | .26603, 95% CI [.26080, .27087] |
 
 **Findings.**
 
-1. The global oracle λ=1.8 is at the edge of the search grid, so the true optimum may lie outside the grid. Even at the edge the gain is only +.00123, within the noise of a single TRAIN evaluation.
-2. Cross-fitted per-query weights **lose** .00112 to equal weights. The current per-query distribution is not a reliable predictor of the best query-specific weight.
-3. Permuting weights across queries costs .00566 on average, so the query-weight pairing is not pure noise. But the effect is modest and does not translate into a deployable gain: a model that predicts λ has to beat equal weights, and the CV arm does not.
-4. Domain-specific weights are not supported: with 13 domains and 1,211 topics, domain-level fitting is a high-variance exercise; the leave-one-domain-out calibration results in Section 7 also show no stable domain pattern.
+1. A single global weight is not a no-op: it improves K=40/50/60/75 by +.00232/+.00552/+.00442/+.00264, and K=50 (.27198) slightly exceeds K=100 equal-z (.27169) while using **51.4% fewer BGE tokens** (55.79M vs 114.90M). At K=30 and K=100 the same cross-fitted procedure loses .00135 and .00112, so this is a depth-dependent cost-accuracy baseline, not a universal win.
+2. The global oracle λ=1.8 is inside the searched 0–3 grid (step .05), not at its edge. Its gain over equal-z is only +.00123, within the noise of a single TRAIN evaluation.
+3. The cross-fitted global weight loses .00112 at K=100. This does **not** test a query-conditioned predictor; it only rejects one global scalar at that depth.
+4. Permuting weights across queries costs .00566 on average, so the query-weight pairing is not pure noise. The effect does not translate into a deployable gain: a per-query model must beat both equal-z and the cross-fitted global baseline at matched K.
+5. Domain-specific weights are not supported: with 13 domains and 1,211 topics, domain-level fitting is high-variance; the leave-one-domain-out results in Section 7 also show no stable domain pattern.
 
-**Decision.** Do not build a learned per-query λ predictor as the main method. Keep the fixed-reference scale as a baseline and investigate depth-conditioned calibration only if it beats this baseline on shared support.
+**Decision.** Treat the cross-fitted global weight as a strong cost-accuracy baseline, not as the paper's method. Do not build a learned per-query λ predictor without beating this baseline at matched K and on BRIGHT.
+
+### 5.1 External BRIGHT replication
+
+The same global λ values were transferred to the frozen BRIGHT mxbai + RETECO-tuned-BGE scores (1,384 questions, 12 collections) **without fitting anything on BRIGHT**. Equal-z fusion is the baseline. This is an external replication of the depth–weight frontier, not a new method.
+
+| BGE-scored K | Equal-z | RETECO global λ | Δ | Query paired 95% CI | Positive collections | BGE tokens |
+|---:|---:|---:|---:|---|---:|---:|
+| 30 | .15895 | .16340 | **+.00446** | [+.00196, +.00644] | 11/12 | 28,770,009 |
+| 40 | .16138 | .16531 | **+.00393** | [+.00078, +.00590] | 9/12 | 37,947,184 |
+| 50 | .16302 | .16661 | +.00359 | [−.00032, +.00654] | 7/12 | 47,199,093 |
+| 60 | .16415 | **.16860** | **+.00445** | [+.00036, +.00737] | 8/12 | 56,416,137 |
+| 75 | .16619 | .16920 | +.00301 | [−.00043, +.00571] | 7/12 | 70,048,866 |
+| 100 | .16731 | .17049 | +.00318 | [−.00079, +.00651] | 7/12 | 93,069,354 |
+
+Three observations matter.
+
+1. **The direction transfers.** The global-λ arm is positive at every width; K=30, 40 and 60 have query-level intervals above zero. K=50, 75 and 100 cross zero, so this is a consistent point estimate, not a uniformly significant gain.
+2. **The cost–accuracy frontier also transfers, but not at 30.** BRIGHT K=60 with global λ reaches .16860, above the K=100 equal-z .16731, while using 39.4% fewer BGE tokens. K=50 is .16661, slightly below .16731. At K=30 the transfer arm is .16340, still .00391 below K=100 equal-z: **global weights do not rescue a 30-document budget.**
+3. **The result survives the seven-query lexical-overlap screen.** Removing the seven BRIGHT questions with RETECO source-text overlap leaves 1,377 questions: K=60 becomes .16885 and K=100 equal-z .16768, so the +.00117 gap remains. The full-1,384 panel is the primary result; the clean panel is the sensitivity check.
+
+The BRIGHT decomposition uses the same two-by-two design as Section 4:
+
+| Ranking K | Statistics K | nDCG@10 |
+|---:|---:|---:|
+| 30 | 30 | .15895 |
+| 30 | 100 | .16209 |
+| 100 | 30 | .16226 |
+| 100 | 100 | .16731 |
+
+Averaging the two orders gives **candidate-order +.00426**, **scale +.00410**, total +.00836; the scale contribution is **49.0%**, essentially the same as the 48.8% RETECO fixed-reference share in Section 4. This is the strongest cross-dataset evidence in P0: the “more candidates” gain is roughly half a score-normalization effect on both datasets.
+
+Caveats: BRIGHT has been used in earlier repository experiments, so it is not an untouched benchmark; the λ values were selected on RETECO and transferred post hoc; the K=50/60/75 weights are broad-grid choices, not nested per-dataset tuning; and the intervals are query-level, while the domain-level intervals at K=50/60/75 cross zero. The generated table is in `docs/P0_TABLES_GENERATED_20261213.md`; the artifact is `results/analysis/bright_depth_weight_transfer_20261213.json.gz`.
 
 ---
 
 ## 6. Score tails and random expansion
 
-### 6.1 Tails (183 topics)
+### 6.1 Top-1 blocking (1,211 topics)
 
-For each topic, let `u_max` be the highest BGE score among unjudged candidates, `u_top5` the mean of the top five unjudged scores, and `g_max` the highest gold score. `P(u_max > g_max)` is the empirical probability that at least one unjudged candidate outranks every gold document.
+The frozen artifact stores rankings rather than raw K=100 CE scores, so the tail is measured on the paired queries that have a relevant document at both depths. “Blocking” means at least one unjudged candidate is ranked above the first judged-relevant candidate.
 
-| K | Arm | mean #unjudged | mean u_max | mean u_top5 | P(u_max > g_max) |
-|---:|---|---:|---:|---:|---:|
-| 30 | Fusion | 20.03 | .3902 | .2615 | .2568 |
-| 100 | Fusion | 63.06 | .4361 | .2789 | .4208 |
-| 30 | BGE | 20.03 | .2230 | .1441 | .2077 |
-| 100 | BGE | 63.06 | .2569 | .1486 | .3388 |
+| Arm | K=30 | K=100 | Δ | Queries |
+|---|---:|---:|---:|---:|
+| Tuned fusion | .67839 | .67211 | −.00628 | 796 |
+| BGE tuned | .59265 | .61386 | +.02122 | 707 |
+| BGE zero | .64749 | .66667 | +.01917 | 678 |
 
-Two cautions:
+**Finding.** Top-1 blocking is high for every arm, but it does **not** rise with K for fusion; it rises by about 2.1 pp for BGE alone. The mean top-10 contains about 8.2 unjudged documents because RETECO qrels are sparse, so this is not a direct count of wrong documents. The old `P(u_max > g_max)` table (183 topics, raw-score maxima rising from .2568 to .4208) does not reproduce on the full 1,211-topic ranking artifact and has been removed. H1 is therefore **not established as a universal tail-growth mechanism**; the defensible statement is that BGE-alone loses protection while fusion does not.
 
-- “Unjudged” is not “wrong”. The RETECO qrels are incomplete for many documents; the tail contains both hard negatives and unjudged positives. The monotone rise in `u_max` is therefore a mixture of more competition and more unjudged relevant documents.
-- The tail grows with K even for a fixed model, which is exactly why a fixed score threshold cannot be depth-invariant. This motivates depth-conditioned calibration, but it does not by itself prove that high-scoring unjudged documents cause the exits.
+### 6.2 Random expansion (1,211 topics, 100 repeats)
 
-### 6.2 Random expansion (183 topics, fixed top-30 + random extras)
+Each query keeps its original top 30 and adds 10/20/40/70 documents sampled from the next 70 dense positions. The pool is held fixed; only the number of extra competitors changes. At 70 added documents the pool is exactly the full 100.
 
-Each query keeps its original top 30 and adds 10/20/40/70 documents sampled from the next 70 dense positions. The pool is held fixed; only the number of extra competitors changes.
+| Added | Fusion contiguous | Fusion random | BGE contiguous | BGE random |
+|---:|---:|---:|---:|---:|
+| 0 | .26242 | .26242 | .25644 | .25644 |
+| 10 | .26524 | .26535 | .25692 | .25195 |
+| 20 | .26646 | .26576 | .25247 | .24844 |
+| 40 | .26884 | .26692 | .24870 | .24512 |
+| 70 | .27169 | .27169 | .24314 | .24314 |
 
-| Added | Arm | nDCG@10 | Pool oracle |
-|---:|---|---:|---:|
-| 0 | Fusion | .26242 | .55468 |
-| 10 | Fusion | .26166 | .58491 |
-| 20 | Fusion | .26274 | .60794 |
-| 40 | Fusion | .26056 | .64240 |
-| 70 | Fusion | .26389 | .67454 |
-| 0 | BGE | .25644 | .55468 |
-| 10 | BGE | .25816 | .58491 |
-| 20 | BGE | .25775 | .60794 |
-| 40 | BGE | .25614 | .64240 |
-| 70 | BGE | .25643 | .67454 |
-
-**Finding.** With the competitor pool and the score scale held fixed, adding documents does not reproduce the BGE-alone degradation. Fusion and BGE are essentially flat, and the oracle rises substantially. The degradation in the real K=100 arm is therefore **not** a pure “more documents = lower nDCG” effect. It is driven by the interaction of (a) which documents enter, (b) the normalization scale, and (c) the model’s treatment of deep candidates. Random expansion is a useful control and a negative result against a simplistic “dilution” story.
+**Finding.** Random expansion also degrades BGE, and at 10–40 added documents it degrades more than contiguous expansion; fusion is mixed (slightly higher at 10, lower at 20/40, identical at 70). The earlier “random expansion is flat” conclusion came from a 183-topic table and is wrong on the full 1,211-topic artifact. Because the score scale is recomputed over the expanded candidate set, this control still does not isolate document count from normalization; it does, however, rule out the claim that adding documents is harmless.
 
 ---
 
 ## 7. Depth-aware calibration (P1 probe)
 
-A cross-fitted logistic/linear LambdaRank calibrator was trained on out-of-fold features from the other folds and evaluated on the held-out fold, over all **1,211** TRAIN topics. (The 183-topic shared-support set is used only for the exact decomposition in Sections 3 and 6; it is not the calibration support.) Features include dense score/rank, BGE score/rank, rank disagreement, score margins and spreads, log query length, n windows, and domain one-hots.
+A cross-fitted logistic/linear LambdaRank calibrator was trained on out-of-fold features from the other folds and evaluated on the held-out fold, over all **1,211** TRAIN topics. (The 183-topic shared-support set is used only for the wide-candidate experiment in Section 8; it is not the calibration or decomposition support.) Features include dense score/rank, BGE score/rank, rank disagreement, score margins and spreads, log query length, n windows, and domain one-hots.
 
 | K | Fusion | BGE tuned | LogReg (all features) | LambdaRank (all features) |
 |---:|---:|---:|---:|---:|
@@ -250,8 +287,14 @@ BGE score alone is therefore not a viable budget policy; the useful signal is
 the dense rank/order, not the BGE score of unscored documents.
 
 **Decision.** Treat selective deep scoring as a cost-accuracy frontier, not a
-method that matches 100 BGE at 30 BGE. The defensible deployment point is
-70–80 BGE documents for a 1–3% relative drop; matching 100 BGE requires 100.
+method that matches 100 BGE at 30 BGE. The equal-weight curve says 70–80 BGE
+documents for a 1–3% relative drop; it does not say 50–60 is optimal, because
+the curve is monotone. A global λ changes the frontier: RETECO K=50 (.27198)
+slightly exceeds K=100 equal-z (.27169) with 51.4% fewer BGE tokens, and K=60
+(.27178) essentially ties it with 41.8% fewer. On BRIGHT, K=60 with global λ
+(.16860) exceeds K=100 equal-z (.16731) with 39.4% fewer tokens, while K=50
+(.16661) is slightly below. This is a conditional 50–60 deployment point, not
+a 30-BGE match: K=30 remains below 100-document quality on both datasets.
 
 ---
 
@@ -259,12 +302,12 @@ method that matches 100 BGE at 30 BGE. The defensible deployment point is
 
 | Hypothesis | Evidence | Verdict |
 |---|---|---|
-| H1: high-scoring wrong documents cause exits as K grows | Tail maxima rise with K; BGE-alone exits rise sharply; fusion suppresses exits | **Supported as a mechanism, not yet causal** — unjudged labels confound the tail |
+| H1: high-scoring wrong documents cause exits as K grows | Top-1 blocking is flat for fusion and rises only ~2.1 pp for BGE-alone on paired 1,211 topics; BGE exits rise sharply, fusion suppresses exits | **Not established as a universal tail-growth mechanism**; BGE-only protection loss remains descriptive |
 | H2: CE reliability depends on first-stage depth | Depth-only calibration is worse than fusion; score-only calibration is positive in-domain and on BRIGHT but below the +.005/CI bar | **Not established as a depth effect**; score shape has a small transferable signal |
 | H3: K changes the implicit fusion weight | Fixed-scale arms change nDCG by up to +.00452 at fixed candidates; weight shuffle costs .00566 | **Supported**; query-specific λ however does not beat equal weights |
 | H4: train/test candidate-depth mismatch causes degradation | Fold-0 mixed-depth negatives: +.00324 domain-macro, 95% CI [−.00353, .00908], 7/13 domains negative; gain concentrated in 2-query IOTA and 8-query quant | **Rejected as a standalone fix** (P1 pilot negative) |
-| H5: more candidates alone hurt ranking | Random expansion is flat; BGE degradation disappears when pool/scale are controlled | **Rejected as a standalone explanation** |
-| H6: 30-BGE selective scoring can match 100 BGE | Contiguous 30→100 curve is monotone; 30 .26242, 50 .26646, 70 .26884, 100 .27169 | **Rejected**; 70–80 BGE recovers 69–77% of the gap, not all of it |
+| H5: more candidates alone hurt ranking | Random expansion also degrades BGE (and more than contiguous at 10–40 extras); scale is recomputed per candidate set, so count is not isolated | **Rejected as a standalone explanation**, but “adding documents is harmless” is also false |
+| H6: 30-BGE selective scoring can match 100 BGE | Equal-z 30→100 curve rises overall but plateaus after 75; 30 .26242, 50 .26646, 70 .26884, 100 .27169. Global λ gives RETECO K=50 .27198 and K=60 .27178; BRIGHT K=60 .16860 vs K=100 equal-z .16731. | **Rejected as a 30-BGE match**; the defensible frontier is 50–60 BGE with global λ, not 30, and K=50/K=60 external intervals are not uniformly positive |
 | H7: cheap top-30 score shape can allocate a 30/100 BGE budget | Ridge selector −.00352, Logit −.00228 vs fixed 70 at matched cost; oracle 30/100 only +.00729 | **Rejected**; no deployable selector from pre-scoring features |
 
 ---
@@ -272,10 +315,12 @@ method that matches 100 BGE at 30 BGE. The defensible deployment point is
 ## 11. What this changes
 
 1. **Do not frame the paper as “more candidates hurt”.** The clean statement is: expansion changes which documents compete and the score scale; performance loss appears when the ranker cannot protect existing positives, and it is ranker-dependent. BGE-alone degrades; fusion improves.
-2. **The strongest simple intervention is scale calibration, not a new ranker.** Fixed ref100 at K=30 recovers 74% of the 30→100 fusion gain, but it uses BGE statistics from 100 documents. Its 30-BGE analog (dense stats from 100, BGE stats from 30) reaches only .26522 (+.00280). The score-only calibrator reaches .26694 with 30 BGE scores, but its domain CI crosses zero and its BRIGHT transfer is only +.00303. Neither is a method-level result, and neither matches the 100-BGE .27169 target. This is the baseline any proposed method must beat.
+2. **The strongest simple intervention is scale calibration, not a new ranker.** Fixed ref100 at K=30 recovers 48.8% of the 30→100 fusion gain, but it uses BGE statistics from 100 documents. Its 30-BGE analog (dense stats from 100, BGE stats from 30) reaches only .26522 (+.00280). The score-only calibrator reaches .26694 with 30 BGE scores, but its domain CI crosses zero and its BRIGHT transfer is only +.00303. Neither is a method-level result, and neither matches the 100-BGE .27169 target. This is the baseline any proposed method must beat.
 3. **The calibration probe is not yet a method.** The all-feature LambdaRank gain is fragile and reverses at K=100; a lower-capacity score-only logistic model is positive at K=100 in-domain (+.0069) and on BRIGHT (+.0025) but its domain intervals cross zero. A paper claim needs nested BGE retraining, an untouched external set, and a depth-only ablation.
 4. **Wide candidate access is closed as a negative result.** Do not spend more GPU on query-guided pools.
 5. **Train/inference depth mismatch is not a sufficient explanation.** The P1 pilot replaced half the negatives with dense-rank 101–300 documents at equal group size and budget; it gained only +.00324 with a CI crossing zero and 7/13 domains negative. The next method must target ranking calibration or selective deep scoring, not just retrain on deeper negatives.
+6. **A cross-fitted global fusion weight is a real cost-accuracy baseline at intermediate depth.** It reaches .27198 at K=50, statistically indistinguishable from K=100 equal-z (.27169) on this evaluation, with 51.4% fewer BGE tokens. It loses at K=30 and K=100. Any calibration method must beat this baseline at matched K and reproduce the pattern on BRIGHT; otherwise the honest result is a cost-accuracy frontier, not a new calibration algorithm.
+7. **The scale share replicates on BRIGHT, but the 30-document claim does not.** BRIGHT gives candidate-order +.00426 and scale +.00410 (49.0% scale), matching RETECO’s 48.8%. Global λ transfers at every width, and BRIGHT K=60 (.16860) beats K=100 equal-z (.16731) with 39.4% fewer BGE tokens. But BRIGHT K=30 (.16340) is still .00391 below K=100 equal-z, and the K=50/75/100 query intervals cross zero. The paper should claim a cross-dataset **frontier shift**, not “30 documents are enough.”
 
 ---
 
@@ -298,16 +343,18 @@ method that matches 100 BGE at 30 BGE. The defensible deployment point is
 | Calibration feature-group controls | `results/analysis/calibrate_depth_p1_variants_20261213.json.gz`, `scripts/calibrate_depth_p1_variants.py` |
 | BRIGHT calibration transfer | `results/analysis/bright_score_calibration_transfer_20261213.json.gz`, `scripts/bright_score_calibration_transfer.py` |
 | Selective deep scoring | `results/analysis/selective_deep_scoring_p0_20261213.json.gz`, `scripts/selective_deep_scoring_p0.py` |
+| BRIGHT depth/weight transfer + decomposition | `results/analysis/bright_depth_weight_transfer_20261213.json.gz`, `scripts/bright_depth_weight_transfer.py` |
+| Generated canonical tables | `docs/P0_TABLES_GENERATED_20261213.md`, `scripts/render_p0_tables.py` |
 
 The P0 replay reads the frozen base bank `results/analysis/deep_cutoff_bge_base_20261213.json.gz` (sha256 `94a03d74…6cd32d`) and the three OOF score archives. The identity checks in Section 1 are the guard against silent re-scoring.
 
-**Limitations.** TRAIN only, not official DEV; one dense retriever and one CE family; K≤100; binary qrels with incomplete judgments; the 183-topic support is selected on shared support, not randomly; calibration features include proxy variables (query length, spread) that may not transfer. None of the numbers in this report should be compared by subtraction with the official DEV 0.40674 system.
+**Limitations.** TRAIN only, not official DEV; one dense retriever and one CE family; K≤100; binary qrels with incomplete judgments; the wide-candidate 183-topic support is selected on shared support, not randomly; calibration features include proxy variables (query length, spread) that may not transfer; the K=50/60/75 cross-fitted weights are selected on the same three folds used for the rest of the report and have not been tested on an untouched external retriever/reranker pair. BRIGHT is an external dataset but has been used in earlier repository experiments, and its seven-query lexical-overlap screen leaves 1,377 questions; it is a replication, not an untouched blind test. None of the numbers in this report should be compared by subtraction with the official DEV 0.40674 system.
 
 ---
 
 ## 13. Next
 
-P0 is complete. The P1 deep-negative pilot is also complete and **negative**: +.00324 domain-macro over the equal-budget fold-0 tuned model, 95% CI [−.00353, .00908], 7/13 domains negative, and the gain disappears when IOTA is removed. It fails the pre-registered +.005 / positive-lower-bound gate, so folds 1–2 are not run and EAR training remains gated off. The selective-scoring curve adds a second hard constraint: 70 BGE documents recover 69% of the 30→100 gap and 80 recover 77%, but only 100 reproduces .27169. A 30-BGE match is not reachable by contiguous deep scoring, and selecting extras by their BGE score alone is worse. The remaining selector alternative was tested in Section 15 and is also negative. Any next arm must either accept the 70–80 BGE cost-accuracy frontier or find a genuinely different information source; do not keep tuning the same score features.
+P0 is complete and the report has been corrected against the frozen artifacts. The P1 deep-negative pilot is also complete and **negative**: +.00324 domain-macro over the equal-budget fold-0 tuned model, 95% CI [−.00353, .00908], 7/13 domains negative, and the gain disappears when IOTA is removed. It fails the pre-registered +.005 / positive-lower-bound gate, so folds 1–2 are not run and EAR training remains gated off. The selective-scoring curve adds a second hard constraint: 70 BGE documents recover 69% of the 30→100 gap and 80 recover 77% under equal weights, and a 30-BGE match is not reachable by contiguous deep scoring; selecting extras by their BGE score alone is worse. The remaining selector alternative was tested in Section 15 and is also negative. The corrected P0 result is narrower but stronger: a global λ shifts the cost-accuracy frontier to 50–60 BGE documents on RETECO and 60 on BRIGHT, while the scale contribution is about half the 30→100 gain on both datasets. The next arm must test this frontier on an untouched retriever/dataset and measure actual GPU time, not keep tuning the same score features.
 
 
 ---
@@ -355,10 +402,12 @@ the scale, not a recoverable per-query “deep scoring will help” signal in th
 top-30 score shape.
 
 **Decision.** Close the budget-selector branch. Do not build a learned selector
-or a query-level budget predictor on these features. The deployable frontier
-remains fixed 70–80 BGE documents; the only alternative worth revisiting is a
-different information source (e.g. query text or cross-encoder uncertainty),
-not more feature engineering on the same scores.
+or a query-level budget predictor on these features. The equal-weight frontier
+remains fixed 70–80 BGE documents; a global λ moves the observed frontier to
+50–60 BGE documents (Section 5.1), but this selector was not tested against
+that baseline. The only alternative worth revisiting is a different information
+source (e.g. query text or cross-encoder uncertainty), not more feature
+engineering on the same scores.
 
 Artifacts: `scripts/selective_budget_selector_p0.py`,
 `results/analysis/selective_budget_selector_p0_20261213.json.gz`.
