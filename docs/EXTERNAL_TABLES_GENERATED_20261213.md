@@ -1,6 +1,6 @@
 # Generated external-validation tables
 
-Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_official_depth_20261213.json.gz` and `{scifact,nfcorpus}_tuned_bge_official_20261213.json.gz`; FiQA from `results/analysis/fiqa_official_analysis_20261213.json`; model-pair rows from `results/analysis/bm25_depth_analysis_v4_20261213.json` and the three `qwen_*_analysis_20261213.json` files; recomputed by `scripts/render_external_tables.py`.
+Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_official_depth_20261213.json.gz` and `{scifact,nfcorpus}_tuned_bge_official_20261213.json.gz`; FiQA from `results/analysis/fiqa_official_analysis_20261213.json`; model-pair rows from `results/analysis/bm25_depth_analysis_v5_20261213.json`, the three `qwen_*_analysis_20261213.json` files, and the three `qwen_bm25_*_analysis_20261213.json` files; recomputed by `scripts/render_external_tables.py`.
 
 ## Public BGE depth curves
 
@@ -86,6 +86,10 @@ Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_offi
 |---|---|---|---:|---:|---:|---:|---:|
 | SciFact | BM25 | BGE-M3 | 0.69742 | 0.69806 | -0.00294 [-0.00649, -0.00049] | +0.00357 [+0.00034, +0.00827] | +0.00064 [-0.00406, +0.00571] |
 | NFCorpus | BM25 | BGE-M3 | 0.32344 | 0.33112 | +0.00292 [+0.00028, +0.00567] | +0.00476 [+0.00150, +0.00866] | +0.00768 [+0.00334, +0.01257] |
+| FiQA | BM25 | BGE-M3 | 0.29949 | 0.31620 | +0.00475 [+0.00164, +0.00817] | +0.01197 [+0.00815, +0.01645] | +0.01672 [+0.01183, +0.02233] |
+| SciFact | BM25 | Qwen3-Reranker-0.6B | 0.70099 | 0.71040 | +0.00096 [-0.00353, +0.00527] | +0.00844 [-0.00135, +0.02064] | +0.00940 [-0.00205, +0.02267] |
+| NFCorpus | BM25 | Qwen3-Reranker-0.6B | 0.33673 | 0.34689 | +0.00198 [-0.00075, +0.00495] | +0.00818 [+0.00300, +0.01432] | +0.01016 [+0.00403, +0.01694] |
+| FiQA | BM25 | Qwen3-Reranker-0.6B | 0.28435 | 0.30457 | +0.00701 [+0.00468, +0.00973] | +0.01321 [+0.00838, +0.01857] | +0.02022 [+0.01461, +0.02626] |
 | SciFact | mxbai | Qwen3-Reranker-0.6B | 0.77030 | 0.77394 | +0.00230 [-0.00221, +0.00731] | +0.00134 [-0.00172, +0.00549] | +0.00364 [-0.00188, +0.00978] |
 | NFCorpus | mxbai | Qwen3-Reranker-0.6B | 0.40460 | 0.40594 | +0.00124 [-0.00229, +0.00471] | +0.00011 [-0.00416, +0.00404] | +0.00135 [-0.00319, +0.00590] |
 | FiQA | mxbai | Qwen3-Reranker-0.6B | 0.47361 | 0.47791 | +0.00255 [+0.00008, +0.00520] | +0.00176 [-0.00000, +0.00427] | +0.00430 [+0.00112, +0.00783] |

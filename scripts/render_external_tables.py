@@ -101,15 +101,19 @@ def main():
     head = json.loads((root / "results/analysis/headroom_diagnostic_20261213.json").read_text())
     fiqa_path = root / "results/analysis/fiqa_official_analysis_20261213.json"
     fiqa = json.loads(fiqa_path.read_text()) if fiqa_path.exists() else None
-    bm25_path = root / "results/analysis/bm25_depth_analysis_v4_20261213.json"
+    bm25_path = root / "results/analysis/bm25_depth_analysis_v5_20261213.json"
     if not bm25_path.exists():
         bm25_path = root / "results/analysis/bm25_depth_analysis_all_v3_20261213.json"
     bm25 = json.loads(bm25_path.read_text()) if bm25_path.exists() else None
     qwen = {}
+    qwen_bm25 = {}
     for key in ("scifact", "nfcorpus", "fiqa"):
         path = root / f"results/analysis/qwen_{key}_analysis_20261213.json"
         if path.exists():
             qwen[key] = json.loads(path.read_text())
+        path = root / f"results/analysis/qwen_bm25_{key}_analysis_20261213.json"
+        if path.exists():
+            qwen_bm25[key] = json.loads(path.read_text())
 
     summary = {"metric": "trec_eval ndcg_cut_10 with linear qrels grades", "datasets": {}}
     for key, label in DATASETS:
@@ -150,8 +154,9 @@ def main():
              "`results/analysis/{scifact,nfcorpus}_official_depth_20261213.json.gz` and "
              "`{scifact,nfcorpus}_tuned_bge_official_20261213.json.gz`; FiQA from "
              "`results/analysis/fiqa_official_analysis_20261213.json`; model-pair rows from "
-             "`results/analysis/bm25_depth_analysis_v4_20261213.json` and the three "
-             "`qwen_*_analysis_20261213.json` files; recomputed by "
+             "`results/analysis/bm25_depth_analysis_v5_20261213.json`, the three "
+             "`qwen_*_analysis_20261213.json` files, and the three "
+             "`qwen_bm25_*_analysis_20261213.json` files; recomputed by "
              "`scripts/render_external_tables.py`.", ""]
 
     lines += ["## Public BGE depth curves", "",
@@ -226,7 +231,7 @@ def main():
                   f"{eff['candidates']:+.5f} {ci(eff['candidates_ci'])} | "
                   f"{eff['total']:+.5f} {ci(eff['total_ci'])} |", ""]
 
-    if bm25 is not None or qwen:
+    if bm25 is not None or qwen or qwen_bm25:
         lines += ["", "## Model-pair transfer (official gain, paired query bootstrap)", "",
                   "| Dataset | First stage | Reranker | A: 30/30 | D: 100/100 | Scale | Candidate | Total |",
                   "|---|---|---|---:|---:|---:|---:|---:|"]
@@ -240,6 +245,12 @@ def main():
                              f"{x['scale'][0]:+.5f} {ci(x['scale'][1])} | "
                              f"{x['candidates'][0]:+.5f} {ci(x['candidates'][1])} | "
                              f"{x['total'][0]:+.5f} {ci(x['total'][1])} |")
+        for key, q in qwen_bm25.items():
+            x = q["qwen"]
+            lines.append(f"| {labels[key]} | BM25 | Qwen3-Reranker-0.6B | {fmt(x['A'][0])} | {fmt(x['D'][0])} | "
+                         f"{x['scale'][0]:+.5f} {ci(x['scale'][1])} | "
+                         f"{x['candidates'][0]:+.5f} {ci(x['candidates'][1])} | "
+                         f"{x['total'][0]:+.5f} {ci(x['total'][1])} |")
         for key, q in qwen.items():
             x = q["qwen"]
             lines.append(f"| {labels[key]} | mxbai | Qwen3-Reranker-0.6B | {fmt(x['A'][0])} | {fmt(x['D'][0])} | "
