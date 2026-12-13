@@ -255,10 +255,8 @@ def main():
                 bvals = []
                 for d in docs_k:
                     if d not in bge_src:
-                        missing_bge += 1
-                        bvals.append(0.0)
-                    else:
-                        bvals.append(float(bge_src[d]))
+                        raise ValueError(f"Missing BGE score for qid={q!r}, docid={d!r}, cell={name}")
+                    bvals.append(float(bge_src[d]))
                 fused = z(src) + z(bvals)
                 order = [docs_k[i] for i in rank(fused)]
                 vals[f"{name}{K}"] = ndcg_at_10(order, qrels.get(q, {}))
@@ -306,7 +304,7 @@ def main():
             "candidates": "mxbai top100 vs Okapi BM25 top100",
             "fusion": "equal-weight z-score within each candidate list; BGE fixed",
             "missing_cross_scores": "computed from corpus/query, never zero-filled",
-            "bge_source": "report BGE scores, dense copy preferred on overlap",
+            "bge_source": "BGE scores from the report that owns the candidate list: dense report for A/B, BM25 report for C/D; no overlap preference",
         },
         "means": means,
         "effects": effects,

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checks": 30573,
+  "failures": [],
+  "datasets": {
+    "scifact": {
+      "queries": 300,
+      "max_diagonal_abs_diff": 2.220446049250313e-16,
+      "strata_total": -6.55498808548971e-05,
+      "interaction": -0.0020438566344606383,
+      "provenance_bge_entered": 3,
+      "provenance_qwen_entered": 7
+    },
+    "nfcorpus": {
+      "queries": 323,
+      "max_diagonal_abs_diff": 2.220446049250313e-16,
+      "strata_total": 0.007557250403648095,
+      "interaction": 0.013034492892398,
+      "provenance_bge_entered": 27,
+      "provenance_qwen_entered": 40
+    },
+    "fiqa": {
+      "queries": 648,
+      "max_diagonal_abs_diff": 2.220446049250313e-16,
+      "strata_total": 0.014432173440694496,
+      "interaction": -0.0020706853733049747,
+      "provenance_bge_entered": 43,
+      "provenance_qwen_entered": 38
+    }
+  },
+  "metric": "linear-gain nDCG@10, full test qrels",
+  "tolerance": 1e-09
+}

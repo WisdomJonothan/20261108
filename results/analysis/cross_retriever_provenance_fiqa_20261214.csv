@@ -1,0 +1,843 @@
+dataset,direction,reranker,qid,docid,rank_candidate,rank_other,other_bucket,rel,candidate_reranker_score,entered_top10,marginal_ndcg10
+fiqa,candidate_bm25_to_dense,BGE,10183,66858,80,85,31_100,1,-2.8125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10267,424511,70,101,outside_100,1,-3.10546875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10462,437879,46,101,outside_100,1,-4.36328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10497,31483,31,20,1_30,1,-0.09979248046875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10497,445230,34,101,outside_100,1,0.81640625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10547,571306,72,40,31_100,1,-2.98046875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10596,413041,62,5,1_30,1,7.59765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,106,76695,36,1,1_30,1,-0.007904052734375,True,0.3562071871080222
+fiqa,candidate_bm25_to_dense,BGE,10628,588116,56,3,1_30,1,-2.26953125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10645,588607,83,13,1_30,1,1.6767578125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,10812,451935,35,2,1_30,1,1.8115234375,True,0.1175161047564271
+fiqa,candidate_bm25_to_dense,BGE,11039,79363,34,1,1_30,1,2.169921875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,15,325273,41,3,1_30,1,0.34716796875,True,0.3562071871080222
+fiqa,candidate_bm25_to_dense,BGE,1530,28764,39,5,1_30,1,-0.62548828125,True,0.23463936301137822
+fiqa,candidate_bm25_to_dense,BGE,1736,562896,44,2,1_30,1,2.220703125,True,0.1208113026994942
+fiqa,candidate_bm25_to_dense,BGE,1748,528564,98,9,1_30,1,-7.15625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,1871,444162,89,2,1_30,1,5.140625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,1871,364112,99,12,1_30,1,1.8388671875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,1994,243356,34,101,outside_100,1,-1.078125,True,0.10699313236726377
+fiqa,candidate_bm25_to_dense,BGE,2010,233877,61,1,1_30,1,-1.38671875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2010,44256,78,6,1_30,1,-3.49609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2204,271514,69,3,1_30,1,1.0439453125,True,0.10893649261775584
+fiqa,candidate_bm25_to_dense,BGE,2296,400009,98,1,1_30,1,2.6640625,True,0.07414861528507455
+fiqa,candidate_bm25_to_dense,BGE,2318,428533,42,4,1_30,1,-2.80078125,True,0.31546487678572877
+fiqa,candidate_bm25_to_dense,BGE,2334,2304,35,17,1_30,1,-0.58056640625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2376,324411,48,5,1_30,1,-2.630859375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2384,435835,73,2,1_30,1,-0.67333984375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2400,1198,35,1,1_30,1,6.16796875,True,0.16716045496620227
+fiqa,candidate_bm25_to_dense,BGE,2407,173929,68,101,outside_100,1,-5.72265625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2423,553288,43,8,1_30,1,-0.69384765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2443,305579,92,29,1_30,1,-4.07421875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2460,549180,83,2,1_30,1,-0.5380859375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2551,450742,68,1,1_30,1,-6.765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2579,524471,32,1,1_30,1,0.09930419921875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2598,376126,81,2,1_30,1,2.740234375,True,0.18457569677956817
+fiqa,candidate_bm25_to_dense,BGE,2685,382005,61,1,1_30,1,2.345703125,True,0.07979453856244817
+fiqa,candidate_bm25_to_dense,BGE,2790,27268,33,101,outside_100,1,1.4140625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2801,475541,32,101,outside_100,1,-1.0361328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2895,521996,100,101,outside_100,1,-3.0078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,2964,302409,31,73,31_100,1,-0.1983642578125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3008,407401,40,8,1_30,1,0.368896484375,True,0.16812753627111746
+fiqa,candidate_bm25_to_dense,BGE,3049,450808,57,1,1_30,1,0.548828125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3049,88477,63,7,1_30,1,-0.5009765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3049,127974,88,31,31_100,1,0.9609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3091,534099,33,6,1_30,1,2.408203125,True,0.07945707943276742
+fiqa,candidate_bm25_to_dense,BGE,3091,187739,44,2,1_30,1,5.0859375,True,0.08833650243221097
+fiqa,candidate_bm25_to_dense,BGE,3177,17208,32,20,1_30,1,-0.6220703125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3264,486525,76,2,1_30,1,4.88671875,True,0.1510196182278053
+fiqa,candidate_bm25_to_dense,BGE,3404,395483,34,1,1_30,1,1.9833984375,True,0.10633668103022986
+fiqa,candidate_bm25_to_dense,BGE,3451,26292,88,101,outside_100,1,-2.21484375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3480,418352,62,2,1_30,1,0.9609375,True,0.19519002499605087
+fiqa,candidate_bm25_to_dense,BGE,3503,297764,31,1,1_30,1,0.53466796875,True,0.08833650243221097
+fiqa,candidate_bm25_to_dense,BGE,3503,177563,45,64,31_100,1,-3.75,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3503,89509,66,3,1_30,1,2.017578125,True,0.07945707943276742
+fiqa,candidate_bm25_to_dense,BGE,3530,184299,49,1,1_30,1,-0.004871368408203125,True,0.23463936301137822
+fiqa,candidate_bm25_to_dense,BGE,3569,450135,51,13,1_30,1,0.1312255859375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3625,500751,83,1,1_30,1,-0.935546875,True,0.15642624200758548
+fiqa,candidate_bm25_to_dense,BGE,3683,522713,35,12,1_30,1,-0.89599609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3683,565016,62,4,1_30,1,-3.416015625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3735,330041,37,22,1_30,1,-0.462158203125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3735,266900,49,27,1_30,1,0.51416015625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3767,320246,99,34,31_100,1,-2.6796875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3781,413328,91,1,1_30,1,-0.0709228515625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3791,577201,56,18,1_30,1,-2.849609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3909,404352,59,2,1_30,1,0.3603515625,True,0.06362078819895171
+fiqa,candidate_bm25_to_dense,BGE,3909,61586,63,4,1_30,1,0.056396484375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,3995,506909,67,101,outside_100,1,-1.2041015625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4031,115741,50,101,outside_100,1,-2.666015625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4037,10275,79,72,31_100,1,-6.2109375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4047,77652,79,8,1_30,1,-1.310546875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4084,250028,32,1,1_30,1,0.60888671875,True,0.18457569677956817
+fiqa,candidate_bm25_to_dense,BGE,4084,308633,75,2,1_30,1,1.4052734375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4105,166412,36,57,31_100,1,-2.328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4142,203926,41,101,outside_100,1,0.41552734375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4265,140947,98,28,1_30,1,0.0775146484375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4312,135845,82,13,1_30,1,0.56103515625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4414,367137,44,17,1_30,1,0.2403564453125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4499,513818,42,16,1_30,1,0.123779296875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4500,533623,35,34,31_100,1,-4.41796875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4500,163048,46,5,1_30,1,-2.521484375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4523,129255,42,1,1_30,1,1.62109375,True,0.1208113026994942
+fiqa,candidate_bm25_to_dense,BGE,4523,594257,53,101,outside_100,1,-5.26953125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4539,275925,95,5,1_30,1,0.92822265625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4571,496857,37,2,1_30,1,2.525390625,True,0.2960819109658652
+fiqa,candidate_bm25_to_dense,BGE,4600,482415,44,1,1_30,1,4.81640625,True,0.3333333333333333
+fiqa,candidate_bm25_to_dense,BGE,4615,421365,58,32,31_100,1,-2.314453125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4641,44594,72,5,1_30,1,1.943359375,True,0.10699313236726378
+fiqa,candidate_bm25_to_dense,BGE,4767,125986,86,34,31_100,1,-0.22607421875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4804,104395,85,2,1_30,1,-4.37109375,True,0.19342640361727081
+fiqa,candidate_bm25_to_dense,BGE,4813,98356,55,2,1_30,1,0.76708984375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,4845,339928,45,1,1_30,1,6.65234375,True,0.26354989445503463
+fiqa,candidate_bm25_to_dense,BGE,4999,46211,97,22,1_30,1,-3.59765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5083,305509,74,2,1_30,1,0.70849609375,True,0.19342640361727081
+fiqa,candidate_bm25_to_dense,BGE,5090,12988,40,1,1_30,1,-4.96875,True,0.17723928678404774
+fiqa,candidate_bm25_to_dense,BGE,5150,229937,57,58,31_100,1,-1.900390625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5178,111815,91,4,1_30,1,0.09552001953125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5241,322157,64,101,outside_100,1,-3.224609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5369,171339,32,63,31_100,1,-0.135498046875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5460,184337,71,101,outside_100,1,-0.1318359375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,549,214024,56,12,1_30,1,1.4169921875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5511,51873,32,1,1_30,1,-1.849609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5511,107898,72,6,1_30,1,-4.49609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5585,300117,70,6,1_30,1,-3.3359375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5620,171510,51,49,31_100,1,-4.6015625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5710,232311,35,99,31_100,1,-5.07421875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5741,259081,56,6,1_30,1,2.36328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5808,251824,61,2,1_30,1,5.35546875,True,0.3333333333333333
+fiqa,candidate_bm25_to_dense,BGE,5853,284318,34,4,1_30,1,1.9970703125,True,0.09785159463516042
+fiqa,candidate_bm25_to_dense,BGE,5853,473647,44,28,1_30,1,-0.78955078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5853,439459,64,9,1_30,1,0.5224609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5862,562511,44,23,1_30,1,0.25927734375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5970,168453,84,57,31_100,1,-1.7900390625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,5981,245532,41,4,1_30,1,2.99609375,True,0.12081130269949414
+fiqa,candidate_bm25_to_dense,BGE,5993,287571,33,1,1_30,1,2.294921875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6002,404605,35,2,1_30,1,5.09765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6002,34389,45,26,1_30,1,2.15625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6005,414288,45,15,1_30,1,1.462890625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6005,176498,52,17,1_30,1,0.032623291015625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6131,368806,53,3,1_30,1,1.220703125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6131,218088,86,5,1_30,1,0.05426025390625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6142,209863,95,14,1_30,1,-6.23046875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6199,414693,47,2,1_30,1,2.96875,True,0.1681275362711175
+fiqa,candidate_bm25_to_dense,BGE,6199,584273,51,1,1_30,1,4.87109375,True,0.1681275362711175
+fiqa,candidate_bm25_to_dense,BGE,620,189303,35,54,31_100,1,2.681640625,True,0.09803928583135704
+fiqa,candidate_bm25_to_dense,BGE,6221,128698,52,71,31_100,1,-2.212890625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6420,127452,97,1,1_30,1,1.447265625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6562,501157,74,59,31_100,1,-6.2265625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6562,582414,98,17,1_30,1,-0.2110595703125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,659,449079,37,9,1_30,1,1.728515625,True,0.08804351570660512
+fiqa,candidate_bm25_to_dense,BGE,659,230908,38,10,1_30,1,-5.0234375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6625,88892,34,3,1_30,1,0.6689453125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,672,40966,32,101,outside_100,1,1.1533203125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,6907,251604,51,3,1_30,1,-1.380859375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7071,238629,31,33,31_100,1,-3.38671875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7096,482238,55,17,1_30,1,-2.078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7098,34139,44,1,1_30,1,4.11328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7141,255927,70,13,1_30,1,-2.63671875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7145,81458,57,7,1_30,1,-0.26611328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7178,401329,71,1,1_30,1,-1.66796875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7279,322456,64,7,1_30,1,0.408203125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7279,81483,72,1,1_30,1,3.57421875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7329,118520,85,2,1_30,1,1.861328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7345,508821,78,2,1_30,1,-0.9990234375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7456,65120,96,41,31_100,1,-1.2431640625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,753,466718,58,6,1_30,1,0.418701171875,True,0.6131471927654584
+fiqa,candidate_bm25_to_dense,BGE,7633,122996,35,10,1_30,1,3.791015625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,766,387218,53,20,1_30,1,-4.359375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7702,558924,84,12,1_30,1,0.69189453125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7705,377429,44,6,1_30,1,2.76171875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7747,296420,47,5,1_30,1,1.822265625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7747,97729,95,101,outside_100,1,-1.9697265625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,7754,197527,40,3,1_30,1,-0.93994140625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,776,496899,60,101,outside_100,1,-1.708984375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,776,592680,64,99,31_100,1,-0.1412353515625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,776,10440,81,10,1_30,1,3.51953125,True,0.0636207881989517
+fiqa,candidate_bm25_to_dense,BGE,7925,251100,37,101,outside_100,1,2.01171875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8017,97836,97,14,1_30,1,-1.98046875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8072,169062,44,39,31_100,1,1.982421875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,810,30596,34,16,1_30,1,1.634765625,True,0.3562071871080222
+fiqa,candidate_bm25_to_dense,BGE,8102,378173,42,93,31_100,1,1.5927734375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8275,294867,63,12,1_30,1,1.384765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8378,102237,46,47,31_100,1,-1.2314453125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8378,178684,75,1,1_30,1,-1.07421875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8475,444107,56,6,1_30,1,0.132080078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8475,240562,74,3,1_30,1,0.10333251953125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8507,351615,39,32,31_100,1,2.86328125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8512,32811,85,13,1_30,1,0.267822265625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,853,260795,63,16,1_30,1,0.493408203125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8532,416307,34,59,31_100,1,-0.529296875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8537,6574,90,10,1_30,1,-4.1953125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,858,122485,53,101,outside_100,1,-1.365234375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,858,146632,67,38,31_100,1,-2.85546875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8834,203139,91,5,1_30,1,4.515625,True,0.12340208255213084
+fiqa,candidate_bm25_to_dense,BGE,89,64556,38,101,outside_100,1,-1.0419921875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,8934,244334,40,2,1_30,1,-0.80078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,928,11572,37,5,1_30,1,-4.34765625,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,9296,206744,87,3,1_30,1,-0.004604339599609375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,9391,283202,33,8,1_30,1,-1.1455078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,9391,136515,51,2,1_30,1,0.50830078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,9548,297290,31,1,1_30,1,-0.205078125,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,9617,314008,82,57,31_100,1,-1.3046875,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,9646,556191,71,2,1_30,1,-0.787109375,False,0.0
+fiqa,candidate_bm25_to_dense,BGE,9979,337243,75,63,31_100,1,-3.55859375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10183,66858,80,85,31_100,1,0.294189453125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10267,424511,70,101,outside_100,1,0.88623046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10462,437879,46,101,outside_100,1,0.006687164306640625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10497,31483,31,20,1_30,1,0.9619140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10497,445230,34,101,outside_100,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10547,571306,72,40,31_100,1,0.56201171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10596,413041,62,5,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,106,76695,36,1,1_30,1,0.9873046875,True,0.38685280723454163
+fiqa,candidate_bm25_to_dense,Qwen,10628,588116,56,3,1_30,1,0.9970703125,True,0.3562071871080222
+fiqa,candidate_bm25_to_dense,Qwen,10645,588607,83,13,1_30,1,0.99755859375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,10812,451935,35,2,1_30,1,0.994140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,11039,79363,34,1,1_30,1,0.9853515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,15,325273,41,3,1_30,1,0.99853515625,True,0.43067655807339306
+fiqa,candidate_bm25_to_dense,Qwen,1530,28764,39,5,1_30,1,0.99853515625,True,0.23463936301137822
+fiqa,candidate_bm25_to_dense,Qwen,1736,562896,44,2,1_30,1,0.9970703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,1748,528564,98,9,1_30,1,0.33984375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,1871,444162,89,2,1_30,1,0.9990234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,1871,364112,99,12,1_30,1,0.99755859375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,1994,243356,34,101,outside_100,1,0.445556640625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2010,233877,61,1,1_30,1,0.99658203125,True,0.1480409554829326
+fiqa,candidate_bm25_to_dense,Qwen,2010,44256,78,6,1_30,1,0.79833984375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2204,271514,69,3,1_30,1,0.99560546875,True,0.10893649261775584
+fiqa,candidate_bm25_to_dense,Qwen,2296,400009,98,1,1_30,1,0.9990234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2318,428533,42,4,1_30,1,0.98193359375,True,0.3562071871080222
+fiqa,candidate_bm25_to_dense,Qwen,2334,2304,35,17,1_30,1,0.99853515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2376,324411,48,5,1_30,1,0.9970703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2384,435835,73,2,1_30,1,0.99560546875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2400,1198,35,1,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2407,173929,68,101,outside_100,1,0.0161590576171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2423,553288,43,8,1_30,1,0.93115234375,True,0.08274602130532
+fiqa,candidate_bm25_to_dense,Qwen,2443,305579,92,29,1_30,1,0.98681640625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2460,549180,83,2,1_30,1,0.99365234375,True,0.1815417925373527
+fiqa,candidate_bm25_to_dense,Qwen,2551,450742,68,1,1_30,1,0.64794921875,True,0.46927872602275644
+fiqa,candidate_bm25_to_dense,Qwen,2579,524471,32,1,1_30,1,0.99462890625,True,0.15130120674940672
+fiqa,candidate_bm25_to_dense,Qwen,2598,376126,81,2,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2685,382005,61,1,1_30,1,0.9990234375,True,0.0843142342558857
+fiqa,candidate_bm25_to_dense,Qwen,2790,27268,33,101,outside_100,1,0.54638671875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2801,475541,32,101,outside_100,1,0.90185546875,True,0.19342640361727093
+fiqa,candidate_bm25_to_dense,Qwen,2895,521996,100,101,outside_100,1,0.7802734375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,2964,302409,31,73,31_100,1,0.98974609375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3008,407401,40,8,1_30,1,0.97998046875,True,0.13012668333070054
+fiqa,candidate_bm25_to_dense,Qwen,3049,450808,57,1,1_30,1,0.9921875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3049,88477,63,7,1_30,1,0.94873046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3049,127974,88,31,31_100,1,0.9052734375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3091,534099,33,6,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3091,187739,44,2,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3177,17208,32,20,1_30,1,0.974609375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3264,486525,76,2,1_30,1,0.99951171875,True,0.1510196182278053
+fiqa,candidate_bm25_to_dense,Qwen,3404,395483,34,1,1_30,1,0.98779296875,True,0.0916254443047636
+fiqa,candidate_bm25_to_dense,Qwen,3451,26292,88,101,outside_100,1,0.63720703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3480,418352,62,2,1_30,1,1.0,True,0.19519002499605087
+fiqa,candidate_bm25_to_dense,Qwen,3503,297764,31,1,1_30,1,0.998046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3503,177563,45,64,31_100,1,0.615234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3503,89509,66,3,1_30,1,0.998046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3530,184299,49,1,1_30,1,0.99365234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3569,450135,51,13,1_30,1,0.99267578125,True,0.3333333333333333
+fiqa,candidate_bm25_to_dense,Qwen,3625,500751,83,1,1_30,1,0.99658203125,True,0.20210734650054757
+fiqa,candidate_bm25_to_dense,Qwen,3683,522713,35,12,1_30,1,0.98779296875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3683,565016,62,4,1_30,1,0.970703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3735,330041,37,22,1_30,1,0.9873046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3735,266900,49,27,1_30,1,0.9677734375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3767,320246,99,34,31_100,1,0.8623046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3781,413328,91,1,1_30,1,0.99609375,True,0.19342640361727081
+fiqa,candidate_bm25_to_dense,Qwen,3791,577201,56,18,1_30,1,0.30419921875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3909,404352,59,2,1_30,1,0.94091796875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3909,61586,63,4,1_30,1,0.99462890625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,3995,506909,67,101,outside_100,1,0.9541015625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4031,115741,50,101,outside_100,1,0.453125,True,0.5
+fiqa,candidate_bm25_to_dense,Qwen,4037,10275,79,72,31_100,1,0.265869140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4047,77652,79,8,1_30,1,0.99853515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4084,250028,32,1,1_30,1,0.982421875,True,0.21840743681816413
+fiqa,candidate_bm25_to_dense,Qwen,4084,308633,75,2,1_30,1,0.9951171875,True,0.21840743681816413
+fiqa,candidate_bm25_to_dense,Qwen,4105,166412,36,57,31_100,1,0.86962890625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4142,203926,41,101,outside_100,1,0.8671875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4265,140947,98,28,1_30,1,0.97607421875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4312,135845,82,13,1_30,1,0.99365234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4414,367137,44,17,1_30,1,0.9951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4499,513818,42,16,1_30,1,0.990234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4500,533623,35,34,31_100,1,0.93212890625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4500,163048,46,5,1_30,1,0.9033203125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4523,129255,42,1,1_30,1,0.994140625,True,0.11305340175787204
+fiqa,candidate_bm25_to_dense,Qwen,4523,594257,53,101,outside_100,1,0.075927734375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4539,275925,95,5,1_30,1,0.98876953125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4571,496857,37,2,1_30,1,0.994140625,True,0.2960819109658652
+fiqa,candidate_bm25_to_dense,Qwen,4600,482415,44,1,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4615,421365,58,32,31_100,1,0.1268310546875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4641,44594,72,5,1_30,1,0.994140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4767,125986,86,34,31_100,1,0.99755859375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4804,104395,85,2,1_30,1,0.445556640625,True,0.23719771276929622
+fiqa,candidate_bm25_to_dense,Qwen,4813,98356,55,2,1_30,1,0.99853515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,4845,339928,45,1,1_30,1,0.99853515625,True,0.1480409554829326
+fiqa,candidate_bm25_to_dense,Qwen,4999,46211,97,22,1_30,1,0.97265625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5083,305509,74,2,1_30,1,0.99853515625,True,0.19342640361727081
+fiqa,candidate_bm25_to_dense,Qwen,5090,12988,40,1,1_30,1,0.96044921875,True,0.38685280723454163
+fiqa,candidate_bm25_to_dense,Qwen,5150,229937,57,58,31_100,1,0.93359375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5178,111815,91,4,1_30,1,0.9775390625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5241,322157,64,101,outside_100,1,0.0295562744140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5369,171339,32,63,31_100,1,0.9482421875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5460,184337,71,101,outside_100,1,0.98779296875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,549,214024,56,12,1_30,1,0.9931640625,True,0.5
+fiqa,candidate_bm25_to_dense,Qwen,5511,51873,32,1,1_30,1,0.97509765625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5511,107898,72,6,1_30,1,0.94873046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5585,300117,70,6,1_30,1,0.9697265625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5620,171510,51,49,31_100,1,0.68408203125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5710,232311,35,99,31_100,1,0.95947265625,True,0.6309297535714575
+fiqa,candidate_bm25_to_dense,Qwen,5741,259081,56,6,1_30,1,0.9912109375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5808,251824,61,2,1_30,1,0.9990234375,True,0.2890648263178879
+fiqa,candidate_bm25_to_dense,Qwen,5853,284318,34,4,1_30,1,0.99658203125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5853,473647,44,28,1_30,1,0.994140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5853,439459,64,9,1_30,1,0.994140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5862,562511,44,23,1_30,1,0.99560546875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5970,168453,84,57,31_100,1,0.99609375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,5981,245532,41,4,1_30,1,0.99951171875,True,0.11305340175787215
+fiqa,candidate_bm25_to_dense,Qwen,5993,287571,33,1,1_30,1,0.9912109375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6002,404605,35,2,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6002,34389,45,26,1_30,1,0.98779296875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6005,414288,45,15,1_30,1,0.95703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6005,176498,52,17,1_30,1,0.8056640625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6131,368806,53,3,1_30,1,0.9951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6131,218088,86,5,1_30,1,0.9853515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6142,209863,95,14,1_30,1,0.8154296875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6199,414693,47,2,1_30,1,0.99658203125,True,0.15101961822780527
+fiqa,candidate_bm25_to_dense,Qwen,6199,584273,51,1,1_30,1,0.99658203125,True,0.15101961822780527
+fiqa,candidate_bm25_to_dense,Qwen,620,189303,35,54,31_100,1,0.9599609375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6221,128698,52,71,31_100,1,0.9677734375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6420,127452,97,1,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6562,501157,74,59,31_100,1,0.9248046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6562,582414,98,17,1_30,1,0.998046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,659,449079,37,9,1_30,1,0.9931640625,True,0.07839826897867536
+fiqa,candidate_bm25_to_dense,Qwen,659,230908,38,10,1_30,1,0.27197265625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6625,88892,34,3,1_30,1,0.98193359375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,672,40966,32,101,outside_100,1,0.83984375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,6907,251604,51,3,1_30,1,0.7880859375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7071,238629,31,33,31_100,1,0.986328125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7096,482238,55,17,1_30,1,0.99560546875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7098,34139,44,1,1_30,1,0.998046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7141,255927,70,13,1_30,1,0.98291015625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7145,81458,57,7,1_30,1,0.98828125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7178,401329,71,1,1_30,1,0.98583984375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7279,322456,64,7,1_30,1,0.990234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7279,81483,72,1,1_30,1,0.99951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7329,118520,85,2,1_30,1,0.9990234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7345,508821,78,2,1_30,1,0.9599609375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7456,65120,96,41,31_100,1,0.9638671875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,753,466718,58,6,1_30,1,0.978515625,True,0.6131471927654584
+fiqa,candidate_bm25_to_dense,Qwen,7633,122996,35,10,1_30,1,0.998046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,766,387218,53,20,1_30,1,0.708984375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7702,558924,84,12,1_30,1,0.998046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7705,377429,44,6,1_30,1,0.99853515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7747,296420,47,5,1_30,1,0.978515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7747,97729,95,101,outside_100,1,0.90478515625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7754,197527,40,3,1_30,1,0.93994140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,776,496899,60,101,outside_100,1,0.9609375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,776,592680,64,99,31_100,1,0.990234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,776,10440,81,10,1_30,1,0.998046875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,7925,251100,37,101,outside_100,1,0.99365234375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8017,97836,97,14,1_30,1,0.80419921875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8072,169062,44,39,31_100,1,0.88720703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,810,30596,34,16,1_30,1,0.9951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8102,378173,42,93,31_100,1,0.95458984375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8275,294867,63,12,1_30,1,0.99658203125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8378,102237,46,47,31_100,1,0.98974609375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8378,178684,75,1,1_30,1,0.99560546875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8475,444107,56,6,1_30,1,0.97119140625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8475,240562,74,3,1_30,1,0.99462890625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8507,351615,39,32,31_100,1,0.99560546875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8512,32811,85,13,1_30,1,0.99267578125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,853,260795,63,16,1_30,1,0.99072265625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8532,416307,34,59,31_100,1,0.9892578125,True,0.14126697285982898
+fiqa,candidate_bm25_to_dense,Qwen,8537,6574,90,10,1_30,1,0.56201171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,858,122485,53,101,outside_100,1,0.8662109375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,858,146632,67,38,31_100,1,0.84814453125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8834,203139,91,5,1_30,1,1.0,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,89,64556,38,101,outside_100,1,0.97705078125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,8934,244334,40,2,1_30,1,0.99755859375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,928,11572,37,5,1_30,1,0.97509765625,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,9296,206744,87,3,1_30,1,0.9912109375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,9391,283202,33,8,1_30,1,0.9755859375,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,9391,136515,51,2,1_30,1,0.9970703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,9548,297290,31,1,1_30,1,0.9951171875,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,9617,314008,82,57,31_100,1,0.98828125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,9646,556191,71,2,1_30,1,0.98095703125,False,0.0
+fiqa,candidate_bm25_to_dense,Qwen,9979,337243,75,63,31_100,1,0.030670166015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10122,570787,42,101,outside_100,1,0.9443359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10122,139368,64,101,outside_100,1,4.58203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10183,66858,85,80,31_100,1,-2.8125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10213,270221,48,101,outside_100,1,-3.451171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10246,512984,92,101,outside_100,1,-4.453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10267,457108,46,101,outside_100,1,-4.34765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,104,523158,43,101,outside_100,1,-1.0390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10497,398622,38,101,outside_100,1,-2.859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10497,71898,53,101,outside_100,1,0.07415771484375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10547,571306,40,72,31_100,1,-2.98046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10639,495774,60,101,outside_100,1,-10.4921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10734,470289,43,101,outside_100,1,-2.892578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10809,103362,51,101,outside_100,1,-0.11639404296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10809,242524,57,101,outside_100,1,-4.18359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,10979,148728,56,101,outside_100,1,-1.8818359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,11039,202768,35,101,outside_100,1,-2.064453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,11039,53544,97,101,outside_100,1,-3.75390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1150,43603,99,101,outside_100,1,-3.361328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1309,156162,65,101,outside_100,1,-5.7734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1321,292065,58,101,outside_100,1,-2.17578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1322,399418,33,101,outside_100,1,-6.19140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1322,115552,63,101,outside_100,1,-7.6328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1393,589398,43,101,outside_100,1,-2.216796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1416,326717,91,101,outside_100,1,-6.11328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1736,443419,70,101,outside_100,1,-7.8203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1819,212713,34,101,outside_100,1,-1.109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1819,66058,42,101,outside_100,1,-1.9306640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,1920,269943,72,101,outside_100,1,-3.72265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2075,359580,54,101,outside_100,1,-5.2890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2088,399875,39,101,outside_100,1,-3.9765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2181,397329,72,101,outside_100,1,-4.83203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2296,130850,65,101,outside_100,1,-2.453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2296,279897,100,101,outside_100,1,-3.84375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2348,247486,33,30,1_30,1,-0.5498046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2348,381757,35,19,1_30,1,0.10498046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2348,474234,54,101,outside_100,1,-3.259765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2348,211867,71,101,outside_100,1,-6.65625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2398,118730,60,101,outside_100,1,-4.9140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2400,456470,36,18,1_30,1,2.548828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2407,319734,87,101,outside_100,1,-5.9296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2423,305946,39,101,outside_100,1,-4.41796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2423,81106,97,101,outside_100,1,-1.1748046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2472,307315,78,101,outside_100,1,-4.77734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2516,566602,72,101,outside_100,1,-2.052734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2516,199508,92,101,outside_100,1,-9.09375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2549,21103,36,101,outside_100,1,-5.0625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2568,296769,31,101,outside_100,1,-4.765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2568,388798,45,101,outside_100,1,-4.56640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2568,127353,77,101,outside_100,1,-5.34765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2590,589625,66,101,outside_100,1,-5.7734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2685,384532,36,101,outside_100,1,-1.427734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2790,100483,46,101,outside_100,1,0.1766357421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2790,423403,71,101,outside_100,1,-3.751953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,2964,302409,73,31,31_100,1,-0.195556640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3006,568473,69,101,outside_100,1,-1.3505859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3008,180192,43,101,outside_100,1,-2.1875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3008,323406,55,101,outside_100,1,-3.912109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3049,127974,31,88,31_100,1,0.9609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3067,406156,34,101,outside_100,1,-2.365234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3148,438000,32,101,outside_100,1,-5.5625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3177,268289,50,101,outside_100,1,-0.2509765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3186,545421,48,101,outside_100,1,4.48828125,True,0.38685280723454163
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3369,371886,53,14,1_30,1,1.60546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3369,163834,57,101,outside_100,1,-2.763671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3369,231012,94,101,outside_100,1,-4.625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3404,556976,52,101,outside_100,1,-3.431640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3451,588448,49,101,outside_100,1,-2.8984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3500,565409,45,101,outside_100,1,-3.517578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3503,177563,64,45,31_100,1,-3.751953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3503,345294,85,101,outside_100,1,-3.51953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3566,307424,43,101,outside_100,1,-1.416015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3594,554171,40,101,outside_100,1,-3.447265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3612,584291,44,101,outside_100,1,-0.98681640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3683,185909,40,101,outside_100,1,-8.453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3724,341146,44,101,outside_100,1,0.85791015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3767,320246,34,99,31_100,1,-2.677734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3771,488948,91,101,outside_100,1,-10.96875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3822,418900,57,101,outside_100,1,-5.40625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3829,291438,32,101,outside_100,1,-4.53515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3909,374400,55,21,1_30,1,-0.84375,True,0.06362078819895167
+FiQA test (untouched),candidate_dense_to_bm25,BGE,3995,427032,42,101,outside_100,1,-3.837890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4019,332749,77,101,outside_100,1,-0.89453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4037,10275,72,79,31_100,1,-6.2109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4102,39115,41,101,outside_100,1,-3.283203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4103,440270,95,101,outside_100,1,-3.23828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4105,166412,57,36,31_100,1,-2.326171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,42,331981,33,101,outside_100,1,-3.12890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4286,566069,70,101,outside_100,1,-5.515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4289,24881,49,101,outside_100,1,-7.34765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4306,61819,65,101,outside_100,1,-1.10546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4312,116647,51,13,1_30,1,4.359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4409,100306,60,101,outside_100,1,-4.66015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4409,245903,80,101,outside_100,1,-5.86328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4415,414188,76,101,outside_100,1,-1.3359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4447,286226,38,1,1_30,1,3.982421875,True,0.2890648263178879
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4465,344041,62,13,1_30,1,-5.39453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4465,376575,69,101,outside_100,1,-3.013671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4500,533623,34,35,31_100,1,-4.41796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4514,337764,64,101,outside_100,1,-4.296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4514,209804,79,101,outside_100,1,-6.546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4571,282392,75,16,1_30,1,-5.90625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4615,421365,32,58,31_100,1,-2.310546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4678,305153,74,101,outside_100,1,-1.169921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4767,125986,34,86,31_100,1,-0.2216796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4767,568670,82,101,outside_100,1,-5.78515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4823,362919,44,101,outside_100,1,2.232421875,True,0.15642624200758548
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4823,104726,71,101,outside_100,1,0.007068634033203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4846,151104,48,101,outside_100,1,-9.375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4846,323749,87,101,outside_100,1,-9.328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4865,100485,58,101,outside_100,1,-2.76171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4955,581318,36,101,outside_100,1,-0.99853515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4962,599925,50,101,outside_100,1,-1.78125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,4999,314898,93,101,outside_100,1,-6.71484375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5054,28119,40,101,outside_100,1,-7.78515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5090,436493,99,101,outside_100,1,-6.31640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5150,229937,58,57,31_100,1,-1.8994140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5228,232451,71,101,outside_100,1,-3.5,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5241,376123,80,101,outside_100,1,-5.2421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5264,371720,56,11,1_30,1,-1.5732421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5271,67663,45,101,outside_100,1,-8.1640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5369,171339,63,32,31_100,1,-0.1358642578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5402,491350,56,101,outside_100,1,-5.0078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5422,13513,38,101,outside_100,1,-2.701171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5422,79517,39,101,outside_100,1,-0.55419921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5511,114303,32,9,1_30,1,-0.72998046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5620,171510,49,51,31_100,1,-4.6015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5710,232311,99,35,31_100,1,-5.078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5741,25943,65,101,outside_100,1,0.64697265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5763,515361,33,101,outside_100,1,-5.0,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5782,379891,59,101,outside_100,1,-5.0859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5790,134794,50,101,outside_100,1,-5.9609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5940,433827,70,101,outside_100,1,-3.7734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5940,486243,78,101,outside_100,1,-3.9140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5970,168453,57,84,31_100,1,-1.7841796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5993,224918,32,101,outside_100,1,0.61279296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,5993,367375,86,101,outside_100,1,-5.74609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6005,135415,42,101,outside_100,1,-2.6640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6005,478457,59,101,outside_100,1,-3.716796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6005,73310,99,101,outside_100,1,-4.15234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6080,164513,53,101,outside_100,1,-9.0234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6110,233379,69,11,1_30,1,1.541015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6110,259706,95,101,outside_100,1,-2.236328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6122,44344,92,101,outside_100,1,-6.6640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6131,416679,74,101,outside_100,1,-5.3671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6199,169921,33,101,outside_100,1,-1.8759765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,620,189303,54,35,31_100,1,2.677734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,622,369239,72,101,outside_100,1,-5.67578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6221,169688,54,101,outside_100,1,-4.3203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6221,128698,71,52,31_100,1,-2.216796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6252,233294,57,101,outside_100,1,-5.21484375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6252,394551,91,101,outside_100,1,-3.150390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6262,26799,54,101,outside_100,1,-8.15625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6410,471723,53,101,outside_100,1,-3.642578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6468,332069,31,101,outside_100,1,-2.990234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6525,98150,80,1,1_30,1,-3.220703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6562,561344,55,101,outside_100,1,-1.240234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6562,501157,59,74,31_100,1,-6.2265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,659,235925,33,6,1_30,1,-3.6640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6612,254454,32,101,outside_100,1,3.6328125,True,0.23463936301137822
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6612,205522,76,101,outside_100,1,-3.9609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6635,156358,51,101,outside_100,1,-2.841796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6635,102449,97,101,outside_100,1,-5.1640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6668,275902,77,101,outside_100,1,-4.05078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6679,242298,62,101,outside_100,1,-1.2275390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,672,563025,38,23,1_30,1,1.2900390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6792,485973,53,101,outside_100,1,-5.16796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6803,142726,89,101,outside_100,1,-5.0546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6867,540799,45,101,outside_100,1,-1.126953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6867,502607,55,101,outside_100,1,4.5703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,687,268992,49,101,outside_100,1,-4.86328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,6959,205010,90,101,outside_100,1,-4.90625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,701,288537,33,101,outside_100,1,-6.015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,701,339488,39,101,outside_100,1,-5.4453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7071,238629,33,31,31_100,1,-3.38671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7141,132288,70,101,outside_100,1,-3.474609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7145,116865,73,101,outside_100,1,-0.77783203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7221,186578,76,101,outside_100,1,-9.234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7269,486696,63,101,outside_100,1,-7.28515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7279,464502,45,101,outside_100,1,2.3671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7329,325330,31,101,outside_100,1,-4.046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7441,514500,48,101,outside_100,1,-3.177734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7456,65120,41,96,31_100,1,-1.2431640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7513,273861,68,101,outside_100,1,-6.07421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7533,162668,46,7,1_30,1,-1.1748046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7534,89714,66,10,1_30,1,0.46044921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7592,273947,48,10,1_30,1,-0.379150390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7674,193318,65,101,outside_100,1,-1.4921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7674,494295,68,28,1_30,1,0.171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,776,597247,40,101,outside_100,1,-5.66015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,776,220127,53,101,outside_100,1,-1.82421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,776,591516,70,101,outside_100,1,-3.66015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,776,592680,99,64,31_100,1,-0.1412353515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7823,583549,54,101,outside_100,1,-3.142578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7880,85319,47,101,outside_100,1,-3.22265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7928,480967,34,16,1_30,1,2.2421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,7928,499811,60,101,outside_100,1,-0.5576171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8,566392,75,101,outside_100,1,-6.75,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8034,597351,69,101,outside_100,1,-4.484375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8072,169062,39,44,31_100,1,1.9833984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8102,378173,93,42,31_100,1,1.5927734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,813,106501,64,101,outside_100,1,-0.39013671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8247,42521,31,101,outside_100,1,0.15625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8378,102237,47,46,31_100,1,-1.2314453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8456,510875,77,101,outside_100,1,-6.0703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8475,293320,89,101,outside_100,1,-4.75390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8507,351615,32,39,31_100,1,2.86328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8532,416307,59,34,31_100,1,-0.529296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8532,320101,80,101,outside_100,1,-2.8359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,858,146632,38,67,31_100,1,-2.859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,858,278450,49,101,outside_100,1,-3.4296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,859,18749,64,101,outside_100,1,-3.80078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8592,441718,44,101,outside_100,1,-5.77734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8702,345410,32,101,outside_100,1,-0.3876953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8789,70853,34,101,outside_100,1,-6.3203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8834,521095,31,11,1_30,1,-2.615234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,885,409184,77,101,outside_100,1,-2.67578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8855,312821,56,101,outside_100,1,-2.974609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8855,208165,75,101,outside_100,1,-2.8359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,89,413229,55,101,outside_100,1,-2.9609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8947,455398,77,101,outside_100,1,-1.435546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8974,140738,44,12,1_30,1,2.349609375,True,0.08431423425588569
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8974,523331,68,101,outside_100,1,-5.1953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8974,478242,76,101,outside_100,1,-2.7265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,8982,454610,89,101,outside_100,1,-0.284912109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9088,561377,47,101,outside_100,1,-3.5703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9108,272021,54,101,outside_100,1,-1.1337890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9108,472585,68,101,outside_100,1,-3.9375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9115,207325,75,101,outside_100,1,-0.8154296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9126,514831,35,101,outside_100,1,-6.12109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9291,96926,46,101,outside_100,1,-6.28515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9296,435746,37,101,outside_100,1,-7.15234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,932,48722,51,10,1_30,1,-2.38671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9381,408123,32,3,1_30,1,1.3076171875,True,0.17723928678404774
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9617,314008,57,82,31_100,1,-1.3046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9871,76562,42,6,1_30,1,-4.19921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9871,170594,53,101,outside_100,1,-5.921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9979,35633,38,101,outside_100,1,-2.845703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,BGE,9979,337243,63,75,31_100,1,-3.5546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10122,570787,42,101,outside_100,1,0.3720703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10122,139368,64,101,outside_100,1,0.96875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10183,66858,85,80,31_100,1,0.294189453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10213,270221,48,101,outside_100,1,0.0689697265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10246,512984,92,101,outside_100,1,0.06365966796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10267,457108,46,101,outside_100,1,0.98828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,104,523158,43,101,outside_100,1,0.9326171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10497,398622,38,101,outside_100,1,0.98828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10497,71898,53,101,outside_100,1,0.9990234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10547,571306,40,72,31_100,1,0.56201171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10639,495774,60,101,outside_100,1,0.0010576248168945312,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10734,470289,43,101,outside_100,1,0.9990234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10809,103362,51,101,outside_100,1,0.9306640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10809,242524,57,101,outside_100,1,0.1175537109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,10979,148728,56,101,outside_100,1,0.90771484375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,11039,202768,35,101,outside_100,1,0.03436279296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,11039,53544,97,101,outside_100,1,0.00832366943359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1150,43603,99,101,outside_100,1,0.188232421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1309,156162,65,101,outside_100,1,0.74462890625,True,0.11284514134893531
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1321,292065,58,101,outside_100,1,0.85791015625,True,0.6131471927654584
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1322,399418,33,101,outside_100,1,0.2352294921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1322,115552,63,101,outside_100,1,0.00193023681640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1393,589398,43,101,outside_100,1,0.96044921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1416,326717,91,101,outside_100,1,0.80908203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1736,443419,70,101,outside_100,1,0.085693359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1819,212713,34,101,outside_100,1,0.9638671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1819,66058,42,101,outside_100,1,0.98583984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,1920,269943,72,101,outside_100,1,0.77197265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2075,359580,54,101,outside_100,1,0.021453857421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2088,399875,39,101,outside_100,1,0.87060546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2181,397329,72,101,outside_100,1,0.00885772705078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2296,130850,65,101,outside_100,1,0.80322265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2296,279897,100,101,outside_100,1,0.4921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2348,247486,33,30,1_30,1,0.9912109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2348,381757,35,19,1_30,1,0.97509765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2348,474234,54,101,outside_100,1,0.76904296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2348,211867,71,101,outside_100,1,0.01177978515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2398,118730,60,101,outside_100,1,0.445556640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2400,456470,36,18,1_30,1,0.9970703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2407,319734,87,101,outside_100,1,0.00623321533203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2423,305946,39,101,outside_100,1,0.024078369140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2423,81106,97,101,outside_100,1,0.71533203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2472,307315,78,101,outside_100,1,0.4609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2516,566602,72,101,outside_100,1,0.051055908203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2516,199508,92,101,outside_100,1,0.0003006458282470703,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2549,21103,36,101,outside_100,1,0.0023937225341796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2568,296769,31,101,outside_100,1,0.2783203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2568,388798,45,101,outside_100,1,0.62255859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2568,127353,77,101,outside_100,1,0.97607421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2590,589625,66,101,outside_100,1,0.0021038055419921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2685,384532,36,101,outside_100,1,0.9921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2790,100483,46,101,outside_100,1,0.9853515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2790,423403,71,101,outside_100,1,0.37744140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,2964,302409,73,31,31_100,1,0.98974609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3006,568473,69,101,outside_100,1,0.611328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3008,180192,43,101,outside_100,1,0.03961181640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3008,323406,55,101,outside_100,1,0.226806640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3049,127974,31,88,31_100,1,0.90576171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3067,406156,34,101,outside_100,1,0.990234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3148,438000,32,101,outside_100,1,0.1312255859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3177,268289,50,101,outside_100,1,0.90673828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3186,545421,48,101,outside_100,1,0.9462890625,True,0.23719771276929624
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3369,371886,53,14,1_30,1,0.99755859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3369,163834,57,101,outside_100,1,0.99267578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3369,231012,94,101,outside_100,1,0.0545654296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3404,556976,52,101,outside_100,1,0.292724609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3451,588448,49,101,outside_100,1,0.60009765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3500,565409,45,101,outside_100,1,0.87939453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3503,177563,64,45,31_100,1,0.615234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3503,345294,85,101,outside_100,1,0.97705078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3566,307424,43,101,outside_100,1,0.99658203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3594,554171,40,101,outside_100,1,0.51953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3612,584291,44,101,outside_100,1,0.841796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3683,185909,40,101,outside_100,1,0.095947265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3724,341146,44,101,outside_100,1,0.98876953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3767,320246,34,99,31_100,1,0.86328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3771,488948,91,101,outside_100,1,0.0086517333984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3822,418900,57,101,outside_100,1,0.0067901611328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3829,291438,32,101,outside_100,1,0.268798828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3909,374400,55,21,1_30,1,0.60009765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,3995,427032,42,101,outside_100,1,0.60400390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4019,332749,77,101,outside_100,1,0.9921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4037,10275,72,79,31_100,1,0.267333984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4102,39115,41,101,outside_100,1,0.9833984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4103,440270,95,101,outside_100,1,0.422607421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4105,166412,57,36,31_100,1,0.86962890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,42,331981,33,101,outside_100,1,0.99609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4286,566069,70,101,outside_100,1,0.049591064453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4289,24881,49,101,outside_100,1,0.04437255859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4306,61819,65,101,outside_100,1,0.83984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4312,116647,51,13,1_30,1,0.99072265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4409,100306,60,101,outside_100,1,0.94091796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4409,245903,80,101,outside_100,1,0.35595703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4415,414188,76,101,outside_100,1,0.0253753662109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4447,286226,38,1,1_30,1,0.99169921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4465,344041,62,13,1_30,1,0.0596923828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4465,376575,69,101,outside_100,1,0.07159423828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4500,533623,34,35,31_100,1,0.93359375,True,0.19342640361727081
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4514,337764,64,101,outside_100,1,0.0161590576171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4514,209804,79,101,outside_100,1,0.00949859619140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4571,282392,75,16,1_30,1,0.0021953582763671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4615,421365,32,58,31_100,1,0.127685546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4678,305153,74,101,outside_100,1,0.2393798828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4767,125986,34,86,31_100,1,0.99755859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4767,568670,82,101,outside_100,1,0.225341796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4823,362919,44,101,outside_100,1,0.99853515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4823,104726,71,101,outside_100,1,0.95166015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4846,151104,48,101,outside_100,1,0.00794219970703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4846,323749,87,101,outside_100,1,0.011688232421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4865,100485,58,101,outside_100,1,0.98486328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4955,581318,36,101,outside_100,1,0.30419921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4962,599925,50,101,outside_100,1,0.72802734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,4999,314898,93,101,outside_100,1,0.1561279296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5054,28119,40,101,outside_100,1,0.11663818359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5090,436493,99,101,outside_100,1,0.2093505859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5150,229937,58,57,31_100,1,0.93359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5228,232451,71,101,outside_100,1,0.990234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5241,376123,80,101,outside_100,1,0.261474609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5264,371720,56,11,1_30,1,0.50390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5271,67663,45,101,outside_100,1,0.005107879638671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5369,171339,63,32,31_100,1,0.9482421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5402,491350,56,101,outside_100,1,0.1357421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5422,13513,38,101,outside_100,1,0.99609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5422,79517,39,101,outside_100,1,0.98779296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5511,114303,32,9,1_30,1,0.94482421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5620,171510,49,51,31_100,1,0.68408203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5710,232311,99,35,31_100,1,0.9599609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5741,25943,65,101,outside_100,1,0.990234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5763,515361,33,101,outside_100,1,0.99169921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5782,379891,59,101,outside_100,1,0.10980224609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5790,134794,50,101,outside_100,1,0.00109100341796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5940,433827,70,101,outside_100,1,0.97607421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5940,486243,78,101,outside_100,1,0.97509765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5970,168453,57,84,31_100,1,0.99609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5993,224918,32,101,outside_100,1,0.98828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,5993,367375,86,101,outside_100,1,0.0506591796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6005,135415,42,101,outside_100,1,0.55810546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6005,478457,59,101,outside_100,1,0.78271484375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6005,73310,99,101,outside_100,1,0.1666259765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6080,164513,53,101,outside_100,1,0.0005865097045898438,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6110,233379,69,11,1_30,1,0.89794921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6110,259706,95,101,outside_100,1,0.9482421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6122,44344,92,101,outside_100,1,0.46875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6131,416679,74,101,outside_100,1,0.2421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6199,169921,33,101,outside_100,1,0.98681640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,620,189303,54,35,31_100,1,0.958984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,622,369239,72,101,outside_100,1,0.1258544921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6221,169688,54,101,outside_100,1,0.265869140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6221,128698,71,52,31_100,1,0.966796875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6252,233294,57,101,outside_100,1,0.658203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6252,394551,91,101,outside_100,1,0.76611328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6262,26799,54,101,outside_100,1,0.044708251953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6410,471723,53,101,outside_100,1,0.9638671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6468,332069,31,101,outside_100,1,0.6826171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6525,98150,80,1,1_30,1,0.98779296875,True,0.13565197343244773
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6562,561344,55,101,outside_100,1,0.94287109375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6562,501157,59,74,31_100,1,0.92431640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,659,235925,33,6,1_30,1,0.9951171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6612,254454,32,101,outside_100,1,0.984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6612,205522,76,101,outside_100,1,0.8818359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6635,156358,51,101,outside_100,1,0.91357421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6635,102449,97,101,outside_100,1,0.82568359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6668,275902,77,101,outside_100,1,0.87939453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6679,242298,62,101,outside_100,1,0.0301971435546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,672,563025,38,23,1_30,1,0.99072265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6792,485973,53,101,outside_100,1,0.3701171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6803,142726,89,101,outside_100,1,0.7802734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6867,540799,45,101,outside_100,1,0.97705078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6867,502607,55,101,outside_100,1,0.99853515625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,687,268992,49,101,outside_100,1,0.9775390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,6959,205010,90,101,outside_100,1,0.9951171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,701,288537,33,101,outside_100,1,0.154052734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,701,339488,39,101,outside_100,1,0.86865234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7071,238629,33,31,31_100,1,0.986328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7141,132288,70,101,outside_100,1,0.85986328125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7145,116865,73,101,outside_100,1,0.689453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7221,186578,76,101,outside_100,1,0.80810546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7269,486696,63,101,outside_100,1,0.96142578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7279,464502,45,101,outside_100,1,0.76220703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7329,325330,31,101,outside_100,1,0.9951171875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7441,514500,48,101,outside_100,1,0.48046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7456,65120,41,96,31_100,1,0.9638671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7513,273861,68,101,outside_100,1,0.03436279296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7533,162668,46,7,1_30,1,0.9541015625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7534,89714,66,10,1_30,1,0.97265625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7592,273947,48,10,1_30,1,0.97900390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7674,193318,65,101,outside_100,1,0.89013671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7674,494295,68,28,1_30,1,0.9599609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,776,597247,40,101,outside_100,1,0.07757568359375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,776,220127,53,101,outside_100,1,0.1480712890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,776,591516,70,101,outside_100,1,0.005901336669921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,776,592680,99,64,31_100,1,0.990234375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7823,583549,54,101,outside_100,1,0.48046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7880,85319,47,101,outside_100,1,0.9775390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7928,480967,34,16,1_30,1,0.98681640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,7928,499811,60,101,outside_100,1,0.9384765625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8,566392,75,101,outside_100,1,0.0078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8034,597351,69,101,outside_100,1,0.99462890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8072,169062,39,44,31_100,1,0.89013671875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8102,378173,93,42,31_100,1,0.95458984375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,813,106501,64,101,outside_100,1,0.99609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8247,42521,31,101,outside_100,1,0.75048828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8378,102237,47,46,31_100,1,0.98974609375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8456,510875,77,101,outside_100,1,0.97900390625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8475,293320,89,101,outside_100,1,0.32080078125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8507,351615,32,39,31_100,1,0.99560546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8532,416307,59,34,31_100,1,0.9892578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8532,320101,80,101,outside_100,1,0.8056640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,858,146632,38,67,31_100,1,0.84814453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,858,278450,49,101,outside_100,1,0.184814453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,859,18749,64,101,outside_100,1,0.289306640625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8592,441718,44,101,outside_100,1,0.2322998046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8702,345410,32,101,outside_100,1,0.97314453125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8789,70853,34,101,outside_100,1,0.01404571533203125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8834,521095,31,11,1_30,1,0.7734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,885,409184,77,101,outside_100,1,0.98046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8855,312821,56,101,outside_100,1,0.79052734375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8855,208165,75,101,outside_100,1,0.337890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,89,413229,55,101,outside_100,1,0.9130859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8947,455398,77,101,outside_100,1,0.004909515380859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8974,140738,44,12,1_30,1,0.9970703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8974,523331,68,101,outside_100,1,0.86962890625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8974,478242,76,101,outside_100,1,0.99267578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,8982,454610,89,101,outside_100,1,0.99267578125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9088,561377,47,101,outside_100,1,0.060516357421875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9108,272021,54,101,outside_100,1,0.994140625,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9108,472585,68,101,outside_100,1,0.02557373046875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9115,207325,75,101,outside_100,1,0.9970703125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9126,514831,35,101,outside_100,1,0.01483154296875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9291,96926,46,101,outside_100,1,0.880859375,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9296,435746,37,101,outside_100,1,0.071044921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,932,48722,51,10,1_30,1,0.92919921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9381,408123,32,3,1_30,1,0.994140625,True,0.20438239758848611
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9617,314008,57,82,31_100,1,0.98828125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9871,76562,42,6,1_30,1,0.9921875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9871,170594,53,101,outside_100,1,0.3310546875,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9979,35633,38,101,outside_100,1,0.51953125,False,0.0
+FiQA test (untouched),candidate_dense_to_bm25,Qwen,9979,337243,63,75,31_100,1,0.030670166015625,False,0.0

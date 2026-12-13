@@ -1,0 +1,6437 @@
+{
+  "datasets": [
+    {
+      "dataset": "scifact",
+      "queries": 300,
+      "metric": "linear-gain nDCG@10",
+      "cell_gain_means": {
+        "A": 0.0007012327509448935,
+        "B": -0.007052413493460691,
+        "C": 0.01043318574895622,
+        "D": 0.0006356828700899958
+      },
+      "interaction": -0.0020438566344606383,
+      "interaction_ci95": [
+        -0.017488342497545068,
+        0.012703586347220222
+      ],
+      "p_bootstrap": 0.7900524868782804,
+      "positive_queries": 40,
+      "negative_queries": 25,
+      "zero_queries": 235,
+      "qids": [
+        "1",
+        "3",
+        "5",
+        "13",
+        "36",
+        "42",
+        "48",
+        "49",
+        "50",
+        "51",
+        "53",
+        "54",
+        "56",
+        "57",
+        "70",
+        "72",
+        "75",
+        "94",
+        "99",
+        "100",
+        "113",
+        "115",
+        "118",
+        "124",
+        "127",
+        "128",
+        "129",
+        "130",
+        "132",
+        "133",
+        "137",
+        "141",
+        "142",
+        "143",
+        "146",
+        "148",
+        "163",
+        "171",
+        "179",
+        "180",
+        "183",
+        "185",
+        "198",
+        "208",
+        "212",
+        "213",
+        "216",
+        "217",
+        "218",
+        "219",
+        "230",
+        "232",
+        "233",
+        "236",
+        "237",
+        "238",
+        "239",
+        "248",
+        "249",
+        "261",
+        "268",
+        "269",
+        "274",
+        "275",
+        "279",
+        "294",
+        "295",
+        "298",
+        "300",
+        "303",
+        "312",
+        "314",
+        "324",
+        "327",
+        "338",
+        "343",
+        "350",
+        "354",
+        "362",
+        "380",
+        "384",
+        "385",
+        "386",
+        "388",
+        "399",
+        "410",
+        "411",
+        "415",
+        "421",
+        "431",
+        "436",
+        "437",
+        "439",
+        "440",
+        "443",
+        "452",
+        "475",
+        "478",
+        "491",
+        "501",
+        "502",
+        "507",
+        "508",
+        "513",
+        "514",
+        "516",
+        "517",
+        "521",
+        "525",
+        "527",
+        "528",
+        "532",
+        "533",
+        "535",
+        "536",
+        "539",
+        "540",
+        "544",
+        "549",
+        "551",
+        "552",
+        "554",
+        "560",
+        "569",
+        "575",
+        "577",
+        "578",
+        "587",
+        "589",
+        "593",
+        "597",
+        "598",
+        "613",
+        "619",
+        "623",
+        "628",
+        "636",
+        "637",
+        "641",
+        "644",
+        "649",
+        "659",
+        "660",
+        "674",
+        "684",
+        "690",
+        "691",
+        "692",
+        "693",
+        "700",
+        "702",
+        "715",
+        "716",
+        "718",
+        "721",
+        "723",
+        "727",
+        "728",
+        "729",
+        "742",
+        "743",
+        "744",
+        "756",
+        "759",
+        "768",
+        "770",
+        "775",
+        "781",
+        "783",
+        "784",
+        "785",
+        "793",
+        "800",
+        "805",
+        "808",
+        "811",
+        "814",
+        "820",
+        "821",
+        "823",
+        "830",
+        "831",
+        "832",
+        "834",
+        "837",
+        "839",
+        "845",
+        "847",
+        "852",
+        "859",
+        "870",
+        "873",
+        "879",
+        "880",
+        "882",
+        "887",
+        "903",
+        "904",
+        "907",
+        "911",
+        "913",
+        "914",
+        "921",
+        "922",
+        "936",
+        "956",
+        "957",
+        "960",
+        "967",
+        "971",
+        "975",
+        "982",
+        "985",
+        "993",
+        "1012",
+        "1014",
+        "1019",
+        "1020",
+        "1021",
+        "1024",
+        "1029",
+        "1041",
+        "1049",
+        "1062",
+        "1086",
+        "1088",
+        "1089",
+        "1099",
+        "1100",
+        "1104",
+        "1107",
+        "1110",
+        "1121",
+        "1130",
+        "1132",
+        "1137",
+        "1140",
+        "1144",
+        "1146",
+        "1150",
+        "1163",
+        "1175",
+        "1179",
+        "1180",
+        "1185",
+        "1187",
+        "1191",
+        "1194",
+        "1196",
+        "1197",
+        "1199",
+        "1200",
+        "1202",
+        "1204",
+        "1207",
+        "1213",
+        "1216",
+        "1221",
+        "1225",
+        "1226",
+        "1232",
+        "1241",
+        "1245",
+        "1259",
+        "1262",
+        "1266",
+        "1270",
+        "1271",
+        "1272",
+        "1273",
+        "1274",
+        "1278",
+        "1279",
+        "1280",
+        "1281",
+        "1282",
+        "1290",
+        "1292",
+        "1298",
+        "1303",
+        "1316",
+        "1319",
+        "1320",
+        "1332",
+        "1335",
+        "1336",
+        "1337",
+        "1339",
+        "1344",
+        "1352",
+        "1359",
+        "1362",
+        "1363",
+        "1368",
+        "1370",
+        "1379",
+        "1382",
+        "1385",
+        "1389",
+        "1395"
+      ],
+      "per_query": [
+        {
+          "qid": "1",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "5",
+          "interaction": 0.0
+        },
+        {
+          "qid": "13",
+          "interaction": 0.0
+        },
+        {
+          "qid": "36",
+          "interaction": -0.045660685754426694
+        },
+        {
+          "qid": "42",
+          "interaction": 0.0
+        },
+        {
+          "qid": "48",
+          "interaction": 0.0
+        },
+        {
+          "qid": "49",
+          "interaction": 0.0
+        },
+        {
+          "qid": "50",
+          "interaction": 0.0
+        },
+        {
+          "qid": "51",
+          "interaction": 0.0
+        },
+        {
+          "qid": "53",
+          "interaction": 0.0
+        },
+        {
+          "qid": "54",
+          "interaction": 0.0
+        },
+        {
+          "qid": "56",
+          "interaction": 0.0
+        },
+        {
+          "qid": "57",
+          "interaction": 0.0
+        },
+        {
+          "qid": "70",
+          "interaction": 0.0
+        },
+        {
+          "qid": "72",
+          "interaction": 0.0
+        },
+        {
+          "qid": "75",
+          "interaction": 0.0
+        },
+        {
+          "qid": "94",
+          "interaction": 0.0
+        },
+        {
+          "qid": "99",
+          "interaction": 0.0
+        },
+        {
+          "qid": "100",
+          "interaction": 0.0
+        },
+        {
+          "qid": "113",
+          "interaction": 0.0
+        },
+        {
+          "qid": "115",
+          "interaction": 0.0
+        },
+        {
+          "qid": "118",
+          "interaction": 0.0
+        },
+        {
+          "qid": "124",
+          "interaction": 0.0
+        },
+        {
+          "qid": "127",
+          "interaction": 0.0
+        },
+        {
+          "qid": "128",
+          "interaction": 0.04382375083885143
+        },
+        {
+          "qid": "129",
+          "interaction": 0.0
+        },
+        {
+          "qid": "130",
+          "interaction": 0.0
+        },
+        {
+          "qid": "132",
+          "interaction": 0.0
+        },
+        {
+          "qid": "133",
+          "interaction": 0.05548159888080173
+        },
+        {
+          "qid": "137",
+          "interaction": 0.0
+        },
+        {
+          "qid": "141",
+          "interaction": 0.0
+        },
+        {
+          "qid": "142",
+          "interaction": 0.0
+        },
+        {
+          "qid": "143",
+          "interaction": 0.0
+        },
+        {
+          "qid": "146",
+          "interaction": 0.0
+        },
+        {
+          "qid": "148",
+          "interaction": 0.0
+        },
+        {
+          "qid": "163",
+          "interaction": 0.0
+        },
+        {
+          "qid": "171",
+          "interaction": 0.0
+        },
+        {
+          "qid": "179",
+          "interaction": -0.23900991343119216
+        },
+        {
+          "qid": "180",
+          "interaction": 0.0
+        },
+        {
+          "qid": "183",
+          "interaction": 0.022873853774688868
+        },
+        {
+          "qid": "185",
+          "interaction": 0.0
+        },
+        {
+          "qid": "198",
+          "interaction": 0.36907024642854247
+        },
+        {
+          "qid": "208",
+          "interaction": 0.0
+        },
+        {
+          "qid": "212",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "213",
+          "interaction": 0.0
+        },
+        {
+          "qid": "216",
+          "interaction": 0.0
+        },
+        {
+          "qid": "217",
+          "interaction": 0.0
+        },
+        {
+          "qid": "218",
+          "interaction": 0.0
+        },
+        {
+          "qid": "219",
+          "interaction": 0.0
+        },
+        {
+          "qid": "230",
+          "interaction": 0.0
+        },
+        {
+          "qid": "232",
+          "interaction": 0.0
+        },
+        {
+          "qid": "233",
+          "interaction": 0.0
+        },
+        {
+          "qid": "236",
+          "interaction": 0.0
+        },
+        {
+          "qid": "237",
+          "interaction": 0.0
+        },
+        {
+          "qid": "238",
+          "interaction": -0.37715708417218474
+        },
+        {
+          "qid": "239",
+          "interaction": 0.0
+        },
+        {
+          "qid": "248",
+          "interaction": 0.0
+        },
+        {
+          "qid": "249",
+          "interaction": 0.0
+        },
+        {
+          "qid": "261",
+          "interaction": 0.01801970296559205
+        },
+        {
+          "qid": "268",
+          "interaction": 0.0
+        },
+        {
+          "qid": "269",
+          "interaction": 0.0
+        },
+        {
+          "qid": "274",
+          "interaction": 0.0
+        },
+        {
+          "qid": "275",
+          "interaction": 0.012388982050484887
+        },
+        {
+          "qid": "279",
+          "interaction": 0.0
+        },
+        {
+          "qid": "294",
+          "interaction": 0.030645620126519446
+        },
+        {
+          "qid": "295",
+          "interaction": 0.0
+        },
+        {
+          "qid": "298",
+          "interaction": 0.0
+        },
+        {
+          "qid": "300",
+          "interaction": 0.09734322474005974
+        },
+        {
+          "qid": "303",
+          "interaction": 0.010096690195773972
+        },
+        {
+          "qid": "312",
+          "interaction": 0.11314719276545837
+        },
+        {
+          "qid": "314",
+          "interaction": 0.0
+        },
+        {
+          "qid": "324",
+          "interaction": 0.06932344192660694
+        },
+        {
+          "qid": "327",
+          "interaction": 0.0
+        },
+        {
+          "qid": "338",
+          "interaction": 0.0
+        },
+        {
+          "qid": "343",
+          "interaction": 0.08027921085181244
+        },
+        {
+          "qid": "350",
+          "interaction": 0.0
+        },
+        {
+          "qid": "354",
+          "interaction": 0.0
+        },
+        {
+          "qid": "362",
+          "interaction": 0.0
+        },
+        {
+          "qid": "380",
+          "interaction": 0.0
+        },
+        {
+          "qid": "384",
+          "interaction": 0.0
+        },
+        {
+          "qid": "385",
+          "interaction": -0.38685280723454163
+        },
+        {
+          "qid": "386",
+          "interaction": 0.0
+        },
+        {
+          "qid": "388",
+          "interaction": 0.0
+        },
+        {
+          "qid": "399",
+          "interaction": 0.0
+        },
+        {
+          "qid": "410",
+          "interaction": 0.0
+        },
+        {
+          "qid": "411",
+          "interaction": 0.0
+        },
+        {
+          "qid": "415",
+          "interaction": 0.05226272349179273
+        },
+        {
+          "qid": "421",
+          "interaction": 0.31546487678572877
+        },
+        {
+          "qid": "431",
+          "interaction": 0.0
+        },
+        {
+          "qid": "436",
+          "interaction": 0.0
+        },
+        {
+          "qid": "437",
+          "interaction": 0.0
+        },
+        {
+          "qid": "439",
+          "interaction": 0.0
+        },
+        {
+          "qid": "440",
+          "interaction": 0.0
+        },
+        {
+          "qid": "443",
+          "interaction": 0.0
+        },
+        {
+          "qid": "452",
+          "interaction": 0.19153702701486952
+        },
+        {
+          "qid": "475",
+          "interaction": -0.2890648263178879
+        },
+        {
+          "qid": "478",
+          "interaction": 0.0
+        },
+        {
+          "qid": "491",
+          "interaction": 0.0
+        },
+        {
+          "qid": "501",
+          "interaction": 0.0
+        },
+        {
+          "qid": "502",
+          "interaction": 0.0
+        },
+        {
+          "qid": "507",
+          "interaction": 0.0
+        },
+        {
+          "qid": "508",
+          "interaction": -0.014434881121747567
+        },
+        {
+          "qid": "513",
+          "interaction": 0.0
+        },
+        {
+          "qid": "514",
+          "interaction": 0.0
+        },
+        {
+          "qid": "516",
+          "interaction": 0.0
+        },
+        {
+          "qid": "517",
+          "interaction": 0.2053991245368284
+        },
+        {
+          "qid": "521",
+          "interaction": 0.0
+        },
+        {
+          "qid": "525",
+          "interaction": 0.0
+        },
+        {
+          "qid": "527",
+          "interaction": 0.0
+        },
+        {
+          "qid": "528",
+          "interaction": 0.0
+        },
+        {
+          "qid": "532",
+          "interaction": 0.0
+        },
+        {
+          "qid": "533",
+          "interaction": 0.0
+        },
+        {
+          "qid": "535",
+          "interaction": -0.014434881121747567
+        },
+        {
+          "qid": "536",
+          "interaction": 0.0
+        },
+        {
+          "qid": "539",
+          "interaction": 0.0
+        },
+        {
+          "qid": "540",
+          "interaction": 0.0109559939712153
+        },
+        {
+          "qid": "544",
+          "interaction": 0.0736573767325493
+        },
+        {
+          "qid": "549",
+          "interaction": 0.0
+        },
+        {
+          "qid": "551",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "552",
+          "interaction": 0.0
+        },
+        {
+          "qid": "554",
+          "interaction": -0.5781296526357758
+        },
+        {
+          "qid": "560",
+          "interaction": 0.0
+        },
+        {
+          "qid": "569",
+          "interaction": 0.0
+        },
+        {
+          "qid": "575",
+          "interaction": -1.0
+        },
+        {
+          "qid": "577",
+          "interaction": 0.0
+        },
+        {
+          "qid": "578",
+          "interaction": 0.0
+        },
+        {
+          "qid": "587",
+          "interaction": 0.0
+        },
+        {
+          "qid": "589",
+          "interaction": 0.0
+        },
+        {
+          "qid": "593",
+          "interaction": 0.0
+        },
+        {
+          "qid": "597",
+          "interaction": 0.0
+        },
+        {
+          "qid": "598",
+          "interaction": 0.030645620126519446
+        },
+        {
+          "qid": "613",
+          "interaction": 0.0
+        },
+        {
+          "qid": "619",
+          "interaction": 0.0
+        },
+        {
+          "qid": "623",
+          "interaction": -0.06003448984362331
+        },
+        {
+          "qid": "628",
+          "interaction": 0.0
+        },
+        {
+          "qid": "636",
+          "interaction": 0.0
+        },
+        {
+          "qid": "637",
+          "interaction": 0.7381404928570849
+        },
+        {
+          "qid": "641",
+          "interaction": 0.026870409803294693
+        },
+        {
+          "qid": "644",
+          "interaction": 0.0
+        },
+        {
+          "qid": "649",
+          "interaction": 0.0
+        },
+        {
+          "qid": "659",
+          "interaction": 0.0
+        },
+        {
+          "qid": "660",
+          "interaction": 0.0
+        },
+        {
+          "qid": "674",
+          "interaction": 0.0
+        },
+        {
+          "qid": "684",
+          "interaction": 0.0
+        },
+        {
+          "qid": "690",
+          "interaction": 0.0
+        },
+        {
+          "qid": "691",
+          "interaction": 0.0
+        },
+        {
+          "qid": "692",
+          "interaction": 0.0
+        },
+        {
+          "qid": "693",
+          "interaction": 0.0
+        },
+        {
+          "qid": "700",
+          "interaction": 0.0
+        },
+        {
+          "qid": "702",
+          "interaction": 0.0
+        },
+        {
+          "qid": "715",
+          "interaction": -0.31546487678572877
+        },
+        {
+          "qid": "716",
+          "interaction": 0.0
+        },
+        {
+          "qid": "718",
+          "interaction": 0.0
+        },
+        {
+          "qid": "721",
+          "interaction": 0.0
+        },
+        {
+          "qid": "723",
+          "interaction": 0.0
+        },
+        {
+          "qid": "727",
+          "interaction": 0.09996906205312639
+        },
+        {
+          "qid": "728",
+          "interaction": 0.00788694871275264
+        },
+        {
+          "qid": "729",
+          "interaction": -0.36907024642854247
+        },
+        {
+          "qid": "742",
+          "interaction": 0.0
+        },
+        {
+          "qid": "743",
+          "interaction": 0.0
+        },
+        {
+          "qid": "744",
+          "interaction": 0.0
+        },
+        {
+          "qid": "756",
+          "interaction": 0.0
+        },
+        {
+          "qid": "759",
+          "interaction": 0.0
+        },
+        {
+          "qid": "768",
+          "interaction": 0.0
+        },
+        {
+          "qid": "770",
+          "interaction": 0.0
+        },
+        {
+          "qid": "775",
+          "interaction": -0.026400050467840885
+        },
+        {
+          "qid": "781",
+          "interaction": 0.0
+        },
+        {
+          "qid": "783",
+          "interaction": -0.023930338692186637
+        },
+        {
+          "qid": "784",
+          "interaction": 0.0
+        },
+        {
+          "qid": "785",
+          "interaction": 0.0
+        },
+        {
+          "qid": "793",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "800",
+          "interaction": 0.026400050467840885
+        },
+        {
+          "qid": "805",
+          "interaction": 0.0
+        },
+        {
+          "qid": "808",
+          "interaction": 0.0
+        },
+        {
+          "qid": "811",
+          "interaction": 0.0
+        },
+        {
+          "qid": "814",
+          "interaction": 0.0
+        },
+        {
+          "qid": "820",
+          "interaction": 0.6572371827720034
+        },
+        {
+          "qid": "821",
+          "interaction": 0.7317065537373743
+        },
+        {
+          "qid": "823",
+          "interaction": 0.0
+        },
+        {
+          "qid": "830",
+          "interaction": 0.058258631960598994
+        },
+        {
+          "qid": "831",
+          "interaction": 0.3010299956639812
+        },
+        {
+          "qid": "832",
+          "interaction": 0.0
+        },
+        {
+          "qid": "834",
+          "interaction": 0.3562071871080222
+        },
+        {
+          "qid": "837",
+          "interaction": 0.0
+        },
+        {
+          "qid": "839",
+          "interaction": 0.0
+        },
+        {
+          "qid": "845",
+          "interaction": 0.0
+        },
+        {
+          "qid": "847",
+          "interaction": 0.0
+        },
+        {
+          "qid": "852",
+          "interaction": 0.0
+        },
+        {
+          "qid": "859",
+          "interaction": 0.0
+        },
+        {
+          "qid": "870",
+          "interaction": 0.022873853774688868
+        },
+        {
+          "qid": "873",
+          "interaction": -0.07154081680545088
+        },
+        {
+          "qid": "879",
+          "interaction": 0.0
+        },
+        {
+          "qid": "880",
+          "interaction": 0.0
+        },
+        {
+          "qid": "882",
+          "interaction": 0.0
+        },
+        {
+          "qid": "887",
+          "interaction": 0.3562071871080222
+        },
+        {
+          "qid": "903",
+          "interaction": 0.0
+        },
+        {
+          "qid": "904",
+          "interaction": 0.0
+        },
+        {
+          "qid": "907",
+          "interaction": 0.0
+        },
+        {
+          "qid": "911",
+          "interaction": 0.0
+        },
+        {
+          "qid": "913",
+          "interaction": 0.0
+        },
+        {
+          "qid": "914",
+          "interaction": 0.0
+        },
+        {
+          "qid": "921",
+          "interaction": 0.0
+        },
+        {
+          "qid": "922",
+          "interaction": 0.0
+        },
+        {
+          "qid": "936",
+          "interaction": 0.0
+        },
+        {
+          "qid": "956",
+          "interaction": 0.0
+        },
+        {
+          "qid": "957",
+          "interaction": 0.0
+        },
+        {
+          "qid": "960",
+          "interaction": 0.0
+        },
+        {
+          "qid": "967",
+          "interaction": 0.0
+        },
+        {
+          "qid": "971",
+          "interaction": 0.0
+        },
+        {
+          "qid": "975",
+          "interaction": 0.0
+        },
+        {
+          "qid": "982",
+          "interaction": 0.0
+        },
+        {
+          "qid": "985",
+          "interaction": 0.0
+        },
+        {
+          "qid": "993",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1012",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1014",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1019",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1020",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1021",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1024",
+          "interaction": -0.5
+        },
+        {
+          "qid": "1029",
+          "interaction": 0.020565553963194816
+        },
+        {
+          "qid": "1041",
+          "interaction": -0.17572498994186547
+        },
+        {
+          "qid": "1049",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1062",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1086",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1088",
+          "interaction": 0.04382375083885143
+        },
+        {
+          "qid": "1089",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1099",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1100",
+          "interaction": -0.3562071871080222
+        },
+        {
+          "qid": "1104",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1107",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1110",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1121",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1130",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1132",
+          "interaction": -0.026870409803294665
+        },
+        {
+          "qid": "1137",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1140",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1144",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1146",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1150",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1163",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1175",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1179",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1180",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1185",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1187",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1191",
+          "interaction": -0.07138793044881286
+        },
+        {
+          "qid": "1194",
+          "interaction": -0.5
+        },
+        {
+          "qid": "1196",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1197",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1199",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1200",
+          "interaction": -0.2559230536630841
+        },
+        {
+          "qid": "1202",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1204",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1207",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1213",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1216",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1221",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1225",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1226",
+          "interaction": -0.3562071871080222
+        },
+        {
+          "qid": "1232",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1241",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1245",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1259",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1262",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1266",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1270",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1271",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1272",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1273",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1274",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1278",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1279",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1280",
+          "interaction": 0.005005397227084318
+        },
+        {
+          "qid": "1281",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1282",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1290",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1292",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1298",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1303",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "1316",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1319",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1320",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1332",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1335",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1336",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1337",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1339",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1344",
+          "interaction": -0.36907024642854247
+        },
+        {
+          "qid": "1352",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1359",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1362",
+          "interaction": 0.07446937096537087
+        },
+        {
+          "qid": "1363",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1368",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1370",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1379",
+          "interaction": -0.17429709009894612
+        },
+        {
+          "qid": "1382",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1385",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1389",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1395",
+          "interaction": 0.0
+        }
+      ],
+      "p_holm": 1.0,
+      "p_bh": 0.7900524868782804
+    },
+    {
+      "dataset": "nfcorpus",
+      "queries": 323,
+      "metric": "linear-gain nDCG@10",
+      "cell_gain_means": {
+        "A": 0.00012180448528102464,
+        "B": -0.011004560211255674,
+        "C": 0.005770926693067821,
+        "D": 0.00767905488892912
+      },
+      "interaction": 0.013034492892398,
+      "interaction_ci95": [
+        0.0025907673577235933,
+        0.023397805453639488
+      ],
+      "p_bootstrap": 0.01324668832791802,
+      "positive_queries": 111,
+      "negative_queries": 79,
+      "zero_queries": 133,
+      "qids": [
+        "PLAIN-1008",
+        "PLAIN-1018",
+        "PLAIN-102",
+        "PLAIN-1028",
+        "PLAIN-1039",
+        "PLAIN-1050",
+        "PLAIN-1066",
+        "PLAIN-1088",
+        "PLAIN-1098",
+        "PLAIN-1109",
+        "PLAIN-1119",
+        "PLAIN-112",
+        "PLAIN-1130",
+        "PLAIN-1141",
+        "PLAIN-1151",
+        "PLAIN-1161",
+        "PLAIN-1172",
+        "PLAIN-1183",
+        "PLAIN-1193",
+        "PLAIN-12",
+        "PLAIN-1203",
+        "PLAIN-1214",
+        "PLAIN-1225",
+        "PLAIN-123",
+        "PLAIN-1236",
+        "PLAIN-1249",
+        "PLAIN-1262",
+        "PLAIN-1275",
+        "PLAIN-1288",
+        "PLAIN-1299",
+        "PLAIN-1309",
+        "PLAIN-1320",
+        "PLAIN-133",
+        "PLAIN-1331",
+        "PLAIN-1342",
+        "PLAIN-1353",
+        "PLAIN-1363",
+        "PLAIN-1374",
+        "PLAIN-1387",
+        "PLAIN-1398",
+        "PLAIN-1409",
+        "PLAIN-1419",
+        "PLAIN-1429",
+        "PLAIN-143",
+        "PLAIN-1441",
+        "PLAIN-1453",
+        "PLAIN-1463",
+        "PLAIN-1473",
+        "PLAIN-1485",
+        "PLAIN-1496",
+        "PLAIN-1506",
+        "PLAIN-1516",
+        "PLAIN-1527",
+        "PLAIN-153",
+        "PLAIN-1537",
+        "PLAIN-1547",
+        "PLAIN-1557",
+        "PLAIN-1568",
+        "PLAIN-1579",
+        "PLAIN-1590",
+        "PLAIN-1601",
+        "PLAIN-1611",
+        "PLAIN-1621",
+        "PLAIN-1635",
+        "PLAIN-1645",
+        "PLAIN-165",
+        "PLAIN-1656",
+        "PLAIN-1667",
+        "PLAIN-1679",
+        "PLAIN-1690",
+        "PLAIN-1700",
+        "PLAIN-1710",
+        "PLAIN-1721",
+        "PLAIN-1731",
+        "PLAIN-1741",
+        "PLAIN-175",
+        "PLAIN-1752",
+        "PLAIN-1762",
+        "PLAIN-1772",
+        "PLAIN-1784",
+        "PLAIN-1794",
+        "PLAIN-1805",
+        "PLAIN-1817",
+        "PLAIN-1827",
+        "PLAIN-1837",
+        "PLAIN-1847",
+        "PLAIN-1857",
+        "PLAIN-186",
+        "PLAIN-1867",
+        "PLAIN-1877",
+        "PLAIN-1887",
+        "PLAIN-1897",
+        "PLAIN-1909",
+        "PLAIN-1919",
+        "PLAIN-1929",
+        "PLAIN-1940",
+        "PLAIN-1950",
+        "PLAIN-196",
+        "PLAIN-1962",
+        "PLAIN-1972",
+        "PLAIN-1983",
+        "PLAIN-1995",
+        "PLAIN-2",
+        "PLAIN-2009",
+        "PLAIN-2019",
+        "PLAIN-2030",
+        "PLAIN-2040",
+        "PLAIN-2051",
+        "PLAIN-2061",
+        "PLAIN-207",
+        "PLAIN-2071",
+        "PLAIN-2081",
+        "PLAIN-2092",
+        "PLAIN-2102",
+        "PLAIN-2113",
+        "PLAIN-2124",
+        "PLAIN-2134",
+        "PLAIN-2145",
+        "PLAIN-2156",
+        "PLAIN-2167",
+        "PLAIN-217",
+        "PLAIN-2177",
+        "PLAIN-2187",
+        "PLAIN-2197",
+        "PLAIN-2209",
+        "PLAIN-2220",
+        "PLAIN-2230",
+        "PLAIN-2240",
+        "PLAIN-2250",
+        "PLAIN-2261",
+        "PLAIN-227",
+        "PLAIN-2271",
+        "PLAIN-2281",
+        "PLAIN-2291",
+        "PLAIN-23",
+        "PLAIN-2301",
+        "PLAIN-2311",
+        "PLAIN-2321",
+        "PLAIN-2332",
+        "PLAIN-2343",
+        "PLAIN-2354",
+        "PLAIN-2364",
+        "PLAIN-2375",
+        "PLAIN-238",
+        "PLAIN-2386",
+        "PLAIN-2396",
+        "PLAIN-2408",
+        "PLAIN-2430",
+        "PLAIN-2440",
+        "PLAIN-2450",
+        "PLAIN-2460",
+        "PLAIN-2470",
+        "PLAIN-248",
+        "PLAIN-2480",
+        "PLAIN-2490",
+        "PLAIN-2500",
+        "PLAIN-2510",
+        "PLAIN-2520",
+        "PLAIN-2530",
+        "PLAIN-2540",
+        "PLAIN-2550",
+        "PLAIN-2560",
+        "PLAIN-2570",
+        "PLAIN-2580",
+        "PLAIN-259",
+        "PLAIN-2590",
+        "PLAIN-2600",
+        "PLAIN-2610",
+        "PLAIN-2620",
+        "PLAIN-2630",
+        "PLAIN-2640",
+        "PLAIN-2650",
+        "PLAIN-2660",
+        "PLAIN-2670",
+        "PLAIN-2680",
+        "PLAIN-2690",
+        "PLAIN-270",
+        "PLAIN-2700",
+        "PLAIN-2710",
+        "PLAIN-2720",
+        "PLAIN-2730",
+        "PLAIN-2740",
+        "PLAIN-2750",
+        "PLAIN-2760",
+        "PLAIN-2770",
+        "PLAIN-2780",
+        "PLAIN-2790",
+        "PLAIN-280",
+        "PLAIN-2800",
+        "PLAIN-2810",
+        "PLAIN-2820",
+        "PLAIN-2830",
+        "PLAIN-2840",
+        "PLAIN-2850",
+        "PLAIN-2860",
+        "PLAIN-2870",
+        "PLAIN-2880",
+        "PLAIN-2890",
+        "PLAIN-2900",
+        "PLAIN-291",
+        "PLAIN-2910",
+        "PLAIN-2920",
+        "PLAIN-2930",
+        "PLAIN-2940",
+        "PLAIN-2950",
+        "PLAIN-2960",
+        "PLAIN-2970",
+        "PLAIN-2981",
+        "PLAIN-2991",
+        "PLAIN-3001",
+        "PLAIN-3014",
+        "PLAIN-3026",
+        "PLAIN-3037",
+        "PLAIN-3053",
+        "PLAIN-3063",
+        "PLAIN-307",
+        "PLAIN-3074",
+        "PLAIN-3085",
+        "PLAIN-3097",
+        "PLAIN-3116",
+        "PLAIN-3131",
+        "PLAIN-3141",
+        "PLAIN-3151",
+        "PLAIN-3161",
+        "PLAIN-3171",
+        "PLAIN-3181",
+        "PLAIN-3191",
+        "PLAIN-320",
+        "PLAIN-3201",
+        "PLAIN-3211",
+        "PLAIN-3221",
+        "PLAIN-3231",
+        "PLAIN-3241",
+        "PLAIN-3251",
+        "PLAIN-3261",
+        "PLAIN-3271",
+        "PLAIN-3281",
+        "PLAIN-3292",
+        "PLAIN-33",
+        "PLAIN-3302",
+        "PLAIN-3312",
+        "PLAIN-332",
+        "PLAIN-3322",
+        "PLAIN-3332",
+        "PLAIN-3342",
+        "PLAIN-3352",
+        "PLAIN-3362",
+        "PLAIN-3372",
+        "PLAIN-3382",
+        "PLAIN-3392",
+        "PLAIN-3402",
+        "PLAIN-3412",
+        "PLAIN-3422",
+        "PLAIN-3432",
+        "PLAIN-344",
+        "PLAIN-3442",
+        "PLAIN-3452",
+        "PLAIN-3462",
+        "PLAIN-3472",
+        "PLAIN-358",
+        "PLAIN-371",
+        "PLAIN-383",
+        "PLAIN-395",
+        "PLAIN-407",
+        "PLAIN-418",
+        "PLAIN-430",
+        "PLAIN-44",
+        "PLAIN-441",
+        "PLAIN-457",
+        "PLAIN-468",
+        "PLAIN-478",
+        "PLAIN-488",
+        "PLAIN-499",
+        "PLAIN-510",
+        "PLAIN-520",
+        "PLAIN-531",
+        "PLAIN-541",
+        "PLAIN-551",
+        "PLAIN-56",
+        "PLAIN-561",
+        "PLAIN-571",
+        "PLAIN-583",
+        "PLAIN-593",
+        "PLAIN-603",
+        "PLAIN-613",
+        "PLAIN-623",
+        "PLAIN-634",
+        "PLAIN-645",
+        "PLAIN-660",
+        "PLAIN-671",
+        "PLAIN-68",
+        "PLAIN-681",
+        "PLAIN-691",
+        "PLAIN-701",
+        "PLAIN-711",
+        "PLAIN-721",
+        "PLAIN-731",
+        "PLAIN-741",
+        "PLAIN-751",
+        "PLAIN-761",
+        "PLAIN-771",
+        "PLAIN-78",
+        "PLAIN-782",
+        "PLAIN-792",
+        "PLAIN-806",
+        "PLAIN-817",
+        "PLAIN-827",
+        "PLAIN-838",
+        "PLAIN-850",
+        "PLAIN-872",
+        "PLAIN-882",
+        "PLAIN-892",
+        "PLAIN-902",
+        "PLAIN-91",
+        "PLAIN-913",
+        "PLAIN-924",
+        "PLAIN-934",
+        "PLAIN-946",
+        "PLAIN-956",
+        "PLAIN-966",
+        "PLAIN-977",
+        "PLAIN-987",
+        "PLAIN-997"
+      ],
+      "per_query": [
+        {
+          "qid": "PLAIN-1008",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1018",
+          "interaction": -0.0028121485003628766
+        },
+        {
+          "qid": "PLAIN-102",
+          "interaction": 0.004646739966445074
+        },
+        {
+          "qid": "PLAIN-1028",
+          "interaction": -0.2890648263178879
+        },
+        {
+          "qid": "PLAIN-1039",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1050",
+          "interaction": -0.15647097809912847
+        },
+        {
+          "qid": "PLAIN-1066",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1088",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1098",
+          "interaction": -0.12517394053908856
+        },
+        {
+          "qid": "PLAIN-1109",
+          "interaction": -0.007244335104051869
+        },
+        {
+          "qid": "PLAIN-1119",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-112",
+          "interaction": 0.04271535983837782
+        },
+        {
+          "qid": "PLAIN-1130",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1141",
+          "interaction": 0.08122932242452563
+        },
+        {
+          "qid": "PLAIN-1151",
+          "interaction": -0.08064085253594346
+        },
+        {
+          "qid": "PLAIN-1161",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1172",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1183",
+          "interaction": 0.03846180745244422
+        },
+        {
+          "qid": "PLAIN-1193",
+          "interaction": -0.05261767951520105
+        },
+        {
+          "qid": "PLAIN-12",
+          "interaction": -0.18734040219395165
+        },
+        {
+          "qid": "PLAIN-1203",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1214",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1225",
+          "interaction": -0.0031769984823881714
+        },
+        {
+          "qid": "PLAIN-123",
+          "interaction": 0.021080930768008682
+        },
+        {
+          "qid": "PLAIN-1236",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1249",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1262",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1275",
+          "interaction": 0.1373804901749906
+        },
+        {
+          "qid": "PLAIN-1288",
+          "interaction": 0.0659718036450363
+        },
+        {
+          "qid": "PLAIN-1299",
+          "interaction": -0.12137070176594666
+        },
+        {
+          "qid": "PLAIN-1309",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1320",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-133",
+          "interaction": -0.036668698567865574
+        },
+        {
+          "qid": "PLAIN-1331",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1342",
+          "interaction": 0.01208052029710116
+        },
+        {
+          "qid": "PLAIN-1353",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1363",
+          "interaction": 0.1343512750428744
+        },
+        {
+          "qid": "PLAIN-1374",
+          "interaction": -0.07503513375918729
+        },
+        {
+          "qid": "PLAIN-1387",
+          "interaction": -0.08852355370637077
+        },
+        {
+          "qid": "PLAIN-1398",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1409",
+          "interaction": -0.21722757402384532
+        },
+        {
+          "qid": "PLAIN-1419",
+          "interaction": 0.003939999787359844
+        },
+        {
+          "qid": "PLAIN-1429",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-143",
+          "interaction": 0.007522822935206119
+        },
+        {
+          "qid": "PLAIN-1441",
+          "interaction": -0.12367934275517406
+        },
+        {
+          "qid": "PLAIN-1453",
+          "interaction": -0.42491238476727916
+        },
+        {
+          "qid": "PLAIN-1463",
+          "interaction": -0.039858959532068236
+        },
+        {
+          "qid": "PLAIN-1473",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1485",
+          "interaction": 0.005790048559509806
+        },
+        {
+          "qid": "PLAIN-1496",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1506",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1516",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1527",
+          "interaction": 0.06627460863270485
+        },
+        {
+          "qid": "PLAIN-153",
+          "interaction": 0.004126203469588363
+        },
+        {
+          "qid": "PLAIN-1537",
+          "interaction": -0.015711895704843826
+        },
+        {
+          "qid": "PLAIN-1547",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1557",
+          "interaction": -0.08514311764162102
+        },
+        {
+          "qid": "PLAIN-1568",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1579",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1590",
+          "interaction": -0.014975098970136616
+        },
+        {
+          "qid": "PLAIN-1601",
+          "interaction": 0.06549852177419457
+        },
+        {
+          "qid": "PLAIN-1611",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1621",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1635",
+          "interaction": 0.15272421181952478
+        },
+        {
+          "qid": "PLAIN-1645",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-165",
+          "interaction": -0.004839821778975961
+        },
+        {
+          "qid": "PLAIN-1656",
+          "interaction": -0.00990146196701816
+        },
+        {
+          "qid": "PLAIN-1667",
+          "interaction": 0.14465249243306444
+        },
+        {
+          "qid": "PLAIN-1679",
+          "interaction": 0.2890648263178879
+        },
+        {
+          "qid": "PLAIN-1690",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1700",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1710",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1721",
+          "interaction": -0.0816647944043927
+        },
+        {
+          "qid": "PLAIN-1731",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1741",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-175",
+          "interaction": 0.022704194212752715
+        },
+        {
+          "qid": "PLAIN-1752",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1762",
+          "interaction": 0.10471794289133052
+        },
+        {
+          "qid": "PLAIN-1772",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1784",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1794",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1805",
+          "interaction": -0.13568544539116623
+        },
+        {
+          "qid": "PLAIN-1817",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1827",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1837",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1847",
+          "interaction": 5.551115123125783e-17
+        },
+        {
+          "qid": "PLAIN-1857",
+          "interaction": -0.06625422345438903
+        },
+        {
+          "qid": "PLAIN-186",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1867",
+          "interaction": -0.07945707943276742
+        },
+        {
+          "qid": "PLAIN-1877",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1887",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1897",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1909",
+          "interaction": -0.2206696914703245
+        },
+        {
+          "qid": "PLAIN-1919",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1929",
+          "interaction": 0.002831053445850329
+        },
+        {
+          "qid": "PLAIN-1940",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1950",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-196",
+          "interaction": -0.07933268390379544
+        },
+        {
+          "qid": "PLAIN-1962",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1972",
+          "interaction": -0.06943122193677727
+        },
+        {
+          "qid": "PLAIN-1983",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-1995",
+          "interaction": -0.06943122193677727
+        },
+        {
+          "qid": "PLAIN-2",
+          "interaction": -0.035331264752359925
+        },
+        {
+          "qid": "PLAIN-2009",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2019",
+          "interaction": -0.14126697285982903
+        },
+        {
+          "qid": "PLAIN-2030",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2040",
+          "interaction": -0.08281155063687695
+        },
+        {
+          "qid": "PLAIN-2051",
+          "interaction": -0.06627460863270473
+        },
+        {
+          "qid": "PLAIN-2061",
+          "interaction": 0.03096941448433277
+        },
+        {
+          "qid": "PLAIN-207",
+          "interaction": 0.05855023552888727
+        },
+        {
+          "qid": "PLAIN-2071",
+          "interaction": 0.051342106215584715
+        },
+        {
+          "qid": "PLAIN-2081",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2092",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2102",
+          "interaction": -0.053898039476859116
+        },
+        {
+          "qid": "PLAIN-2113",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2124",
+          "interaction": 0.18704118065614272
+        },
+        {
+          "qid": "PLAIN-2134",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2145",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2156",
+          "interaction": 0.08313171165442379
+        },
+        {
+          "qid": "PLAIN-2167",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-217",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2177",
+          "interaction": 0.04884330741922813
+        },
+        {
+          "qid": "PLAIN-2187",
+          "interaction": 0.03077445586290642
+        },
+        {
+          "qid": "PLAIN-2197",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2209",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2220",
+          "interaction": 0.047068622357848866
+        },
+        {
+          "qid": "PLAIN-2230",
+          "interaction": -0.13743816645714543
+        },
+        {
+          "qid": "PLAIN-2240",
+          "interaction": 0.03480422747443723
+        },
+        {
+          "qid": "PLAIN-2250",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2261",
+          "interaction": 0.06251914148221915
+        },
+        {
+          "qid": "PLAIN-227",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2271",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2281",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2291",
+          "interaction": 0.30078518014914984
+        },
+        {
+          "qid": "PLAIN-23",
+          "interaction": 0.04743877533557361
+        },
+        {
+          "qid": "PLAIN-2301",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2311",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2321",
+          "interaction": 0.09803928583135704
+        },
+        {
+          "qid": "PLAIN-2332",
+          "interaction": -0.0733639220993601
+        },
+        {
+          "qid": "PLAIN-2343",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2354",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2364",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2375",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-238",
+          "interaction": -0.32622385423002487
+        },
+        {
+          "qid": "PLAIN-2386",
+          "interaction": 0.05025990794019261
+        },
+        {
+          "qid": "PLAIN-2396",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2408",
+          "interaction": 0.1208113026994942
+        },
+        {
+          "qid": "PLAIN-2430",
+          "interaction": -0.0468923024126483
+        },
+        {
+          "qid": "PLAIN-2440",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2450",
+          "interaction": -0.0018573483969270554
+        },
+        {
+          "qid": "PLAIN-2460",
+          "interaction": 0.2729609312003137
+        },
+        {
+          "qid": "PLAIN-2470",
+          "interaction": 0.13591820069964786
+        },
+        {
+          "qid": "PLAIN-248",
+          "interaction": 0.02695245619866357
+        },
+        {
+          "qid": "PLAIN-2480",
+          "interaction": -0.06583116532783767
+        },
+        {
+          "qid": "PLAIN-2490",
+          "interaction": -0.06310644902180107
+        },
+        {
+          "qid": "PLAIN-2500",
+          "interaction": 0.09636058721277754
+        },
+        {
+          "qid": "PLAIN-2510",
+          "interaction": 0.006625208782703895
+        },
+        {
+          "qid": "PLAIN-2520",
+          "interaction": -0.02293223531155296
+        },
+        {
+          "qid": "PLAIN-2530",
+          "interaction": -0.0019663500812915347
+        },
+        {
+          "qid": "PLAIN-2540",
+          "interaction": 0.34930971770467123
+        },
+        {
+          "qid": "PLAIN-2550",
+          "interaction": 0.14928796345522233
+        },
+        {
+          "qid": "PLAIN-2560",
+          "interaction": 0.0604437897165635
+        },
+        {
+          "qid": "PLAIN-2570",
+          "interaction": -0.10861684286869394
+        },
+        {
+          "qid": "PLAIN-2580",
+          "interaction": 0.03923289161864468
+        },
+        {
+          "qid": "PLAIN-259",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2590",
+          "interaction": -0.007521947270303836
+        },
+        {
+          "qid": "PLAIN-2600",
+          "interaction": 0.03184927652452618
+        },
+        {
+          "qid": "PLAIN-2610",
+          "interaction": -0.12624781282224617
+        },
+        {
+          "qid": "PLAIN-2620",
+          "interaction": 0.2636809889983896
+        },
+        {
+          "qid": "PLAIN-2630",
+          "interaction": 0.24290972756709972
+        },
+        {
+          "qid": "PLAIN-2640",
+          "interaction": -0.052293038902287425
+        },
+        {
+          "qid": "PLAIN-2650",
+          "interaction": -0.07299907211733464
+        },
+        {
+          "qid": "PLAIN-2660",
+          "interaction": 0.09664962113312602
+        },
+        {
+          "qid": "PLAIN-2670",
+          "interaction": 0.05336845745288965
+        },
+        {
+          "qid": "PLAIN-2680",
+          "interaction": 0.04009308885201557
+        },
+        {
+          "qid": "PLAIN-2690",
+          "interaction": 0.21188973021915364
+        },
+        {
+          "qid": "PLAIN-270",
+          "interaction": 0.06625422345438906
+        },
+        {
+          "qid": "PLAIN-2700",
+          "interaction": -0.004735633786605964
+        },
+        {
+          "qid": "PLAIN-2710",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2720",
+          "interaction": 0.05420671342771281
+        },
+        {
+          "qid": "PLAIN-2730",
+          "interaction": -0.01588633908755821
+        },
+        {
+          "qid": "PLAIN-2740",
+          "interaction": 0.12392301992780375
+        },
+        {
+          "qid": "PLAIN-2750",
+          "interaction": -0.03542769807752977
+        },
+        {
+          "qid": "PLAIN-2760",
+          "interaction": 0.006399425142535609
+        },
+        {
+          "qid": "PLAIN-2770",
+          "interaction": -0.05682181549627338
+        },
+        {
+          "qid": "PLAIN-2780",
+          "interaction": 0.0033976322461708452
+        },
+        {
+          "qid": "PLAIN-2790",
+          "interaction": 0.056875939536006004
+        },
+        {
+          "qid": "PLAIN-280",
+          "interaction": 0.008211345361703537
+        },
+        {
+          "qid": "PLAIN-2800",
+          "interaction": 0.06988002598602121
+        },
+        {
+          "qid": "PLAIN-2810",
+          "interaction": -0.0023724434153922225
+        },
+        {
+          "qid": "PLAIN-2820",
+          "interaction": -0.007214528938081305
+        },
+        {
+          "qid": "PLAIN-2830",
+          "interaction": 0.23575760267859303
+        },
+        {
+          "qid": "PLAIN-2840",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2850",
+          "interaction": -0.13398497429779843
+        },
+        {
+          "qid": "PLAIN-2860",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2870",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2880",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2890",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2900",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-291",
+          "interaction": -0.02282159434981479
+        },
+        {
+          "qid": "PLAIN-2910",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2920",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2930",
+          "interaction": -0.0021583911376006903
+        },
+        {
+          "qid": "PLAIN-2940",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2950",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2960",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2970",
+          "interaction": -0.0027471493384211287
+        },
+        {
+          "qid": "PLAIN-2981",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-2991",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3001",
+          "interaction": -0.08027921085181244
+        },
+        {
+          "qid": "PLAIN-3014",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3026",
+          "interaction": 0.04074231032229342
+        },
+        {
+          "qid": "PLAIN-3037",
+          "interaction": 0.4041238719904177
+        },
+        {
+          "qid": "PLAIN-3053",
+          "interaction": -0.13565197343244784
+        },
+        {
+          "qid": "PLAIN-3063",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-307",
+          "interaction": 0.06681078514185679
+        },
+        {
+          "qid": "PLAIN-3074",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3085",
+          "interaction": 0.010955993971215272
+        },
+        {
+          "qid": "PLAIN-3097",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3116",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3131",
+          "interaction": 0.04777367986161876
+        },
+        {
+          "qid": "PLAIN-3141",
+          "interaction": -0.18487354614750157
+        },
+        {
+          "qid": "PLAIN-3151",
+          "interaction": -0.0015970555084479088
+        },
+        {
+          "qid": "PLAIN-3161",
+          "interaction": 0.006512810443531081
+        },
+        {
+          "qid": "PLAIN-3171",
+          "interaction": -0.28213888163924106
+        },
+        {
+          "qid": "PLAIN-3181",
+          "interaction": 0.015583078637711509
+        },
+        {
+          "qid": "PLAIN-3191",
+          "interaction": 0.20712333071298572
+        },
+        {
+          "qid": "PLAIN-320",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3201",
+          "interaction": 0.0972821823761629
+        },
+        {
+          "qid": "PLAIN-3211",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3221",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3231",
+          "interaction": 0.05649043773621708
+        },
+        {
+          "qid": "PLAIN-3241",
+          "interaction": 0.019308704259189582
+        },
+        {
+          "qid": "PLAIN-3251",
+          "interaction": 0.05032216000384354
+        },
+        {
+          "qid": "PLAIN-3261",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3271",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3281",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3292",
+          "interaction": 0.07957530727246764
+        },
+        {
+          "qid": "PLAIN-33",
+          "interaction": 0.13057461182253735
+        },
+        {
+          "qid": "PLAIN-3302",
+          "interaction": 0.08591091004035106
+        },
+        {
+          "qid": "PLAIN-3312",
+          "interaction": 0.07421831410970925
+        },
+        {
+          "qid": "PLAIN-332",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3322",
+          "interaction": 0.021789292252216097
+        },
+        {
+          "qid": "PLAIN-3332",
+          "interaction": 0.1508462990679305
+        },
+        {
+          "qid": "PLAIN-3342",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3352",
+          "interaction": 0.10892722359436224
+        },
+        {
+          "qid": "PLAIN-3362",
+          "interaction": 0.06975096265942549
+        },
+        {
+          "qid": "PLAIN-3372",
+          "interaction": 0.10428852969311579
+        },
+        {
+          "qid": "PLAIN-3382",
+          "interaction": 0.07651415580734955
+        },
+        {
+          "qid": "PLAIN-3392",
+          "interaction": -0.041069038137617225
+        },
+        {
+          "qid": "PLAIN-3402",
+          "interaction": -0.0801087707623057
+        },
+        {
+          "qid": "PLAIN-3412",
+          "interaction": 0.15320293875947333
+        },
+        {
+          "qid": "PLAIN-3422",
+          "interaction": -0.013974054918322695
+        },
+        {
+          "qid": "PLAIN-3432",
+          "interaction": 0.06531980852926891
+        },
+        {
+          "qid": "PLAIN-344",
+          "interaction": 0.16888547323211972
+        },
+        {
+          "qid": "PLAIN-3442",
+          "interaction": 0.04811498339470901
+        },
+        {
+          "qid": "PLAIN-3452",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3462",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-3472",
+          "interaction": 0.045408388425505486
+        },
+        {
+          "qid": "PLAIN-358",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-371",
+          "interaction": -0.03477683696212397
+        },
+        {
+          "qid": "PLAIN-383",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-395",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-407",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-418",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-430",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-44",
+          "interaction": 0.2217145872896998
+        },
+        {
+          "qid": "PLAIN-441",
+          "interaction": -0.025438956090960474
+        },
+        {
+          "qid": "PLAIN-457",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-468",
+          "interaction": 0.10383245155859461
+        },
+        {
+          "qid": "PLAIN-478",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-488",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-499",
+          "interaction": -0.05512702302789546
+        },
+        {
+          "qid": "PLAIN-510",
+          "interaction": 0.11168154731987881
+        },
+        {
+          "qid": "PLAIN-520",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-531",
+          "interaction": 0.21642548544919105
+        },
+        {
+          "qid": "PLAIN-541",
+          "interaction": -0.009640483650357246
+        },
+        {
+          "qid": "PLAIN-551",
+          "interaction": 0.059958425985248476
+        },
+        {
+          "qid": "PLAIN-56",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-561",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-571",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-583",
+          "interaction": 0.0812293224245256
+        },
+        {
+          "qid": "PLAIN-593",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-603",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-613",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-623",
+          "interaction": -0.054475027912128215
+        },
+        {
+          "qid": "PLAIN-634",
+          "interaction": 0.06046417489487921
+        },
+        {
+          "qid": "PLAIN-645",
+          "interaction": 0.13065109851185103
+        },
+        {
+          "qid": "PLAIN-660",
+          "interaction": -0.0031769984823882824
+        },
+        {
+          "qid": "PLAIN-671",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-68",
+          "interaction": 0.05797144837599261
+        },
+        {
+          "qid": "PLAIN-681",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-691",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-701",
+          "interaction": -0.026022561595332727
+        },
+        {
+          "qid": "PLAIN-711",
+          "interaction": 0.32159404943592285
+        },
+        {
+          "qid": "PLAIN-721",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-731",
+          "interaction": -0.015321044006674667
+        },
+        {
+          "qid": "PLAIN-741",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-751",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-761",
+          "interaction": 0.08618699447601469
+        },
+        {
+          "qid": "PLAIN-771",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-78",
+          "interaction": -0.007809566522759798
+        },
+        {
+          "qid": "PLAIN-782",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-792",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-806",
+          "interaction": -0.06679778668133984
+        },
+        {
+          "qid": "PLAIN-817",
+          "interaction": 0.43067655807339306
+        },
+        {
+          "qid": "PLAIN-827",
+          "interaction": 0.19743158434792923
+        },
+        {
+          "qid": "PLAIN-838",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-850",
+          "interaction": 0.10499263132423742
+        },
+        {
+          "qid": "PLAIN-872",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-882",
+          "interaction": 0.00036484998202546137
+        },
+        {
+          "qid": "PLAIN-892",
+          "interaction": 0.0031769984823882824
+        },
+        {
+          "qid": "PLAIN-902",
+          "interaction": 0.0511123637446792
+        },
+        {
+          "qid": "PLAIN-91",
+          "interaction": 0.10742427553424
+        },
+        {
+          "qid": "PLAIN-913",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-924",
+          "interaction": -0.07336392209936002
+        },
+        {
+          "qid": "PLAIN-934",
+          "interaction": 0.04199872773834784
+        },
+        {
+          "qid": "PLAIN-946",
+          "interaction": 0.08937714255904392
+        },
+        {
+          "qid": "PLAIN-956",
+          "interaction": 0.08804351570660512
+        },
+        {
+          "qid": "PLAIN-966",
+          "interaction": -0.29207821544003326
+        },
+        {
+          "qid": "PLAIN-977",
+          "interaction": 0.09397456446531766
+        },
+        {
+          "qid": "PLAIN-987",
+          "interaction": 0.0
+        },
+        {
+          "qid": "PLAIN-997",
+          "interaction": 0.0
+        }
+      ],
+      "p_holm": 0.03974006498375406,
+      "p_bh": 0.03974006498375406
+    },
+    {
+      "dataset": "fiqa",
+      "queries": 648,
+      "metric": "linear-gain nDCG@10",
+      "cell_gain_means": {
+        "A": 0.0022840444881660473,
+        "B": -0.027337756961671046,
+        "C": 0.04840870475200261,
+        "D": 0.016716217928860543
+      },
+      "interaction": -0.0020706853733049747,
+      "interaction_ci95": [
+        -0.01766952251519236,
+        0.01320888312887037
+      ],
+      "p_bootstrap": 0.7875531117220694,
+      "positive_queries": 210,
+      "negative_queries": 144,
+      "zero_queries": 294,
+      "qids": [
+        "8",
+        "15",
+        "18",
+        "26",
+        "34",
+        "42",
+        "56",
+        "68",
+        "89",
+        "90",
+        "94",
+        "98",
+        "104",
+        "106",
+        "109",
+        "475",
+        "503",
+        "504",
+        "515",
+        "529",
+        "547",
+        "549",
+        "559",
+        "570",
+        "585",
+        "588",
+        "594",
+        "603",
+        "604",
+        "620",
+        "622",
+        "659",
+        "672",
+        "684",
+        "687",
+        "689",
+        "691",
+        "699",
+        "701",
+        "715",
+        "721",
+        "744",
+        "750",
+        "753",
+        "766",
+        "776",
+        "810",
+        "813",
+        "849",
+        "852",
+        "853",
+        "858",
+        "859",
+        "864",
+        "879",
+        "885",
+        "895",
+        "904",
+        "928",
+        "929",
+        "932",
+        "939",
+        "945",
+        "957",
+        "988",
+        "1074",
+        "1085",
+        "1090",
+        "1150",
+        "1157",
+        "1159",
+        "1198",
+        "1230",
+        "1281",
+        "1284",
+        "1297",
+        "1306",
+        "1309",
+        "1310",
+        "1321",
+        "1322",
+        "1391",
+        "1393",
+        "1415",
+        "1416",
+        "1441",
+        "1451",
+        "1469",
+        "1530",
+        "1670",
+        "1676",
+        "1736",
+        "1748",
+        "1783",
+        "1812",
+        "1815",
+        "1819",
+        "1824",
+        "1826",
+        "1832",
+        "1871",
+        "1877",
+        "1889",
+        "1915",
+        "1920",
+        "1933",
+        "1948",
+        "1994",
+        "2010",
+        "2051",
+        "2070",
+        "2075",
+        "2076",
+        "2088",
+        "2108",
+        "2118",
+        "2154",
+        "2181",
+        "2183",
+        "2204",
+        "2264",
+        "2296",
+        "2306",
+        "2316",
+        "2318",
+        "2330",
+        "2334",
+        "2348",
+        "2376",
+        "2383",
+        "2384",
+        "2385",
+        "2388",
+        "2395",
+        "2398",
+        "2399",
+        "2400",
+        "2407",
+        "2416",
+        "2423",
+        "2443",
+        "2445",
+        "2460",
+        "2465",
+        "2472",
+        "2486",
+        "2498",
+        "2513",
+        "2516",
+        "2549",
+        "2551",
+        "2568",
+        "2579",
+        "2580",
+        "2587",
+        "2589",
+        "2590",
+        "2593",
+        "2598",
+        "2648",
+        "2676",
+        "2685",
+        "2695",
+        "2713",
+        "2724",
+        "2737",
+        "2747",
+        "2749",
+        "2790",
+        "2801",
+        "2856",
+        "2857",
+        "2880",
+        "2885",
+        "2891",
+        "2895",
+        "2903",
+        "2923",
+        "2964",
+        "2968",
+        "2994",
+        "3006",
+        "3008",
+        "3014",
+        "3033",
+        "3039",
+        "3049",
+        "3051",
+        "3067",
+        "3085",
+        "3091",
+        "3103",
+        "3115",
+        "3125",
+        "3148",
+        "3149",
+        "3177",
+        "3179",
+        "3186",
+        "3189",
+        "3254",
+        "3264",
+        "3357",
+        "3369",
+        "3394",
+        "3404",
+        "3405",
+        "3446",
+        "3451",
+        "3453",
+        "3480",
+        "3490",
+        "3500",
+        "3503",
+        "3512",
+        "3528",
+        "3530",
+        "3534",
+        "3566",
+        "3569",
+        "3594",
+        "3612",
+        "3615",
+        "3625",
+        "3682",
+        "3683",
+        "3694",
+        "3724",
+        "3735",
+        "3759",
+        "3767",
+        "3771",
+        "3781",
+        "3789",
+        "3791",
+        "3801",
+        "3822",
+        "3829",
+        "3830",
+        "3837",
+        "3859",
+        "3875",
+        "3888",
+        "3909",
+        "3932",
+        "3934",
+        "3995",
+        "4007",
+        "4011",
+        "4019",
+        "4031",
+        "4037",
+        "4047",
+        "4071",
+        "4084",
+        "4102",
+        "4103",
+        "4105",
+        "4116",
+        "4125",
+        "4142",
+        "4153",
+        "4179",
+        "4188",
+        "4205",
+        "4233",
+        "4265",
+        "4286",
+        "4289",
+        "4306",
+        "4312",
+        "4335",
+        "4339",
+        "4394",
+        "4409",
+        "4411",
+        "4414",
+        "4415",
+        "4433",
+        "4447",
+        "4464",
+        "4465",
+        "4484",
+        "4499",
+        "4500",
+        "4504",
+        "4514",
+        "4523",
+        "4539",
+        "4571",
+        "4600",
+        "4605",
+        "4615",
+        "4640",
+        "4641",
+        "4678",
+        "4681",
+        "4700",
+        "4714",
+        "4756",
+        "4767",
+        "4775",
+        "4777",
+        "4785",
+        "4804",
+        "4813",
+        "4823",
+        "4827",
+        "4837",
+        "4844",
+        "4845",
+        "4846",
+        "4863",
+        "4865",
+        "4920",
+        "4942",
+        "4946",
+        "4955",
+        "4962",
+        "4968",
+        "4981",
+        "4999",
+        "5021",
+        "5030",
+        "5045",
+        "5054",
+        "5061",
+        "5064",
+        "5067",
+        "5080",
+        "5083",
+        "5085",
+        "5086",
+        "5090",
+        "5125",
+        "5134",
+        "5150",
+        "5155",
+        "5172",
+        "5178",
+        "5185",
+        "5196",
+        "5206",
+        "5228",
+        "5231",
+        "5241",
+        "5254",
+        "5255",
+        "5264",
+        "5271",
+        "5331",
+        "5343",
+        "5347",
+        "5356",
+        "5369",
+        "5374",
+        "5380",
+        "5402",
+        "5410",
+        "5422",
+        "5427",
+        "5460",
+        "5464",
+        "5503",
+        "5505",
+        "5511",
+        "5534",
+        "5549",
+        "5585",
+        "5592",
+        "5616",
+        "5620",
+        "5646",
+        "5653",
+        "5683",
+        "5710",
+        "5741",
+        "5763",
+        "5782",
+        "5790",
+        "5808",
+        "5853",
+        "5862",
+        "5888",
+        "5903",
+        "5906",
+        "5940",
+        "5951",
+        "5970",
+        "5981",
+        "5993",
+        "6002",
+        "6004",
+        "6005",
+        "6009",
+        "6041",
+        "6080",
+        "6110",
+        "6121",
+        "6122",
+        "6131",
+        "6133",
+        "6142",
+        "6146",
+        "6199",
+        "6219",
+        "6221",
+        "6252",
+        "6262",
+        "6278",
+        "6395",
+        "6410",
+        "6420",
+        "6441",
+        "6467",
+        "6468",
+        "6479",
+        "6525",
+        "6554",
+        "6562",
+        "6611",
+        "6612",
+        "6625",
+        "6629",
+        "6635",
+        "6644",
+        "6647",
+        "6668",
+        "6679",
+        "6683",
+        "6713",
+        "6715",
+        "6746",
+        "6787",
+        "6792",
+        "6800",
+        "6803",
+        "6807",
+        "6814",
+        "6832",
+        "6835",
+        "6849",
+        "6862",
+        "6867",
+        "6875",
+        "6890",
+        "6891",
+        "6896",
+        "6901",
+        "6907",
+        "6909",
+        "6959",
+        "6985",
+        "7017",
+        "7068",
+        "7071",
+        "7080",
+        "7096",
+        "7098",
+        "7105",
+        "7109",
+        "7124",
+        "7141",
+        "7145",
+        "7178",
+        "7188",
+        "7205",
+        "7206",
+        "7218",
+        "7221",
+        "7269",
+        "7279",
+        "7295",
+        "7311",
+        "7326",
+        "7329",
+        "7344",
+        "7345",
+        "7377",
+        "7431",
+        "7441",
+        "7445",
+        "7448",
+        "7456",
+        "7463",
+        "7467",
+        "7484",
+        "7509",
+        "7512",
+        "7513",
+        "7529",
+        "7533",
+        "7534",
+        "7590",
+        "7592",
+        "7594",
+        "7622",
+        "7633",
+        "7674",
+        "7700",
+        "7702",
+        "7705",
+        "7734",
+        "7747",
+        "7754",
+        "7758",
+        "7801",
+        "7803",
+        "7823",
+        "7876",
+        "7879",
+        "7880",
+        "7911",
+        "7925",
+        "7928",
+        "7936",
+        "7992",
+        "8002",
+        "8005",
+        "8013",
+        "8017",
+        "8034",
+        "8040",
+        "8072",
+        "8079",
+        "8102",
+        "8116",
+        "8121",
+        "8202",
+        "8230",
+        "8247",
+        "8271",
+        "8275",
+        "8296",
+        "8332",
+        "8351",
+        "8378",
+        "8456",
+        "8475",
+        "8507",
+        "8512",
+        "8513",
+        "8532",
+        "8537",
+        "8539",
+        "8544",
+        "8592",
+        "8632",
+        "8635",
+        "8702",
+        "8779",
+        "8789",
+        "8795",
+        "8832",
+        "8834",
+        "8855",
+        "8874",
+        "8934",
+        "8937",
+        "8947",
+        "8959",
+        "8970",
+        "8974",
+        "8982",
+        "9060",
+        "9088",
+        "9108",
+        "9115",
+        "9126",
+        "9164",
+        "9174",
+        "9188",
+        "9245",
+        "9275",
+        "9291",
+        "9296",
+        "9329",
+        "9332",
+        "9381",
+        "9385",
+        "9391",
+        "9403",
+        "9481",
+        "9487",
+        "9548",
+        "9556",
+        "9565",
+        "9598",
+        "9617",
+        "9633",
+        "9643",
+        "9644",
+        "9646",
+        "9668",
+        "9701",
+        "9733",
+        "9735",
+        "9737",
+        "9771",
+        "9808",
+        "9824",
+        "9871",
+        "9882",
+        "9925",
+        "9929",
+        "9961",
+        "9979",
+        "10034",
+        "10039",
+        "10109",
+        "10122",
+        "10136",
+        "10137",
+        "10152",
+        "10183",
+        "10213",
+        "10246",
+        "10267",
+        "10414",
+        "10447",
+        "10462",
+        "10482",
+        "10497",
+        "10526",
+        "10547",
+        "10558",
+        "10596",
+        "10601",
+        "10628",
+        "10639",
+        "10645",
+        "10674",
+        "10710",
+        "10734",
+        "10792",
+        "10808",
+        "10809",
+        "10812",
+        "10827",
+        "10845",
+        "10912",
+        "10932",
+        "10975",
+        "10979",
+        "10994",
+        "11039",
+        "11054",
+        "11088"
+      ],
+      "per_query": [
+        {
+          "qid": "8",
+          "interaction": 0.0
+        },
+        {
+          "qid": "15",
+          "interaction": -0.6437928128919779
+        },
+        {
+          "qid": "18",
+          "interaction": 0.18247063469206531
+        },
+        {
+          "qid": "26",
+          "interaction": 0.17723928678404774
+        },
+        {
+          "qid": "34",
+          "interaction": 0.0
+        },
+        {
+          "qid": "42",
+          "interaction": 0.0
+        },
+        {
+          "qid": "56",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "68",
+          "interaction": 0.0
+        },
+        {
+          "qid": "89",
+          "interaction": 0.0
+        },
+        {
+          "qid": "90",
+          "interaction": 0.0
+        },
+        {
+          "qid": "94",
+          "interaction": 0.0
+        },
+        {
+          "qid": "98",
+          "interaction": 0.0
+        },
+        {
+          "qid": "104",
+          "interaction": -0.23719771276929624
+        },
+        {
+          "qid": "106",
+          "interaction": -0.6437928128919779
+        },
+        {
+          "qid": "109",
+          "interaction": 0.0
+        },
+        {
+          "qid": "475",
+          "interaction": 0.0
+        },
+        {
+          "qid": "503",
+          "interaction": 0.07138793044881286
+        },
+        {
+          "qid": "504",
+          "interaction": 0.0
+        },
+        {
+          "qid": "515",
+          "interaction": 0.0
+        },
+        {
+          "qid": "529",
+          "interaction": 0.0
+        },
+        {
+          "qid": "547",
+          "interaction": 0.0
+        },
+        {
+          "qid": "549",
+          "interaction": -0.6309297535714575
+        },
+        {
+          "qid": "559",
+          "interaction": 0.0
+        },
+        {
+          "qid": "570",
+          "interaction": 0.0
+        },
+        {
+          "qid": "585",
+          "interaction": -0.1227846846619507
+        },
+        {
+          "qid": "588",
+          "interaction": 0.0
+        },
+        {
+          "qid": "594",
+          "interaction": 0.1845756967795682
+        },
+        {
+          "qid": "603",
+          "interaction": 0.3010299956639812
+        },
+        {
+          "qid": "604",
+          "interaction": 0.14804095548293267
+        },
+        {
+          "qid": "620",
+          "interaction": -0.2027458943177928
+        },
+        {
+          "qid": "622",
+          "interaction": 0.0
+        },
+        {
+          "qid": "659",
+          "interaction": -0.09642479620965788
+        },
+        {
+          "qid": "672",
+          "interaction": 0.17723928678404774
+        },
+        {
+          "qid": "684",
+          "interaction": 0.0
+        },
+        {
+          "qid": "687",
+          "interaction": 0.0
+        },
+        {
+          "qid": "689",
+          "interaction": 0.0
+        },
+        {
+          "qid": "691",
+          "interaction": 0.0
+        },
+        {
+          "qid": "699",
+          "interaction": 0.36907024642854247
+        },
+        {
+          "qid": "701",
+          "interaction": 0.0
+        },
+        {
+          "qid": "715",
+          "interaction": 0.0
+        },
+        {
+          "qid": "721",
+          "interaction": 0.0
+        },
+        {
+          "qid": "744",
+          "interaction": 0.0
+        },
+        {
+          "qid": "750",
+          "interaction": 0.04250547381013825
+        },
+        {
+          "qid": "753",
+          "interaction": 0.0
+        },
+        {
+          "qid": "766",
+          "interaction": 0.03253201651083065
+        },
+        {
+          "qid": "776",
+          "interaction": -0.06346246013234186
+        },
+        {
+          "qid": "810",
+          "interaction": -0.3440460083900423
+        },
+        {
+          "qid": "813",
+          "interaction": 0.0
+        },
+        {
+          "qid": "849",
+          "interaction": 0.31546487678572877
+        },
+        {
+          "qid": "852",
+          "interaction": 0.001611303901549288
+        },
+        {
+          "qid": "853",
+          "interaction": 0.21840743681816419
+        },
+        {
+          "qid": "858",
+          "interaction": -0.23503220951285428
+        },
+        {
+          "qid": "859",
+          "interaction": 0.059958425985248476
+        },
+        {
+          "qid": "864",
+          "interaction": 0.18553982036084993
+        },
+        {
+          "qid": "879",
+          "interaction": 0.0
+        },
+        {
+          "qid": "885",
+          "interaction": 0.0
+        },
+        {
+          "qid": "895",
+          "interaction": 0.0
+        },
+        {
+          "qid": "904",
+          "interaction": 0.36907024642854247
+        },
+        {
+          "qid": "928",
+          "interaction": 0.0
+        },
+        {
+          "qid": "929",
+          "interaction": 0.0
+        },
+        {
+          "qid": "932",
+          "interaction": 0.06231217461905625
+        },
+        {
+          "qid": "939",
+          "interaction": 0.030645620126519446
+        },
+        {
+          "qid": "945",
+          "interaction": 0.0
+        },
+        {
+          "qid": "957",
+          "interaction": 0.1480409554829326
+        },
+        {
+          "qid": "988",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1074",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1085",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1090",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1150",
+          "interaction": 0.19519002499605084
+        },
+        {
+          "qid": "1157",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1159",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1198",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1230",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "1281",
+          "interaction": -0.053519473901208314
+        },
+        {
+          "qid": "1284",
+          "interaction": 0.36907024642854247
+        },
+        {
+          "qid": "1297",
+          "interaction": 0.7381404928570849
+        },
+        {
+          "qid": "1306",
+          "interaction": 0.26159376600779893
+        },
+        {
+          "qid": "1309",
+          "interaction": 0.0511123637446792
+        },
+        {
+          "qid": "1310",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1321",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1322",
+          "interaction": 0.19519002499605084
+        },
+        {
+          "qid": "1391",
+          "interaction": 0.02511555052976719
+        },
+        {
+          "qid": "1393",
+          "interaction": 0.09005339501266353
+        },
+        {
+          "qid": "1415",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1416",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1441",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1451",
+          "interaction": 1.1072107392856274
+        },
+        {
+          "qid": "1469",
+          "interaction": 0.4128939972673939
+        },
+        {
+          "qid": "1530",
+          "interaction": -0.016770573049305737
+        },
+        {
+          "qid": "1670",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1676",
+          "interaction": 0.127648533839404
+        },
+        {
+          "qid": "1736",
+          "interaction": -0.025257047143212197
+        },
+        {
+          "qid": "1748",
+          "interaction": 0.01582739205107564
+        },
+        {
+          "qid": "1783",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1812",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1815",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1819",
+          "interaction": 0.1785641173248663
+        },
+        {
+          "qid": "1824",
+          "interaction": 0.31546487678572877
+        },
+        {
+          "qid": "1826",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1832",
+          "interaction": 0.06932344192660694
+        },
+        {
+          "qid": "1871",
+          "interaction": -0.2909272483016737
+        },
+        {
+          "qid": "1877",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1889",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1915",
+          "interaction": 0.026870409803294693
+        },
+        {
+          "qid": "1920",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1933",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1948",
+          "interaction": 0.0
+        },
+        {
+          "qid": "1994",
+          "interaction": 0.007757900941622181
+        },
+        {
+          "qid": "2010",
+          "interaction": -0.3635608190110412
+        },
+        {
+          "qid": "2051",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2070",
+          "interaction": 0.041677408967130125
+        },
+        {
+          "qid": "2075",
+          "interaction": 0.14209201620336526
+        },
+        {
+          "qid": "2076",
+          "interaction": 0.19342640361727081
+        },
+        {
+          "qid": "2088",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2108",
+          "interaction": 0.18154179253735267
+        },
+        {
+          "qid": "2118",
+          "interaction": -0.13092975357145753
+        },
+        {
+          "qid": "2154",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2181",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2183",
+          "interaction": 0.1873001770568849
+        },
+        {
+          "qid": "2204",
+          "interaction": 0.01805705607271224
+        },
+        {
+          "qid": "2264",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2296",
+          "interaction": -0.07414861528507455
+        },
+        {
+          "qid": "2306",
+          "interaction": 0.09430425008149051
+        },
+        {
+          "qid": "2316",
+          "interaction": 0.19342640361727093
+        },
+        {
+          "qid": "2318",
+          "interaction": -0.2023176840202704
+        },
+        {
+          "qid": "2330",
+          "interaction": 0.19342640361727093
+        },
+        {
+          "qid": "2334",
+          "interaction": -0.005614999427381195
+        },
+        {
+          "qid": "2348",
+          "interaction": -0.07805232394213735
+        },
+        {
+          "qid": "2376",
+          "interaction": -0.09517139290342003
+        },
+        {
+          "qid": "2383",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2384",
+          "interaction": -0.3562071871080222
+        },
+        {
+          "qid": "2385",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2388",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2395",
+          "interaction": 0.48428192771620676
+        },
+        {
+          "qid": "2398",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2399",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2400",
+          "interaction": -0.41521233500514154
+        },
+        {
+          "qid": "2407",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2416",
+          "interaction": 0.13692854835258295
+        },
+        {
+          "qid": "2423",
+          "interaction": 0.14315816846802193
+        },
+        {
+          "qid": "2443",
+          "interaction": -0.026400050467840885
+        },
+        {
+          "qid": "2445",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2460",
+          "interaction": 0.0325320165108306
+        },
+        {
+          "qid": "2465",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2472",
+          "interaction": 0.16638252338959617
+        },
+        {
+          "qid": "2486",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2498",
+          "interaction": 0.1086966653452493
+        },
+        {
+          "qid": "2513",
+          "interaction": 0.11521168128766429
+        },
+        {
+          "qid": "2516",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2549",
+          "interaction": 0.12933430959868145
+        },
+        {
+          "qid": "2551",
+          "interaction": -0.3547386075942438
+        },
+        {
+          "qid": "2568",
+          "interaction": -0.03251597953052822
+        },
+        {
+          "qid": "2579",
+          "interaction": -0.17752510911407177
+        },
+        {
+          "qid": "2580",
+          "interaction": 0.13565197343244784
+        },
+        {
+          "qid": "2587",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2589",
+          "interaction": 0.03253201651083071
+        },
+        {
+          "qid": "2590",
+          "interaction": 0.1161948875203806
+        },
+        {
+          "qid": "2593",
+          "interaction": 0.015118960103565171
+        },
+        {
+          "qid": "2598",
+          "interaction": -0.42857149598589017
+        },
+        {
+          "qid": "2648",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2676",
+          "interaction": 0.07446937096537087
+        },
+        {
+          "qid": "2685",
+          "interaction": -0.17314816420520895
+        },
+        {
+          "qid": "2695",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2713",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2724",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2737",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2747",
+          "interaction": 0.055177191444040985
+        },
+        {
+          "qid": "2749",
+          "interaction": -0.008850706837702726
+        },
+        {
+          "qid": "2790",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2801",
+          "interaction": -0.17723928678404777
+        },
+        {
+          "qid": "2856",
+          "interaction": 0.14457859348136048
+        },
+        {
+          "qid": "2857",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2880",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2885",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2891",
+          "interaction": 0.5
+        },
+        {
+          "qid": "2895",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2903",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2923",
+          "interaction": 0.1573087202594411
+        },
+        {
+          "qid": "2964",
+          "interaction": -0.40298313359773236
+        },
+        {
+          "qid": "2968",
+          "interaction": 0.0
+        },
+        {
+          "qid": "2994",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3006",
+          "interaction": 0.01669675130105286
+        },
+        {
+          "qid": "3008",
+          "interaction": -0.22225251372098423
+        },
+        {
+          "qid": "3014",
+          "interaction": 0.27970318657943455
+        },
+        {
+          "qid": "3033",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3039",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3049",
+          "interaction": -0.21279887526935193
+        },
+        {
+          "qid": "3051",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3067",
+          "interaction": 0.047856779268274086
+        },
+        {
+          "qid": "3085",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3091",
+          "interaction": -0.044767968480335374
+        },
+        {
+          "qid": "3103",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3115",
+          "interaction": -0.0342386136114432
+        },
+        {
+          "qid": "3125",
+          "interaction": 0.053519473901208314
+        },
+        {
+          "qid": "3148",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3149",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3177",
+          "interaction": 0.14126697285982898
+        },
+        {
+          "qid": "3179",
+          "interaction": 0.05522517510763714
+        },
+        {
+          "qid": "3186",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3189",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3254",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3264",
+          "interaction": -0.017107918043312242
+        },
+        {
+          "qid": "3357",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3369",
+          "interaction": -0.0033009942361899303
+        },
+        {
+          "qid": "3394",
+          "interaction": 0.07968278827503221
+        },
+        {
+          "qid": "3404",
+          "interaction": -0.04746812342189943
+        },
+        {
+          "qid": "3405",
+          "interaction": 0.5693234419266069
+        },
+        {
+          "qid": "3446",
+          "interaction": 0.05769123302519208
+        },
+        {
+          "qid": "3451",
+          "interaction": 0.003288941872552617
+        },
+        {
+          "qid": "3453",
+          "interaction": 0.026870409803294693
+        },
+        {
+          "qid": "3480",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3490",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3500",
+          "interaction": -0.11476265209589259
+        },
+        {
+          "qid": "3503",
+          "interaction": -0.13978329970785397
+        },
+        {
+          "qid": "3512",
+          "interaction": 0.04566068575442683
+        },
+        {
+          "qid": "3528",
+          "interaction": 0.5
+        },
+        {
+          "qid": "3530",
+          "interaction": -0.23463936301137822
+        },
+        {
+          "qid": "3534",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3566",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3569",
+          "interaction": -0.36397895345985276
+        },
+        {
+          "qid": "3594",
+          "interaction": 0.24962000534843565
+        },
+        {
+          "qid": "3612",
+          "interaction": 0.027868423857440247
+        },
+        {
+          "qid": "3615",
+          "interaction": 0.2043823975884861
+        },
+        {
+          "qid": "3625",
+          "interaction": -0.31285248401517096
+        },
+        {
+          "qid": "3682",
+          "interaction": 0.059958425985248476
+        },
+        {
+          "qid": "3683",
+          "interaction": -0.16530294455245914
+        },
+        {
+          "qid": "3694",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3724",
+          "interaction": 0.08889710455927818
+        },
+        {
+          "qid": "3735",
+          "interaction": -0.13565197343244778
+        },
+        {
+          "qid": "3759",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3767",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3771",
+          "interaction": 0.025970189914505476
+        },
+        {
+          "qid": "3781",
+          "interaction": -0.6131471927654584
+        },
+        {
+          "qid": "3789",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3791",
+          "interaction": 0.14126697285982903
+        },
+        {
+          "qid": "3801",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3822",
+          "interaction": 0.09528277051292475
+        },
+        {
+          "qid": "3829",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3830",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3837",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3859",
+          "interaction": 0.3010299956639812
+        },
+        {
+          "qid": "3875",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3888",
+          "interaction": 0.0820081019176819
+        },
+        {
+          "qid": "3909",
+          "interaction": -0.19380020894018657
+        },
+        {
+          "qid": "3932",
+          "interaction": 0.08816615956456497
+        },
+        {
+          "qid": "3934",
+          "interaction": 0.0
+        },
+        {
+          "qid": "3995",
+          "interaction": -0.007757900941622153
+        },
+        {
+          "qid": "4007",
+          "interaction": -0.08720058184221396
+        },
+        {
+          "qid": "4011",
+          "interaction": 0.03494689153434538
+        },
+        {
+          "qid": "4019",
+          "interaction": -0.00405810929155459
+        },
+        {
+          "qid": "4031",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4037",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4047",
+          "interaction": -0.13905617951077553
+        },
+        {
+          "qid": "4071",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4084",
+          "interaction": -0.5776030491906213
+        },
+        {
+          "qid": "4102",
+          "interaction": 0.13012668333070052
+        },
+        {
+          "qid": "4103",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4105",
+          "interaction": -0.44158011035778233
+        },
+        {
+          "qid": "4116",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4125",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4142",
+          "interaction": 0.24176889177673416
+        },
+        {
+          "qid": "4153",
+          "interaction": 0.026400050467840885
+        },
+        {
+          "qid": "4179",
+          "interaction": 0.4561762491611486
+        },
+        {
+          "qid": "4188",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4205",
+          "interaction": 0.1759826663829996
+        },
+        {
+          "qid": "4233",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4265",
+          "interaction": -0.12876659536354712
+        },
+        {
+          "qid": "4286",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4289",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4306",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4312",
+          "interaction": -0.1677935818649784
+        },
+        {
+          "qid": "4335",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4339",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4394",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4409",
+          "interaction": 0.08420870271650088
+        },
+        {
+          "qid": "4411",
+          "interaction": 0.13565197343244773
+        },
+        {
+          "qid": "4414",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4415",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4433",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4447",
+          "interaction": -0.6671114228432606
+        },
+        {
+          "qid": "4464",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "4465",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4484",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4499",
+          "interaction": -0.1420449044364351
+        },
+        {
+          "qid": "4500",
+          "interaction": -0.019806700808917943
+        },
+        {
+          "qid": "4504",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4514",
+          "interaction": 0.016195121971692428
+        },
+        {
+          "qid": "4523",
+          "interaction": -0.21834890257412193
+        },
+        {
+          "qid": "4539",
+          "interaction": -0.2640681225725909
+        },
+        {
+          "qid": "4571",
+          "interaction": -0.2771276609042197
+        },
+        {
+          "qid": "4600",
+          "interaction": -0.6666666666666667
+        },
+        {
+          "qid": "4605",
+          "interaction": 0.08671382849411974
+        },
+        {
+          "qid": "4615",
+          "interaction": 0.13263374314830795
+        },
+        {
+          "qid": "4640",
+          "interaction": 0.15642624200758548
+        },
+        {
+          "qid": "4641",
+          "interaction": -0.0862495666597962
+        },
+        {
+          "qid": "4678",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4681",
+          "interaction": 0.08027921085181244
+        },
+        {
+          "qid": "4700",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4714",
+          "interaction": 0.08911321668509609
+        },
+        {
+          "qid": "4756",
+          "interaction": 0.3333333333333333
+        },
+        {
+          "qid": "4767",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4775",
+          "interaction": 0.09734322474005974
+        },
+        {
+          "qid": "4777",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4785",
+          "interaction": 0.11314719276545837
+        },
+        {
+          "qid": "4804",
+          "interaction": -0.07064171895532012
+        },
+        {
+          "qid": "4813",
+          "interaction": -0.5774102796702492
+        },
+        {
+          "qid": "4823",
+          "interaction": -0.2809226418181088
+        },
+        {
+          "qid": "4827",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4837",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4844",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4845",
+          "interaction": 0.1289214559996631
+        },
+        {
+          "qid": "4846",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4863",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4865",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4920",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4942",
+          "interaction": 0.4097266610092305
+        },
+        {
+          "qid": "4946",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4955",
+          "interaction": 0.0
+        },
+        {
+          "qid": "4962",
+          "interaction": 0.045660685754426694
+        },
+        {
+          "qid": "4968",
+          "interaction": 0.011965169346093318
+        },
+        {
+          "qid": "4981",
+          "interaction": 0.0939745644653176
+        },
+        {
+          "qid": "4999",
+          "interaction": 0.11284514134893525
+        },
+        {
+          "qid": "5021",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5030",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5045",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5054",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5061",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5064",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5067",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5080",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5083",
+          "interaction": -0.41972078914818756
+        },
+        {
+          "qid": "5085",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5086",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5090",
+          "interaction": -0.3934024321712723
+        },
+        {
+          "qid": "5125",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5134",
+          "interaction": 0.25316479533421143
+        },
+        {
+          "qid": "5150",
+          "interaction": -0.7430599943425638
+        },
+        {
+          "qid": "5155",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5172",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5178",
+          "interaction": -0.03301494808483443
+        },
+        {
+          "qid": "5185",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5196",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5206",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5228",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5231",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5241",
+          "interaction": 0.14188568801661747
+        },
+        {
+          "qid": "5254",
+          "interaction": 0.02498103320089337
+        },
+        {
+          "qid": "5255",
+          "interaction": 0.053097570474025524
+        },
+        {
+          "qid": "5264",
+          "interaction": -5.551115123125783e-17
+        },
+        {
+          "qid": "5271",
+          "interaction": 0.15642624200758543
+        },
+        {
+          "qid": "5331",
+          "interaction": -0.06932344192660694
+        },
+        {
+          "qid": "5343",
+          "interaction": -0.3010299956639812
+        },
+        {
+          "qid": "5347",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5356",
+          "interaction": 0.01039377481284759
+        },
+        {
+          "qid": "5369",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5374",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5380",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5402",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5410",
+          "interaction": 0.17319681505689122
+        },
+        {
+          "qid": "5422",
+          "interaction": 0.03400444570136693
+        },
+        {
+          "qid": "5427",
+          "interaction": 0.39473975594729416
+        },
+        {
+          "qid": "5460",
+          "interaction": 0.06791791489182111
+        },
+        {
+          "qid": "5464",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5503",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5505",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5511",
+          "interaction": -0.3057842665586007
+        },
+        {
+          "qid": "5534",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5549",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5585",
+          "interaction": -0.37715708417218474
+        },
+        {
+          "qid": "5592",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5616",
+          "interaction": 0.5
+        },
+        {
+          "qid": "5620",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5646",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5653",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5683",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5710",
+          "interaction": -0.9642630869047908
+        },
+        {
+          "qid": "5741",
+          "interaction": -0.5706417189553201
+        },
+        {
+          "qid": "5763",
+          "interaction": 0.17319681505689122
+        },
+        {
+          "qid": "5782",
+          "interaction": 0.12517394053908856
+        },
+        {
+          "qid": "5790",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5808",
+          "interaction": -0.6666666666666667
+        },
+        {
+          "qid": "5853",
+          "interaction": -0.32663358108836144
+        },
+        {
+          "qid": "5862",
+          "interaction": 0.017281541981765347
+        },
+        {
+          "qid": "5888",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5903",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5906",
+          "interaction": 0.1081498334396433
+        },
+        {
+          "qid": "5940",
+          "interaction": 0.0
+        },
+        {
+          "qid": "5951",
+          "interaction": 0.13020682681460954
+        },
+        {
+          "qid": "5970",
+          "interaction": 0.02511555052976716
+        },
+        {
+          "qid": "5981",
+          "interaction": 0.07684034797969919
+        },
+        {
+          "qid": "5993",
+          "interaction": -0.0952684023693165
+        },
+        {
+          "qid": "6002",
+          "interaction": -0.026861325155108973
+        },
+        {
+          "qid": "6004",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6005",
+          "interaction": 0.04061466121226276
+        },
+        {
+          "qid": "6009",
+          "interaction": 0.022873853774688868
+        },
+        {
+          "qid": "6041",
+          "interaction": 0.017281541981765347
+        },
+        {
+          "qid": "6080",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6110",
+          "interaction": -0.05450809381358268
+        },
+        {
+          "qid": "6121",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6122",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6131",
+          "interaction": 0.028362183799160057
+        },
+        {
+          "qid": "6133",
+          "interaction": 0.08027921085181244
+        },
+        {
+          "qid": "6142",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6146",
+          "interaction": 0.3057868113239395
+        },
+        {
+          "qid": "6199",
+          "interaction": -0.27336487746566335
+        },
+        {
+          "qid": "6219",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6221",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6252",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6262",
+          "interaction": 0.30884878848933894
+        },
+        {
+          "qid": "6278",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6395",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6410",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6420",
+          "interaction": -0.26485490763138064
+        },
+        {
+          "qid": "6441",
+          "interaction": 0.04382375083885143
+        },
+        {
+          "qid": "6467",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6468",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6479",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6525",
+          "interaction": -0.1604299375334175
+        },
+        {
+          "qid": "6554",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6562",
+          "interaction": -0.3565156962452858
+        },
+        {
+          "qid": "6611",
+          "interaction": 0.014025039229678016
+        },
+        {
+          "qid": "6612",
+          "interaction": -0.23463936301137822
+        },
+        {
+          "qid": "6625",
+          "interaction": -0.9693543798734805
+        },
+        {
+          "qid": "6629",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6635",
+          "interaction": 0.020892934897104753
+        },
+        {
+          "qid": "6644",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6647",
+          "interaction": -0.0325320165108306
+        },
+        {
+          "qid": "6668",
+          "interaction": 0.088166159564565
+        },
+        {
+          "qid": "6679",
+          "interaction": 0.015159269147756393
+        },
+        {
+          "qid": "6683",
+          "interaction": 0.08159771292653523
+        },
+        {
+          "qid": "6713",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6715",
+          "interaction": -0.08027921085181244
+        },
+        {
+          "qid": "6746",
+          "interaction": 0.033831740038596014
+        },
+        {
+          "qid": "6787",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6792",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6800",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6803",
+          "interaction": 0.01824566818821105
+        },
+        {
+          "qid": "6807",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6814",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6832",
+          "interaction": 0.6381282259663517
+        },
+        {
+          "qid": "6835",
+          "interaction": 0.12278468466195075
+        },
+        {
+          "qid": "6849",
+          "interaction": 0.06932344192660694
+        },
+        {
+          "qid": "6862",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6867",
+          "interaction": 0.13743816645714543
+        },
+        {
+          "qid": "6875",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6890",
+          "interaction": 0.01879027595113203
+        },
+        {
+          "qid": "6891",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6896",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6901",
+          "interaction": 0.05680321404096009
+        },
+        {
+          "qid": "6907",
+          "interaction": -0.38685280723454163
+        },
+        {
+          "qid": "6909",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6959",
+          "interaction": 0.0
+        },
+        {
+          "qid": "6985",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7017",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7068",
+          "interaction": -0.0051743323919753725
+        },
+        {
+          "qid": "7071",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7080",
+          "interaction": 0.5700896661289405
+        },
+        {
+          "qid": "7096",
+          "interaction": -0.04074231032229342
+        },
+        {
+          "qid": "7098",
+          "interaction": -0.7741993627162831
+        },
+        {
+          "qid": "7105",
+          "interaction": 0.03230333766935212
+        },
+        {
+          "qid": "7109",
+          "interaction": 0.020565553963194927
+        },
+        {
+          "qid": "7124",
+          "interaction": 0.14025911241367706
+        },
+        {
+          "qid": "7141",
+          "interaction": 0.17723928678404774
+        },
+        {
+          "qid": "7145",
+          "interaction": -0.015159269147756504
+        },
+        {
+          "qid": "7178",
+          "interaction": -0.9771261462253111
+        },
+        {
+          "qid": "7188",
+          "interaction": 0.3328885771567393
+        },
+        {
+          "qid": "7205",
+          "interaction": 0.36907024642854247
+        },
+        {
+          "qid": "7206",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7218",
+          "interaction": 0.04382375083885143
+        },
+        {
+          "qid": "7221",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7269",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7279",
+          "interaction": -0.04352326691100186
+        },
+        {
+          "qid": "7295",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7311",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7326",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7329",
+          "interaction": -0.38685280723454163
+        },
+        {
+          "qid": "7344",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7345",
+          "interaction": -0.16384270798864886
+        },
+        {
+          "qid": "7377",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7431",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7441",
+          "interaction": 0.05309757047402555
+        },
+        {
+          "qid": "7445",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7448",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7456",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7463",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7467",
+          "interaction": 0.13092975357145753
+        },
+        {
+          "qid": "7484",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7509",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7512",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7513",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7529",
+          "interaction": 0.02612668594665246
+        },
+        {
+          "qid": "7533",
+          "interaction": -0.20438239758848611
+        },
+        {
+          "qid": "7534",
+          "interaction": 0.05764756704059787
+        },
+        {
+          "qid": "7590",
+          "interaction": 0.024981033200893288
+        },
+        {
+          "qid": "7592",
+          "interaction": -0.30693328286549243
+        },
+        {
+          "qid": "7594",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7622",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7633",
+          "interaction": 0.20249282224792214
+        },
+        {
+          "qid": "7674",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7700",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7702",
+          "interaction": -0.04116815003411642
+        },
+        {
+          "qid": "7705",
+          "interaction": -0.195333363877444
+        },
+        {
+          "qid": "7734",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7747",
+          "interaction": -0.19553169075078347
+        },
+        {
+          "qid": "7754",
+          "interaction": -0.8562071871080221
+        },
+        {
+          "qid": "7758",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7801",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7803",
+          "interaction": 0.02498103320089337
+        },
+        {
+          "qid": "7823",
+          "interaction": 0.008385286524652869
+        },
+        {
+          "qid": "7876",
+          "interaction": 0.04382375083885143
+        },
+        {
+          "qid": "7879",
+          "interaction": -0.006773982623103636
+        },
+        {
+          "qid": "7880",
+          "interaction": 0.46354476503304876
+        },
+        {
+          "qid": "7911",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7925",
+          "interaction": 0.17494342820281641
+        },
+        {
+          "qid": "7928",
+          "interaction": -0.21279887526935187
+        },
+        {
+          "qid": "7936",
+          "interaction": 0.0
+        },
+        {
+          "qid": "7992",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8002",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8005",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8013",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8017",
+          "interaction": -0.27164112594687734
+        },
+        {
+          "qid": "8034",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8040",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8072",
+          "interaction": 0.18971836445006274
+        },
+        {
+          "qid": "8079",
+          "interaction": 0.008385286524652757
+        },
+        {
+          "qid": "8102",
+          "interaction": -0.09556359936716999
+        },
+        {
+          "qid": "8116",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8121",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8202",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8230",
+          "interaction": 0.2640681225725909
+        },
+        {
+          "qid": "8247",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8271",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8275",
+          "interaction": -0.25528228811460346
+        },
+        {
+          "qid": "8296",
+          "interaction": -0.15743258597512988
+        },
+        {
+          "qid": "8332",
+          "interaction": 0.15200118581844582
+        },
+        {
+          "qid": "8351",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8378",
+          "interaction": -0.08659840752844561
+        },
+        {
+          "qid": "8456",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8475",
+          "interaction": -0.21584005098614933
+        },
+        {
+          "qid": "8507",
+          "interaction": -0.36926780146674987
+        },
+        {
+          "qid": "8512",
+          "interaction": -0.38231860693668146
+        },
+        {
+          "qid": "8513",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8532",
+          "interaction": -0.3128121749709796
+        },
+        {
+          "qid": "8537",
+          "interaction": 0.03230333766935212
+        },
+        {
+          "qid": "8539",
+          "interaction": -0.11284514134893528
+        },
+        {
+          "qid": "8544",
+          "interaction": 0.0338317400385959
+        },
+        {
+          "qid": "8592",
+          "interaction": -0.0061842163920445
+        },
+        {
+          "qid": "8632",
+          "interaction": 0.27195507128534346
+        },
+        {
+          "qid": "8635",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8702",
+          "interaction": -0.0325320165108306
+        },
+        {
+          "qid": "8779",
+          "interaction": 0.026870409803294665
+        },
+        {
+          "qid": "8789",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8795",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8832",
+          "interaction": 0.36907024642854247
+        },
+        {
+          "qid": "8834",
+          "interaction": -0.14933774823680945
+        },
+        {
+          "qid": "8855",
+          "interaction": 0.15642624200758548
+        },
+        {
+          "qid": "8874",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8934",
+          "interaction": -0.3065735963827292
+        },
+        {
+          "qid": "8937",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8947",
+          "interaction": -0.042505473810138306
+        },
+        {
+          "qid": "8959",
+          "interaction": -0.0287771409762001
+        },
+        {
+          "qid": "8970",
+          "interaction": 0.0
+        },
+        {
+          "qid": "8974",
+          "interaction": -0.024622258361870264
+        },
+        {
+          "qid": "8982",
+          "interaction": -0.033831740038596014
+        },
+        {
+          "qid": "9060",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9088",
+          "interaction": 0.17723928678404774
+        },
+        {
+          "qid": "9108",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9115",
+          "interaction": 0.11844763163712507
+        },
+        {
+          "qid": "9126",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9164",
+          "interaction": 0.008766338143769203
+        },
+        {
+          "qid": "9174",
+          "interaction": -0.01871390757658256
+        },
+        {
+          "qid": "9188",
+          "interaction": 0.17723928678404777
+        },
+        {
+          "qid": "9245",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9275",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9291",
+          "interaction": 0.18457569677956817
+        },
+        {
+          "qid": "9296",
+          "interaction": -0.2640681225725909
+        },
+        {
+          "qid": "9329",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9332",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9381",
+          "interaction": -0.059958425985248504
+        },
+        {
+          "qid": "9385",
+          "interaction": 0.11314719276545837
+        },
+        {
+          "qid": "9391",
+          "interaction": -0.32029522658615533
+        },
+        {
+          "qid": "9403",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9481",
+          "interaction": -0.08027921085181244
+        },
+        {
+          "qid": "9487",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9548",
+          "interaction": -0.09778798091665375
+        },
+        {
+          "qid": "9556",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9565",
+          "interaction": 0.010955993971215161
+        },
+        {
+          "qid": "9598",
+          "interaction": 0.3461104969122482
+        },
+        {
+          "qid": "9617",
+          "interaction": 0.006184216392044473
+        },
+        {
+          "qid": "9633",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9643",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9644",
+          "interaction": 0.5900948219818691
+        },
+        {
+          "qid": "9646",
+          "interaction": -0.2547221533785411
+        },
+        {
+          "qid": "9668",
+          "interaction": 0.06747890804517598
+        },
+        {
+          "qid": "9701",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9733",
+          "interaction": 0.0207742685751377
+        },
+        {
+          "qid": "9735",
+          "interaction": 0.31546487678572877
+        },
+        {
+          "qid": "9737",
+          "interaction": 0.1117542671024041
+        },
+        {
+          "qid": "9771",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9808",
+          "interaction": 0.18154179253735267
+        },
+        {
+          "qid": "9824",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9871",
+          "interaction": 0.008929496180075075
+        },
+        {
+          "qid": "9882",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9925",
+          "interaction": 0.019806700808917888
+        },
+        {
+          "qid": "9929",
+          "interaction": 0.2719550712853436
+        },
+        {
+          "qid": "9961",
+          "interaction": 0.0
+        },
+        {
+          "qid": "9979",
+          "interaction": 0.1465874615167691
+        },
+        {
+          "qid": "10034",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10039",
+          "interaction": 0.11521168128766429
+        },
+        {
+          "qid": "10109",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10122",
+          "interaction": -0.10858660857635208
+        },
+        {
+          "qid": "10136",
+          "interaction": 0.10571790701171527
+        },
+        {
+          "qid": "10137",
+          "interaction": 0.2890648263178879
+        },
+        {
+          "qid": "10152",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10183",
+          "interaction": -0.17723928678404777
+        },
+        {
+          "qid": "10213",
+          "interaction": -0.1358606880443905
+        },
+        {
+          "qid": "10246",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10267",
+          "interaction": -0.09803928583135704
+        },
+        {
+          "qid": "10414",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10447",
+          "interaction": 0.09397456446531766
+        },
+        {
+          "qid": "10462",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10482",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10497",
+          "interaction": -0.13708259747079032
+        },
+        {
+          "qid": "10526",
+          "interaction": 0.17723928678404777
+        },
+        {
+          "qid": "10547",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10558",
+          "interaction": -0.04250547381013825
+        },
+        {
+          "qid": "10596",
+          "interaction": -0.1356745750298587
+        },
+        {
+          "qid": "10601",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10628",
+          "interaction": -0.3583882682444948
+        },
+        {
+          "qid": "10639",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10645",
+          "interaction": -0.04900243201403315
+        },
+        {
+          "qid": "10674",
+          "interaction": 0.18123904707537958
+        },
+        {
+          "qid": "10710",
+          "interaction": 0.4291047362721658
+        },
+        {
+          "qid": "10734",
+          "interaction": -0.08219926031706015
+        },
+        {
+          "qid": "10792",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10808",
+          "interaction": 0.05309757047402555
+        },
+        {
+          "qid": "10809",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10812",
+          "interaction": 0.0768531564439266
+        },
+        {
+          "qid": "10827",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10845",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10912",
+          "interaction": 0.03230333766935212
+        },
+        {
+          "qid": "10932",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10975",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10979",
+          "interaction": 0.0
+        },
+        {
+          "qid": "10994",
+          "interaction": 0.053740819606589385
+        },
+        {
+          "qid": "11039",
+          "interaction": -0.11538645340123307
+        },
+        {
+          "qid": "11054",
+          "interaction": 0.0
+        },
+        {
+          "qid": "11088",
+          "interaction": 0.0
+        }
+      ],
+      "p_holm": 1.0,
+      "p_bh": 0.7900524868782804
+    }
+  ]
+}

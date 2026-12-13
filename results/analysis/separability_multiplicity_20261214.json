@@ -1,0 +1,173 @@
+{
+  "source": "results\\analysis\\separability_common_20261214.json",
+  "method": "paired query percentile bootstrap; Holm and Benjamini-Hochberg within each family",
+  "family_common_effects": {
+    "fiqa:bge:positive_effect": {
+      "dataset": "fiqa",
+      "model": "bge",
+      "effect": "positive_effect",
+      "queries": 68,
+      "mean": 0.18337076539501065,
+      "ci95": [
+        0.1202242191148928,
+        0.24938202667750115
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.001999500124968758,
+      "p_bh": 0.00033325002082812633
+    },
+    "fiqa:bge:competitor_effect": {
+      "dataset": "fiqa",
+      "model": "bge",
+      "effect": "competitor_effect",
+      "queries": 68,
+      "mean": 0.025335355759739157,
+      "ci95": [
+        -0.005120550076755798,
+        0.056907649328531255
+      ],
+      "p_bootstrap": 0.11197200699825044,
+      "p_holm": 0.11197200699825044,
+      "p_bh": 0.11197200699825044
+    },
+    "fiqa:qwen:positive_effect": {
+      "dataset": "fiqa",
+      "model": "qwen",
+      "effect": "positive_effect",
+      "queries": 68,
+      "mean": 0.1331921856663254,
+      "ci95": [
+        0.0801549581174764,
+        0.18728759262409628
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.001999500124968758,
+      "p_bh": 0.00033325002082812633
+    },
+    "fiqa:qwen:competitor_effect": {
+      "dataset": "fiqa",
+      "model": "qwen",
+      "effect": "competitor_effect",
+      "queries": 68,
+      "mean": 0.1053161020270756,
+      "ci95": [
+        0.07625621692371866,
+        0.13421337507888148
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.001999500124968758,
+      "p_bh": 0.00033325002082812633
+    },
+    "nfcorpus:bge:positive_effect": {
+      "dataset": "nfcorpus",
+      "model": "bge",
+      "effect": "positive_effect",
+      "queries": 120,
+      "mean": 0.08459543580528063,
+      "ci95": [
+        0.0441848027632409,
+        0.12357882661047695
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.001999500124968758,
+      "p_bh": 0.00033325002082812633
+    },
+    "nfcorpus:bge:competitor_effect": {
+      "dataset": "nfcorpus",
+      "model": "bge",
+      "effect": "competitor_effect",
+      "queries": 120,
+      "mean": 0.05841352277422951,
+      "ci95": [
+        0.02993384120316175,
+        0.08650738057691938
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.001999500124968758,
+      "p_bh": 0.00033325002082812633
+    },
+    "nfcorpus:qwen:positive_effect": {
+      "dataset": "nfcorpus",
+      "model": "qwen",
+      "effect": "positive_effect",
+      "queries": 120,
+      "mean": 0.05393586888634173,
+      "ci95": [
+        0.01437487880542294,
+        0.09190637449610359
+      ],
+      "p_bootstrap": 0.0069982504373906525,
+      "p_holm": 0.013996500874781305,
+      "p_bh": 0.007998000499875032
+    },
+    "nfcorpus:qwen:competitor_effect": {
+      "dataset": "nfcorpus",
+      "model": "qwen",
+      "effect": "competitor_effect",
+      "queries": 120,
+      "mean": 0.14300206576283253,
+      "ci95": [
+        0.112786690237808,
+        0.1725244156828635
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.001999500124968758,
+      "p_bh": 0.00033325002082812633
+    }
+  },
+  "family_qwen_minus_bge": {
+    "fiqa:positive_effect": {
+      "dataset": "fiqa",
+      "effect": "qwen_minus_bge_positive_effect",
+      "queries": 68,
+      "mean": -0.05017857972868518,
+      "ci95": [
+        -0.10550444940721906,
+        0.003811284396878098
+      ],
+      "p_bootstrap": 0.07148212946763309,
+      "p_holm": 0.09547613096725818,
+      "p_bh": 0.07148212946763309
+    },
+    "fiqa:competitor_effect": {
+      "dataset": "fiqa",
+      "effect": "qwen_minus_bge_competitor_effect",
+      "queries": 68,
+      "mean": 0.07998074626733642,
+      "ci95": [
+        0.054132748617854436,
+        0.10641717028041996
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.000999750062484379,
+      "p_bh": 0.0004998750312421895
+    },
+    "nfcorpus:positive_effect": {
+      "dataset": "nfcorpus",
+      "effect": "qwen_minus_bge_positive_effect",
+      "queries": 120,
+      "mean": -0.030659566918938893,
+      "ci95": [
+        -0.060955540252321916,
+        -0.0005438582430298147
+      ],
+      "p_bootstrap": 0.04773806548362909,
+      "p_holm": 0.09547613096725818,
+      "p_bh": 0.06365075397817212
+    },
+    "nfcorpus:competitor_effect": {
+      "dataset": "nfcorpus",
+      "effect": "qwen_minus_bge_competitor_effect",
+      "queries": 120,
+      "mean": 0.08458854298860305,
+      "ci95": [
+        0.06186970316388508,
+        0.10890951092510834
+      ],
+      "p_bootstrap": 0.00024993751562109475,
+      "p_holm": 0.000999750062484379,
+      "p_bh": 0.0004998750312421895
+    }
+  },
+  "scifact_note": "SciFact has one common query; no interval or test is reported."
+}

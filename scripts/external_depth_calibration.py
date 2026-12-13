@@ -184,6 +184,8 @@ def main():
     ap.add_argument("--retrieval", type=Path, help="Optional frozen retrieval rows; use row['first'][:topk] as the candidate pool")
     ap.add_argument("--lambdas", default="0,0.05,3")
     ap.add_argument("--retreco-lambdas", default="30:1.45,50:1.70,60:1.65,75:1.65,100:1.80")
+    ap.add_argument("--query-prefix", default=PREFIX, help="Prefix applied to every query before dense encoding")
+    ap.add_argument("--doc-prefix", default="", help="Prefix applied to every document before dense encoding")
     args = ap.parse_args()
 
     torch.manual_seed(13)
@@ -202,7 +204,7 @@ def main():
 
     corpus_ids = [d["_id"] for d in corpus]
     corpus_text = [
-        (d.get("title", "") + " " + d.get("text", "")).strip() for d in corpus
+        args.doc_prefix + (d.get("title", "") + " " + d.get("text", "")).strip() for d in corpus
     ]
     corpus_index = {doc: i for i, doc in enumerate(corpus_ids)}
     frozen = {}
@@ -224,7 +226,7 @@ def main():
         corpus_text, dense_model, dense_tok, device, args.dense_batch, args.max_length
     )
     query_emb, dense_query_seconds = encode_dense(
-        [PREFIX + qid_text[q] for q in qids],
+        [args.query_prefix + qid_text[q] for q in qids],
         dense_model,
         dense_tok,
         device,
@@ -305,13 +307,13 @@ def main():
         "dense_topk": topk,
         "device": str(device),
         "metric": "trec_eval ndcg_cut.10 (linear qrels gain)",
-        "pool_source": "frozen retrieval.first[:topk]" if frozen else "recomputed mxbai top-k",
+        "pool_source": "frozen retrieval.first[:topk]" if frozen else "recomputed dense top-k",
         "dense_seconds": {"documents": dense_doc_seconds, "queries": dense_query_seconds},
         "ce_seconds_top100": ce_seconds,
         "ce_input_tokens_top100": ce_tokens,
         "ce_peak_mib": ce_peak_mib,
         "config": {
-            "dense_prefix": PREFIX,
+            "dense_prefix": {"query": args.query_prefix, "document": args.doc_prefix},
             "ce_max_length": args.max_length,
             "ce_pooling": "single-window max_length; no multi-window split",
             "lambdas": [float(x) for x in lam_grid],
