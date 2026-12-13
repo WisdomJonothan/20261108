@@ -127,7 +127,7 @@ At K=100, the query-weight diagnostic is:
 
 **Findings.**
 
-1. A single global weight is not a no-op: it improves K=40/50/60/75 by +.00232/+.00552/+.00442/+.00264, and K=50 (.27198) slightly exceeds K=100 equal-z (.27169) while using **51.4% fewer BGE tokens** (55.79M vs 114.90M). At K=30 and K=100 the same cross-fitted procedure loses .00135 and .00112, so this is a depth-dependent cost-accuracy baseline, not a universal win.
+1. A single global weight is not a no-op: it improves K=40/50/60/75 by +.00232/+.00552/+.00442/+.00264, and K=50 (.27198) slightly exceeds K=100 equal-z (.27169) while using **51.4% fewer BGE tokens** (55.79M vs 114.90M). At K=30 and K=100 the same cross-fitted procedure loses .00135 and .00112, so this is a depth-dependent cost-accuracy baseline, not a universal win. The K=50 and K=60 cells are point estimates; no paired CI for “global λ at K” versus “equal-z at 100” has been computed, so this is a frontier candidate, not a significance claim.
 2. The global oracle λ=1.8 is inside the searched 0–3 grid (step .05), not at its edge. Its gain over equal-z is only +.00123, within the noise of a single TRAIN evaluation.
 3. The cross-fitted global weight loses .00112 at K=100. This does **not** test a query-conditioned predictor; it only rejects one global scalar at that depth.
 4. Permuting weights across queries costs .00566 on average, so the query-weight pairing is not pure noise. The effect does not translate into a deployable gain: a per-query model must beat both equal-z and the cross-fitted global baseline at matched K.
@@ -151,7 +151,7 @@ The same global λ values were transferred to the frozen BRIGHT mxbai + RETECO-t
 Three observations matter.
 
 1. **The direction transfers.** The global-λ arm is positive at every width; K=30, 40 and 60 have query-level intervals above zero. K=50, 75 and 100 cross zero, so this is a consistent point estimate, not a uniformly significant gain.
-2. **The cost–accuracy frontier also transfers, but not at 30.** BRIGHT K=60 with global λ reaches .16860, above the K=100 equal-z .16731, while using 39.4% fewer BGE tokens. K=50 is .16661, slightly below .16731. At K=30 the transfer arm is .16340, still .00391 below K=100 equal-z: **global weights do not rescue a 30-document budget.**
+2. **The cost–accuracy frontier also transfers, but not at 30.** BRIGHT K=60 with global λ reaches .16860, above the K=100 equal-z .16731, while using 39.4% fewer BGE tokens. K=50 is .16661, slightly below .16731. At K=30 the transfer arm is .16340, still .00391 below K=100 equal-z: **global weights do not rescue a 30-document budget.** The K=60-vs-K=100 gap is +.00130 and is not accompanied by a paired CI for the difference, so it is a point-estimate frontier, not a demonstrated improvement.
 3. **The result survives the seven-query lexical-overlap screen.** Removing the seven BRIGHT questions with RETECO source-text overlap leaves 1,377 questions: K=60 becomes .16885 and K=100 equal-z .16768, so the +.00117 gap remains. The full-1,384 panel is the primary result; the clean panel is the sensitivity check.
 
 The BRIGHT decomposition uses the same two-by-two design as Section 4:
@@ -166,6 +166,34 @@ The BRIGHT decomposition uses the same two-by-two design as Section 4:
 Averaging the two orders gives **candidate-order +.00426**, **scale +.00410**, total +.00836; the scale contribution is **49.0%**, essentially the same as the 48.8% RETECO fixed-reference share in Section 4. This is the strongest cross-dataset evidence in P0: the “more candidates” gain is roughly half a score-normalization effect on both datasets.
 
 Caveats: BRIGHT has been used in earlier repository experiments, so it is not an untouched benchmark; the λ values were selected on RETECO and transferred post hoc; the K=50/60/75 weights are broad-grid choices, not nested per-dataset tuning; and the intervals are query-level, while the domain-level intervals at K=50/60/75 cross zero. The generated table is in `docs/P0_TABLES_GENERATED_20261213.md`; the artifact is `results/analysis/bright_depth_weight_transfer_20261213.json.gz`.
+
+### 5.2 Joint depth × weight surface
+
+The global-weight result is not a single K=50/60 trick: depth and λ trade off along a surface. I swept λ from 0 to 3 in steps of .05 at every depth, holding the same 1,211 queries and the same frozen scores. This sweep is **in-sample** over λ; the best λ at each K is an oracle for that K, not a deployable estimate. The cross-fitted values in Section 5 remain the deployable baseline.
+
+| K | Equal-z | Best λ (in-sample) | Best nDCG@10 | Gain |
+|---:|---:|---:|---:|---:|
+| 10 | .24322 | 0.90 | .24456 | +.00134 |
+| 15 | .25677 | 1.50 | .26282 | +.00605 |
+| 20 | .25972 | 1.45 | .26413 | +.00441 |
+| 30 | .26242 | 1.45 | .26694 | +.00453 |
+| 40 | .26524 | 1.50 | .27169 | +.00646 |
+| 50 | .26646 | 1.70 | .27296 | +.00650 |
+| 60 | .26735 | 1.65 | .27245 | +.00510 |
+| 75 | .26987 | 1.65 | .27321 | +.00334 |
+| 90 | .26971 | 1.80 | .27287 | +.00316 |
+| 100 | .27169 | 1.80 | .27293 | +.00123 |
+
+![Joint depth × fusion weight surface](../results/analysis/joint_depth_weight_p0_heatmap_20261213.png)
+
+**Findings.**
+
+1. The best λ is not constant: it is .90 at K=10, 1.45–1.50 for K=15–40, 1.70 at K=50, 1.65 for K=60–75, and 1.80 at K=90–100. The shallow and deep ends want different weights, but the middle is a plateau rather than a clean monotone function.
+2. Depth can be partly substituted by weight: K=40 with λ=1.50 reaches .27169, essentially the K=100 equal-z .27169, and K=50 with λ=1.70 reaches .27296. The surface maximum is K=75 at .27321, but K=50, K=75, K=90 and K=100 are within .0004 of one another; this is not a separation supported by a paired CI.
+3. The gain over equal-z is largest at K=40–50 (+.0065) and smallest at K=100 (+.0012). The equal-weight curve therefore understates the shallow-depth frontier; it does not show that 30 documents suffice.
+4. This is a descriptive map, not a new method: the oracle λ uses the evaluation labels. It motivates a cross-fitted or external selection rule, not a claim that K=50 is universally optimal.
+
+Artifacts: `scripts/joint_depth_weight_p0.py`, `scripts/plot_joint_depth_weight_p0.py`, `results/analysis/joint_depth_weight_p0_full_20261213.json.gz`, `results/analysis/joint_depth_weight_p0_heatmap_20261213.png`.
 
 ---
 
