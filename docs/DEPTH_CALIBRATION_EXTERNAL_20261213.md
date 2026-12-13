@@ -157,6 +157,8 @@ The table separates two cases that the aggregate nDCG alone conflates:
 
 The diagnostic therefore rejects a simple “external datasets have no headroom” story: it fits SciFact’s candidate-expansion ceiling, but not NFCorpus. The remaining bottleneck is **score identifiability of deep relevant documents**, not candidate availability alone. This is descriptive evidence over three datasets; it does not identify a causal mechanism, and the RETECO depth oracle is an upper bound computed against sparse TRAIN qrels.
 
+Pool alignment check: recomputing dense-only nDCG from `retrieval.first[:K]` reproduces the external calibration artifact (SciFact .747279 at both K30 and K100; NFCorpus .394606/.394606 vs the artifact’s .394642/.394642, a difference from query filtering). The oracle therefore uses the same candidate ordering as the curves, not the separate BGE score packet from the second-retriever experiment.
+
 ## 5. Normalization decomposition
 
 For RETECO, the fixed-reference intervention at K30 is the cleanest test: keep the 30 candidates and change only the reference used to standardize BGE and dense scores. Equal-z K30 is .262416; fixed-reference K30 is .266941. The gain is +.004525, or **48.8%** of the +.009278 depth gain.
