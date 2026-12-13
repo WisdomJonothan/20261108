@@ -1,0 +1,49 @@
+{
+  "dataset": "scidocs",
+  "n_queries": 1000,
+  "n_docs": 25657,
+  "metric": "linear-gain nDCG@10 over full qrels; K30 reranks only the first 30 candidates",
+  "evaluation": "eval_at takes argsort of scores[:k] and then the first 10",
+  "curves": {
+    "30": {
+      "e5": 0.2048298668388186,
+      "bge": 0.18630533158026533,
+      "fusion": 0.20911309508725226,
+      "recall": 0.3184166666666667,
+      "oracle": 0.41094316501305594
+    },
+    "100": {
+      "e5": 0.2048298668388186,
+      "bge": 0.1794448258562377,
+      "fusion": 0.2100931645361843,
+      "recall": 0.44906666666666667,
+      "oracle": 0.5476340675256159
+    }
+  },
+  "e5_depth_gain": {
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "bge_depth_gain": {
+    "mean": -0.006860505724027619,
+    "ci95": [
+      -0.010720682189151452,
+      -0.0029622852186971874
+    ]
+  },
+  "fusion_depth_gain": {
+    "mean": 0.0009800694489320594,
+    "ci95": [
+      -0.00043954864565747724,
+      0.0024400994845319834
+    ]
+  },
+  "fusion": "equal-z: z(E5) + z(BGE), restricted to the first k candidates",
+  "provenance": {
+    "note": "see cross_retriever_provenance_multi.py for source tracing"
+  },
+  "old_bug_short_top10_queries": 875
+}

@@ -92,7 +92,7 @@ def main():
         raise SystemExit("Use a fresh output")
 
     report = load_report(args.report)
-    dataset = report.get("dataset", "unknown")
+    dataset = report.get("dataset") or report.get("summary", {}).get("dataset", "unknown")
     rows = report["rows"]
     if dataset == "fiqa":
         if args.data is None:

@@ -21,6 +21,7 @@ QRELS = {
     "scifact": ("D:/RETECO/experiments/second-retriever-scifact-20261203/scifact.zip", "scifact/qrels/test.tsv"),
     "nfcorpus": ("D:/RETECO/experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip", "nfcorpus/qrels/test.tsv"),
     "fiqa": ("D:/RETECO/data/fiqa/qrels/test.tsv", None),
+    "scidocs": ("/homeC/wujiaheng/RETECO/incoming/scidocs.zip", "scidocs/qrels/test.tsv"),
 }
 
 
@@ -103,6 +104,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--qwen", type=Path, required=True)
     ap.add_argument("--baseline", type=Path, required=True)
+    ap.add_argument("--dataset", default=None)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     if args.out.exists():
@@ -116,11 +118,12 @@ def main():
     qids = sorted(qrows)
     qs = [qrows[k] for k in qids]
     bs = [brows[k] for k in qids]
-    qrels = load_qrels(q.get("dataset", "unknown"))
+    dataset = args.dataset or q.get("dataset", "unknown")
+    qrels = load_qrels(dataset)
     qsum, qa = summarize(qs, qrels)
     bsum, ba = summarize(bs, qrels)
     result = {
-        "dataset": q.get("dataset", "unknown"),
+        "dataset": dataset,
         "queries": len(qids),
         "qwen": qsum,
         "baseline_bge": bsum,

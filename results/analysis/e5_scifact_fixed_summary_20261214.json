@@ -1,0 +1,49 @@
+{
+  "dataset": "scifact",
+  "n_queries": 300,
+  "n_docs": 5183,
+  "metric": "linear-gain nDCG@10 over full qrels; K30 reranks only the first 30 candidates",
+  "evaluation": "eval_at takes argsort of scores[:k] and then the first 10",
+  "curves": {
+    "30": {
+      "e5": 0.7222604308163906,
+      "bge": 0.7322157345987786,
+      "fusion": 0.7486003299995975,
+      "recall": 0.9103333333333334,
+      "oracle": 0.9111691234591361
+    },
+    "100": {
+      "e5": 0.7222604308163906,
+      "bge": 0.7333013497811174,
+      "fusion": 0.7467445521655361,
+      "recall": 0.9626666666666667,
+      "oracle": 0.9628959830749589
+    }
+  },
+  "e5_depth_gain": {
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "bge_depth_gain": {
+    "mean": 0.0010856151823388186,
+    "ci95": [
+      -0.012473209916408176,
+      0.01660745764893064
+    ]
+  },
+  "fusion_depth_gain": {
+    "mean": -0.0018557778340612479,
+    "ci95": [
+      -0.00904454393195308,
+      0.005291212071446131
+    ]
+  },
+  "fusion": "equal-z: z(E5) + z(BGE), restricted to the first k candidates",
+  "provenance": {
+    "note": "see cross_retriever_provenance_multi.py for source tracing"
+  },
+  "old_bug_short_top10_queries": 271
+}

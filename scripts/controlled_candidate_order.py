@@ -144,11 +144,14 @@ def main():
             raise SystemExit(f"{q}: missing reranker score")
         rel = qrels.get(q, {})
         nrel = sum(1 for d in docs if rel.get(d, 0) > 0)
+        gold = {d for d, g in rel.items() if g > 0}
+        nrel_full = len(gold)
         dscore = {d: float(np.dot(qdense[q], dense_by_doc[d])) for d in docs}
         dense_vals = np.asarray([dscore[d] for d in docs])
         random_order = list(rng.permutation(docs))
         shuffled_dense = np.asarray(rng.permutation(dense_vals))
-        rec = {"qid": q, "n_relevant_in_100": int(nrel), "rel": rel, "docs": docs,
+        rec = {"qid": q, "n_relevant_in_100": int(nrel),
+               "n_relevant_full": int(nrel_full), "rel": rel, "docs": docs,
                "bm25": bm.tolist(), "dense": dense_vals.tolist(),
                "bge": [bge[d] for d in docs], "qwen": [qwen[d] for d in docs],
                "random_docs": random_order, "shuffled_dense": shuffled_dense.tolist()}
@@ -182,7 +185,9 @@ def main():
             vals["qwen_k100"].append(q100)
             gains_bge.append(b100 - b30)
             gains_qwen.append(q100 - q30)
-            vals["recall30"].append(sum(1 for d in c30 if rel.get(d, 0) > 0) / max(1, rec["n_relevant_in_100"]))
+            vals["recall30"].append(
+                sum(1 for d in c30 if rel.get(d, 0) > 0) / nrel_full
+                if nrel_full else float("nan"))
             vals["spearman_bge"].append(spearman(order_scores, [bge[d] for d in ordered]))
             vals["spearman_qwen"].append(spearman(order_scores, [qwen[d] for d in ordered]))
             shallow = [d for d in c30 if rel.get(d, 0) == 0]
@@ -207,7 +212,8 @@ def main():
             "qwen_k100_mean": float(np.mean(vals["qwen_k100"])),
             "bge_depth_gain": bootstrap(gains_bge),
             "qwen_depth_gain": bootstrap(gains_qwen),
-            "first_stage_recall30": float(np.mean(vals["recall30"])),
+            "first_stage_recall30": float(np.nanmean(vals["recall30"])),
+            "recall30_queries": int(np.isfinite(vals["recall30"]).sum()),
             "reranker_spearman_bge": float(np.nanmean(vals["spearman_bge"])),
             "deep_bge_score": float(np.nanmean(finite(vals["deep_bge"]))),
             "shallow_bge_score": float(np.nanmean(finite(vals["shallow_bge"]))),
@@ -234,9 +240,18 @@ def main():
     results["random"] = {"bge_depth_gain": bootstrap(rg), "qwen_depth_gain": bootstrap(rq)}
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(args.out, "wt", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False)
-    with gzip.open(args.out.with_name(args.out.name + ".rows.json.gz"), "wt", encoding="utf-8") as f:
+    def clean(x):
+        if isinstance(x, float) and not np.isfinite(x):
+            return None
+        if isinstance(x, dict):
+            return {k: clean(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [clean(v) for v in x]
+        return x
+
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(clean(results), f, ensure_ascii=False, indent=2)
+    with open(args.out.with_name(args.out.name + ".rows.json"), "w", encoding="utf-8") as f:
         json.dump(per_query, f, ensure_ascii=False)
     print(json.dumps(results, indent=2, ensure_ascii=False))
 

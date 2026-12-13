@@ -1,0 +1,49 @@
+{
+  "dataset": "fiqa",
+  "n_queries": 648,
+  "n_docs": 57638,
+  "metric": "linear-gain nDCG@10 over full qrels; K30 reranks only the first 30 candidates",
+  "evaluation": "eval_at takes argsort of scores[:k] and then the first 10",
+  "curves": {
+    "30": {
+      "e5": 0.4114367216452817,
+      "bge": 0.4450606908080572,
+      "fusion": 0.4583682782532323,
+      "recall": 0.5969366067745697,
+      "oracle": 0.6437682062704979
+    },
+    "100": {
+      "e5": 0.4114367216452817,
+      "bge": 0.4498674996879179,
+      "fusion": 0.47000641972433455,
+      "recall": 0.7451978191561526,
+      "oracle": 0.7830911097064962
+    }
+  },
+  "e5_depth_gain": {
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "bge_depth_gain": {
+    "mean": 0.004806808879860675,
+    "ci95": [
+      -0.006188441548634178,
+      0.015497276533780038
+    ]
+  },
+  "fusion_depth_gain": {
+    "mean": 0.011638141471102212,
+    "ci95": [
+      0.006981095946333697,
+      0.016200843177783714
+    ]
+  },
+  "fusion": "equal-z: z(E5) + z(BGE), restricted to the first k candidates",
+  "provenance": {
+    "note": "see cross_retriever_provenance_multi.py for source tracing"
+  },
+  "old_bug_short_top10_queries": 634
+}

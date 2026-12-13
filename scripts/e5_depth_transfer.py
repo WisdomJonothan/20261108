@@ -53,6 +53,29 @@ def topk_search(qvecs, dvecs, k, device):
     return np.concatenate([x[0] for x in out]), np.concatenate([x[1] for x in out])
 
 
+def eval_at(row: dict, key: str, k: int) -> float:
+    """Rerank only the first k candidates; nDCG@10 uses full qrels."""
+    k = min(int(k), len(row["docs"]))
+    scores = np.asarray(row[key][:k], dtype=float)
+    order = np.argsort(-scores, kind="mergesort")
+    ranking = [row["docs"][i] for i in order[:10]]
+    assert len(ranking) == min(10, k), (len(ranking), k)
+    return ndcg10(ranking, row["rel"])
+
+
+def recall_at(docs, rel: dict, k: int) -> float:
+    """Recall over the complete qrels, not only the retrieved candidates."""
+    gold = {d for d, g in rel.items() if g > 0}
+    return sum(1 for d in docs[:k] if d in gold) / max(1, len(gold))
+
+
+def oracle_at(docs, rel: dict, k: int) -> float:
+    """Upper bound at depth k: rank the first k candidates by graded relevance."""
+    head = list(docs[:k])
+    head.sort(key=lambda d: (-rel.get(d, 0), d))
+    return ndcg10(head[:10], rel)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", choices=["scifact", "nfcorpus", "fiqa", "scidocs", "arguana"], required=True)
@@ -108,17 +131,13 @@ def main():
         r["bge"] = bge_scores[offset:offset + n].astype(float).tolist()
         offset += n
 
-    def eval_at(r, key, k):
-        order = np.argsort(-np.asarray(r[key], dtype=float), kind="mergesort")
-        return ndcg10([r["docs"][i] for i in order[:10] if i < k], r["rel"])
-
     for k in (30, 100):
         for r in rows:
             r[f"e5_{k}"] = eval_at(r, "dense", k)
             r[f"bge_{k}"] = eval_at(r, "bge", k)
             rel = r["rel"]
-            r[f"recall_{k}"] = sum(1 for d in r["docs"][:k] if rel.get(d, 0) > 0) / max(1, sum(1 for d in rel if rel[d] > 0))
-            r[f"oracle_{k}"] = ndcg10([d for d in r["docs"][:k] if rel.get(d, 0) > 0][:10], rel)
+            r[f"recall_{k}"] = recall_at(r["docs"], rel, k)
+            r[f"oracle_{k}"] = oracle_at(r["docs"], rel, k)
 
     def avg(key):
         return float(np.mean([r[key] for r in rows]))

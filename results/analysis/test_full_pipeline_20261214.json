@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "n_checks": 23,
+  "n_numeric_checks": 69184,
+  "n_failures": 0,
+  "components": {
+    "cross": {
+      "checks": 30573,
+      "failures": 0
+    },
+    "e5": {
+      "checks": 38611,
+      "failures": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "cross status",
+      "ok": true,
+      "detail": "passed"
+    },
+    {
+      "name": "cross check count",
+      "ok": true,
+      "detail": "30573"
+    },
+    {
+      "name": "cross failures",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "e5 status",
+      "ok": true,
+      "detail": "passed"
+    },
+    {
+      "name": "e5 check count",
+      "ok": true,
+      "detail": "38611"
+    },
+    {
+      "name": "e5 failures",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "cross datasets",
+      "ok": true,
+      "detail": "['fiqa', 'nfcorpus', 'scifact']"
+    },
+    {
+      "name": "e5 datasets",
+      "ok": true,
+      "detail": "['scifact', 'nfcorpus', 'fiqa', 'scidocs']"
+    },
+    {
+      "name": "e5 fixed report: scifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e5 fixed report: nfcorpus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e5 fixed report: fiqa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "e5 fixed report: scidocs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "constructed artifact: scifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance artifact: scifact/json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance artifact: scifact/csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "constructed artifact: nfcorpus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance artifact: nfcorpus/json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance artifact: nfcorpus/csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "constructed artifact: fiqa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance artifact: fiqa/json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance artifact: fiqa/csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "multiplicity family size",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "multiplicity cells",
+      "ok": true,
+      "detail": "9"
+    }
+  ],
+  "failures": [],
+  "metric": "linear-gain nDCG@10, full test qrels"
+}

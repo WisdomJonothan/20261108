@@ -1,0 +1,49 @@
+{
+  "dataset": "nfcorpus",
+  "n_queries": 323,
+  "n_docs": 3633,
+  "metric": "linear-gain nDCG@10 over full qrels; K30 reranks only the first 30 candidates",
+  "evaluation": "eval_at takes argsort of scores[:k] and then the first 10",
+  "curves": {
+    "30": {
+      "e5": 0.3724811051900339,
+      "bge": 0.35849866756567206,
+      "fusion": 0.38482342051695195,
+      "recall": 0.2538335853966427,
+      "oracle": 0.5602494873927419
+    },
+    "100": {
+      "e5": 0.3724811051900339,
+      "bge": 0.34265657682056666,
+      "fusion": 0.3836812356590767,
+      "recall": 0.33769533541910207,
+      "oracle": 0.6612367388720815
+    }
+  },
+  "e5_depth_gain": {
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "bge_depth_gain": {
+    "mean": -0.015842090745105435,
+    "ci95": [
+      -0.0243880042076057,
+      -0.007608039617008321
+    ]
+  },
+  "fusion_depth_gain": {
+    "mean": -0.0011421848578752872,
+    "ci95": [
+      -0.004653742300426311,
+      0.002385026405277591
+    ]
+  },
+  "fusion": "equal-z: z(E5) + z(BGE), restricted to the first k candidates",
+  "provenance": {
+    "note": "see cross_retriever_provenance_multi.py for source tracing"
+  },
+  "old_bug_short_top10_queries": 291
+}
