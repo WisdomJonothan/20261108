@@ -1,6 +1,6 @@
 # Generated external-validation tables
 
-Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_official_depth_20261213.json.gz` and `{scifact,nfcorpus}_tuned_bge_official_20261213.json.gz`; FiQA from `results/analysis/fiqa_official_analysis_20261213.json`; recomputed by `scripts/render_external_tables.py`.
+Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_official_depth_20261213.json.gz` and `{scifact,nfcorpus}_tuned_bge_official_20261213.json.gz`; FiQA from `results/analysis/fiqa_official_analysis_20261213.json`; model-pair rows from `results/analysis/bm25_depth_analysis_v4_20261213.json` and the three `qwen_*_analysis_20261213.json` files; recomputed by `scripts/render_external_tables.py`.
 
 ## Public BGE depth curves
 
@@ -63,7 +63,7 @@ Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_offi
 | RETECO TRAIN | 1211 | 0.55468 | 0.71166 | 0.4963 | 0.6611 | 16.5% | -0.01330 | +0.00928 | 5.9% |
 | SciFact | 300 | 0.94538 | 0.96204 | 0.9450 | 0.9617 | 1.7% | -0.01284 | +0.00070 | 4.2% |
 | NFCorpus | 323 | 0.58493 | 0.69690 | 0.2746 | 0.3761 | 10.1% | -0.01818 | +0.00012 | 0.1% |
-| FiQA | 648 | 0.69843 | 0.81247 | 0.6546 | 0.7811 | 38.6% | -0.01496 | +0.00228 | 2.0% |
+| FiQA | 648 | 0.69843 | 0.81247 | 0.6546 | 0.7811 | 14.0% | -0.01496 | +0.00228 | 2.0% |
 
 ## FiQA untouched test (648 queries, binary qrels)
 
@@ -86,9 +86,9 @@ Source: canonical official-gain caches `results/analysis/{scifact,nfcorpus}_offi
 |---|---|---|---:|---:|---:|---:|---:|
 | SciFact | BM25 | BGE-M3 | 0.69742 | 0.69806 | -0.00294 [-0.00649, -0.00049] | +0.00357 [+0.00034, +0.00827] | +0.00064 [-0.00406, +0.00571] |
 | NFCorpus | BM25 | BGE-M3 | 0.32344 | 0.33112 | +0.00292 [+0.00028, +0.00567] | +0.00476 [+0.00150, +0.00866] | +0.00768 [+0.00334, +0.01257] |
-| FiQA | BM25 | BGE-M3 | 0.29949 | 0.31620 | +0.00475 [+0.00164, +0.00817] | +0.01197 [+0.00815, +0.01645] | +0.01672 [+0.01183, +0.02233] |
 | SciFact | mxbai | Qwen3-Reranker-0.6B | 0.77030 | 0.77394 | +0.00230 [-0.00221, +0.00731] | +0.00134 [-0.00172, +0.00549] | +0.00364 [-0.00188, +0.00978] |
 | NFCorpus | mxbai | Qwen3-Reranker-0.6B | 0.40460 | 0.40594 | +0.00124 [-0.00229, +0.00471] | +0.00011 [-0.00416, +0.00404] | +0.00135 [-0.00319, +0.00590] |
+| FiQA | mxbai | Qwen3-Reranker-0.6B | 0.47361 | 0.47791 | +0.00255 [+0.00008, +0.00520] | +0.00176 [-0.00000, +0.00427] | +0.00430 [+0.00112, +0.00783] |
 
 
 ## RTX 3090 reranker cost (100 RETECO queries, five repeats, batch 8)

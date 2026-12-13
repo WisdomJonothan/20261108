@@ -101,10 +101,12 @@ def main():
     head = json.loads((root / "results/analysis/headroom_diagnostic_20261213.json").read_text())
     fiqa_path = root / "results/analysis/fiqa_official_analysis_20261213.json"
     fiqa = json.loads(fiqa_path.read_text()) if fiqa_path.exists() else None
-    bm25_path = root / "results/analysis/bm25_depth_analysis_all_v3_20261213.json"
+    bm25_path = root / "results/analysis/bm25_depth_analysis_v4_20261213.json"
+    if not bm25_path.exists():
+        bm25_path = root / "results/analysis/bm25_depth_analysis_all_v3_20261213.json"
     bm25 = json.loads(bm25_path.read_text()) if bm25_path.exists() else None
     qwen = {}
-    for key in ("scifact", "nfcorpus"):
+    for key in ("scifact", "nfcorpus", "fiqa"):
         path = root / f"results/analysis/qwen_{key}_analysis_20261213.json"
         if path.exists():
             qwen[key] = json.loads(path.read_text())
@@ -147,8 +149,10 @@ def main():
              "Source: canonical official-gain caches "
              "`results/analysis/{scifact,nfcorpus}_official_depth_20261213.json.gz` and "
              "`{scifact,nfcorpus}_tuned_bge_official_20261213.json.gz`; FiQA from "
-             "`results/analysis/fiqa_official_analysis_20261213.json`; "
-             "recomputed by `scripts/render_external_tables.py`.", ""]
+             "`results/analysis/fiqa_official_analysis_20261213.json`; model-pair rows from "
+             "`results/analysis/bm25_depth_analysis_v4_20261213.json` and the three "
+             "`qwen_*_analysis_20261213.json` files; recomputed by "
+             "`scripts/render_external_tables.py`.", ""]
 
     lines += ["## Public BGE depth curves", "",
               "| Dataset | Queries | K | Dense (score order) | BGE only | Equal z | Fixed-ref100 | RETECO λ |",

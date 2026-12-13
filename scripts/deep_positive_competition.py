@@ -85,6 +85,36 @@ def main():
     if len(records) != 1211:
         raise SystemExit(f"expected 1211 rows, got {len(records)}")
 
+    # Flow statistics must cover all 1,211 queries.  The competition metrics
+    # below are necessarily conditional on a query having a deep positive;
+    # conflating the two scopes was a bug in the first version.
+    flow_rows = []
+    for rec in records:
+        docs, bge, gold = rec["docs"], rec["bge"], rec["gold"]
+        rank100 = [docs[i] for i in rank(z(rec["dense"]) + z(bge))]
+        rank30 = [docs[i] for i in rank(z(rec["dense"][:30]) + z(bge[:30]))]
+        old = set(rank30[:10])
+        new = set(rank100[:10])
+        lost = (old - new) & gold
+        gained = (new - old) & gold
+        deep_set = set(docs[30:])
+        deep_pos = [d for d in docs[30:] if d in gold]
+        flow_rows.append({
+            "qid": rec["qid"], "domain": rec["domain"],
+            "deep_positive": len(deep_pos),
+            "positive_top10_30": len(old & gold),
+            "positive_top10_100": len(new & gold),
+            "lost_positive": len(lost),
+            "gained_positive": len(gained),
+            "net_positive_change": len(gained) - len(lost),
+            "deep_entered_top10": sum(1 for d in rank100[:10] if d in deep_set and d in gold),
+            "deep_non_gold_entered_top10": sum(
+                1 for d in rank100[:10] if d in deep_set and d not in gold
+            ),
+            "unjudged_top10": sum(1 for d in rank100[:10] if d not in gold),
+            "ndcg30": ndcg(rank30, gold), "ndcg100": ndcg(rank100, gold),
+        })
+
     per_query = []
     pair_win = []
     flat_win = []
@@ -112,8 +142,12 @@ def main():
         fusion30 = z(rec["dense"][:30]) + z(bge[:30])
         rank30 = [docs[i] for i in rank(fusion30)]
         entry = float(np.mean([d in rank100[:10] for d in deep_pos]))
-        pos_in_30 = sum(1 for d in rank30[:10] if d in gold)
-        pos_in_100 = sum(1 for d in rank100[:10] if d in gold)
+        old10 = set(rank30[:10])
+        new10 = set(rank100[:10])
+        lost = (old10 - new10) & gold
+        gained = (new10 - old10) & gold
+        pos_in_30 = len(old10 & gold)
+        pos_in_100 = len(new10 & gold)
         deep_entered = sum(1 for d in rank100[:10] if d in deep_pos)
         unjudged_entered = sum(1 for d in rank100[:10] if d not in gold)
         per_query.append({
@@ -129,7 +163,8 @@ def main():
             "unjudged_top10": unjudged_entered,
             "ndcg30": ndcg(rank30, gold), "ndcg100": ndcg(rank100, gold),
             "positive_top10_30": pos_in_30, "positive_top10_100": pos_in_100,
-            "displaced_positive": max(0, pos_in_30 - pos_in_100),
+            "lost_positive": len(lost), "gained_positive": len(gained),
+            "net_positive_change": len(gained) - len(lost),
             "deep_non_gold_entry": sum(
                 1 for d in rank100[:10] if d in deep and d not in gold
             ),
@@ -150,14 +185,14 @@ def main():
             k: macro(k) for k in (
                 "p_win_non_gold", "p_win_relevant", "p_over_shallow_boundary",
                 "entry_rate", "deep_entered_top10", "unjudged_top10",
-                "ndcg30", "ndcg100", "displaced_positive", "deep_non_gold_entry",
+                "ndcg30", "ndcg100", "lost_positive", "deep_non_gold_entry",
             )
         },
         "query_mean": {
             k: float(np.mean([r[k] for r in per_query if r[k] is not None])) for k in (
                 "p_win_non_gold", "p_win_relevant", "p_over_shallow_boundary",
                 "entry_rate", "deep_entered_top10", "unjudged_top10",
-                "ndcg30", "ndcg100", "displaced_positive", "deep_non_gold_entry",
+                "ndcg30", "ndcg100", "lost_positive", "deep_non_gold_entry",
             )
         },
         "pair_weighted_p_win": float(np.mean(flat_win)) if flat_win else None,
@@ -166,20 +201,35 @@ def main():
         "by_domain": {
             dom: {
                 k: float(np.mean([r[k] for r in per_query if r["domain"] == dom and r[k] is not None]))
-                for k in ("p_win_non_gold", "p_win_relevant", "p_over_shallow_boundary", "entry_rate", "deep_entered_top10", "unjudged_top10", "ndcg30", "ndcg100", "displaced_positive")
+                for k in ("p_win_non_gold", "p_win_relevant", "p_over_shallow_boundary", "entry_rate", "deep_entered_top10", "unjudged_top10", "ndcg30", "ndcg100", "lost_positive")
             }
             for dom in sorted(set(r["domain"] for r in per_query))
         },
         "pairs": len(flat_win),
-        "totals": {
+        "totals_deep_positive_queries": {
+            "queries": len(per_query),
             "deep_positive_entered_top10": int(sum(r["deep_entered_top10"] for r in per_query)),
             "queries_with_any_deep_entry": int(sum(1 for r in per_query if r["deep_entered_top10"] > 0)),
             "deep_non_gold_entered_top10": int(sum(r["deep_non_gold_entry"] for r in per_query)),
-            "shallow_positive_displaced": int(sum(r["displaced_positive"] for r in per_query)),
-            "queries_with_displacement": int(sum(1 for r in per_query if r["displaced_positive"] > 0)),
+            "shallow_positive_lost": int(sum(r["lost_positive"] for r in per_query)),
+            "queries_with_lost_positive": int(sum(1 for r in per_query if r["lost_positive"] > 0)),
+            "positive_gained": int(sum(r["gained_positive"] for r in per_query)),
+            "net_positive_change": int(sum(r["net_positive_change"] for r in per_query)),
+        },
+        "totals_all_queries": {
+            "queries": len(flow_rows),
+            "queries_with_deep_positive": int(sum(1 for r in flow_rows if r["deep_positive"] > 0)),
+            "deep_positive_entered_top10": int(sum(r["deep_entered_top10"] for r in flow_rows)),
+            "queries_with_any_deep_entry": int(sum(1 for r in flow_rows if r["deep_entered_top10"] > 0)),
+            "deep_non_gold_entered_top10": int(sum(r["deep_non_gold_entered_top10"] for r in flow_rows)),
+            "shallow_positive_lost": int(sum(r["lost_positive"] for r in flow_rows)),
+            "queries_with_lost_positive": int(sum(1 for r in flow_rows if r["lost_positive"] > 0)),
+            "positive_gained": int(sum(r["gained_positive"] for r in flow_rows)),
+            "net_positive_change": int(sum(r["net_positive_change"] for r in flow_rows)),
         },
         "note": "Unjudged shallow documents are not confirmed negatives; p_win_non_gold is a competition diagnostic, not an error rate.",
         "per_query": per_query,
+        "flow_per_query": flow_rows,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(args.out, "wt", encoding="utf-8") as stream:

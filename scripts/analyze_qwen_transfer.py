@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from external_depth_calibration import build_case
+from external_depth_calibration import build_case, evaluate_order, order_by
 
 
 def load(path):
@@ -80,6 +80,25 @@ def summarize(rows, qrels):
     return out, a
 
 
+def curve_scores(rows, qrels):
+    """Qwen-alone and equal-z curves recomputed against the full qrels."""
+    curves = {}
+    for k in (30, 50, 60, 75, 100):
+        qwen = []
+        equal = []
+        for r in rows:
+            rel = qrels[str(r["qid"])]
+            qwen.append(evaluate_order(order_by(r["bge"][:k]), r["docs"][:k], rel))
+            equal.append(
+                build_case(
+                    qid=r["qid"], dense=r["dense"], bge=r["bge"], docs=r["docs"],
+                    rel=rel, k=k, lambda_value=1.0, stats_k=k,
+                )
+            )
+        curves[str(k)] = {"qwen": float(np.mean(qwen)), "equal_z": float(np.mean(equal))}
+    return curves
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--qwen", type=Path, required=True)
@@ -106,8 +125,8 @@ def main():
         "qwen": qsum,
         "baseline_bge": bsum,
         "qwen_minus_bge": {},
-        "qwen_curves": q.get("curves"),
-        "baseline_curves": b.get("curves"),
+        "qwen_curves": curve_scores(qs, qrels),
+        "baseline_curves": curve_scores(bs, qrels),
         "qwen_ce": q.get("ce"),
         "note": "Paired query bootstrap, 4000 draws, seed 17; same qids and same frozen candidate pool.",
     }

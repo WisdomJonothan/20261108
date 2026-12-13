@@ -119,9 +119,13 @@ def main():
             "transfer100": ndcg_at_10([docs[i] for i in fusion_lambda(d, b, 100, 100, 1.8)], rel),
         }
         pos = [doc for doc, grade in rel.items() if grade > 0]
-        vals["recall30"] = sum(1 for doc in pos if doc in set(docs[:30])) / len(pos) if pos else 0.0
+        shallow_docs = set(docs[:30])
+        deep_docs = set(docs[30:100])
+        vals["recall30"] = sum(1 for doc in pos if doc in shallow_docs) / len(pos) if pos else 0.0
         vals["recall100"] = sum(1 for doc in pos if doc in set(docs)) / len(pos) if pos else 0.0
-        vals["deep"] = sum(1 for doc in pos if doc not in set(docs[:30]))
+        # Deep means retrieved at ranks 31-100 in this pool.  Relevant documents
+        # absent from the top-100 are not "new candidates" and must not count.
+        vals["deep"] = sum(1 for doc in pos if doc in deep_docs)
         vals["deep_any"] = 1.0 if vals["deep"] else 0.0
         for key, value in vals.items():
             per[key].append(value)

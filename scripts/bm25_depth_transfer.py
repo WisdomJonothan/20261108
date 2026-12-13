@@ -75,12 +75,18 @@ def tokenize(text):
     return TOKEN_RE.findall(text.lower())
 
 
+def doc_text(row):
+    title = (row.get("title") or "").strip()
+    text = (row.get("text") or "").strip()
+    return (title + " " + text).strip()
+
+
 def build_bm25(corpus, k1=0.9, b=0.4):
     n_docs = len(corpus)
     doc_len = np.zeros(n_docs, dtype=np.float32)
     tf = {}
     for i, row in enumerate(corpus):
-        toks = tokenize(row.get("text", "") or row.get("title", ""))
+        toks = tokenize(doc_text(row))
         doc_len[i] = len(toks)
         for tok, count in Counter(toks).items():
             tf.setdefault(tok, []).append((i, count))
@@ -169,7 +175,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForSequenceClassification.from_pretrained(args.model, torch_dtype=torch.float16).to(device).eval()
     pairs = [
-        (query_by_id[c["qid"]], docs_by_id[d].get("title", "") + "\n" + docs_by_id[d].get("text", ""))
+        (query_by_id[c["qid"]], doc_text(docs_by_id[d]))
         for c in candidates
         for d in c["docs"]
     ]
