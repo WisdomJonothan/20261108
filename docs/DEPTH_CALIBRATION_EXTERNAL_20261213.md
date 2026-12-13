@@ -14,6 +14,7 @@ This report replaces the earlier informal claim that reranking depth gives a sta
 - A RETECO-fitted global weight **does not transfer**; on NFCorpus it is significantly worse than equal weighting.
 - Fixed-reference normalization is worth about half of the RETECO depth gain and about half of the BRIGHT 2×2 depth decomposition, but is negligible or negative externally.
 - The frozen SemEval artifact is deterministic on replay; the live system has not been shown stable.
+- A headroom diagnostic now separates the SciFact ceiling effect from NFCorpus, where relevant documents exist beyond rank 30 but BGE does not score them highly enough to realise the gain.
 
 Two process corrections are recorded here so they are not repeated:
 
@@ -137,6 +138,24 @@ Global CV at K50 is +.003818 over equal-z, but its interval [−.000710, +.00896
 **Does not replicate:** fusion gain from depth. RETECO +.009278 and BRIGHT +.008362 are positive; SciFact +.000701 and NFCorpus +.000556 are statistically indistinguishable from zero. Depth is not a universal free improvement.
 
 **Does not replicate:** the value of fixed-reference normalization. It recovers 48.8% of the RETECO depth gain and about half of the BRIGHT 2×2 decomposition, but is +.000134 on SciFact and −.002923 on NFCorpus. The normalization gain is not a property of “depth” as such; it is a property of the particular score distributions and candidate pools.
+
+### 4.4 Headroom: candidate availability is necessary, not sufficient
+
+A natural explanation for the flat external results is that the first 30 documents already contain nearly all relevant material. To test that, `scripts/headroom_diagnostic.py` computes a **true oracle nDCG@10** from the retrieved pool: relevant documents in the pool are placed first, and the ideal DCG uses every judged relevant document in the qrels, so relevant documents missing from the pool are penalised. This is deliberately harsher than an “oracle over the pool only” calculation. It also reports candidate recall and the share of relevant documents that first appear in ranks 31–100.
+
+| Dataset | Queries | Oracle@10, K30→K100 | Recall@30→@100 | Deep relevant share | BGE@10, K30→K100 | Fusion@10, K30→K100 | Fusion capture |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RETECO TRAIN | 1,211 | .554684→.711659 (+.156975) | .4963→.6611 | 16.5% | .256438→.243143 (−.013295) | .262416→.271695 (+.009278) | 5.9% |
+| BEIR SciFact | 300 | .945377→.962044 (+.016667) | .9450→.9617 | 1.7% | .745438→.732601 (−.012837) | .772548→.773250 (+.000701) | 4.2% |
+| BEIR NFCorpus | 323 | .586784→.696963 (+.110179) | .2746→.3761 | 10.1% | .364323→.346971 (−.017352) | .399844→.400400 (+.000556) | 0.5% |
+
+The table separates two cases that the aggregate nDCG alone conflates:
+
+1. **SciFact has little headroom.** The top 30 already contain 94.5% of judged relevant documents; the oracle rises only +.0167. A flat fusion result is expected. This is a ceiling effect, not evidence about reranker reliability.
+2. **NFCorpus has substantial headroom but does not realise it.** The oracle rises +.1102 and candidate recall rises +.1015, yet fusion gains only +.000556 (0.5% of the oracle headroom). BGE-alone simultaneously loses .017352. The deep relevant documents exist, but the BGE scores do not identify them; adding candidates mostly adds high-scoring non-relevant documents.
+3. **RETECO has both.** It has .1570 oracle headroom and a positive, if modest, fusion gain (+.009278), while BGE-alone still degrades. Fusion is what converts part of the available headroom into nDCG.
+
+The diagnostic therefore rejects a simple “external datasets have no headroom” story: it fits SciFact, but not NFCorpus. The remaining bottleneck is **score identifiability of deep relevant documents**, not candidate availability alone. This is descriptive evidence over three datasets; it does not identify a causal mechanism, and the RETECO oracle is an upper bound computed against sparse TRAIN qrels.
 
 ## 5. Normalization decomposition
 
@@ -337,6 +356,10 @@ PYTHONUTF8=1 python scripts/analyze_external_depth.py \
 # Markdown tables
 python scripts/render_external_tables.py
 
+# True-oracle headroom diagnostic
+PYTHONUTF8=1 python scripts/headroom_diagnostic.py \
+  --out results/analysis/headroom_diagnostic_20261213.json
+
 # GPU timing (server)
 PYTHONUTF8=1 python scripts/ce_depth_timing.py \
   --rows results/analysis/deep_cutoff_bge_base_20261213.json.gz \
@@ -361,10 +384,11 @@ The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,ste
 | Combined external analysis | `results/analysis/external_depth_analysis_combined_20261213.json` |
 | GPU timing | `results/analysis/ce_depth_timing_3090_20261213.json` |
 | SemEval stability audit | `results/analysis/semeval_stability_audit_20261213.json` |
+| Headroom diagnostic | `results/analysis/headroom_diagnostic_20261213.json` |
 | Generated tables | `docs/EXTERNAL_TABLES_GENERATED_20261213.md` |
 | This report | `docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md` |
 
-Scripts: `scripts/external_depth_calibration.py`, `scripts/analyze_external_depth.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`.
+Scripts: `scripts/external_depth_calibration.py`, `scripts/analyze_external_depth.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`.
 
 ## 14. Decision and next steps
 
@@ -372,9 +396,9 @@ Scripts: `scripts/external_depth_calibration.py`, `scripts/analyze_external_dept
 
 **Next, in order:**
 
-1. **Headroom diagnostic.** On SciFact/NFCorpus, test whether a cheap pre-depth statistic (candidate recall proxy, dense score gap, oracle@K) predicts the sign of the depth effect. This is the only route from an audit to a method.
+1. **Headroom diagnostic (completed).** Candidate availability separates SciFact (ceiling) from RETECO, but not NFCorpus: NFCorpus has +.110 oracle headroom and still captures only 0.5% of it. A simple pre-depth headroom statistic is therefore not a deployable selector; the next test should be a measure of whether deep candidates receive *separated* BGE scores, not merely whether they exist.
 2. **Model-pair transfer.** Repeat SciFact/NFCorpus with BM25+BGE and with a different reranker (Qwen3-Reranker-0.6B if available). If the flat result persists, it is not a BGE artifact.
-3. **SemEval live repeats.** Once the missing 4B-Instruct, Qwen3-Reranker-4B/8B and Yuanbao weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision.
+3. **SemEval live repeats.** Once the missing 4B-Instruct, Qwen3-Reranker-4B/8B and Yuanbao weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision. The current push skips this step at the user’s request.
 4. **Do not retrain** until 1–2 produce a positive, interval-supported signal. The deep-negative pilot already failed its gate.
 
 The project should not present the current K50/K60 frontier as a deployable method. It is an in-domain cost-accuracy observation whose quality retention failed on the only untouched datasets.

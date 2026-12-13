@@ -20,10 +20,12 @@ def main():
     ext = json.loads((root / "results/analysis/external_depth_analysis_combined_20261213.json").read_text())
     timing = json.loads((root / "results/analysis/ce_depth_timing_3090_20261213.json").read_text())
     sem = json.loads((root / "results/analysis/semeval_stability_audit_20261213.json").read_text())
+    head = json.loads((root / "results/analysis/headroom_diagnostic_20261213.json").read_text())
     lines = ["# Generated external-validation tables", "",
              "Source: `results/analysis/external_depth_analysis_combined_20261213.json`, "
              "`results/analysis/ce_depth_timing_3090_20261213.json`, "
-             "`results/analysis/semeval_stability_audit_20261213.json`.", ""]
+             "`results/analysis/semeval_stability_audit_20261213.json`, "
+             "`results/analysis/headroom_diagnostic_20261213.json`.", ""]
 
     lines += ["## BEIR depth curves", "",
               "| Dataset | Queries | K | Dense | BGE only | Equal z | Global CV | RETECO λ transfer |",
@@ -54,6 +56,15 @@ def main():
         lines.append(f"| {name} | {fmt(c30['equal_z'])} | {fmt(c100['equal_z'])} | "
                      f"{d['depth_30_to_100_equal']:+.5f} | {ci(c100['depth_vs_30_equal'])} | "
                      f"{fmt(c30['fixed_ref_30'])} | {dec['fixed_ref_gain']:+.5f} |")
+    lines += ["", "## Headroom diagnostic (true oracle over retrieved pool)", "",
+              "| Dataset | Queries | Oracle K30 | Oracle K100 | Oracle Δ | Recall K30 | Recall K100 | Deep relevant share | BGE Δ | Fusion Δ | Fusion capture |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for key, label in (("reteco", "RETECO TRAIN"), ("scifact", "SciFact"), ("nfcorpus", "NFCorpus")):
+        d = head[key]
+        lines.append(f"| {label} | {d['queries']} | {fmt(d['oracle30'])} | {fmt(d['oracle100'])} | "
+                     f"{d['oracle_headroom']:+.5f} | {fmt(d['recall30'], 4)} | {fmt(d['recall100'], 4)} | "
+                     f"{pct(d['deep_relevant_share'])} | {d['bge_gain']:+.5f} | {d['fusion_gain']:+.5f} | "
+                     f"{pct(d['capture_fraction'])} |")
     lines += ["", "## RTX 3090 reranker cost (30 RETECO queries, batch 16)", "",
               "| K | Pairs | Tokens | Median seconds | s / query | s / 1000 pairs | Relative time | Tokens / query | Peak MiB |",
               "|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
