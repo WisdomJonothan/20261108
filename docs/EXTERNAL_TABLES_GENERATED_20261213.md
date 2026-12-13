@@ -41,7 +41,7 @@ Source: `results/analysis/external_depth_analysis_combined_20261213.json`, `resu
 
 ## Headroom diagnostic (true depth oracle over retrieved pool)
 
-| Dataset | Queries | Depth oracle K30 | Depth oracle K100 | Depth oracle Δ | Recall K30 | Recall K100 | Deep relevant share | BGE Δ | Fusion Δ | Fusion capture |
+| Dataset | Queries | Depth oracle K30 | Depth oracle K100 | Depth oracle Δ | Recall K30 (domain macro) | Recall K100 (domain macro) | Deep relevant share | BGE Δ | Fusion Δ | Fusion capture |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | RETECO TRAIN | 1211 | 0.55468 | 0.71166 | +0.15698 | 0.4963 | 0.6611 | 16.5% | -0.01330 | +0.00928 | 5.9% |
 | SciFact | 300 | 0.94538 | 0.96204 | +0.01667 | 0.9450 | 0.9617 | 1.7% | -0.01284 | +0.00070 | 4.2% |

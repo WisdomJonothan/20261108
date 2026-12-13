@@ -141,15 +141,17 @@ Global CV at K50 is +.003818 over equal-z, but its interval [−.000710, +.00896
 
 ### 4.4 Depth headroom: candidate availability is necessary, not sufficient
 
-A natural explanation for the flat external results is that the first 30 documents already contain nearly all relevant material. To test that, `scripts/headroom_diagnostic.py` computes a **true depth-oracle nDCG@10** from the retrieved pool: relevant documents in the pool are placed first, and the ideal DCG uses every judged relevant document in the qrels, so relevant documents missing from the pool are penalised. This is deliberately harsher than an “oracle over the pool only” calculation. It measures what *added candidates* can contribute, not the total ranking-quality ceiling: even at K30 the oracle can be far above the actual ranker. The script also reports candidate recall and the share of relevant documents that appear in ranks 31–100.
+A natural explanation for the flat external results is that the first 30 documents already contain nearly all relevant material. To test that, `scripts/headroom_diagnostic.py` computes a **true depth-oracle nDCG@10** from the retrieved pool: relevant documents in the pool are placed first, and the ideal DCG uses every judged relevant document in the qrels, so relevant documents missing from the pool are penalised. This is deliberately harsher than an “oracle over the pool only” calculation. It measures what *added candidates* can contribute, not the total ranking-quality ceiling: even at K30 the oracle can be far above the actual ranker. The script also reports domain-macro candidate recall and the share of relevant documents that appear in ranks 31–100.
 
-| Dataset | Queries | Depth oracle@10, K30→K100 | Recall@30→@100 | Deep relevant share | BGE@10, K30→K100 | Fusion@10, K30→K100 | Fusion capture |
+| Dataset | Queries | Depth oracle@10, K30→K100 | Recall@30→@100 (domain macro) | Deep relevant share | BGE@10, K30→K100 | Fusion@10, K30→K100 | Fusion capture |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RETECO TRAIN | 1,211 | .554684→.711659 (+.156975) | .4963→.6611 | 16.5% | .256438→.243143 (−.013295) | .262416→.271695 (+.009278) | 5.9% |
 | BEIR SciFact | 300 | .945377→.962044 (+.016667) | .9450→.9617 | 1.7% | .745438→.732601 (−.012837) | .772548→.773250 (+.000701) | 4.2% |
 | BEIR NFCorpus | 323 | .586784→.696963 (+.110179) | .2746→.3761 | 10.1% | .364323→.346971 (−.017352) | .399844→.400400 (+.000556) | 0.5% |
 
 The table separates two cases that the aggregate nDCG alone conflates:
+
+BGE@10 is the cross-fitted tuned BGE for RETECO and public BGE-M3 for SciFact/NFCorpus. Do not compare absolute BGE levels across those models; the comparable quantity is the sign and size of the K30→K100 change within a dataset.
 
 1. **SciFact has little *depth-specific* headroom.** The top 30 already contain 94.5% of judged relevant documents; adding ranks 31–100 can raise the depth oracle only +.0167. A flat fusion result from extra candidates is therefore expected. This is **not** a claim that SciFact ranking is near-perfect: its K30 depth oracle is .945 while fusion is .773, leaving .172 of ordinary ranking headroom that better scoring could target. The ceiling is on candidate expansion, not on reranking in general.
 2. **NFCorpus has substantial depth headroom but does not realise it.** The depth oracle rises +.1102 and candidate recall rises +.1015, yet fusion gains only +.000556 (0.5% of that depth headroom). BGE-alone simultaneously loses .017352. The deep relevant documents exist, but the BGE scores do not identify them; adding candidates mostly adds high-scoring non-relevant documents.
@@ -158,6 +160,8 @@ The table separates two cases that the aggregate nDCG alone conflates:
 The diagnostic therefore rejects a simple “external datasets have no headroom” story: it fits SciFact’s candidate-expansion ceiling, but not NFCorpus. The remaining bottleneck is **score identifiability of deep relevant documents**, not candidate availability alone. This is descriptive evidence over three datasets; it does not identify a causal mechanism, and the RETECO depth oracle is an upper bound computed against sparse TRAIN qrels.
 
 Pool alignment check: recomputing dense-only nDCG from `retrieval.first[:K]` reproduces the external calibration artifact (SciFact .747279 at both K30 and K100; NFCorpus .394606/.394606 vs the artifact’s .394642/.394642, a difference from query filtering). The oracle therefore uses the same candidate ordering as the curves, not the separate BGE score packet from the second-retriever experiment.
+
+The P0 curve’s `candidate_recall` is a query mean (.5331 at K30, .7016 at K100); the table above uses a domain macro (.4963/.6611), which is why the two values differ. Both are computed from the same 100-document pool.
 
 ## 5. Normalization decomposition
 
