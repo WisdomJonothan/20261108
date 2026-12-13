@@ -56,8 +56,8 @@ def main():
         lines.append(f"| {name} | {fmt(c30['equal_z'])} | {fmt(c100['equal_z'])} | "
                      f"{d['depth_30_to_100_equal']:+.5f} | {ci(c100['depth_vs_30_equal'])} | "
                      f"{fmt(c30['fixed_ref_30'])} | {dec['fixed_ref_gain']:+.5f} |")
-    lines += ["", "## Headroom diagnostic (true oracle over retrieved pool)", "",
-              "| Dataset | Queries | Oracle K30 | Oracle K100 | Oracle Δ | Recall K30 | Recall K100 | Deep relevant share | BGE Δ | Fusion Δ | Fusion capture |",
+    lines += ["", "## Headroom diagnostic (true depth oracle over retrieved pool)", "",
+              "| Dataset | Queries | Depth oracle K30 | Depth oracle K100 | Depth oracle Δ | Recall K30 | Recall K100 | Deep relevant share | BGE Δ | Fusion Δ | Fusion capture |",
               "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for key, label in (("reteco", "RETECO TRAIN"), ("scifact", "SciFact"), ("nfcorpus", "NFCorpus")):
         d = head[key]
