@@ -1,0 +1,243 @@
+{
+  "datasets": {
+    "scifact": {
+      "queries": 300,
+      "corpus": 5183,
+      "device": "cuda",
+      "ce_seconds_top100": 269.62364712095587,
+      "ce_input_tokens_top100": 11712652,
+      "ce_peak_mib": 1271.28515625,
+      "widths": [
+        30,
+        50,
+        60,
+        75,
+        100
+      ],
+      "curves": {
+        "30": {
+          "n": 300,
+          "dense_only": 0.7472793900651777,
+          "bge_only": 0.7454381379061965,
+          "equal_z": 0.7725482730535601,
+          "oracle_lambda": 1.35,
+          "oracle_ndcg": 0.7740386022786513,
+          "global_cv": 0.772614981992425,
+          "retreco_lambda": 1.45,
+          "retreco_transfer": 0.7734884006607582,
+          "fixed_ref_30": 0.7726825049975299,
+          "cv_vs_equal": {
+            "delta": 6.670893886486895e-05,
+            "ci95": [
+              -0.0032737088508555806,
+              0.0036880354808931978
+            ],
+            "positive_queries": 11,
+            "negative_queries": 15,
+            "n": 300
+          },
+          "transfer_vs_equal": {
+            "delta": 0.0009401276071980707,
+            "ci95": [
+              -0.0016371588314431904,
+              0.0042135611095048195
+            ],
+            "positive_queries": 10,
+            "negative_queries": 14,
+            "n": 300
+          },
+          "oracle_vs_equal": null,
+          "fixed_ref_vs_equal": {
+            "delta": 0.00013423194396981457,
+            "ci95": [
+              -0.0030238587677948268,
+              0.003635057735384884
+            ],
+            "positive_queries": 7,
+            "negative_queries": 10,
+            "n": 300
+          }
+        },
+        "50": {
+          "n": 300,
+          "dense_only": 0.7472793900651777,
+          "bge_only": 0.737869508982624,
+          "equal_z": 0.7735466252626754,
+          "oracle_lambda": 1.1,
+          "oracle_ndcg": 0.7736839859322223,
+          "global_cv": 0.7693422353533784,
+          "retreco_lambda": 1.7,
+          "retreco_transfer": 0.7690413071455428,
+          "fixed_ref_30": null,
+          "cv_vs_equal": {
+            "delta": -0.004204389909296965,
+            "ci95": [
+              -0.009944480887444176,
+              0.0002474389028956322
+            ],
+            "positive_queries": 11,
+            "negative_queries": 11,
+            "n": 300
+          },
+          "transfer_vs_equal": {
+            "delta": -0.004505318117132541,
+            "ci95": [
+              -0.010601064902693793,
+              0.0011621757379116368
+            ],
+            "positive_queries": 17,
+            "negative_queries": 19,
+            "n": 300
+          },
+          "oracle_vs_equal": null,
+          "depth_vs_30_equal": {
+            "delta": 0.000998352209115197,
+            "ci95": [
+              -0.0009785286895082656,
+              0.0040573408087367716
+            ],
+            "positive_queries": 3,
+            "negative_queries": 8,
+            "n": 300
+          }
+        },
+        "60": {
+          "n": 300,
+          "dense_only": 0.7472793900651777,
+          "bge_only": 0.7382816166052708,
+          "equal_z": 0.7735485592110292,
+          "oracle_lambda": 1.1,
+          "oracle_ndcg": 0.7736747047458907,
+          "global_cv": 0.7694819399805696,
+          "retreco_lambda": 1.65,
+          "retreco_transfer": 0.7681236261977206,
+          "fixed_ref_30": null,
+          "cv_vs_equal": {
+            "delta": -0.004066619230459611,
+            "ci95": [
+              -0.009686527241670682,
+              0.00020949119471606303
+            ],
+            "positive_queries": 11,
+            "negative_queries": 12,
+            "n": 300
+          },
+          "transfer_vs_equal": {
+            "delta": -0.0054249330133087,
+            "ci95": [
+              -0.0117415245537528,
+              0.0005034886945591954
+            ],
+            "positive_queries": 14,
+            "negative_queries": 19,
+            "n": 300
+          },
+          "oracle_vs_equal": null,
+          "depth_vs_30_equal": {
+            "delta": 0.0010002861574690631,
+            "ci95": [
+              -0.001059788903605745,
+              0.004068276454176757
+            ],
+            "positive_queries": 4,
+            "negative_queries": 8,
+            "n": 300
+          }
+        },
+        "75": {
+          "n": 300,
+          "dense_only": 0.7472793900651777,
+          "bge_only": 0.7369242156721549,
+          "equal_z": 0.7751269205117669,
+          "oracle_lambda": 1.0,
+          "oracle_ndcg": 0.7751269205117669,
+          "global_cv": 0.7732112095747226,
+          "retreco_lambda": 1.65,
+          "retreco_transfer": 0.7697457609482613,
+          "fixed_ref_30": null,
+          "cv_vs_equal": {
+            "delta": -0.0019157109370444324,
+            "ci95": [
+              -0.004925389980549979,
+              0.00015026833749422338
+            ],
+            "positive_queries": 2,
+            "negative_queries": 4,
+            "n": 300
+          },
+          "transfer_vs_equal": {
+            "delta": -0.005381159563505723,
+            "ci95": [
+              -0.01166770823717505,
+              0.0004990916858418322
+            ],
+            "positive_queries": 15,
+            "negative_queries": 19,
+            "n": 300
+          },
+          "oracle_vs_equal": null,
+          "depth_vs_30_equal": {
+            "delta": 0.002578647458206808,
+            "ci95": [
+              -0.0006414009654832252,
+              0.007233767300866881
+            ],
+            "positive_queries": 7,
+            "negative_queries": 9,
+            "n": 300
+          }
+        },
+        "100": {
+          "n": 300,
+          "dense_only": 0.7472793900651777,
+          "bge_only": 0.7326014153732999,
+          "equal_z": 0.7732495058045051,
+          "oracle_lambda": 0.8,
+          "oracle_ndcg": 0.774856235416961,
+          "global_cv": 0.7697602497092593,
+          "retreco_lambda": 1.8,
+          "retreco_transfer": 0.77054417344139,
+          "fixed_ref_30": null,
+          "cv_vs_equal": {
+            "delta": -0.003489256095245749,
+            "ci95": [
+              -0.010413432244228587,
+              0.0022496302170579366
+            ],
+            "positive_queries": 20,
+            "negative_queries": 19,
+            "n": 300
+          },
+          "transfer_vs_equal": {
+            "delta": -0.002705332363115076,
+            "ci95": [
+              -0.008189660374966773,
+              0.0028195695609594417
+            ],
+            "positive_queries": 17,
+            "negative_queries": 20,
+            "n": 300
+          },
+          "oracle_vs_equal": null,
+          "depth_vs_30_equal": {
+            "delta": 0.0007012327509448935,
+            "ci95": [
+              -0.004107108498193043,
+              0.006271689758515919
+            ],
+            "positive_queries": 8,
+            "negative_queries": 12,
+            "n": 300
+          }
+        }
+      },
+      "decomposition_k30_fixed": {
+        "dense_to_equal_total": 0.02526888298838237,
+        "fixed_ref_gain": 0.0001342319439697759,
+        "scale_share": 0.005312143953157345
+      },
+      "depth_30_to_100_equal": 0.0007012327509450245,
+      "bge_30_to_100": -0.012836722532896583
+    }
+  }
+}
