@@ -1,0 +1,30 @@
+{
+ "dataset": "FiQA test (untouched)",
+ "queries": 648,
+ "metric": "official ndcg_cut_10, linear gain",
+ "definitions": {
+  "deep": "judged-relevant document at first-stage rank 31-100",
+  "entered_top10": "deep document in the full-100 equal-z fusion top-10",
+  "win_rate": "BGE(deep positive) > BGE(shallow non-gold), ranks 1-30"
+ },
+ "arms": {
+  "mxbai": {
+   "queries_with_deep_relevant": 187,
+   "deep_relevant_documents": 238,
+   "deep_entered_fusion_top10": 7,
+   "deep_entry_share": 0.029411764705882353,
+   "bge_win_vs_shallow_non_gold_pair_weighted": 0.4720682941440767,
+   "bge_win_vs_shallow_non_gold_query_macro": 0.4805268544209,
+   "pairs": 6677
+  },
+  "bm25": {
+   "queries_with_deep_relevant": 152,
+   "deep_relevant_documents": 183,
+   "deep_entered_fusion_top10": 43,
+   "deep_entry_share": 0.23497267759562843,
+   "bge_win_vs_shallow_non_gold_pair_weighted": 0.7805336339721909,
+   "bge_win_vs_shallow_non_gold_query_macro": 0.7816113265137766,
+   "pairs": 5322
+  }
+ }
+}

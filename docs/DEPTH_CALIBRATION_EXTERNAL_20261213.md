@@ -172,6 +172,8 @@ A natural explanation for the flat external results is that the first 30 documen
 3. **FiQA has the largest external headroom and still captures almost none of it.** Its depth oracle rises +.1140, recall rises +.1265, 13.95% of judged relevant documents are deep, and 187 of 648 queries have at least one; fusion gains +.002284 (2.0% capture) with an interval spanning zero. This rules out “no deep positives” as the explanation for FiQA and again points to score identification.
 4. **RETECO has both.** It has .1570 depth headroom and a positive, if modest, fusion gain (+.009278), while BGE-alone still degrades.
 
+The FiQA separability check makes the score-identification mechanism concrete. Under mxbai, 238 deep relevant documents occur over 187 queries, but only 7 of them (2.94%) enter the full-100 equal-z top-10; the query-macro rate at which BGE scores a deep positive above a shallow non-gold document is 48.1% (pair-weighted 47.2%). Under BM25 the deep set is smaller (183 documents over 152 queries), yet 43 (23.50%) enter the top-10 and the win rate is 78.2% (pair-weighted 78.1%). The difference is therefore not candidate availability alone: BM25 leaves fewer deep positives, but they are much more separable by BGE. This is consistent with the candidate×score 2×2 and with FiQA's reversal under BM25. Artifact: `results/analysis/fiqa_separability_20261213.json`; script: `scripts/fiqa_separability.py`.
+
 Pool alignment check: the same 300/323 query rows and the same top-100 candidate sets are used throughout. Recomputing dense-only nDCG from `retrieval.first[:K]` gives SciFact .747279 and NFCorpus .394606; re-sorting the frozen dense scores gives .746049 and .392629 because 115 SciFact pairs are near-ties with tiny score inversions. The fusion curves sort the dense scores, so the tables and text use the score-sorted values; the candidate set is identical either way.
 
 The P0 curve’s `candidate_recall` is a query mean (.5331 at K30, .7016 at K100); the table above uses a domain macro (.4963/.6611). Both are computed from the same 100-document pool.
@@ -487,6 +489,7 @@ PYTHONUTF8=1 python scripts/cross_candidate_score.py   --dataset fiqa --dense-re
 
 # Effective raw-weight diagnostic (in-sample)
 PYTHONUTF8=1 python scripts/lambda_eff_analysis.py   --out results/analysis/lambda_eff_dense_v3_20261213.json
+PYTHONUTF8=1 python scripts/fiqa_separability.py
 
 # Random two-annotator audit (sample and agreement)
 PYTHONUTF8=1 python scripts/sample_deep_audit.py
@@ -522,6 +525,7 @@ The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,ste
 | Qwen3-Reranker-0.6B depth reports | `results/analysis/qwen_scifact_20261213.json.gz`, `qwen_nfcorpus_20261213.json.gz`, `qwen_fiqa_20261213.json.gz` |
 | Qwen vs BGE analyses | `results/analysis/qwen_scifact_analysis_20261213.json`, `qwen_nfcorpus_analysis_20261213.json`, `qwen_fiqa_analysis_20261213.json` |
 | Candidate×score 2×2 | `results/analysis/cross_scifact_20261213.json.gz`, `cross_nfcorpus_20261213.json.gz`, `cross_fiqa_20261213.json.gz` |
+| FiQA deep separability | `results/analysis/fiqa_separability_20261213.json`; `scripts/fiqa_separability.py` |
 | Effective-weight diagnostic | `results/analysis/lambda_eff_dense_v3_20261213.json` |
 | Random-100 audit sample/pool/key | `results/analysis/deep_audit_random100_20261213.json`, `deep_audit_pool_20261213.json`, `deep_audit_key_20261213.json` |
 | Random-100 audit labels | `results/analysis/deep_audit_A_labels.jsonl`, `deep_audit_B_labels.jsonl`, `deep_audit_adjudicated_20261213.jsonl`, `deep_audit_agreement_20261213.json` |
