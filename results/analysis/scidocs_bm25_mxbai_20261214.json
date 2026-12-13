@@ -1,0 +1,79 @@
+{
+ "dataset": "scidocs",
+ "n_queries": 1000,
+ "n_docs": 25657,
+ "dense_model": "/homeC/wujiaheng/RETECO/models/mxbai-embed-large-v1",
+ "bge": "/homeC/wujiaheng/RETECO/models/bge-reranker-v2-m3",
+ "timing": {
+  "mxbai_sec": 959.3206746570067,
+  "bm25_sec": 750.8034823869821,
+  "bge_sec": 1423.721905125014,
+  "bge_tokens": 49247612
+ },
+ "curves": {
+  "mxbai_fused": {
+   "mean30": 0.22992952148699983,
+   "mean100": 0.2298307700031933,
+   "gain": -9.875148380654779e-05,
+   "ci": [
+    -0.001725126358022911,
+    0.0015112253133242823
+   ],
+   "p": 0.903,
+   "positive_queries": 96,
+   "n": 1000
+  },
+  "mxbai_bge": {
+   "mean30": 0.20065154459281845,
+   "mean100": 0.18667480235304917,
+   "gain": -0.013976742239769259,
+   "ci": [
+    -0.01800773313897286,
+    -0.009963753865091888
+   ],
+   "p": 0.0,
+   "positive_queries": 51,
+   "n": 1000
+  },
+  "bm25_fused": {
+   "mean30": 0.16455854310483756,
+   "mean100": 0.16608954665022058,
+   "gain": 0.0015310035453829926,
+   "ci": [
+    5.3910558428361574e-05,
+    0.003020443098797024
+   ],
+   "p": 0.0393,
+   "positive_queries": 56,
+   "n": 1000
+  },
+  "bm25_bge": {
+   "mean30": 0.16506834072713344,
+   "mean100": 0.16904253763296395,
+   "gain": 0.003974196905830518,
+   "ci": [
+    0.0004062772943929019,
+    0.00757655139205925
+   ],
+   "p": 0.0351,
+   "positive_queries": 87,
+   "n": 1000
+  }
+ },
+ "provenance": {
+  "bm25_deep_to_mxbai_top10": {
+   "deep_relevant": 500,
+   "promoted": 97,
+   "already_top30": 82,
+   "already_top100": 95,
+   "share_top30": 0.845360824742268
+  },
+  "mxbai_deep_to_bm25_top10": {
+   "deep_relevant": 777,
+   "promoted": 62,
+   "already_top30": 26,
+   "already_top100": 42,
+   "share_top30": 0.41935483870967744
+  }
+ }
+}
