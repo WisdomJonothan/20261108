@@ -158,6 +158,8 @@ Benchmark: 100 RETECO queries, dense top-100 fixed, BGE-M3 fp16, one window, max
 
 K50 uses 49.7% of K100’s tokens and 61.6% of its median time. K60 uses 59.7% of tokens and 82.5% of time. Peak memory is flat because batch shape, not K, controls it. The K75 median is below K60 due to scheduling noise on the shared GPU; we do not interpret that inversion as a real cost curve.
 
+A paired query bootstrap does not support treating K75 as quality-equivalent to K100: K75−K100 equal-z is +.001877 [−.000410, +.005079] on SciFact, +.001111 [+.000226, +.002192] on NFCorpus, and −.000221 [−.001705, +.000877] on FiQA. SciFact and FiQA intervals cross zero; NFCorpus is significantly higher at K75. None of the three establishes equivalence, so K75 remains a cost option, not a validated replacement.
+
 Full BEIR K100 runs (300/323 queries, 30,000/32,300 pairs, batch 8) took 559.3 s / 11.71M tokens (SciFact) and 616.6 s / 12.78M tokens (NFCorpus), at 1,271 MiB peak. FiQA (648 queries, 64,800 pairs) took 746.3 s / 15.47M tokens; its peak was not recorded. These are reranker timings; dense retrieval and corpus embedding are separate, so they are not directly comparable to the RETECO per-pair benchmark.
 
 ### 4.5 Headroom and deep positives

@@ -1,0 +1,40 @@
+{
+  "metric": "ndcg_cut_10, trec_eval linear gain",
+  "comparison": "K75 vs K100 equal-z",
+  "scifact": {
+    "dataset": "scifact",
+    "queries": 300,
+    "k75": 0.7751269205117669,
+    "k100": 0.7732495058045051,
+    "delta_k75_minus_k100": 0.0018774147072619148,
+    "ci95": [
+      -0.0004102142051106544,
+      0.005078908905836772
+    ],
+    "verdict": "not established as equivalent"
+  },
+  "nfcorpus": {
+    "dataset": "nfcorpus",
+    "queries": 323,
+    "k75": 0.3987017676595014,
+    "k100": 0.3975909365966232,
+    "delta_k75_minus_k100": 0.0011108310628782552,
+    "ci95": [
+      0.00022564582282052174,
+      0.0021924566648020456
+    ],
+    "verdict": "K75 significantly better"
+  },
+  "fiqa": {
+    "dataset": "fiqa",
+    "queries": 648,
+    "k75": 0.4864207691076421,
+    "k100": 0.4866420156410404,
+    "delta_k75_minus_k100": -0.00022124653339828632,
+    "ci95": [
+      -0.0017053443714219237,
+      0.0008772776320373297
+    ],
+    "verdict": "not established as equivalent"
+  }
+}

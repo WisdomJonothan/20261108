@@ -260,6 +260,8 @@ Benchmark: 100 RETECO TRAIN queries, dense top-100 fixed, BGE-M3 fp16, one windo
 
 K50 uses **49.7%** of K100’s tokens and 61.6% of its median wall time; K60 uses **59.7%** of the tokens and 82.5% of the median wall time. The K75 median is below K60 because of scheduling noise; the runs are not independent enough to treat that inversion as a real cost curve. Peak memory is flat at about 1.18 GiB because the batch shape, not K, controls it.
 
+The review asked whether K75 can be treated as equivalent to K100. A paired query bootstrap says no: K75−K100 equal-z is +.001877 [−.000410, +.005079] on SciFact, +.001111 [+.000226, +.002192] on NFCorpus, and −.000221 [−.001705, +.000877] on FiQA. SciFact and FiQA intervals cross zero; NFCorpus is significantly *higher* at K75. None of the three establishes equivalence. K75 is a cost option, not a quality-equivalent replacement.
+
 The earlier 30-query/three-repeat benchmark gave K50 56.18 s, K60 64.48 s, K100 107.35 s at batch 16; that run had a different workload and less contention. It is superseded for the paper by this 100-query, five-repeat run, but the qualitative ratio is the same.
 
 On full BEIR runs (300/323/648 queries, 30,000/32,300/64,800 pairs, one window), SciFact K100 took 559.3 s for 11,713,075 tokens and NFCorpus took 616.6 s for 12,784,267 tokens, both at 1,271 MiB peak. FiQA K100 took 746.3 s for 15,466,380 tokens; its peak memory was not recorded, so do not quote a FiQA peak. These are the reranker timings reported by each run; dense retrieval and corpus embedding are separate, so they are not directly comparable to the RETECO per-pair benchmark. Do not quote one number as “the system cost” without the workload.
@@ -403,6 +405,9 @@ PYTHONUTF8=1 python scripts/fiqa_untouched_eval.py   --data /homeC/wujiaheng/RET
 # FiQA official-gain analysis (full qrels, 2x2, oracle/recall)
 PYTHONUTF8=1 python scripts/analyze_fiqa_official.py   --report results/analysis/fiqa_untouched_20261213.json.gz   --qrels D:/RETECO/data/fiqa/qrels/test.tsv   --out results/analysis/fiqa_official_analysis_20261213.json
 
+# Paired K75-vs-K100 quality check
+PYTHONUTF8=1 python scripts/k75_equivalence.py   --out results/analysis/k75_equivalence_20261213.json
+
 # SemEval frozen-artifact audit (no model calls)
 PYTHONUTF8=1 python scripts/semeval_stability_audit.py   --root . --out results/analysis/semeval_stability_audit_20261213.json
 ```
@@ -419,6 +424,7 @@ The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,ste
 | NFCorpus tuned-BGE depth | `results/analysis/nfcorpus_tuned_bge_official_20261213.json.gz` |
 | FiQA full per-query cache | `results/analysis/fiqa_untouched_20261213.json.gz` |
 | FiQA official-gain analysis | `results/analysis/fiqa_official_analysis_20261213.json` |
+| Paired K75-vs-K100 check | `results/analysis/k75_equivalence_20261213.json` |
 | Canonical external summary | `results/analysis/external_official_summary_20261213.json` |
 | GPU timing | `results/analysis/ce_depth_timing_3090_20261213.json` |
 | SemEval stability audit | `results/analysis/semeval_stability_audit_20261213.json` |
@@ -428,7 +434,7 @@ The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,ste
 | This report | `docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md` |
 | Paper draft | `docs/PAPER_DRAFT_DEPTH_20261213.md` |
 
-Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analysis.py`, `scripts/beir_metrics.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`, `scripts/deep_positive_competition.py`, `scripts/fiqa_untouched_eval.py`, `scripts/analyze_fiqa_official.py`.
+Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analysis.py`, `scripts/beir_metrics.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`, `scripts/deep_positive_competition.py`, `scripts/fiqa_untouched_eval.py`, `scripts/analyze_fiqa_official.py`, `scripts/k75_equivalence.py`.
 
 ## 14. Decision and next steps
 
