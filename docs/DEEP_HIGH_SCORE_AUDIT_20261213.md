@@ -45,12 +45,13 @@
 
 ## Random 100-case audit (follow-up)
 
-The review asked for a random two-annotator audit rather than another extreme-tail spot check. We sampled 100 of the 329 deep non-gold top-10 entrants (263 queries, seed 20261213), gave two independent AI annotators identical query/document sheets with documents truncated to 2,500 characters, and had a third pass adjudicate every disagreement. The annotators did not see qrels, scores, rankings, the sample key, or each other's labels.
+The review asked for a random two-annotator audit rather than another extreme-tail spot check. We sampled 100 of the 329 deep non-gold top-10 entrants (the parent pool spans 263 queries; the 100 sampled cases cover 96 distinct queries; seed 20261213), gave two independent AI annotators identical query/document sheets with documents truncated to 2,500 characters, and had a third pass adjudicate every disagreement. The annotators did not see qrels, scores, rankings, the sample key, or each other's labels.
 
 | Item | Value |
 |---|---:|
 | Sampled entrants | 100 (of 329) |
-| Queries represented | 263 |
+| Distinct queries in parent pool | 263 |
+| Distinct queries in sample | 96 |
 | Observed agreement | 90/100 = 90% |
 | Cohen's κ (3 labels) | 0.824 |
 | Adjudicated disagreements | 10 |
