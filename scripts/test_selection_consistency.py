@@ -622,7 +622,9 @@ def main():
                    "quora_restricted_selection_20261215", "quora_pool_probe_summary_20261215",
                    "budgeted_system_benchmark_scifact_20261215",
                    "test_external_and_system.py",
-                   "4.22 Blinded audit package", "blind_audit_package_20261215",
+                   "4.22 Blinded audit package", "4.23 Budget robustness",
+                   "budget_sweep_20261215", "test_budget_sweep.py", "1,038 checks",
+                   "blind_audit_package_20261215",
                    "blind_audit_sheets_20261215.zip", "test_blind_audit_package.py"):
         check(f"report includes {phrase}", phrase in report_text)
 
@@ -650,6 +652,7 @@ def main():
           "CQADupStack, DBPedia-Entity, NQ, Climate-FEVER" in paper_text and "were not run" in paper_text)
     check("paper human audit limitation stated", "23-pair unjudged-competitor audit" in paper_text)
     check("paper blind audit package status stated", "blinded audit package of 189 disputed" in paper_text and "**not completed**" in paper_text)
+    check("paper budget robustness stated", "Budget robustness (K=10/20/25/40)" in paper_text and "1,038-check multi-budget" in paper_text)
     check("SciDocs frozen K25 negative result reported",
           "SciDocs" in report and "−.002716" in report)
     check("SciDocs frozen K25 script/artifact named",
@@ -673,6 +676,7 @@ def main():
         "budgeted_system_benchmark_scifact_20261215.json",
         "blind_audit_package_20261215.json.gz",
         "blind_audit_sheets_20261215.zip",
+        "budget_sweep_20261215.json.gz",
     ]
     for name in expected_artifacts:
         path = ANALYSIS / name
@@ -698,6 +702,12 @@ def main():
     with gzip.open(ANALYSIS / "utility_hypotheses_20261215.json.gz", "rt", encoding="utf-8") as f:
         hyp = json.load(f)
     check("utility exchange identity closes", hyp.get("identity", {}).get("max_abs_error", 1.0) < 1e-12, hyp.get("identity"))
+    with gzip.open(ANALYSIS / "budget_sweep_20261215.json.gz", "rt", encoding="utf-8") as f:
+        bsw = json.load(f)
+    check("budget sweep five budgets", sorted(bsw["protocol"]["budgets"]) == [10, 15, 20, 25, 40], bsw.get("protocol"))
+    check("budget sweep K10 two-stage", abs(bsw["by_budget"]["10"]["aggregate"]["macro"]["policy_two_stage_k15"] - 0.555073) < 5e-7)
+    check("budget sweep K40 two-stage", abs(bsw["by_budget"]["40"]["aggregate"]["macro"]["policy_two_stage_k15"] - 0.558096) < 5e-7)
+    check("budget sweep K25 stage width", bsw["by_budget"]["25"]["stage1_k"] == 25)
     with gzip.open(ANALYSIS / "unjudged_doc_audit_20261215.json.gz", "rt", encoding="utf-8") as f:
         aud = json.load(f)
     check("unjudged audit provisional", "provisional" in json.dumps(aud.get("protocol", {})).lower() or "provisional" in json.dumps(aud.get("summary", {})).lower(), aud.get("summary"))

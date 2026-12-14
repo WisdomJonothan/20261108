@@ -237,7 +237,9 @@ def build_bundle(primary, rr, limit=None):
             rrf3 = triple_rrf_scores(docs, q["e5rank"], q["bmrank"])
 
             s0 = baseline_indices(q, K)
-            s1 = two_stage_indices(q, 25, K)
+            # Keep the standard 25-document stage-1 pool for K<=25; for
+            # larger budgets the stage-1 pool must be at least K.
+            s1 = two_stage_indices(q, max(25, K), K)
             s3_15 = stage1_indices(q, K)
             s25 = stage1_indices(q, 25)
             base_m, base_cont_vec, base_order = _vec_state(
