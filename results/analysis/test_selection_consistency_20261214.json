@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 152,
+  "n_checks": 177,
   "n_failures": 0,
   "checks": [
     {
@@ -227,6 +227,116 @@
       "name": "standard decomposition finite scifact/qwen",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "SciDocs frozen K25 artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\scidocs_global_selection_20261214.json"
+    },
+    {
+      "name": "SciDocs K25 target",
+      "ok": true,
+      "detail": "0.227742"
+    },
+    {
+      "name": "SciDocs sequential K25 target",
+      "ok": true,
+      "detail": "0.229628"
+    },
+    {
+      "name": "SciDocs K100+E5 target",
+      "ok": true,
+      "detail": "0.230458"
+    },
+    {
+      "name": "SciDocs support20 target",
+      "ok": true,
+      "detail": "0.226881"
+    },
+    {
+      "name": "SciDocs K25 below K100+E5",
+      "ok": true,
+      "detail": "{'mean': -0.0027155240917574063, 'ci95': [-0.004922023985371646, -0.0005249528434993003], 'p_bootstrap': 0.0142, 'queries': 1000}"
+    },
+    {
+      "name": "SciDocs selection counts",
+      "ok": true,
+      "detail": "{'rrf_top25_mean_head': 18.062, 'rrf_top25_mean_tail': 6.938}"
+    },
+    {
+      "name": "three-way K100 artifact exists: fiqa",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\three_way_k100_fiqa_20261214.json"
+    },
+    {
+      "name": "three-way K100 targets fiqa/bge",
+      "ok": true,
+      "detail": "{'got': (0.486642, 0.492442, 0.493624, 0.490161), 'target': (0.486642, 0.492442, 0.493624, 0.490161)}"
+    },
+    {
+      "name": "three-way identity fiqa/bge",
+      "ok": true,
+      "detail": "0.0011817693012180738"
+    },
+    {
+      "name": "three-way K100 targets fiqa/qwen",
+      "ok": true,
+      "detail": "{'got': (0.477909, 0.49016, 0.493418, 0.488477), 'target': (0.477909, 0.49016, 0.493418, 0.488477)}"
+    },
+    {
+      "name": "three-way identity fiqa/qwen",
+      "ok": true,
+      "detail": "0.0032587485679085684"
+    },
+    {
+      "name": "three-way K100 artifact exists: nfcorpus",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\three_way_k100_nfcorpus_20261214.json"
+    },
+    {
+      "name": "three-way K100 targets nfcorpus/bge",
+      "ok": true,
+      "detail": "{'got': (0.397591, 0.401257, 0.401492, 0.39966), 'target': (0.397591, 0.401257, 0.401492, 0.39966)}"
+    },
+    {
+      "name": "three-way identity nfcorpus/bge",
+      "ok": true,
+      "detail": "0.00023504884575394503"
+    },
+    {
+      "name": "three-way K100 targets nfcorpus/qwen",
+      "ok": true,
+      "detail": "{'got': (0.405942, 0.406578, 0.407542, 0.406883), 'target': (0.405942, 0.406578, 0.407542, 0.406883)}"
+    },
+    {
+      "name": "three-way identity nfcorpus/qwen",
+      "ok": true,
+      "detail": "0.0009634659051693125"
+    },
+    {
+      "name": "three-way K100 artifact exists: scifact",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\three_way_k100_scifact_20261214.json"
+    },
+    {
+      "name": "three-way K100 targets scifact/bge",
+      "ok": true,
+      "detail": "{'got': (0.77325, 0.776663, 0.774867, 0.775077), 'target': (0.77325, 0.776663, 0.774867, 0.775077)}"
+    },
+    {
+      "name": "three-way identity scifact/bge",
+      "ok": true,
+      "detail": "-0.0017958219645283207"
+    },
+    {
+      "name": "three-way K100 targets scifact/qwen",
+      "ok": true,
+      "detail": "{'got': (0.773937, 0.7769, 0.771366, 0.775944), 'target': (0.773937, 0.7769, 0.771366, 0.775944)}"
+    },
+    {
+      "name": "three-way identity scifact/qwen",
+      "ok": true,
+      "detail": "-0.005533936191175781"
     },
     {
       "name": "fixed oracle artifact exists: fiqa",
@@ -760,6 +870,21 @@
     },
     {
       "name": "marginal-utility artifact listed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciDocs frozen K25 negative result reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciDocs frozen K25 script/artifact named",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "three-way K100 support baseline reported",
       "ok": true,
       "detail": ""
     }

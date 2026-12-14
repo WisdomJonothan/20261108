@@ -111,6 +111,58 @@ def main():
                   all(np.isfinite(d["summaries"][model]["standard"][k])
                       for k in ("total", "candidate", "scale")))
 
+    # 3b. SciDocs frozen K25: negative transfer, not a universal gain.
+    scidocs_path = ANALYSIS / "scidocs_global_selection_20261214.json"
+    check("SciDocs frozen K25 artifact exists", scidocs_path.exists(), str(scidocs_path))
+    if scidocs_path.exists():
+        d = load(scidocs_path)
+        m = d["means"]
+        c = d["comparisons"]
+        check("SciDocs K25 target", round(m["rrf_k25"], 6) == 0.227742,
+              round(m["rrf_k25"], 6))
+        check("SciDocs sequential K25 target", round(m["sequential_k25"], 6) == 0.229628,
+              round(m["sequential_k25"], 6))
+        check("SciDocs K100+E5 target", round(m["k100_e5"], 6) == 0.230458,
+              round(m["k100_e5"], 6))
+        check("SciDocs support20 target", round(m["k100_support20"], 6) == 0.226881,
+              round(m["k100_support20"], 6))
+        check("SciDocs K25 below K100+E5",
+              c["rrf_k25_vs_k100_e5"]["mean"] < 0 and
+              c["rrf_k25_vs_k100_e5"]["ci95"][1] < 0,
+              c["rrf_k25_vs_k100_e5"])
+        check("SciDocs selection counts",
+              abs(d["selection"]["rrf_top25_mean_head"] - 18.062) < 1e-6 and
+              abs(d["selection"]["rrf_top25_mean_tail"] - 6.938) < 1e-6,
+              d["selection"])
+
+    # 3c. K100 three-way support baselines.
+    three_targets = {
+        ("fiqa", "bge"): (0.486642, 0.492442, 0.493624, 0.490161),
+        ("fiqa", "qwen"): (0.477909, 0.490160, 0.493418, 0.488477),
+        ("nfcorpus", "bge"): (0.397591, 0.401257, 0.401492, 0.399660),
+        ("nfcorpus", "qwen"): (0.405942, 0.406578, 0.407542, 0.406883),
+        ("scifact", "bge"): (0.773250, 0.776663, 0.774867, 0.775077),
+        ("scifact", "qwen"): (0.773937, 0.776900, 0.771366, 0.775944),
+    }
+    for ds in ("fiqa", "nfcorpus", "scifact"):
+        path = ANALYSIS / f"three_way_k100_{ds}_20261214.json"
+        check(f"three-way K100 artifact exists: {ds}", path.exists(), str(path))
+        if not path.exists():
+            continue
+        d = load(path)
+        for model in ("bge", "qwen"):
+            means = d["summary"]["models"][model]["means"]
+            tgt = three_targets[(ds, model)]
+            got = (round(means["none"], 6), round(means["e5"], 6),
+                   round(means["support20"], 6), round(means["support10"], 6))
+            check(f"three-way K100 targets {ds}/{model}",
+                  all(abs(a - b) < 1e-6 for a, b in zip(got, tgt)),
+                  {"got": got, "target": tgt})
+            c = d["summary"]["models"][model]["comparisons"]["support20_vs_e5"]
+            check(f"three-way identity {ds}/{model}",
+                  abs(c["mean"] - (means["support20"] - means["e5"])) < 1e-12,
+                  c["mean"])
+
     # 4. Fixed-scale exact oracle: exact >= fixed RSF, and review targets.
     exact_targets = {
         ("fiqa", "bge"): (0.490120, 0.489522, 5),
@@ -224,6 +276,12 @@ def main():
     check("standard RRF described in report", "标准" in report or "standard truncated" in report)
     check("marginal-utility pilot reported", "marginal-utility" in report.lower())
     check("marginal-utility artifact listed", "marginal_utility_pilot_20261214.json" in report)
+    check("SciDocs frozen K25 negative result reported",
+          "SciDocs" in report and "−.002716" in report)
+    check("SciDocs frozen K25 script/artifact named",
+          "scidocs_global_selection" in report)
+    check("three-way K100 support baseline reported",
+          "support20" in report and "three_way_k100" in report)
 
     payload = {
         "status": "passed" if not failures else "failed",
