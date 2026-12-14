@@ -1,0 +1,25 @@
+{
+ "dataset": "trec_covid",
+ "protocol": "BM25 top-100 candidate pool; dense/reranker scores only within pool",
+ "queries": 50,
+ "pool_union": 4370,
+ "timings_sec": {
+  "mxbai_pool_encode_and_rank": 63.015054736984894,
+  "e5_pool_encode_and_rank": 75.28463287500199,
+  "bge_rerank": 91.37159152107779,
+  "qwen_rerank": 212.54515178198926
+ },
+ "device": "cuda:2",
+ "bge_pairs": 5000,
+ "bge_tokens": 1881640,
+ "bge_peak_mib": 1114.87451171875,
+ "qwen_pairs": 5000,
+ "qwen_tokens": 2139872,
+ "qwen_peak_mib": 2558.103515625,
+ "peak_mib": 2558.103515625,
+ "files": {
+  "mxbai_report": "/homeC/wujiaheng/RETECO/work/new_data_20261214/pool_probe/trec_covid_mxbai_report.json.gz",
+  "e5_report": "/homeC/wujiaheng/RETECO/work/new_data_20261214/pool_probe/trec_covid_e5_report.json.gz",
+  "qwen_report": "/homeC/wujiaheng/RETECO/work/new_data_20261214/pool_probe/trec_covid_qwen_report.json.gz"
+ }
+}

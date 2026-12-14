@@ -1,0 +1,25 @@
+{
+ "dataset": "touche2020",
+ "protocol": "BM25 top-100 candidate pool; dense/reranker scores only within pool",
+ "queries": 49,
+ "pool_union": 4845,
+ "timings_sec": {
+  "mxbai_pool_encode_and_rank": 110.55231209297199,
+  "e5_pool_encode_and_rank": 88.66656016698107,
+  "bge_rerank": 83.82262354006525,
+  "qwen_rerank": 243.2208800530061
+ },
+ "device": "cuda:2",
+ "bge_pairs": 4900,
+ "bge_tokens": 2046461,
+ "bge_peak_mib": 1114.21044921875,
+ "qwen_pairs": 4900,
+ "qwen_tokens": 3353556,
+ "qwen_peak_mib": 2557.439453125,
+ "peak_mib": 2557.439453125,
+ "files": {
+  "mxbai_report": "/homeC/wujiaheng/RETECO/work/new_data_20261214/pool_probe/touche2020_mxbai_report.json.gz",
+  "e5_report": "/homeC/wujiaheng/RETECO/work/new_data_20261214/pool_probe/touche2020_e5_report.json.gz",
+  "qwen_report": "/homeC/wujiaheng/RETECO/work/new_data_20261214/pool_probe/touche2020_qwen_report.json.gz"
+ }
+}

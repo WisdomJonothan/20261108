@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 191,
+  "n_checks": 365,
   "n_failures": 0,
   "checks": [
     {
@@ -910,6 +910,876 @@
     },
     {
       "name": "ArguAna rows finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "calibration artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_calibration_20261214.json"
+    },
+    {
+      "name": "calibration methods",
+      "ok": true,
+      "detail": "['pool_z', 'head_z', 'dense100', 'robust_z', 'rank_fusion', 'learned']"
+    },
+    {
+      "name": "calibration target fiqa|bge|k25|pool_z",
+      "ok": true,
+      "detail": "(0.497396741253381, 0.497397)"
+    },
+    {
+      "name": "calibration target fiqa|qwen|k25|pool_z",
+      "ok": true,
+      "detail": "(0.49512033955388557, 0.49512)"
+    },
+    {
+      "name": "calibration target nfcorpus|bge|k25|pool_z",
+      "ok": true,
+      "detail": "(0.4010214738285165, 0.401021)"
+    },
+    {
+      "name": "calibration target nfcorpus|qwen|k25|pool_z",
+      "ok": true,
+      "detail": "(0.4092254557858612, 0.409225)"
+    },
+    {
+      "name": "calibration target scifact|bge|k25|pool_z",
+      "ok": true,
+      "detail": "(0.7751046929523399, 0.775105)"
+    },
+    {
+      "name": "calibration target scifact|qwen|k25|pool_z",
+      "ok": true,
+      "detail": "(0.7770771038932563, 0.777077)"
+    },
+    {
+      "name": "calibration target fiqa|bge|k25|head_z",
+      "ok": true,
+      "detail": "(0.4927925453784796, 0.492793)"
+    },
+    {
+      "name": "calibration target fiqa|bge|k25|learned",
+      "ok": true,
+      "detail": "(0.49308183682478374, 0.493082)"
+    },
+    {
+      "name": "calibration target scifact|qwen|k25|head_z",
+      "ok": true,
+      "detail": "(0.7738789488380149, 0.773879)"
+    },
+    {
+      "name": "calibration target scifact|qwen|k25|dense100",
+      "ok": true,
+      "detail": "(0.773652096978063, 0.773652)"
+    },
+    {
+      "name": "calibration target nfcorpus|qwen|k25|learned",
+      "ok": true,
+      "detail": "(0.41146971258126236, 0.41147)"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k25|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.004604195874901408, 'ci95': [-0.00919013808366365, -0.0001526971531684916], 'p_bootstrap': 0.0425, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k25|dense100",
+      "ok": true,
+      "detail": "{'mean': -0.0019512791173643704, 'ci95': [-0.004968351284022798, 0.0010542148216478612], 'p_bootstrap': 0.2, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k25|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.0031016178806688387, 'ci95': [-0.006592110114306158, 0.0002594268323584759], 'p_bootstrap': 0.0635, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k25|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.020526596030612763, 'ci95': [-0.031926575919126544, -0.010300963012515535], 'p_bootstrap': 0.0, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k25|learned",
+      "ok": true,
+      "detail": "{'mean': -0.004314904428597288, 'ci95': [-0.012613898964398233, 0.00383690223359175], 'p_bootstrap': 0.2845, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k40|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.004969226098241507, 'ci95': [-0.009857704185245833, -0.0001972029698922092], 'p_bootstrap': 0.041, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k40|dense100",
+      "ok": true,
+      "detail": "{'mean': -0.0028488273162741314, 'ci95': [-0.006515961170067945, 0.0008890287498569253], 'p_bootstrap': 0.127, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k40|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.0023472582977828883, 'ci95': [-0.005341279829116123, 0.0006557804860500136], 'p_bootstrap': 0.125, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k40|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.015426178325878448, 'ci95': [-0.025890143479032367, -0.005497741375839395], 'p_bootstrap': 0.0005, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|bge|k40|learned",
+      "ok": true,
+      "detail": "{'mean': -0.0009193156485693516, 'ci95': [-0.009298348570724209, 0.0074574534827777685], 'p_bootstrap': 0.8025, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k25|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.003171949114488784, 'ci95': [-0.006568777378019784, 9.554692174476413e-05], 'p_bootstrap': 0.0565, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k25|dense100",
+      "ok": true,
+      "detail": "{'mean': -0.0011975381492097443, 'ci95': [-0.0034252328160870194, 0.0008467893683060093], 'p_bootstrap': 0.2705, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k25|robust_z",
+      "ok": true,
+      "detail": "{'mean': 0.0008677333012652712, 'ci95': [-0.004203946090895627, 0.006108381982473379], 'p_bootstrap': 0.766, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k25|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.01488708684417956, 'ci95': [-0.027916869631031398, -0.0022714035925046343], 'p_bootstrap': 0.0205, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k25|learned",
+      "ok": true,
+      "detail": "{'mean': -0.00454871832322204, 'ci95': [-0.012680916909571014, 0.003307991926812147], 'p_bootstrap': 0.266, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k40|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.004456857757379771, 'ci95': [-0.007970483846417135, -0.0011773395095893168], 'p_bootstrap': 0.0095, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k40|dense100",
+      "ok": true,
+      "detail": "{'mean': -0.002598147411786472, 'ci95': [-0.005004595344343802, -0.00029010942407188035], 'p_bootstrap': 0.023, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k40|robust_z",
+      "ok": true,
+      "detail": "{'mean': 0.0019996751307170117, 'ci95': [-0.0029692294062221426, 0.0072813505891987295], 'p_bootstrap': 0.4265, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k40|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.009753964340945553, 'ci95': [-0.021831942288673353, 0.0017624056122960592], 'p_bootstrap': 0.0975, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order fiqa|qwen|k40|learned",
+      "ok": true,
+      "detail": "{'mean': 0.0002106381130389811, 'ci95': [-0.007511591580308768, 0.007864865162520053], 'p_bootstrap': 0.977, 'queries': 648}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k25|head_z",
+      "ok": true,
+      "detail": "{'mean': 0.0025062949776914235, 'ci95': [-0.00121802015440717, 0.006362759059301747], 'p_bootstrap': 0.1765, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k25|dense100",
+      "ok": true,
+      "detail": "{'mean': 0.001158212664769743, 'ci95': [-0.0010159842284608311, 0.0033750354412945553], 'p_bootstrap': 0.275, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k25|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.0020378099314111607, 'ci95': [-0.005133477704690416, 0.0007669820437601413], 'p_bootstrap': 0.166, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k25|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': 0.00032526404756942385, 'ci95': [-0.007734680156546312, 0.008895624321933427], 'p_bootstrap': 0.9475, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k25|learned",
+      "ok": true,
+      "detail": "{'mean': 0.0005085766214656566, 'ci95': [-0.0033362804694648017, 0.0045759388774907605], 'p_bootstrap': 0.805, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k40|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.0004381531317388238, 'ci95': [-0.0039501865362172785, 0.002995986674883147], 'p_bootstrap': 0.834, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k40|dense100",
+      "ok": true,
+      "detail": "{'mean': 0.0004798255525642786, 'ci95': [-0.0012964217832175165, 0.0022873674418293446], 'p_bootstrap': 0.603, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k40|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.0007717149046825551, 'ci95': [-0.0041839108180376835, 0.002589383211495966], 'p_bootstrap': 0.6275, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k40|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': 0.002065652339238394, 'ci95': [-0.006011027285706724, 0.01055203730946702], 'p_bootstrap': 0.6105, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|bge|k40|learned",
+      "ok": true,
+      "detail": "{'mean': 0.0007131512054807115, 'ci95': [-0.003346279449330677, 0.004989753273680445], 'p_bootstrap': 0.7435, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k25|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.0028091146357166648, 'ci95': [-0.008099862194905837, 0.0007828804070135151], 'p_bootstrap': 0.1865, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k25|dense100",
+      "ok": true,
+      "detail": "{'mean': -0.00011678436887763013, 'ci95': [-0.0014841602843436283, 0.0012718084766247442], 'p_bootstrap': 0.895, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k25|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.002782613640512788, 'ci95': [-0.010225716577898706, 0.003791082353234089], 'p_bootstrap': 0.422, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k25|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': 0.0005648514092825602, 'ci95': [-0.007373690675184237, 0.008826520171807423], 'p_bootstrap': 0.89, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k25|learned",
+      "ok": true,
+      "detail": "{'mean': 0.0022442567954011356, 'ci95': [-0.0005817381510920215, 0.005227244435426821], 'p_bootstrap': 0.1225, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k40|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.0028363220473306143, 'ci95': [-0.008222616349999838, 0.0007165140880268495], 'p_bootstrap': 0.163, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k40|dense100",
+      "ok": true,
+      "detail": "{'mean': 0.00028251675493031544, 'ci95': [-0.001170229400608276, 0.0017761933498499868], 'p_bootstrap': 0.7, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k40|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.0031687372203812415, 'ci95': [-0.011661100173523854, 0.004358183425155106], 'p_bootstrap': 0.4145, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k40|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': 0.0023751922840278073, 'ci95': [-0.006242307222219933, 0.011246167523315557], 'p_bootstrap': 0.578, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order nfcorpus|qwen|k40|learned",
+      "ok": true,
+      "detail": "{'mean': -0.0007241318696007315, 'ci95': [-0.00484051891599166, 0.0030326639509522025], 'p_bootstrap': 0.73, 'queries': 323}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k25|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.0002090304340268818, 'ci95': [-0.002023363119527363, 0.0015142101569448967], 'p_bootstrap': 0.7985, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k25|dense100",
+      "ok": true,
+      "detail": "{'mean': -8.918055620302474e-05, 'ci95': [-0.0011983221564923843, 0.0010215699366795642], 'p_bootstrap': 0.8765, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k25|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.00015032928863307305, 'ci95': [-0.003866925861427594, 0.0035358812540021655], 'p_bootstrap': 0.9245, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k25|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.01102561185979067, 'ci95': [-0.022413699251608132, 0.00010566463863305688], 'p_bootstrap': 0.052, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k25|learned",
+      "ok": true,
+      "detail": "{'mean': -0.005149374024355227, 'ci95': [-0.013139883908200832, 0.002090111350944471], 'p_bootstrap': 0.163, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k40|head_z",
+      "ok": true,
+      "detail": "{'mean': 0.0005410774961100491, 'ci95': [-0.0013108011455569375, 0.0024553554281428855], 'p_bootstrap': 0.6145, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k40|dense100",
+      "ok": true,
+      "detail": "{'mean': 0.0005538537591691463, 'ci95': [-3.263183097972667e-05, 0.0012864183749482351], 'p_bootstrap': 0.068, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k40|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.0008170849341348451, 'ci95': [-0.003941858870918399, 0.0025241747126750827], 'p_bootstrap': 0.604, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k40|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.01346870045220004, 'ci95': [-0.02478532297749651, -0.003693915321522538], 'p_bootstrap': 0.0045, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|bge|k40|learned",
+      "ok": true,
+      "detail": "{'mean': -0.003921997869275454, 'ci95': [-0.011618063278088533, 0.003521383048002375], 'p_bootstrap': 0.294, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k25|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.0031981550552414176, 'ci95': [-0.007402915993058678, -0.00011862483396129375], 'p_bootstrap': 0.035, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k25|dense100",
+      "ok": true,
+      "detail": "{'mean': -0.003425006915193355, 'ci95': [-0.007589492526379721, -0.000300162035599701], 'p_bootstrap': 0.021, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k25|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.002794733625483067, 'ci95': [-0.012127948928231233, 0.006737800593703785], 'p_bootstrap': 0.564, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k25|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.0102519832699076, 'ci95': [-0.020954911011145, 0.00032489048758189867], 'p_bootstrap': 0.057, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k25|learned",
+      "ok": true,
+      "detail": "{'mean': -0.008912541084914703, 'ci95': [-0.017493955676980703, -0.0002726478430638899], 'p_bootstrap': 0.044, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k40|head_z",
+      "ok": true,
+      "detail": "{'mean': -0.0008724985837814368, 'ci95': [-0.005134636458031382, 0.0035862505649427163], 'p_bootstrap': 0.673, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k40|dense100",
+      "ok": true,
+      "detail": "{'mean': -0.0020363309479454325, 'ci95': [-0.00564352356900668, 0.0005485669667188852], 'p_bootstrap': 0.1855, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k40|robust_z",
+      "ok": true,
+      "detail": "{'mean': -0.002943315101791992, 'ci95': [-0.01555242106331342, 0.010072137746403507], 'p_bootstrap': 0.6595, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k40|rank_fusion",
+      "ok": true,
+      "detail": "{'mean': -0.006267334310718262, 'ci95': [-0.017314373204787004, 0.004223547497220378], 'p_bootstrap': 0.256, 'queries': 300}"
+    },
+    {
+      "name": "calibration CI order scifact|qwen|k40|learned",
+      "ok": true,
+      "detail": "{'mean': -0.006598511701765639, 'ci95': [-0.015199975411982158, 0.0020812963910371634], 'p_bootstrap': 0.133, 'queries': 300}"
+    },
+    {
+      "name": "calibration difference identity",
+      "ok": true,
+      "detail": "-0.004604195874901407"
+    },
+    {
+      "name": "dynamic-budget artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\dynamic_budget_20261214.json"
+    },
+    {
+      "name": "dynamic-budget budgets",
+      "ok": true,
+      "detail": "[25, 40, 100]"
+    },
+    {
+      "name": "dynamic-budget mean budget above K25",
+      "ok": true,
+      "detail": "52.77777777777778"
+    },
+    {
+      "name": "dynamic-budget finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dynamic-budget oracle present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "direct-triage artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\direct_triage_20261214.json"
+    },
+    {
+      "name": "direct-triage policies",
+      "ok": true,
+      "detail": "['retain_high', 'filter_bottom']"
+    },
+    {
+      "name": "direct-triage r values",
+      "ok": true,
+      "detail": "[0, 5, 10, 15, 20]"
+    },
+    {
+      "name": "direct-triage reranked at r10",
+      "ok": true,
+      "detail": "15.0"
+    },
+    {
+      "name": "direct-triage reranked at r20",
+      "ok": true,
+      "detail": "5.0"
+    },
+    {
+      "name": "direct-triage FiQA BGE retain r10 value",
+      "ok": true,
+      "detail": "0.4894596705547919"
+    },
+    {
+      "name": "learned set-selector artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\learned_set_selector_exchange_20261214.json"
+    },
+    {
+      "name": "learned selector key protocol",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "learned selector key features",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "learned selector key label_variants",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "learned selector key summaries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "learned selector key comparisons_vs_rrf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "learned relevance FiQA negative",
+      "ok": true,
+      "detail": "{'mean': -0.0074076166326372496, 'ci95': [-0.012694924237151003, -0.002193976861818972], 'p_bootstrap': 0.0055, 'queries': 648}"
+    },
+    {
+      "name": "learned utility FiQA catastrophic",
+      "ok": true,
+      "detail": "{'mean': -0.1495787456979889, 'ci95': [-0.17350457665878533, -0.12597530189096995], 'p_bootstrap': 0.0, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|bge|relevance|k25",
+      "ok": true,
+      "detail": "{'mean': -0.0074076166326372496, 'ci95': [-0.012694924237151003, -0.002193976861818972], 'p_bootstrap': 0.0055, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|bge|relevance|k40",
+      "ok": true,
+      "detail": "{'mean': -0.0025502681232951615, 'ci95': [-0.007610390114266052, 0.0024281473771295284], 'p_bootstrap': 0.3055, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|bge|utility|k25",
+      "ok": true,
+      "detail": "{'mean': -0.1495787456979889, 'ci95': [-0.17350457665878533, -0.12597530189096995], 'p_bootstrap': 0.0, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|bge|utility|k40",
+      "ok": true,
+      "detail": "{'mean': -0.10567047880573771, 'ci95': [-0.12651183451749742, -0.08569545297456861], 'p_bootstrap': 0.0, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|qwen|relevance|k25",
+      "ok": true,
+      "detail": "{'mean': -0.005777631194717174, 'ci95': [-0.011155845798097704, -0.0007982499186427542], 'p_bootstrap': 0.023, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|qwen|relevance|k40",
+      "ok": true,
+      "detail": "{'mean': -0.0021447786485481153, 'ci95': [-0.007004146759757982, 0.0025856084651917017], 'p_bootstrap': 0.358, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|qwen|utility|k25",
+      "ok": true,
+      "detail": "{'mean': -0.14816986591585887, 'ci95': [-0.17183814222440438, -0.12501520142256858], 'p_bootstrap': 0.0, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order fiqa|qwen|utility|k40",
+      "ok": true,
+      "detail": "{'mean': -0.10205277492746445, 'ci95': [-0.12262486432960032, -0.08271991091329282], 'p_bootstrap': 0.0, 'queries': 648}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|bge|relevance|k25",
+      "ok": true,
+      "detail": "{'mean': 0.0006356348483211635, 'ci95': [-0.003028800430936166, 0.004251085235184029], 'p_bootstrap': 0.7275, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|bge|relevance|k40",
+      "ok": true,
+      "detail": "{'mean': 4.139777220945938e-05, 'ci95': [-0.0026057990110192886, 0.002452143226730756], 'p_bootstrap': 0.9365, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|bge|utility|k25",
+      "ok": true,
+      "detail": "{'mean': -0.07781528897898166, 'ci95': [-0.1028140425473691, -0.054788316089528034], 'p_bootstrap': 0.0, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|bge|utility|k40",
+      "ok": true,
+      "detail": "{'mean': -0.07226288847294995, 'ci95': [-0.09640904661490693, -0.04960333290444041], 'p_bootstrap': 0.0, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|qwen|relevance|k25",
+      "ok": true,
+      "detail": "{'mean': -0.0009766574806154098, 'ci95': [-0.003952400989987876, 0.001973169382377523], 'p_bootstrap': 0.518, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|qwen|relevance|k40",
+      "ok": true,
+      "detail": "{'mean': -0.002075800745408976, 'ci95': [-0.005955346973930763, 0.0005217297462666778], 'p_bootstrap': 0.153, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|qwen|utility|k25",
+      "ok": true,
+      "detail": "{'mean': -0.08698110516814231, 'ci95': [-0.11120044910576493, -0.06421241517158023], 'p_bootstrap': 0.0, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order nfcorpus|qwen|utility|k40",
+      "ok": true,
+      "detail": "{'mean': -0.08030133289639098, 'ci95': [-0.104018791556905, -0.0586053015201744], 'p_bootstrap': 0.0, 'queries': 323}"
+    },
+    {
+      "name": "learned selector CI order scifact|bge|relevance|k25",
+      "ok": true,
+      "detail": "{'mean': 0.0018517827206334045, 'ci95': [-0.0007361557930325593, 0.005610698774387251], 'p_bootstrap': 0.255, 'queries': 300}"
+    },
+    {
+      "name": "learned selector CI order scifact|bge|relevance|k40",
+      "ok": true,
+      "detail": "{'mean': -0.00021117373104178965, 'ci95': [-0.0010062705922958064, 0.0005387520700051827], 'p_bootstrap': 0.587, 'queries': 300}"
+    },
+    {
+      "name": "learned selector CI order scifact|bge|utility|k25",
+      "ok": true,
+      "detail": "{'mean': -0.5761378309427502, 'ci95': [-0.6328084295076525, -0.5170238445096457], 'p_bootstrap': 0.0, 'queries': 300}"
+    },
+    {
+      "name": "learned selector CI order scifact|bge|utility|k40",
+      "ok": true,
+      "detail": "{'mean': -0.5551033221718769, 'ci95': [-0.6114737522546674, -0.497093324593392], 'p_bootstrap': 0.0, 'queries': 300}"
+    },
+    {
+      "name": "learned selector CI order scifact|qwen|relevance|k25",
+      "ok": true,
+      "detail": "{'mean': 0.0014616024590972648, 'ci95': [-0.0027366163478984044, 0.006827671170965689], 'p_bootstrap': 0.6355, 'queries': 300}"
+    },
+    {
+      "name": "learned selector CI order scifact|qwen|relevance|k40",
+      "ok": true,
+      "detail": "{'mean': -0.0004309777257967797, 'ci95': [-0.0028305828589862184, 0.001281921366530619], 'p_bootstrap': 0.7605, 'queries': 300}"
+    },
+    {
+      "name": "learned selector CI order scifact|qwen|utility|k25",
+      "ok": true,
+      "detail": "{'mean': -0.5701516581600907, 'ci95': [-0.6269552095293964, -0.5101799471412917], 'p_bootstrap': 0.0, 'queries': 300}"
+    },
+    {
+      "name": "learned selector CI order scifact|qwen|utility|k40",
+      "ok": true,
+      "detail": "{'mean': -0.5485866426585905, 'ci95': [-0.6050221932769789, -0.48955113534706546], 'p_bootstrap': 0.0, 'queries': 300}"
+    },
+    {
+      "name": "TREC probe summary exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\trec_covid_pool_probe_summary_20261214.json"
+    },
+    {
+      "name": "TREC probe artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\trec_covid_pool_probe_20261214.json"
+    },
+    {
+      "name": "TREC probe restricted protocol",
+      "ok": true,
+      "detail": "BM25 top-100 candidate pool; dense/reranker scores only within pool"
+    },
+    {
+      "name": "TREC probe queries",
+      "ok": true,
+      "detail": "50"
+    },
+    {
+      "name": "TREC probe union",
+      "ok": true,
+      "detail": "4370"
+    },
+    {
+      "name": "TREC probe pairs",
+      "ok": true,
+      "detail": "(5000, 5000)"
+    },
+    {
+      "name": "TREC selector protocol",
+      "ok": true,
+      "detail": "BM25 top-100 restricted pool probe (not open-corpus mxbai top-100)"
+    },
+    {
+      "name": "TREC query count",
+      "ok": true,
+      "detail": "50"
+    },
+    {
+      "name": "TREC K25 target bge",
+      "ok": true,
+      "detail": "(0.8055843516322346, 0.8055843516322346)"
+    },
+    {
+      "name": "TREC K25 target qwen",
+      "ok": true,
+      "detail": "(0.8014631819736237, 0.8014631819736237)"
+    },
+    {
+      "name": "TREC K25 vs K100+E5 bge",
+      "ok": true,
+      "detail": "{'mean': 0.0012970597663623685, 'ci95': [-0.006222765319224107, 0.008908110813636502], 'p_bootstrap': 0.7314, 'queries': 50}"
+    },
+    {
+      "name": "TREC K25 vs K100+E5 CI bge",
+      "ok": true,
+      "detail": "{'mean': 0.0012970597663623685, 'ci95': [-0.006222765319224107, 0.008908110813636502], 'p_bootstrap': 0.7314, 'queries': 50}"
+    },
+    {
+      "name": "TREC K25 vs K100+E5 qwen",
+      "ok": true,
+      "detail": "{'mean': 0.0016686939274590572, 'ci95': [-0.008473071281949355, 0.012137058052901864], 'p_bootstrap': 0.7498, 'queries': 50}"
+    },
+    {
+      "name": "TREC K25 vs K100+E5 CI qwen",
+      "ok": true,
+      "detail": "{'mean': 0.0016686939274590572, 'ci95': [-0.008473071281949355, 0.012137058052901864], 'p_bootstrap': 0.7498, 'queries': 50}"
+    },
+    {
+      "name": "TREC support20 artifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "TREC selected tail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Touche probe summary exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\touche2020_pool_probe_summary_20261214.json"
+    },
+    {
+      "name": "Touche probe artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\touche2020_pool_probe_20261214.json"
+    },
+    {
+      "name": "Touche probe restricted protocol",
+      "ok": true,
+      "detail": "BM25 top-100 candidate pool; dense/reranker scores only within pool"
+    },
+    {
+      "name": "Touche probe queries",
+      "ok": true,
+      "detail": "49"
+    },
+    {
+      "name": "Touche probe union",
+      "ok": true,
+      "detail": "4845"
+    },
+    {
+      "name": "Touche probe pairs",
+      "ok": true,
+      "detail": "(4900, 4900)"
+    },
+    {
+      "name": "Touche selector protocol",
+      "ok": true,
+      "detail": "BM25 top-100 restricted pool probe (not open-corpus mxbai top-100)"
+    },
+    {
+      "name": "Touche query count",
+      "ok": true,
+      "detail": "49"
+    },
+    {
+      "name": "Touche K25 target bge",
+      "ok": true,
+      "detail": "(0.32884656135528484, 0.32884656135528484)"
+    },
+    {
+      "name": "Touche K25 target qwen",
+      "ok": true,
+      "detail": "(0.3181749713086679, 0.3181749713086679)"
+    },
+    {
+      "name": "Touche support20 BGE target",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Touche Qwen K25 vs K100+E5 target",
+      "ok": true,
+      "detail": "{'mean': 0.017221261042181073, 'ci95': [0.0030123693617030984, 0.032228351156274884], 'p_bootstrap': 0.0134, 'queries': 49}"
+    },
+    {
+      "name": "Touche Qwen K25 vs K100+E5 resolved positive",
+      "ok": true,
+      "detail": "{'mean': 0.017221261042181073, 'ci95': [0.0030123693617030984, 0.032228351156274884], 'p_bootstrap': 0.0134, 'queries': 49}"
+    },
+    {
+      "name": "Touche Qwen K25 below RRF-only",
+      "ok": true,
+      "detail": "{'mean': -0.07797449309849247, 'ci95': [-0.10480247254232983, -0.0504607770984429], 'p_bootstrap': 0.0, 'queries': 49}"
+    },
+    {
+      "name": "Touche selected tail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact component timing artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\end_to_end_scifact_20261214.json"
+    },
+    {
+      "name": "SciFact timing corpus/queries",
+      "ok": true,
+      "detail": "(5183, 20)"
+    },
+    {
+      "name": "SciFact timing stage bm25",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact timing stage mxbai",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact timing stage e5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact timing stage selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact timing stage rerank_bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact timing stage rerank_qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact timing composed K25 < K100 BGE",
+      "ok": true,
+      "detail": "{'bge_k25_mean_ms': 563.9083539601415, 'bge_k100_mean_ms': 1694.3421285483055, 'qwen_k25_mean_ms': 1434.7538596193772, 'qwen_k100_mean_ms': 5124.362456204835}"
+    },
+    {
+      "name": "SciFact timing composed K25 < K100 Qwen",
+      "ok": true,
+      "detail": "{'bge_k25_mean_ms': 563.9083539601415, 'bge_k100_mean_ms': 1694.3421285483055, 'qwen_k25_mean_ms': 1434.7538596193772, 'qwen_k100_mean_ms': 5124.362456204835}"
+    },
+    {
+      "name": "SciFact timing Qwen peak",
+      "ok": true,
+      "detail": "2557.439453125"
+    },
+    {
+      "name": "SciFact timing token reduction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SciFact timing storage",
+      "ok": true,
+      "detail": "dense embeddings are float32 arrays returned by encode_dense; corpus_embedding_bytes_float32 records the in-memory dense index size; no persistent dense index was written"
+    },
+    {
+      "name": "SciFact timing CPU concurrency",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 4.16 Calibration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes Pool Z",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes dynamic_budget",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes direct_triage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes selection_calibration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes learned_set_selector_exchange",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 4.17 Real component timing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes trec_covid_pool_probe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes touche2020_pool_probe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes Touché-2020 restricted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes end_to_end_scifact_20261214.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes restricted BM25-pool",
       "ok": true,
       "detail": ""
     },

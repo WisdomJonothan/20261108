@@ -1,0 +1,178 @@
+{
+ "dataset": "scifact",
+ "corpus": 5183,
+ "queries": 20,
+ "device": "cuda:1",
+ "shared_gpu_note": "CUDA models benchmarked sequentially on a shared GPU; other tenants were active",
+ "stages": {
+  "bm25": {
+   "index_build_sec": 1.1802738070255145,
+   "query": {
+    "n": 20,
+    "mean_ms": 16.117201693123206,
+    "p50_ms": 13.610471040010452,
+    "p95_ms": 31.0218739323318,
+    "min_ms": 4.89222991745919,
+    "max_ms": 44.0694319549948
+   },
+   "concurrency": {
+    "1": {
+     "elapsed_sec": 0.2661346609238535,
+     "throughput_qps": 75.14992572020674,
+     "p50_ms": 13.990865903906524,
+     "p95_ms": 25.236880988813937
+    },
+    "2": {
+     "elapsed_sec": 0.35088822594843805,
+     "throughput_qps": 56.99820775103163,
+     "p50_ms": 30.765888979658484,
+     "p95_ms": 51.031333045102656
+    },
+    "4": {
+     "elapsed_sec": 0.3871686219936237,
+     "throughput_qps": 51.657078760709545,
+     "p50_ms": 63.18180402740836,
+     "p95_ms": 129.03720699250698
+    }
+   }
+  },
+  "mxbai": {
+   "corpus_encode_sec": 68.4670134820044,
+   "corpus_docs": 5183,
+   "query_encode": {
+    "n": 20,
+    "mean_ms": 43.803635908989236,
+    "p50_ms": 41.048030951060355,
+    "p95_ms": 79.85891203861684,
+    "min_ms": 19.973822054453194,
+    "max_ms": 117.41574702318758
+   },
+   "query_retrieval": {
+    "n": 20,
+    "mean_ms": 24.60303429979831,
+    "p50_ms": 23.623539018444717,
+    "p95_ms": 40.18274403642863,
+    "min_ms": 11.919660028070211,
+    "max_ms": 48.63448394462466
+   },
+   "peak_mib": 746.10888671875,
+   "corpus_embedding_bytes_float32": 21229568
+  },
+  "e5": {
+   "corpus_encode_sec": 68.64217012003064,
+   "corpus_docs": 5183,
+   "query_encode": {
+    "n": 20,
+    "mean_ms": 38.84153505205177,
+    "p50_ms": 37.83674805890769,
+    "p95_ms": 66.21207296848297,
+    "min_ms": 19.1298519494012,
+    "max_ms": 70.11938199866563
+   },
+   "query_retrieval": {
+    "n": 20,
+    "mean_ms": 25.482150597963482,
+    "p50_ms": 25.737753021530807,
+    "p95_ms": 38.86983392294496,
+    "min_ms": 13.40844202786684,
+    "max_ms": 46.11042106989771
+   },
+   "peak_mib": 746.10888671875,
+   "corpus_embedding_bytes_float32": 21229568
+  },
+  "selection": {
+   "query": {
+    "n": 20,
+    "mean_ms": 0.14482070691883564,
+    "p50_ms": 0.1259339042007923,
+    "p95_ms": 0.15212304424494505,
+    "min_ms": 0.08586503099650145,
+    "max_ms": 0.5603639874607325
+   },
+   "concurrency": {
+    "1": {
+     "elapsed_sec": 0.0048612679820507765,
+     "throughput_qps": 4114.152948129141,
+     "p50_ms": 0.13513700105249882,
+     "p95_ms": 0.20897400099784136
+    },
+    "2": {
+     "elapsed_sec": 0.003091022022999823,
+     "throughput_qps": 6470.351829001234,
+     "p50_ms": 0.10752805974334478,
+     "p95_ms": 0.16110599972307682
+    },
+    "4": {
+     "elapsed_sec": 0.004255671985447407,
+     "throughput_qps": 4699.610324383909,
+     "p50_ms": 0.0906909117475152,
+     "p95_ms": 0.19796902779489756
+    }
+   }
+  },
+  "rerank_bge": {
+   "k25": {
+    "n": 20,
+    "mean_ms": 414.9159757012967,
+    "p50_ms": 398.1958879157901,
+    "p95_ms": 568.9693409949541,
+    "min_ms": 270.4425809206441,
+    "max_ms": 655.6780530372635
+   },
+   "k100": {
+    "n": 20,
+    "mean_ms": 1545.3497502894606,
+    "p50_ms": 1532.6413749717176,
+    "p95_ms": 2204.607431893237,
+    "min_ms": 1086.8292090017349,
+    "max_ms": 2332.039716071449
+   },
+   "pairs_k25": 500,
+   "pairs_k100": 2000,
+   "tokens_k25": 204130,
+   "tokens_k100": 777949,
+   "peak_mib": 1114.21044921875,
+   "max_length": 512
+  },
+  "rerank_qwen": {
+   "k25": {
+    "n": 20,
+    "mean_ms": 1285.7614813605323,
+    "p50_ms": 1193.5113639337942,
+    "p95_ms": 1876.3610370224342,
+    "min_ms": 683.89779899735,
+    "max_ms": 2253.5749139497057
+   },
+   "k100": {
+    "n": 20,
+    "mean_ms": 4975.3700779459905,
+    "p50_ms": 4879.763993900269,
+    "p95_ms": 6483.430834021419,
+    "min_ms": 3878.528552944772,
+    "max_ms": 7300.293423002586
+   },
+   "pairs_k25": 500,
+   "pairs_k100": 2000,
+   "tokens_k25": 229623,
+   "tokens_k100": 855495,
+   "peak_mib": 2557.439453125,
+   "max_length": 1024
+  }
+ },
+ "composed_stage_sum_ms": {
+  "bge_k25_mean_ms": 563.9083539601415,
+  "bge_k100_mean_ms": 1694.3421285483055,
+  "qwen_k25_mean_ms": 1434.7538596193772,
+  "qwen_k100_mean_ms": 5124.362456204835
+ },
+ "composed_note": "sum of independent stage mean latencies; not a simultaneously loaded single-pass measurement",
+ "storage": {
+  "zip_bytes": 2816079,
+  "corpus_jsonl_bytes": 8106566,
+  "mxbai_model_bytes": 671274458,
+  "e5_model_bytes": 1341329067,
+  "bge_model_bytes": 2293242108,
+  "qwen_model_bytes": 1207491999,
+  "dense_index_note": "dense embeddings are float32 arrays returned by encode_dense; corpus_embedding_bytes_float32 records the in-memory dense index size; no persistent dense index was written"
+ }
+}

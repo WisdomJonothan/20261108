@@ -1,0 +1,360 @@
+{
+ "protocol": "LightGBM LambdaRank selector; first-stage features only; leave-one-dataset-out primary; external trained on all primary",
+ "features": [
+  "mxbai_rank",
+  "mxbai_z",
+  "mxbai_percentile",
+  "e5_rank",
+  "e5_inv",
+  "bm25_rank",
+  "bm25_inv",
+  "rrf",
+  "rank_gap_e5",
+  "rank_gap_bm25",
+  "support_count",
+  "in_e5_10",
+  "in_e5_30",
+  "in_bm_10",
+  "in_bm_30",
+  "e5_support_20",
+  "bm25_support_20",
+  "head_indicator",
+  "boundary_distance",
+  "log_mxbai_rank",
+  "query_dense_std",
+  "query_missing_e5",
+  "query_missing_bm25"
+ ],
+ "label_variants": [
+  "relevance",
+  "utility"
+ ],
+ "summaries": {
+  "fiqa|bge|relevance": {
+   "dataset": "fiqa",
+   "reranker": "bge",
+   "label": "relevance",
+   "mean_selected_k25": 0.48998912462074373,
+   "mean_selected_k40": 0.4917842129732467,
+   "mean_rrf_k25": 0.497396741253381,
+   "mean_rrf_k40": 0.49433448109654193
+  },
+  "fiqa|bge|utility": {
+   "dataset": "fiqa",
+   "reranker": "bge",
+   "label": "utility",
+   "mean_selected_k25": 0.37545121585110836,
+   "mean_selected_k40": 0.4072064989610364,
+   "mean_rrf_k25": 0.497396741253381,
+   "mean_rrf_k40": 0.49433448109654193
+  },
+  "fiqa|qwen|relevance": {
+   "dataset": "fiqa",
+   "reranker": "qwen",
+   "label": "relevance",
+   "mean_selected_k25": 0.48934270835916843,
+   "mean_selected_k40": 0.4897823844525277,
+   "mean_rrf_k25": 0.49512033955388557,
+   "mean_rrf_k40": 0.49192716310107576
+  },
+  "fiqa|qwen|utility": {
+   "dataset": "fiqa",
+   "reranker": "qwen",
+   "label": "utility",
+   "mean_selected_k25": 0.37372223841500807,
+   "mean_selected_k40": 0.40804493665787,
+   "mean_rrf_k25": 0.49512033955388557,
+   "mean_rrf_k40": 0.49192716310107576
+  },
+  "nfcorpus|bge|relevance": {
+   "dataset": "nfcorpus",
+   "reranker": "bge",
+   "label": "relevance",
+   "mean_selected_k25": 0.4016571086768376,
+   "mean_selected_k40": 0.40077202846464177,
+   "mean_rrf_k25": 0.4010214738285165,
+   "mean_rrf_k40": 0.4007306306924324
+  },
+  "nfcorpus|bge|utility": {
+   "dataset": "nfcorpus",
+   "reranker": "bge",
+   "label": "utility",
+   "mean_selected_k25": 0.3096229914555994,
+   "mean_selected_k40": 0.3167336165935236,
+   "mean_rrf_k25": 0.4010214738285165,
+   "mean_rrf_k40": 0.4007306306924324
+  },
+  "nfcorpus|qwen|relevance": {
+   "dataset": "nfcorpus",
+   "reranker": "qwen",
+   "label": "relevance",
+   "mean_selected_k25": 0.4082487983052458,
+   "mean_selected_k40": 0.40639562533189166,
+   "mean_rrf_k25": 0.4092254557858612,
+   "mean_rrf_k40": 0.4084714260773006
+  },
+  "nfcorpus|qwen|utility": {
+   "dataset": "nfcorpus",
+   "reranker": "qwen",
+   "label": "utility",
+   "mean_selected_k25": 0.3106207933028048,
+   "mean_selected_k40": 0.31653641620808076,
+   "mean_rrf_k25": 0.4092254557858612,
+   "mean_rrf_k40": 0.4084714260773006
+  },
+  "scifact|bge|relevance": {
+   "dataset": "scifact",
+   "reranker": "bge",
+   "label": "relevance",
+   "mean_selected_k25": 0.7769564756729733,
+   "mean_selected_k40": 0.7762709086650719,
+   "mean_rrf_k25": 0.77510469295234,
+   "mean_rrf_k40": 0.7764820823961137
+  },
+  "scifact|bge|utility": {
+   "dataset": "scifact",
+   "reranker": "bge",
+   "label": "utility",
+   "mean_selected_k25": 0.22722802617970728,
+   "mean_selected_k40": 0.2520687556808197,
+   "mean_rrf_k25": 0.77510469295234,
+   "mean_rrf_k40": 0.7764820823961137
+  },
+  "scifact|qwen|relevance": {
+   "dataset": "scifact",
+   "reranker": "qwen",
+   "label": "relevance",
+   "mean_selected_k25": 0.7785387063523536,
+   "mean_selected_k40": 0.7761980223691983,
+   "mean_rrf_k25": 0.7770771038932563,
+   "mean_rrf_k40": 0.776629000094995
+  },
+  "scifact|qwen|utility": {
+   "dataset": "scifact",
+   "reranker": "qwen",
+   "label": "utility",
+   "mean_selected_k25": 0.22948993523686273,
+   "mean_selected_k40": 0.2573659337769397,
+   "mean_rrf_k25": 0.7770771038932563,
+   "mean_rrf_k40": 0.776629000094995
+  }
+ },
+ "comparisons_vs_rrf": {
+  "fiqa|bge|relevance|k25": {
+   "mean": -0.0074076166326372496,
+   "ci95": [
+    -0.012694924237151003,
+    -0.002193976861818972
+   ],
+   "p_bootstrap": 0.0055,
+   "queries": 648
+  },
+  "fiqa|bge|relevance|k40": {
+   "mean": -0.0025502681232951615,
+   "ci95": [
+    -0.007610390114266052,
+    0.0024281473771295284
+   ],
+   "p_bootstrap": 0.3055,
+   "queries": 648
+  },
+  "fiqa|bge|utility|k25": {
+   "mean": -0.12194552540227262,
+   "ci95": [
+    -0.14396706092955605,
+    -0.10156802813250865
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 648
+  },
+  "fiqa|bge|utility|k40": {
+   "mean": -0.08712798213550554,
+   "ci95": [
+    -0.10644567785168987,
+    -0.0697438891468722
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 648
+  },
+  "fiqa|qwen|relevance|k25": {
+   "mean": -0.005777631194717174,
+   "ci95": [
+    -0.011155845798097704,
+    -0.0007982499186427542
+   ],
+   "p_bootstrap": 0.023,
+   "queries": 648
+  },
+  "fiqa|qwen|relevance|k40": {
+   "mean": -0.0021447786485481153,
+   "ci95": [
+    -0.007004146759757982,
+    0.0025856084651917017
+   ],
+   "p_bootstrap": 0.358,
+   "queries": 648
+  },
+  "fiqa|qwen|utility|k25": {
+   "mean": -0.12139810113887753,
+   "ci95": [
+    -0.14284452062124195,
+    -0.10113701694337991
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 648
+  },
+  "fiqa|qwen|utility|k40": {
+   "mean": -0.08388222644320577,
+   "ci95": [
+    -0.10196461681409535,
+    -0.06673810316947162
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 648
+  },
+  "nfcorpus|bge|relevance|k25": {
+   "mean": 0.0006356348483211635,
+   "ci95": [
+    -0.003028800430936166,
+    0.004251085235184029
+   ],
+   "p_bootstrap": 0.7275,
+   "queries": 323
+  },
+  "nfcorpus|bge|relevance|k40": {
+   "mean": 4.139777220945938e-05,
+   "ci95": [
+    -0.0026057990110192886,
+    0.002452143226730756
+   ],
+   "p_bootstrap": 0.9365,
+   "queries": 323
+  },
+  "nfcorpus|bge|utility|k25": {
+   "mean": -0.09139848237291708,
+   "ci95": [
+    -0.11705513328673904,
+    -0.0670183325910854
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 323
+  },
+  "nfcorpus|bge|utility|k40": {
+   "mean": -0.08399701409890878,
+   "ci95": [
+    -0.10960402146619874,
+    -0.06010324966202369
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 323
+  },
+  "nfcorpus|qwen|relevance|k25": {
+   "mean": -0.0009766574806154098,
+   "ci95": [
+    -0.003952400989987876,
+    0.001973169382377523
+   ],
+   "p_bootstrap": 0.518,
+   "queries": 323
+  },
+  "nfcorpus|qwen|relevance|k40": {
+   "mean": -0.002075800745408976,
+   "ci95": [
+    -0.005955346973930763,
+    0.0005217297462666778
+   ],
+   "p_bootstrap": 0.153,
+   "queries": 323
+  },
+  "nfcorpus|qwen|utility|k25": {
+   "mean": -0.0986046624830564,
+   "ci95": [
+    -0.12369320723191397,
+    -0.07486617453946581
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 323
+  },
+  "nfcorpus|qwen|utility|k40": {
+   "mean": -0.09193500986921979,
+   "ci95": [
+    -0.11686618085749145,
+    -0.06878782934320647
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 323
+  },
+  "scifact|bge|relevance|k25": {
+   "mean": 0.0018517827206334045,
+   "ci95": [
+    -0.0007361557930325593,
+    0.005610698774387251
+   ],
+   "p_bootstrap": 0.255,
+   "queries": 300
+  },
+  "scifact|bge|relevance|k40": {
+   "mean": -0.00021117373104178965,
+   "ci95": [
+    -0.0010062705922958064,
+    0.0005387520700051827
+   ],
+   "p_bootstrap": 0.587,
+   "queries": 300
+  },
+  "scifact|bge|utility|k25": {
+   "mean": -0.5478766667726325,
+   "ci95": [
+    -0.6041473609605839,
+    -0.4888770393030894
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 300
+  },
+  "scifact|bge|utility|k40": {
+   "mean": -0.524413326715294,
+   "ci95": [
+    -0.5810053419504214,
+    -0.46655708821682895
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 300
+  },
+  "scifact|qwen|relevance|k25": {
+   "mean": 0.0014616024590972648,
+   "ci95": [
+    -0.0027366163478984044,
+    0.006827671170965689
+   ],
+   "p_bootstrap": 0.6355,
+   "queries": 300
+  },
+  "scifact|qwen|relevance|k40": {
+   "mean": -0.0004309777257967797,
+   "ci95": [
+    -0.0028305828589862184,
+    0.001281921366530619
+   ],
+   "p_bootstrap": 0.7605,
+   "queries": 300
+  },
+  "scifact|qwen|utility|k25": {
+   "mean": -0.5475871686563937,
+   "ci95": [
+    -0.6030762244939372,
+    -0.4883982649827434
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 300
+  },
+  "scifact|qwen|utility|k40": {
+   "mean": -0.5192630663180554,
+   "ci95": [
+    -0.5765051311487249,
+    -0.46098966141837905
+   ],
+   "p_bootstrap": 0.0,
+   "queries": 300
+  }
+ }
+}

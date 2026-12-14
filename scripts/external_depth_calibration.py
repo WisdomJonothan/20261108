@@ -82,9 +82,27 @@ def pick_device(name):
 
 
 @torch.inference_mode()
+def _ensure_pad(model, tok):
+    """Use an existing pad token, or eos for single-sequence encoders.
+
+    Some BERT-family checkpoints (e.g. mxbai) omit pad_token_id in the
+    tokenizer/config; Transformers then rejects batch_size > 1 in the pooled
+    forward pass.  Padding with eos is the standard safe fallback.
+    """
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token or tok.sep_token or tok.unk_token
+    if tok.pad_token_id is not None:
+        model.config.pad_token_id = tok.pad_token_id
+        text_cfg = getattr(model.config, "text_config", None)
+        if text_cfg is not None:
+            text_cfg.pad_token_id = tok.pad_token_id
+
+
+@torch.inference_mode()
 def encode_dense(texts, model, tok, device, batch, max_length=512):
     out = []
     started = time.perf_counter()
+    _ensure_pad(model, tok)
     for i in range(0, len(texts), batch):
         chunk = [t[: max_length * 100] for t in texts[i : i + batch]]
         enc = tok(
@@ -106,6 +124,7 @@ def encode_dense(texts, model, tok, device, batch, max_length=512):
 def score_ce(pairs, model, tok, device, batch, max_length=512):
     scores = []
     started = time.perf_counter()
+    _ensure_pad(model, tok)
     tokens = 0
     for i in range(0, len(pairs), batch):
         qs, ds = zip(*pairs[i : i + batch])
@@ -121,6 +140,72 @@ def score_ce(pairs, model, tok, device, batch, max_length=512):
         logits = model(**enc).logits.squeeze(-1)
         scores.extend(logits.float().cpu().tolist())
     return np.asarray(scores, dtype=np.float32), time.perf_counter() - started, tokens
+
+
+QWEN_PREFIX = (
+    "<|im_start|>system\n"
+    "Judge whether the Document meets the requirements based on the Query and the "
+    "Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n"
+    "<|im_start|>user\n"
+)
+QWEN_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+QWEN_INSTRUCTION = "Given a web search query, retrieve relevant passages that answer the query"
+
+
+def _build_qwen_inputs(tokenizer, pairs, prefix_tokens, suffix_tokens, max_length):
+    texts = []
+    for query, doc in pairs:
+        body = f"<Instruct>: {QWEN_INSTRUCTION}\n<Query>: {query}\n<Document>: {doc}"
+        texts.append(body)
+    enc = tokenizer(
+        texts, padding=False, truncation="longest_first",
+        return_attention_mask=False,
+        max_length=max_length - len(prefix_tokens) - len(suffix_tokens),
+    )
+    input_ids = [prefix_tokens + ids + suffix_tokens for ids in enc["input_ids"]]
+    return tokenizer.pad({"input_ids": input_ids}, padding=True, return_tensors="pt", max_length=max_length)
+
+
+@torch.inference_mode()
+def score_qwen_pairs(pairs, model, tokenizer, device, batch, max_length=1024):
+    """Qwen3-Reranker probability of the yes token; returns (scores, seconds, tokens).
+
+    Qwen3-Reranker is a causal LM, not a sequence classifier. Scoring it with
+    a randomly initialised classification head would produce meaningless
+    values; this follows the original qwen_reranker_depth.py implementation.
+    """
+    prefix_tokens = tokenizer.encode(QWEN_PREFIX, add_special_tokens=False)
+    suffix_tokens = tokenizer.encode(QWEN_SUFFIX, add_special_tokens=False)
+    true_id = tokenizer.convert_tokens_to_ids("yes")
+    false_id = tokenizer.convert_tokens_to_ids("no")
+    scores = []
+    tokens = 0
+    started = time.perf_counter()
+    for i in range(0, len(pairs), batch):
+        chunk = pairs[i : i + batch]
+        inputs = _build_qwen_inputs(tokenizer, chunk, prefix_tokens, suffix_tokens, max_length)
+        inputs = {k: v.to(device) for k, v in inputs.items()}
+        tokens += int(inputs["attention_mask"].sum())
+        logits = model(**inputs).logits[:, -1, :]
+        two = torch.stack([logits[:, false_id], logits[:, true_id]], dim=1)
+        probs = torch.nn.functional.log_softmax(two, dim=1)[:, 1].exp()
+        scores.extend(probs.float().cpu().tolist())
+    return np.asarray(scores, dtype=np.float32), time.perf_counter() - started, tokens
+
+
+def peak_memory(device):
+    """Return peak allocated CUDA memory in MiB for the requested device."""
+    if getattr(device, "type", None) == "cuda" and device.index is not None:
+        return float(torch.cuda.max_memory_allocated(device.index) / 2**20)
+    return 0.0
+
+
+def reset_peak_memory(device):
+    if getattr(device, "type", None) == "cuda" and device.index is not None:
+        # reset_peak_memory_stats() needs an initialized CUDA context for the
+        # target device; set_device() before reset avoids "did you call init?".
+        torch.cuda.set_device(device)
+        torch.cuda.reset_peak_memory_stats(device.index)
 
 
 def zscore(x):
