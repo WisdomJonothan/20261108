@@ -1,0 +1,23 @@
+{
+ "dataset": "arguana",
+ "qrels": "C:/RETECO_offload_tmp/arguana/test.tsv",
+ "qrels_queries": 1406,
+ "cache_dir": "C:\\RETECO_offload_tmp\\arguana",
+ "files_checked": 1,
+ "files_passed": 1,
+ "files_failed": 0,
+ "failures": [],
+ "entries": [
+  {
+   "file": "arguana_mxbai_report_20261214.json",
+   "dataset": "arguana",
+   "rows": 1406,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  }
+ ],
+ "protocol": "cached positives must equal official qrels positives for covered queries; cache rel is never used as the evaluation source"
+}

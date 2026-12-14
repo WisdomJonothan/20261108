@@ -89,10 +89,10 @@ def fused_ndcg(docs, dense, rerank, rel, e5rank, bmrank, pool, mode):
     return ndcg10([docs[pool[i]] for i in order], rel)
 
 
-def evaluate(mxbai_path, e5_path, qrels_spec, budgets=BUDGETS, do_bootstrap=True):
+def evaluate(mxbai_path, e5_path, qrels_spec, budgets=BUDGETS, do_bootstrap=True, dataset="scidocs"):
     mxbai = load_rows(mxbai_path)
     e5 = load_rows(e5_path)
-    qrels = load_qrels("scidocs", qrels_spec)
+    qrels = load_qrels(dataset, qrels_spec)
     qids = sorted(set(mxbai) & set(e5) & set(qrels))
     per_query = []
     for qid in qids:
@@ -134,7 +134,7 @@ def evaluate(mxbai_path, e5_path, qrels_spec, budgets=BUDGETS, do_bootstrap=True
         per_query.append(out)
 
     summary = {
-        "dataset": "scidocs",
+        "dataset": dataset,
         "queries": len(per_query),
         "candidate_pool": "mxbai top-100",
         "selector": "standard truncated three-way RRF over mxbai/E5/BM25; missing rank contributes zero",
@@ -185,6 +185,7 @@ def main():
     ap.add_argument("--mxbai-report", type=Path, required=True)
     ap.add_argument("--e5-report", type=Path, required=True)
     ap.add_argument("--qrels", required=True, help="TSV or archive.zip::member")
+    ap.add_argument("--dataset", default="scidocs")
     ap.add_argument("--budgets", default=",".join(map(str, BUDGETS)))
     ap.add_argument("--skip-bootstrap", action="store_true")
     ap.add_argument("--out", type=Path, required=True)
@@ -192,7 +193,7 @@ def main():
     budgets = tuple(int(x) for x in args.budgets.split(",") if x.strip())
     result = evaluate(
         args.mxbai_report, args.e5_report, args.qrels, budgets=budgets,
-        do_bootstrap=not args.skip_bootstrap,
+        do_bootstrap=not args.skip_bootstrap, dataset=args.dataset,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(

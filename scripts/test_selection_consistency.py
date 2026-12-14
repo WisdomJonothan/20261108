@@ -267,6 +267,47 @@ def main():
             check(f"marginal-utility selected tail {ds}",
                   all(len(r["selected_tail"]) == 10 for r in d[ds]["per_query"]))
 
+    # 6c. ArguAna distribution-shift check: frozen K25 is negative.
+    arguana_path = ANALYSIS / "arguana_global_selection_20261214.json"
+    check("ArguAna selection artifact exists", arguana_path.exists(), str(arguana_path))
+    if arguana_path.exists():
+        a = load(arguana_path)
+        check("ArguAna dataset", a["dataset"] == "arguana", a["dataset"])
+        check("ArguAna queries", a["queries"] == 1406, a["queries"])
+        check("ArguAna budgets", a["budgets"] == [10, 15, 20, 25, 30, 40, 50, 100],
+              a["budgets"])
+        targets = {
+            "rrf_k25": 0.4715280152248359,
+            "sequential_k25": 0.4795269959657671,
+            "k100_e5": 0.4760847296668813,
+            "k100_support20": 0.4822982806966829,
+        }
+        for name, target in targets.items():
+            check(f"ArguAna target {name}", abs(a["means"][name] - target) < 1e-12,
+                  (a["means"][name], target))
+        c = a["comparisons"]["rrf_k25_vs_k100_e5"]
+        check("ArguAna K25 vs K100+E5 difference",
+              abs(c["mean"] - (a["means"]["rrf_k25"] - a["means"]["k100_e5"])) < 1e-12,
+              c["mean"])
+        check("ArguAna K25 vs K100+E5 negative", c["mean"] < 0 and c["ci95"][1] < 0,
+              c)
+        check("ArguAna selection head+tail",
+              abs(a["selection"]["rrf_top25_mean_head"] +
+                  a["selection"]["rrf_top25_mean_tail"] - 25.0) < 1e-9,
+              a["selection"])
+        rows_path = ANALYSIS / "arguana_global_selection_rows_20261214.json.gz"
+        check("ArguAna rows artifact exists", rows_path.exists(), str(rows_path))
+        if rows_path.exists():
+            import gzip
+            with gzip.open(rows_path, "rt", encoding="utf-8") as handle:
+                payload = json.load(handle)
+            rows = payload["per_query"]
+            check("ArguAna row count", len(rows) == 1406, len(rows))
+            check("ArguAna rows finite",
+                  all(all(np.isfinite(r[k]) for k in
+                          ("rrf_k25", "sequential_k25", "k100_e5", "k100_support20"))
+                      for r in rows))
+
     # 7. No stale FiQA value / old oracle name in the report.
     report = (ROOT / "docs" / "DEPTH_CALIBRATION_EXTERNAL_20261213.md").read_text(encoding="utf-8")
     check("stale FiQA -0.01568 removed", "−.01568" not in report and "-0.01568" not in report

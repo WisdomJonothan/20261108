@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 177,
+  "n_checks": 191,
   "n_failures": 0,
   "checks": [
     {
@@ -840,6 +840,76 @@
     },
     {
       "name": "marginal-utility selected tail scifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArguAna selection artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_20261214.json"
+    },
+    {
+      "name": "ArguAna dataset",
+      "ok": true,
+      "detail": "arguana"
+    },
+    {
+      "name": "ArguAna queries",
+      "ok": true,
+      "detail": "1406"
+    },
+    {
+      "name": "ArguAna budgets",
+      "ok": true,
+      "detail": "[10, 15, 20, 25, 30, 40, 50, 100]"
+    },
+    {
+      "name": "ArguAna target rrf_k25",
+      "ok": true,
+      "detail": "(0.4715280152248359, 0.4715280152248359)"
+    },
+    {
+      "name": "ArguAna target sequential_k25",
+      "ok": true,
+      "detail": "(0.4795269959657671, 0.4795269959657671)"
+    },
+    {
+      "name": "ArguAna target k100_e5",
+      "ok": true,
+      "detail": "(0.4760847296668813, 0.4760847296668813)"
+    },
+    {
+      "name": "ArguAna target k100_support20",
+      "ok": true,
+      "detail": "(0.4822982806966829, 0.4822982806966829)"
+    },
+    {
+      "name": "ArguAna K25 vs K100+E5 difference",
+      "ok": true,
+      "detail": "-0.004556714442045367"
+    },
+    {
+      "name": "ArguAna K25 vs K100+E5 negative",
+      "ok": true,
+      "detail": "{'mean': -0.004556714442045367, 'ci95': [-0.00863875999583735, -0.0005198038563114274], 'p_bootstrap': 0.0254, 'queries': 1406}"
+    },
+    {
+      "name": "ArguAna selection head+tail",
+      "ok": true,
+      "detail": "{'rrf_top25_mean_head': 19.55832147937411, 'rrf_top25_mean_tail': 5.441678520625889}"
+    },
+    {
+      "name": "ArguAna rows artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_rows_20261214.json.gz"
+    },
+    {
+      "name": "ArguAna row count",
+      "ok": true,
+      "detail": "1406"
+    },
+    {
+      "name": "ArguAna rows finite",
       "ok": true,
       "detail": ""
     },
