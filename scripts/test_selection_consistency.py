@@ -617,7 +617,11 @@ def main():
                    "two_stage_axes_20261215", "shared_ranking_causes_20261215",
                    "unjudged_doc_audit_20261215", "oracle_reference_20261215",
                    "utility_hypotheses_20261215", "two_round_budget_20261215",
-                   "utility_aware_methods_20261215"):
+                   "utility_aware_methods_20261215",
+                   "4.20 External validation on Quora", "4.21 Budgeted system benchmark",
+                   "quora_restricted_selection_20261215", "quora_pool_probe_summary_20261215",
+                   "budgeted_system_benchmark_scifact_20261215",
+                   "test_external_and_system.py"):
         check(f"report includes {phrase}", phrase in report_text)
 
     # 7. No stale FiQA value / old oracle name in the report.
@@ -638,6 +642,11 @@ def main():
     check("paper corrected ArguAna value present", ".680489" in paper_text)
     check("paper corrected exchange labels reported", "25×75" in paper_text)
     check("paper protected-head result reported", "protected-head" in paper_text)
+    check("paper Quora restricted row reported", "BEIR Quora (restricted probe)" in paper_text)
+    check("paper external/benchmark paragraph reported", "External check and expanded budgeted benchmark" in paper_text)
+    check("paper missing external datasets stated",
+          "CQADupStack, DBPedia-Entity, NQ, Climate-FEVER" in paper_text and "were not run" in paper_text)
+    check("paper human audit limitation stated", "23-pair unjudged-competitor audit" in paper_text)
     check("SciDocs frozen K25 negative result reported",
           "SciDocs" in report and "−.002716" in report)
     check("SciDocs frozen K25 script/artifact named",
@@ -656,6 +665,9 @@ def main():
         "utility_hypotheses_20261215.json.gz",
         "two_round_budget_20261215.json.gz",
         "utility_aware_methods_20261215.json.gz",
+        "quora_restricted_selection_20261215.json.gz",
+        "quora_pool_probe_summary_20261215.json",
+        "budgeted_system_benchmark_scifact_20261215.json",
     ]
     for name in expected_artifacts:
         path = ANALYSIS / name

@@ -1,0 +1,569 @@
+{
+  "status": "passed",
+  "n_checks": 140,
+  "n_failures": 0,
+  "checks": [
+    {
+      "name": "Quora probe dataset",
+      "passed": true
+    },
+    {
+      "name": "Quora probe queries",
+      "passed": true
+    },
+    {
+      "name": "Quora probe union",
+      "passed": true
+    },
+    {
+      "name": "Quora probe restriction documented",
+      "passed": true
+    },
+    {
+      "name": "Quora probe pairs",
+      "passed": true
+    },
+    {
+      "name": "Quora probe peak memory",
+      "passed": true
+    },
+    {
+      "name": "Quora probe timing positive: mxbai_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "Quora probe timing positive: e5_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "Quora probe timing positive: bge_rerank",
+      "passed": true
+    },
+    {
+      "name": "Quora probe timing positive: qwen_rerank",
+      "passed": true
+    },
+    {
+      "name": "Quora selection dataset",
+      "passed": true
+    },
+    {
+      "name": "Quora selection queries",
+      "passed": true
+    },
+    {
+      "name": "Quora restricted protocol in selection",
+      "passed": true
+    },
+    {
+      "name": "Quora rerankers present",
+      "passed": true
+    },
+    {
+      "name": "Quora per-query rows bge",
+      "passed": true
+    },
+    {
+      "name": "Quora qids unique bge",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean bge rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean bge k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora two-stage vs two-way unresolved bge",
+      "passed": true
+    },
+    {
+      "name": "Quora per-query rows qwen",
+      "passed": true
+    },
+    {
+      "name": "Quora qids unique qwen",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean qwen rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Quora summary mean qwen k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison mean qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora comparison CI ordered qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Quora two-stage vs two-way unresolved qwen",
+      "passed": true
+    },
+    {
+      "name": "Quora BGE two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "Quora Qwen two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "Quora BGE two-way mean",
+      "passed": true
+    },
+    {
+      "name": "Quora BGE K100+E5 mean",
+      "passed": true
+    },
+    {
+      "name": "Benchmark dataset",
+      "passed": true
+    },
+    {
+      "name": "Benchmark query count",
+      "passed": true
+    },
+    {
+      "name": "Benchmark corpus size",
+      "passed": true
+    },
+    {
+      "name": "Benchmark device",
+      "passed": true
+    },
+    {
+      "name": "Benchmark methods",
+      "passed": true
+    },
+    {
+      "name": "Benchmark shared-server caveat",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection methods",
+      "passed": true
+    },
+    {
+      "name": "Benchmark BM25 latency",
+      "passed": true
+    },
+    {
+      "name": "Benchmark mxbai query encode",
+      "passed": true
+    },
+    {
+      "name": "Benchmark mxbai retrieval",
+      "passed": true
+    },
+    {
+      "name": "Benchmark shared contention in corpus encode",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection positive two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency two_way_rrf_k15 1",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency two_way_rrf_k15 2",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency two_way_rrf_k15 4",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection positive two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency two_stage_k15 1",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency two_stage_k15 2",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency two_stage_k15 4",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection positive three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency three_way_rrf_k25 1",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency three_way_rrf_k25 2",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency three_way_rrf_k25 4",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection positive full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency full_k100 1",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency full_k100 2",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection concurrency full_k100 4",
+      "passed": true
+    },
+    {
+      "name": "Benchmark selection order",
+      "passed": true
+    },
+    {
+      "name": "Benchmark peak bge",
+      "passed": true
+    },
+    {
+      "name": "Benchmark two-round entry bge",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs bge three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive bge three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency bge three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range bge three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs bge full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive bge full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency bge full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range bge full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark peak qwen",
+      "passed": true
+    },
+    {
+      "name": "Benchmark two-round entry qwen",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs qwen three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive qwen three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency qwen three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range qwen three_way_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Benchmark pairs qwen full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark tokens positive qwen full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark latency qwen full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark metrics range qwen full_k100",
+      "passed": true
+    },
+    {
+      "name": "Benchmark BGE two-stage tokens",
+      "passed": true
+    },
+    {
+      "name": "Benchmark Qwen two-stage tokens",
+      "passed": true
+    },
+    {
+      "name": "Benchmark BGE K100 tokens",
+      "passed": true
+    },
+    {
+      "name": "Benchmark Qwen K100 tokens",
+      "passed": true
+    },
+    {
+      "name": "Benchmark BGE two-way ndcg",
+      "passed": true
+    },
+    {
+      "name": "Benchmark BGE two-stage ndcg",
+      "passed": true
+    },
+    {
+      "name": "Benchmark Qwen two-way ndcg",
+      "passed": true
+    },
+    {
+      "name": "Benchmark Qwen two-stage ndcg",
+      "passed": true
+    },
+    {
+      "name": "Benchmark BGE two-round pair count",
+      "passed": true
+    },
+    {
+      "name": "Benchmark Qwen two-round latency",
+      "passed": true
+    },
+    {
+      "name": "report includes 4.20 External validation on Quora",
+      "passed": true
+    },
+    {
+      "name": "report includes 4.21 Budgeted system benchmark",
+      "passed": true
+    },
+    {
+      "name": "report includes quora_restricted_selection_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes quora_pool_probe_summary_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes budgeted_system_benchmark_scifact_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes not an open-corpus replication",
+      "passed": true
+    },
+    {
+      "name": "report includes five additional BEIR collections",
+      "passed": true
+    },
+    {
+      "name": "report includes CQADupStack",
+      "passed": true
+    },
+    {
+      "name": "report includes Climate-FEVER",
+      "passed": true
+    },
+    {
+      "name": "paper includes BEIR Quora (restricted probe)",
+      "passed": true
+    },
+    {
+      "name": "paper includes External check and expanded budgeted benchmark",
+      "passed": true
+    },
+    {
+      "name": "paper includes not an open-corpus dense top-100 protocol",
+      "passed": true
+    },
+    {
+      "name": "paper includes CQADupStack, DBPedia-Entity, NQ, Climate-FEVER",
+      "passed": true
+    },
+    {
+      "name": "script exists: new_dataset_selection_analysis.py",
+      "passed": true
+    },
+    {
+      "name": "script exists: budgeted_system_benchmark.py",
+      "passed": true
+    },
+    {
+      "name": "report does not claim open-corpus Quora completed",
+      "passed": true
+    },
+    {
+      "name": "paper does not claim five new datasets completed",
+      "passed": true
+    },
+    {
+      "name": "report test coverage named",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "metric": "linear-gain nDCG@10, full official qrels"
+}

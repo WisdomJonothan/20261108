@@ -55,10 +55,10 @@ def main():
     args = ap.parse_args()
     root, corpus, all_queries, qrels = extract(args.zip, args.work)
     queries = {str(q["_id"]): str(q.get("text", "")) for q in all_queries if str(q["_id"]) in qrels}
-    qids = sorted(queries, key=lambda x: (0, int(x)) if x.isdigit() else (1, x))
+    bm = load_gz(args.bm25)
+    qids = [q for q in sorted(queries, key=lambda x: (0, int(x)) if x.isdigit() else (1, x)) if q in bm]
     doc_ids = [str(d["_id"]) for d in corpus]
     texts = {str(d["_id"]): (str(d.get("title", "")) + " " + str(d.get("text", ""))).strip() for d in corpus}
-    bm = load_gz(args.bm25)
     pool = {q: [str(d) for d in bm[q]["docs"]] for q in qids}
     union = sorted({d for ds in pool.values() for d in ds})
     print(f"queries={len(qids)} bm25_pool_union={len(union)}", flush=True)

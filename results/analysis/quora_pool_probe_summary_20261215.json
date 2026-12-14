@@ -1,0 +1,25 @@
+{
+ "dataset": "quora",
+ "protocol": "BM25 top-100 candidate pool; dense/reranker scores only within pool",
+ "queries": 200,
+ "pool_union": 19047,
+ "timings_sec": {
+  "mxbai_pool_encode_and_rank": 391.6944408620475,
+  "e5_pool_encode_and_rank": 523.016510876012,
+  "bge_rerank": 61.00483684404753,
+  "qwen_rerank": 128.3510867820587
+ },
+ "device": "cuda:2",
+ "bge_pairs": 20000,
+ "bge_tokens": 613777,
+ "bge_peak_mib": 1140.49169921875,
+ "qwen_pairs": 20000,
+ "qwen_tokens": 1920145,
+ "qwen_peak_mib": 2531.48974609375,
+ "peak_mib": 2531.48974609375,
+ "files": {
+  "mxbai_report": "work/external_quora/quora_mxbai_report.json.gz",
+  "e5_report": "work/external_quora/quora_e5_report.json.gz",
+  "qwen_report": "work/external_quora/quora_qwen_report.json.gz"
+ }
+}

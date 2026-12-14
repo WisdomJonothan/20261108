@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 441,
+  "n_checks": 485,
   "n_failures": 0,
   "checks": [
     {
@@ -2134,6 +2134,86 @@
       "detail": ""
     },
     {
+      "name": "report includes 4.19 Utility-aware candidate selection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes two_stage_selection_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes two_stage_decomposition_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes two_stage_axes_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes shared_ranking_causes_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes unjudged_doc_audit_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes oracle_reference_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes utility_hypotheses_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes two_round_budget_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes utility_aware_methods_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 4.20 External validation on Quora",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 4.21 Budgeted system benchmark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes quora_restricted_selection_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes quora_pool_probe_summary_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes budgeted_system_benchmark_scifact_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_external_and_system.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "stale FiQA -0.01568 removed",
       "ok": true,
       "detail": ""
@@ -2194,6 +2274,26 @@
       "detail": ""
     },
     {
+      "name": "paper Quora restricted row reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper external/benchmark paragraph reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper missing external datasets stated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper human audit limitation stated",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "SciDocs frozen K25 negative result reported",
       "ok": true,
       "detail": ""
@@ -2207,6 +2307,126 @@
       "name": "three-way K100 support baseline reported",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "second-phase artifact exists: two_stage_selection_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_stage_selection_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: two_stage_decomposition_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_stage_decomposition_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: two_stage_axes_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_stage_axes_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: shared_ranking_causes_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\shared_ranking_causes_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: unjudged_doc_audit_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\unjudged_doc_audit_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: oracle_reference_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\oracle_reference_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: utility_hypotheses_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\utility_hypotheses_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: two_round_budget_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_round_budget_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: utility_aware_methods_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\utility_aware_methods_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: quora_restricted_selection_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\quora_restricted_selection_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: quora_pool_probe_summary_20261215.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\quora_pool_probe_summary_20261215.json"
+    },
+    {
+      "name": "second-phase artifact exists: budgeted_system_benchmark_scifact_20261215.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\budgeted_system_benchmark_scifact_20261215.json"
+    },
+    {
+      "name": "two-stage macro baseline",
+      "ok": true,
+      "detail": "{'baseline_ndcg': 0.5556002867250477, 'two_stage_ndcg': 0.5579796704624497, 'delta_ndcg': 0.0023793837374019855}"
+    },
+    {
+      "name": "two-stage macro result",
+      "ok": true,
+      "detail": "{'baseline_ndcg': 0.5556002867250477, 'two_stage_ndcg': 0.5579796704624497, 'delta_ndcg': 0.0023793837374019855}"
+    },
+    {
+      "name": "utility V1 macro",
+      "ok": true,
+      "detail": "0.5499941528713568"
+    },
+    {
+      "name": "utility V2 macro",
+      "ok": true,
+      "detail": "0.5588251852003533"
+    },
+    {
+      "name": "utility V3 macro",
+      "ok": true,
+      "detail": "0.5572246542052374"
+    },
+    {
+      "name": "utility V3 oracle macro",
+      "ok": true,
+      "detail": "0.5690301947459862"
+    },
+    {
+      "name": "utility V3 baseline alignment",
+      "ok": true,
+      "detail": "0.5579796704624497"
+    },
+    {
+      "name": "utility V4 skipped",
+      "ok": true,
+      "detail": "{'method': 'V4 set encoder', 'reason': 'No V1/V2/V3 variant reaches a positive significant gain over the strongest same-budget baseline (two-stage K15) or the min +0.003 target; per the protocol V4 is only trained if an earlier signal exists.', 'status': 'skipped'}"
+    },
+    {
+      "name": "utility V2 comparison exists",
+      "ok": true,
+      "detail": "{'bootstrap': {'ci95': [-0.0027848523235776052, 0.0034648693949672284], 'mean': 0.0003809762400816339, 'p_bootstrap': 0.809, 'queries': 1271}, 'macro': 0.0003809762400816339, 'per_dataset': {'fiqa': -0.0009441782855582993, 'nfcorpus': 0.0022535469741228353, 'scifact': 0.0012271755251461948}}"
+    },
+    {
+      "name": "utility V2 vs two-stage unresolved",
+      "ok": true,
+      "detail": "{'bootstrap': {'ci95': [-0.0027848523235776052, 0.0034648693949672284], 'mean': 0.0003809762400816339, 'p_bootstrap': 0.809, 'queries': 1271}, 'macro': 0.0003809762400816339, 'per_dataset': {'fiqa': -0.0009441782855582993, 'nfcorpus': 0.0022535469741228353, 'scifact': 0.0012271755251461948}}"
+    },
+    {
+      "name": "utility exchange identity closes",
+      "ok": true,
+      "detail": "{'max_abs_error': 2.220446049250313e-16}"
+    },
+    {
+      "name": "unjudged audit provisional",
+      "ok": true,
+      "detail": "None"
     }
   ],
   "failures": [],

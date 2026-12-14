@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Frozen K25 / K100 analysis for reports produced by new_dataset_pipeline.py.
+"""Frozen K25 / K100 and exact K15 analysis for reports from new_dataset_pipeline.py.
 
-If the dense candidate pool was restricted externally (for example to the
-union of BM25 top-100 lists), pass --protocol to label that deviation in the
-output.  The selector itself is always the frozen standard three-way RRF.
+Reports both the frozen three-way RRF budgets and the exact two-stage K15
+protocol (and its two-way RRF K15 baseline).  If the dense candidate pool was
+restricted externally (for example to the union of BM25 top-100 lists), pass
+--protocol to label that deviation in the output.  The two-stage selector still
+sees only the candidate universe present in the report; it does not recover a
+missing open-corpus mxbai candidate.
 """
 from __future__ import annotations
 
@@ -18,6 +21,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from depth_analysis_common import load_qrels, ndcg10  # noqa: E402
 from selection_common import bootstrap, global_selection, pool_ndcg, rank_map, triple_rrf_scores  # noqa: E402
+from two_stage_selector import baseline_indices, pool_ndcg_from_pool, two_stage_indices  # noqa: E402
 
 BUDGETS = (10, 15, 20, 25, 30, 40, 50, 100)
 
@@ -83,6 +87,14 @@ def evaluate(rows_path, e5_path, qrels_path, dataset, qwen_path=None, protocol="
             bmrank = rank_map({"docs": [str(x) for x in row.get("bm25_docs", [])]})
             rel = {str(d): int(g) for d, g in qrels[q].items()}
             rec = {"qid": q, "n_relevant_full": sum(g > 0 for g in rel.values())}
+            exact_row = {
+                "docs": docs, "dense": dense, "rerank": rerank,
+                "e5rank": e5rank, "bmrank": bmrank, "rel": rel,
+            }
+            idx_two_way = baseline_indices(exact_row, 15)
+            idx_two_stage = two_stage_indices(exact_row)
+            rec["two_way_rrf_k15"] = float(pool_ndcg(docs, dense, rerank, idx_two_way, rel, e5rank=e5rank))
+            rec["two_stage_k15"] = float(pool_ndcg_from_pool(exact_row, idx_two_stage))
             idx25 = global_selection(docs, e5rank, bmrank, 25)
             rec.update({"rrf_top25_tail": int(sum(i >= 30 for i in idx25)),
                         "rrf_top25_head": int(sum(i < 30 for i in idx25))})
@@ -101,6 +113,10 @@ def evaluate(rows_path, e5_path, qrels_path, dataset, qwen_path=None, protocol="
         summary["mean_head"] = float(np.mean([r["rrf_top25_head"] for r in per]))
         summary["mean_tail"] = float(np.mean([r["rrf_top25_tail"] for r in per]))
         comparisons = {
+            "two_stage_k15_vs_two_way_rrf_k15": ("two_stage_k15", "two_way_rrf_k15"),
+            "two_stage_k15_vs_rrf_k25": ("two_stage_k15", "rrf_k25"),
+            "two_stage_k15_vs_k100_e5": ("two_stage_k15", "k100_e5"),
+            "two_way_rrf_k15_vs_sequential_k15": ("two_way_rrf_k15", "sequential_k15"),
             "rrf_k25_vs_sequential_k25": ("rrf_k25", "sequential_k25"),
             "rrf_k25_vs_k100_e5": ("rrf_k25", "k100_e5"),
             "rrf_k25_vs_k100_support20": ("rrf_k25", "k100_support20"),

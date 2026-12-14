@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Checks for the restricted Quora external probe and the expanded SciFact system benchmark."""
+from __future__ import annotations
+
+import gzip
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ANALYSIS = ROOT / "results" / "analysis"
+checks, failures = [], []
+
+
+def check(name, condition, detail=None):
+    checks.append({"name": name, "passed": bool(condition)})
+    if not condition:
+        failures.append({"name": name, "detail": detail})
+
+
+def close(a, b, tol=1e-9):
+    return isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(a - b) <= tol
+
+
+with gzip.open(ANALYSIS / "quora_restricted_selection_20261215.json.gz", "rt", encoding="utf-8") as f:
+    qsel = json.load(f)
+probe = json.loads((ANALYSIS / "quora_pool_probe_summary_20261215.json").read_text(encoding="utf-8"))
+bench = json.loads((ANALYSIS / "budgeted_system_benchmark_scifact_20261215.json").read_text(encoding="utf-8"))
+
+# ---- Quora restricted probe ----
+check("Quora probe dataset", probe["dataset"] == "quora", probe.get("dataset"))
+check("Quora probe queries", probe["queries"] == 200, probe.get("queries"))
+check("Quora probe union", probe["pool_union"] == 19047, probe.get("pool_union"))
+check("Quora probe restriction documented", "BM25 top-100" in probe["protocol"] and "within pool" in probe["protocol"], probe.get("protocol"))
+check("Quora probe pairs", probe["bge_pairs"] == 20000 and probe["qwen_pairs"] == 20000, probe)
+check("Quora probe peak memory", probe["qwen_peak_mib"] > 2000 and probe["peak_mib"] > 2000, probe)
+for key in ("mxbai_pool_encode_and_rank", "e5_pool_encode_and_rank", "bge_rerank", "qwen_rerank"):
+    check(f"Quora probe timing positive: {key}", probe["timings_sec"].get(key, 0) > 0)
+
+summary = qsel["summary"]
+check("Quora selection dataset", summary["dataset"] == "quora", summary)
+check("Quora selection queries", summary["queries"] == 200, summary["queries"])
+check("Quora restricted protocol in selection", "BM25 top-100 pool" in summary["candidate_pool"] and "within pool" in summary["candidate_pool"], summary["candidate_pool"])
+check("Quora rerankers present", sorted(qsel["rerankers"]) == ["bge", "qwen"], sorted(qsel["rerankers"]))
+for rr in ("bge", "qwen"):
+    recs = qsel["per_query"][rr]
+    check(f"Quora per-query rows {rr}", len(recs) == 200, len(recs))
+    check(f"Quora qids unique {rr}", len({r["qid"] for r in recs}) == 200)
+    for method in ("two_way_rrf_k15", "two_stage_k15", "rrf_k25", "k100_e5"):
+        recomputed = sum(r[method] for r in recs) / len(recs)
+        check(f"Quora summary mean {rr} {method}", close(recomputed, qsel["rerankers"][rr][method], 1e-12), (recomputed, qsel["rerankers"][rr][method]))
+    for cname in ("two_stage_k15_vs_two_way_rrf_k15", "two_stage_k15_vs_rrf_k25", "two_stage_k15_vs_k100_e5",
+                  "two_way_rrf_k15_vs_sequential_k15"):
+        comp = qsel["rerankers"][rr]["comparisons"][cname]
+        a, b = cname.replace("_vs_", "|").split("|")
+        recomputed = sum(r[a] - r[b] for r in recs) / len(recs)
+        check(f"Quora comparison mean {rr} {cname}", close(recomputed, comp["mean"], 1e-12), (recomputed, comp["mean"]))
+        check(f"Quora comparison CI ordered {rr} {cname}", comp["ci95"][0] <= comp["mean"] <= comp["ci95"][1], comp)
+    main = qsel["rerankers"][rr]["comparisons"]["two_stage_k15_vs_two_way_rrf_k15"]
+    check(f"Quora two-stage vs two-way unresolved {rr}", main["ci95"][0] < 0 < main["ci95"][1], main)
+
+# Held-out expected point estimates (paired reranker averages are not computed here; these are per-reranker summaries).
+check("Quora BGE two-stage mean", close(qsel["rerankers"]["bge"]["two_stage_k15"], 0.8090923668173879, 1e-10), qsel["rerankers"]["bge"]["two_stage_k15"])
+check("Quora Qwen two-stage mean", close(qsel["rerankers"]["qwen"]["two_stage_k15"], 0.804950424, 1e-6), qsel["rerankers"]["qwen"]["two_stage_k15"])
+check("Quora BGE two-way mean", close(qsel["rerankers"]["bge"]["two_way_rrf_k15"], 0.8114146173246953, 1e-10), qsel["rerankers"]["bge"]["two_way_rrf_k15"])
+check("Quora BGE K100+E5 mean", close(qsel["rerankers"]["bge"]["k100_e5"], 0.8145931577876621, 1e-10), qsel["rerankers"]["bge"]["k100_e5"])
+
+# ---- SciFact budgeted benchmark ----
+check("Benchmark dataset", bench["dataset"] == "scifact", bench.get("dataset"))
+check("Benchmark query count", bench["queries"] == 20, bench.get("queries"))
+check("Benchmark corpus size", bench["corpus"] == 5183, bench.get("corpus"))
+check("Benchmark device", bench["device"] == "cuda:0", bench.get("device"))
+check("Benchmark methods", bench["protocol"]["methods"] == ["two_way_rrf_k15", "two_stage_k15", "three_way_rrf_k25", "full_k100"], bench["protocol"])
+check("Benchmark shared-server caveat", "shared GPU" in bench["protocol"]["system_note"], bench["protocol"])
+check("Benchmark selection methods", set(bench["stages"]["selection"]) == {"two_way_rrf_k15", "two_stage_k15", "three_way_rrf_k25", "full_k100"}, bench["stages"]["selection"].keys())
+check("Benchmark BM25 latency", 11.0 < bench["stages"]["bm25"]["query"]["mean_ms"] < 12.5, bench["stages"]["bm25"]["query"])
+check("Benchmark mxbai query encode", 45.0 < bench["stages"]["mxbai_query_encode"]["mean_ms"] < 50.0, bench["stages"]["mxbai_query_encode"])
+check("Benchmark mxbai retrieval", 12.0 < bench["stages"]["mxbai_retrieval"]["mean_ms"] < 18.0, bench["stages"]["mxbai_retrieval"])
+check("Benchmark shared contention in corpus encode", bench["stages"]["e5_corpus_encode_sec"] > 150 and bench["stages"]["mxbai_corpus_encode_sec"] > 300, bench["stages"]["mxbai_corpus_encode_sec"])
+for method in ("two_way_rrf_k15", "two_stage_k15", "three_way_rrf_k25", "full_k100"):
+    sel = bench["stages"]["selection"][method]
+    check(f"Benchmark selection positive {method}", sel["query"]["mean_ms"] > 0 and sel["query"]["p95_ms"] > 0, sel)
+    for workers in ("1", "2", "4"):
+        check(f"Benchmark selection concurrency {method} {workers}", sel["concurrency"][workers]["throughput_qps"] > 0, sel["concurrency"][workers])
+check("Benchmark selection order", bench["stages"]["selection"]["full_k100"]["query"]["mean_ms"] < bench["stages"]["selection"]["two_stage_k15"]["query"]["mean_ms"])
+
+expected_budget = {"two_way_rrf_k15": 15, "two_stage_k15": 15, "three_way_rrf_k25": 25, "full_k100": 100}
+for rr in ("bge", "qwen"):
+    block = bench["rerankers"][rr]
+    peak = block["peak_mib"]
+    check(f"Benchmark peak {rr}", peak > 1000, peak)
+    check(f"Benchmark two-round entry {rr}", "two_round_split_of_two_stage_k15" in block and block["two_round_split_of_two_stage_k15"]["pairs"] == 300, block.get("two_round_split_of_two_stage_k15"))
+    for method, budget in expected_budget.items():
+        row = block[method]
+        check(f"Benchmark pairs {rr} {method}", row["pairs"] == budget * 20, row.get("pairs"))
+        check(f"Benchmark tokens positive {rr} {method}", row["tokens"] > 0, row.get("tokens"))
+        check(f"Benchmark latency {rr} {method}", row["rerank_latency"]["mean_ms"] > 0 and row["rerank_latency"]["p95_ms"] >= row["rerank_latency"]["p50_ms"], row["rerank_latency"])
+        check(f"Benchmark metrics range {rr} {method}", 0 <= row["ndcg10"] <= 1 and 0 <= row["recall10"] <= 1 and row["qps"] > 0, row)
+check("Benchmark BGE two-stage tokens", bench["rerankers"]["bge"]["two_stage_k15"]["tokens"] == 121388)
+check("Benchmark Qwen two-stage tokens", bench["rerankers"]["qwen"]["two_stage_k15"]["tokens"] == 137773)
+check("Benchmark BGE K100 tokens", bench["rerankers"]["bge"]["full_k100"]["tokens"] == 777949)
+check("Benchmark Qwen K100 tokens", bench["rerankers"]["qwen"]["full_k100"]["tokens"] == 855495)
+check("Benchmark BGE two-way ndcg", close(bench["rerankers"]["bge"]["two_way_rrf_k15"]["ndcg10"], 0.879782, 1e-5), bench["rerankers"]["bge"]["two_way_rrf_k15"]["ndcg10"])
+check("Benchmark BGE two-stage ndcg", close(bench["rerankers"]["bge"]["two_stage_k15"]["ndcg10"], 0.865329, 1e-5), bench["rerankers"]["bge"]["two_stage_k15"]["ndcg10"])
+check("Benchmark Qwen two-way ndcg", close(bench["rerankers"]["qwen"]["two_way_rrf_k15"]["ndcg10"], 0.842556, 1e-5), bench["rerankers"]["qwen"]["two_way_rrf_k15"]["ndcg10"])
+check("Benchmark Qwen two-stage ndcg", close(bench["rerankers"]["qwen"]["two_stage_k15"]["ndcg10"], 0.841662, 1e-5), bench["rerankers"]["qwen"]["two_stage_k15"]["ndcg10"])
+check("Benchmark BGE two-round pair count", bench["rerankers"]["bge"]["two_round_split_of_two_stage_k15"]["pairs"] == 300)
+check("Benchmark Qwen two-round latency", bench["rerankers"]["qwen"]["two_round_split_of_two_stage_k15"]["rerank_latency"]["mean_ms"] > 0)
+
+# ---- Report / paper statements and scripts ----
+report = (ROOT / "docs" / "DEPTH_CALIBRATION_EXTERNAL_20261213.md").read_text(encoding="utf-8")
+paper = (ROOT / "docs" / "PAPER_DRAFT_DEPTH_20261213.md").read_text(encoding="utf-8")
+for phrase in ("4.20 External validation on Quora", "4.21 Budgeted system benchmark",
+               "quora_restricted_selection_20261215", "quora_pool_probe_summary_20261215",
+               "budgeted_system_benchmark_scifact_20261215", "not an open-corpus replication",
+               "five additional BEIR collections", "CQADupStack", "Climate-FEVER"):
+    check(f"report includes {phrase}", phrase in report)
+for phrase in ("BEIR Quora (restricted probe)", "External check and expanded budgeted benchmark",
+               "not an open-corpus dense top-100 protocol", "CQADupStack, DBPedia-Entity, NQ, Climate-FEVER"):
+    check(f"paper includes {phrase}", phrase in paper)
+for script in ("new_dataset_selection_analysis.py", "budgeted_system_benchmark.py", "build_test_placeholder"):
+    if script == "build_test_placeholder":
+        continue
+    check(f"script exists: {script}", (ROOT / "scripts" / script).exists(), script)
+check("report does not claim open-corpus Quora completed", "no open-corpus result is claimed" in report)
+check("paper does not claim five new datasets completed", "were not run" in paper and "were not executed" not in paper)
+check("report test coverage named", "test_external_and_system.py" in report)
+
+payload = {
+    "status": "passed" if not failures else "failed",
+    "n_checks": len(checks),
+    "n_failures": len(failures),
+    "checks": checks,
+    "failures": failures,
+    "metric": "linear-gain nDCG@10, full official qrels",
+}
+out = ANALYSIS / "test_external_and_system_20261215.json"
+out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+print(json.dumps({k: payload[k] for k in ("status", "n_checks", "n_failures")}, indent=2))
+if failures:
+    print(json.dumps(failures, ensure_ascii=False, indent=2))
+    raise SystemExit(1)
