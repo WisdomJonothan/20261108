@@ -52,7 +52,9 @@ def first_stage_features(qrow):
     e5_top25 = {d for d, r in e5rank.items() if r <= 25}
     bm_top25 = {d for d, r in bmrank.items() if r <= 25}
     sd = float(dense.std()) or 1.0
-    rrf25 = set(global_selection(docs, e5rank, bmrank, K))
+    # global_selection returns integer positions in docs; the overlap features
+    # below compare document IDs, so convert the positions back to IDs.
+    rrf25 = {docs[i] for i in global_selection(docs, e5rank, bmrank, K)}
     gaps10 = [abs(e5rank.get(d, 101) - (i + 1)) for i, d in enumerate(docs[:10])]
     gaps25 = [abs(e5rank.get(d, 101) - (i + 1)) for i, d in enumerate(docs[:25])]
     return np.asarray([
