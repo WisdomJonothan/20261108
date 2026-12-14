@@ -618,8 +618,10 @@ def main():
                    "unjudged_doc_audit_20261215", "oracle_reference_20261215",
                    "utility_hypotheses_20261215", "two_round_budget_20261215",
                    "utility_aware_methods_20261215",
-                   "4.20 External validation on Quora", "4.21 Budgeted system benchmark",
+                   "4.20 External validation on Quora, NQ, and DBPedia-Entity", "4.21 Budgeted system benchmark",
                    "quora_restricted_selection_20261215", "quora_pool_probe_summary_20261215",
+                   "nq_restricted_selection_20261215", "nq_pool_probe_summary_20261215",
+                   "dbpedia_restricted_selection_20261215", "dbpedia_pool_probe_summary_20261215", "246 checks",
                    "budgeted_system_benchmark_scifact_20261215",
                    "test_external_and_system.py",
                    "4.22 Blinded audit package", "4.23 Budget robustness",
@@ -647,9 +649,11 @@ def main():
     check("paper corrected exchange labels reported", "25×75" in paper_text)
     check("paper protected-head result reported", "protected-head" in paper_text)
     check("paper Quora restricted row reported", "BEIR Quora (restricted probe)" in paper_text)
-    check("paper external/benchmark paragraph reported", "External check and expanded budgeted benchmark" in paper_text)
+    check("paper external/benchmark paragraph reported", "External checks and expanded budgeted benchmark" in paper_text)
+    check("paper NQ restricted row reported", "BEIR NQ (restricted probe)" in paper_text)
+    check("paper DBPedia restricted row reported", "BEIR DBPedia-Entity (restricted probe)" in paper_text)
     check("paper missing external datasets stated",
-          "CQADupStack, DBPedia-Entity, NQ, Climate-FEVER" in paper_text and "were not run" in paper_text)
+          "CQADupStack and Climate-FEVER were not run" in paper_text)
     check("paper human audit limitation stated", "23-pair unjudged-competitor audit" in paper_text)
     check("paper blind audit package status stated", "blinded audit package of 189 disputed" in paper_text and "**not completed**" in paper_text)
     check("paper budget robustness stated", "Budget robustness (K=10/20/25/40)" in paper_text and "1,038-check multi-budget" in paper_text)
@@ -673,6 +677,10 @@ def main():
         "utility_aware_methods_20261215.json.gz",
         "quora_restricted_selection_20261215.json.gz",
         "quora_pool_probe_summary_20261215.json",
+        "nq_restricted_selection_20261215.json.gz",
+        "nq_pool_probe_summary_20261215.json",
+        "dbpedia_restricted_selection_20261215.json.gz",
+        "dbpedia_pool_probe_summary_20261215.json",
         "budgeted_system_benchmark_scifact_20261215.json",
         "blind_audit_package_20261215.json.gz",
         "blind_audit_sheets_20261215.zip",

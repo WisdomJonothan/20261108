@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the restricted Quora external probe and the expanded SciFact system benchmark."""
+"""Checks for the restricted Quora/NQ/DBPedia-Entity probes and the expanded SciFact system benchmark."""
 from __future__ import annotations
 
 import gzip
@@ -25,6 +25,12 @@ def close(a, b, tol=1e-9):
 with gzip.open(ANALYSIS / "quora_restricted_selection_20261215.json.gz", "rt", encoding="utf-8") as f:
     qsel = json.load(f)
 probe = json.loads((ANALYSIS / "quora_pool_probe_summary_20261215.json").read_text(encoding="utf-8"))
+nqprobe = json.loads((ANALYSIS / "nq_pool_probe_summary_20261215.json").read_text(encoding="utf-8"))
+with gzip.open(ANALYSIS / "nq_restricted_selection_20261215.json.gz", "rt", encoding="utf-8") as f:
+    nqsel = json.load(f)
+dbprobe = json.loads((ANALYSIS / "dbpedia_pool_probe_summary_20261215.json").read_text(encoding="utf-8"))
+with gzip.open(ANALYSIS / "dbpedia_restricted_selection_20261215.json.gz", "rt", encoding="utf-8") as f:
+    dbsel = json.load(f)
 bench = json.loads((ANALYSIS / "budgeted_system_benchmark_scifact_20261215.json").read_text(encoding="utf-8"))
 
 # ---- Quora restricted probe ----
@@ -64,6 +70,82 @@ check("Quora BGE two-stage mean", close(qsel["rerankers"]["bge"]["two_stage_k15"
 check("Quora Qwen two-stage mean", close(qsel["rerankers"]["qwen"]["two_stage_k15"], 0.804950424, 1e-6), qsel["rerankers"]["qwen"]["two_stage_k15"])
 check("Quora BGE two-way mean", close(qsel["rerankers"]["bge"]["two_way_rrf_k15"], 0.8114146173246953, 1e-10), qsel["rerankers"]["bge"]["two_way_rrf_k15"])
 check("Quora BGE K100+E5 mean", close(qsel["rerankers"]["bge"]["k100_e5"], 0.8145931577876621, 1e-10), qsel["rerankers"]["bge"]["k100_e5"])
+
+# ---- NQ restricted probe ----
+check("NQ probe dataset", nqprobe["dataset"] == "nq", nqprobe.get("dataset"))
+check("NQ probe queries", nqprobe["queries"] == 200, nqprobe.get("queries"))
+check("NQ probe union", nqprobe["pool_union"] == 19593, nqprobe.get("pool_union"))
+check("NQ probe restriction documented", "BM25 top-100" in nqprobe["protocol"] and "within pool" in nqprobe["protocol"], nqprobe.get("protocol"))
+check("NQ probe pairs", nqprobe["bge_pairs"] == 20000 and nqprobe["qwen_pairs"] == 20000, nqprobe)
+check("NQ probe peak memory", nqprobe["qwen_peak_mib"] > 6000 and nqprobe["peak_mib"] > 6000, nqprobe)
+for key in ("mxbai_pool_encode_and_rank", "e5_pool_encode_and_rank", "bge_rerank", "qwen_rerank"):
+    check(f"NQ probe timing positive: {key}", nqprobe["timings_sec"].get(key, 0) > 0)
+
+nqsum = nqsel["summary"]
+check("NQ selection dataset", nqsum["dataset"] == "nq", nqsum)
+check("NQ selection queries", nqsum["queries"] == 200, nqsum["queries"])
+check("NQ restricted protocol in selection", "BM25 top-100 pool" in nqsum["candidate_pool"] and "within pool" in nqsum["candidate_pool"], nqsum["candidate_pool"])
+check("NQ rerankers present", sorted(nqsel["rerankers"]) == ["bge", "qwen"], sorted(nqsel["rerankers"]))
+for rr in ("bge", "qwen"):
+    recs = nqsel["per_query"][rr]
+    check(f"NQ per-query rows {rr}", len(recs) == 200, len(recs))
+    check(f"NQ qids unique {rr}", len({r["qid"] for r in recs}) == 200)
+    for method in ("two_way_rrf_k15", "two_stage_k15", "rrf_k25", "k100_e5"):
+        recomputed = sum(r[method] for r in recs) / len(recs)
+        check(f"NQ summary mean {rr} {method}", close(recomputed, nqsel["rerankers"][rr][method], 1e-12), (recomputed, nqsel["rerankers"][rr][method]))
+    for cname in ("two_stage_k15_vs_two_way_rrf_k15", "two_stage_k15_vs_rrf_k25", "two_stage_k15_vs_k100_e5",
+                  "two_way_rrf_k15_vs_sequential_k15"):
+        comp = nqsel["rerankers"][rr]["comparisons"][cname]
+        a, b = cname.replace("_vs_", "|").split("|")
+        recomputed = sum(r[a] - r[b] for r in recs) / len(recs)
+        check(f"NQ comparison mean {rr} {cname}", close(recomputed, comp["mean"], 1e-12), (recomputed, comp["mean"]))
+        check(f"NQ comparison CI ordered {rr} {cname}", comp["ci95"][0] <= comp["mean"] <= comp["ci95"][1], comp)
+    main = nqsel["rerankers"][rr]["comparisons"]["two_stage_k15_vs_two_way_rrf_k15"]
+    check(f"NQ two-stage vs two-way unresolved {rr}", main["ci95"][0] < 0 < main["ci95"][1], main)
+
+check("NQ BGE two-stage mean", close(nqsel["rerankers"]["bge"]["two_stage_k15"], 0.5879241478843508, 1e-9), nqsel["rerankers"]["bge"]["two_stage_k15"])
+check("NQ Qwen two-stage mean", close(nqsel["rerankers"]["qwen"]["two_stage_k15"], 0.5195335022, 1e-6), nqsel["rerankers"]["qwen"]["two_stage_k15"])
+check("NQ BGE two-way mean", close(nqsel["rerankers"]["bge"]["two_way_rrf_k15"], 0.5888349344962927, 1e-10), nqsel["rerankers"]["bge"]["two_way_rrf_k15"])
+check("NQ Qwen two-way mean", close(nqsel["rerankers"]["qwen"]["two_way_rrf_k15"], 0.5188834684, 1e-6), nqsel["rerankers"]["qwen"]["two_way_rrf_k15"])
+check("NQ Qwen K100+E5 mean", close(nqsel["rerankers"]["qwen"]["k100_e5"], 0.5347910988, 1e-6), nqsel["rerankers"]["qwen"]["k100_e5"])
+
+# ---- DBPedia-Entity restricted probe ----
+check("DBPedia probe dataset", dbprobe["dataset"] == "dbpedia_entity", dbprobe.get("dataset"))
+check("DBPedia probe queries", dbprobe["queries"] == 200, dbprobe.get("queries"))
+check("DBPedia probe union", dbprobe["pool_union"] == 18469, dbprobe.get("pool_union"))
+check("DBPedia probe restriction documented", "BM25 top-100" in dbprobe["protocol"] and "within pool" in dbprobe["protocol"], dbprobe.get("protocol"))
+check("DBPedia probe pairs", dbprobe["bge_pairs"] == 20000 and dbprobe["qwen_pairs"] == 20000, dbprobe)
+check("DBPedia probe peak memory", dbprobe["qwen_peak_mib"] > 4000 and dbprobe["peak_mib"] > 4000, dbprobe)
+for key in ("mxbai_pool_encode_and_rank", "e5_pool_encode_and_rank", "bge_rerank", "qwen_rerank"):
+    check(f"DBPedia probe timing positive: {key}", dbprobe["timings_sec"].get(key, 0) > 0)
+
+dbsum = dbsel["summary"]
+check("DBPedia selection dataset", dbsum["dataset"] == "dbpedia_entity", dbsum)
+check("DBPedia selection queries", dbsum["queries"] == 200, dbsum["queries"])
+check("DBPedia restricted protocol in selection", "BM25 top-100 pool" in dbsum["candidate_pool"] and "within pool" in dbsum["candidate_pool"], dbsum["candidate_pool"])
+check("DBPedia rerankers present", sorted(dbsel["rerankers"]) == ["bge", "qwen"], sorted(dbsel["rerankers"]))
+for rr in ("bge", "qwen"):
+    recs = dbsel["per_query"][rr]
+    check(f"DBPedia per-query rows {rr}", len(recs) == 200, len(recs))
+    check(f"DBPedia qids unique {rr}", len({r["qid"] for r in recs}) == 200)
+    for method in ("two_way_rrf_k15", "two_stage_k15", "rrf_k25", "k100_e5"):
+        recomputed = sum(r[method] for r in recs) / len(recs)
+        check(f"DBPedia summary mean {rr} {method}", close(recomputed, dbsel["rerankers"][rr][method], 1e-12), (recomputed, dbsel["rerankers"][rr][method]))
+    for cname in ("two_stage_k15_vs_two_way_rrf_k15", "two_stage_k15_vs_rrf_k25", "two_stage_k15_vs_k100_e5",
+                  "two_way_rrf_k15_vs_sequential_k15"):
+        comp = dbsel["rerankers"][rr]["comparisons"][cname]
+        a, b = cname.replace("_vs_", "|").split("|")
+        recomputed = sum(r[a] - r[b] for r in recs) / len(recs)
+        check(f"DBPedia comparison mean {rr} {cname}", close(recomputed, comp["mean"], 1e-12), (recomputed, comp["mean"]))
+        check(f"DBPedia comparison CI ordered {rr} {cname}", comp["ci95"][0] <= comp["mean"] <= comp["ci95"][1], comp)
+    main = dbsel["rerankers"][rr]["comparisons"]["two_stage_k15_vs_two_way_rrf_k15"]
+    check(f"DBPedia two-stage vs two-way unresolved {rr}", main["ci95"][0] < 0 < main["ci95"][1], main)
+
+check("DBPedia BGE two-stage mean", close(dbsel["rerankers"]["bge"]["two_stage_k15"], 0.36296289120615577, 1e-9), dbsel["rerankers"]["bge"]["two_stage_k15"])
+check("DBPedia Qwen two-stage mean", close(dbsel["rerankers"]["qwen"]["two_stage_k15"], 0.35344038961713375, 1e-9), dbsel["rerankers"]["qwen"]["two_stage_k15"])
+check("DBPedia BGE two-way mean", close(dbsel["rerankers"]["bge"]["two_way_rrf_k15"], 0.36293999783042497, 1e-9), dbsel["rerankers"]["bge"]["two_way_rrf_k15"])
+check("DBPedia Qwen two-way mean", close(dbsel["rerankers"]["qwen"]["two_way_rrf_k15"], 0.35512502660596384, 1e-9), dbsel["rerankers"]["qwen"]["two_way_rrf_k15"])
+check("DBPedia BGE K100+E5 mean", close(dbsel["rerankers"]["bge"]["k100_e5"], 0.37560345311799936, 1e-9), dbsel["rerankers"]["bge"]["k100_e5"])
 
 # ---- SciFact budgeted benchmark ----
 check("Benchmark dataset", bench["dataset"] == "scifact", bench.get("dataset"))
@@ -110,17 +192,18 @@ check("Benchmark Qwen two-round latency", bench["rerankers"]["qwen"]["two_round_
 # ---- Report / paper statements and scripts ----
 report = (ROOT / "docs" / "DEPTH_CALIBRATION_EXTERNAL_20261213.md").read_text(encoding="utf-8")
 paper = (ROOT / "docs" / "PAPER_DRAFT_DEPTH_20261213.md").read_text(encoding="utf-8")
-for phrase in ("4.20 External validation on Quora", "4.21 Budgeted system benchmark",
+for phrase in ("4.20 External validation on Quora, NQ, and DBPedia-Entity", "4.21 Budgeted system benchmark",
                "quora_restricted_selection_20261215", "quora_pool_probe_summary_20261215",
+               "nq_restricted_selection_20261215", "nq_pool_probe_summary_20261215",
+               "dbpedia_restricted_selection_20261215", "dbpedia_pool_probe_summary_20261215",
                "budgeted_system_benchmark_scifact_20261215", "not an open-corpus replication",
                "five additional BEIR collections", "CQADupStack", "Climate-FEVER"):
     check(f"report includes {phrase}", phrase in report)
-for phrase in ("BEIR Quora (restricted probe)", "External check and expanded budgeted benchmark",
-               "not an open-corpus dense top-100 protocol", "CQADupStack, DBPedia-Entity, NQ, Climate-FEVER"):
+for phrase in ("BEIR Quora (restricted probe)", "BEIR NQ (restricted probe)",
+               "BEIR DBPedia-Entity (restricted probe)", "External checks and expanded budgeted benchmark",
+               "are not open-corpus dense top-100 protocols", "CQADupStack and Climate-FEVER"):
     check(f"paper includes {phrase}", phrase in paper)
-for script in ("new_dataset_selection_analysis.py", "budgeted_system_benchmark.py", "build_test_placeholder"):
-    if script == "build_test_placeholder":
-        continue
+for script in ("new_dataset_selection_analysis.py", "budgeted_system_benchmark.py", "new_dataset_pipeline.py", "bm25_pool_probe.py"):
     check(f"script exists: {script}", (ROOT / "scripts" / script).exists(), script)
 check("report does not claim open-corpus Quora completed", "no open-corpus result is claimed" in report)
 check("paper does not claim five new datasets completed", "were not run" in paper and "were not executed" not in paper)

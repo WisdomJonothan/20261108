@@ -1,0 +1,25 @@
+{
+ "dataset": "dbpedia_entity",
+ "protocol": "BM25 top-100 candidate pool; dense/reranker scores only within pool",
+ "queries": 200,
+ "pool_union": 18469,
+ "timings_sec": {
+  "mxbai_pool_encode_and_rank": 162.41213723400142,
+  "e5_pool_encode_and_rank": 432.6382803270826,
+  "bge_rerank": 75.81232358398847,
+  "qwen_rerank": 174.45689627993852
+ },
+ "device": "cuda:2",
+ "bge_pairs": 20000,
+ "bge_tokens": 2079135,
+ "bge_peak_mib": 1181.22265625,
+ "qwen_pairs": 20000,
+ "qwen_tokens": 3379743,
+ "qwen_peak_mib": 4875.5908203125,
+ "peak_mib": 4875.5908203125,
+ "files": {
+  "mxbai_report": "work/external_dbpedia/dbpedia_entity_mxbai_report.json.gz",
+  "e5_report": "work/external_dbpedia/dbpedia_entity_e5_report.json.gz",
+  "qwen_report": "work/external_dbpedia/dbpedia_entity_qwen_report.json.gz"
+ }
+}

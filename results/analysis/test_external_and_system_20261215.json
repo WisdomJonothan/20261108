@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 140,
+  "n_checks": 246,
   "n_failures": 0,
   "checks": [
     {
@@ -193,6 +193,398 @@
     },
     {
       "name": "Quora BGE K100+E5 mean",
+      "passed": true
+    },
+    {
+      "name": "NQ probe dataset",
+      "passed": true
+    },
+    {
+      "name": "NQ probe queries",
+      "passed": true
+    },
+    {
+      "name": "NQ probe union",
+      "passed": true
+    },
+    {
+      "name": "NQ probe restriction documented",
+      "passed": true
+    },
+    {
+      "name": "NQ probe pairs",
+      "passed": true
+    },
+    {
+      "name": "NQ probe peak memory",
+      "passed": true
+    },
+    {
+      "name": "NQ probe timing positive: mxbai_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "NQ probe timing positive: e5_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "NQ probe timing positive: bge_rerank",
+      "passed": true
+    },
+    {
+      "name": "NQ probe timing positive: qwen_rerank",
+      "passed": true
+    },
+    {
+      "name": "NQ selection dataset",
+      "passed": true
+    },
+    {
+      "name": "NQ selection queries",
+      "passed": true
+    },
+    {
+      "name": "NQ restricted protocol in selection",
+      "passed": true
+    },
+    {
+      "name": "NQ rerankers present",
+      "passed": true
+    },
+    {
+      "name": "NQ per-query rows bge",
+      "passed": true
+    },
+    {
+      "name": "NQ qids unique bge",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean bge rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean bge k100_e5",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ two-stage vs two-way unresolved bge",
+      "passed": true
+    },
+    {
+      "name": "NQ per-query rows qwen",
+      "passed": true
+    },
+    {
+      "name": "NQ qids unique qwen",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean qwen rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "NQ summary mean qwen k100_e5",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison mean qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ comparison CI ordered qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "NQ two-stage vs two-way unresolved qwen",
+      "passed": true
+    },
+    {
+      "name": "NQ BGE two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "NQ Qwen two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "NQ BGE two-way mean",
+      "passed": true
+    },
+    {
+      "name": "NQ Qwen two-way mean",
+      "passed": true
+    },
+    {
+      "name": "NQ Qwen K100+E5 mean",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe dataset",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe queries",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe union",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe restriction documented",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe pairs",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe peak memory",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe timing positive: mxbai_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe timing positive: e5_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe timing positive: bge_rerank",
+      "passed": true
+    },
+    {
+      "name": "DBPedia probe timing positive: qwen_rerank",
+      "passed": true
+    },
+    {
+      "name": "DBPedia selection dataset",
+      "passed": true
+    },
+    {
+      "name": "DBPedia selection queries",
+      "passed": true
+    },
+    {
+      "name": "DBPedia restricted protocol in selection",
+      "passed": true
+    },
+    {
+      "name": "DBPedia rerankers present",
+      "passed": true
+    },
+    {
+      "name": "DBPedia per-query rows bge",
+      "passed": true
+    },
+    {
+      "name": "DBPedia qids unique bge",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean bge rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean bge k100_e5",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia two-stage vs two-way unresolved bge",
+      "passed": true
+    },
+    {
+      "name": "DBPedia per-query rows qwen",
+      "passed": true
+    },
+    {
+      "name": "DBPedia qids unique qwen",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean qwen rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "DBPedia summary mean qwen k100_e5",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison mean qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia comparison CI ordered qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "DBPedia two-stage vs two-way unresolved qwen",
+      "passed": true
+    },
+    {
+      "name": "DBPedia BGE two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "DBPedia Qwen two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "DBPedia BGE two-way mean",
+      "passed": true
+    },
+    {
+      "name": "DBPedia Qwen two-way mean",
+      "passed": true
+    },
+    {
+      "name": "DBPedia BGE K100+E5 mean",
       "passed": true
     },
     {
@@ -492,7 +884,7 @@
       "passed": true
     },
     {
-      "name": "report includes 4.20 External validation on Quora",
+      "name": "report includes 4.20 External validation on Quora, NQ, and DBPedia-Entity",
       "passed": true
     },
     {
@@ -505,6 +897,22 @@
     },
     {
       "name": "report includes quora_pool_probe_summary_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes nq_restricted_selection_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes nq_pool_probe_summary_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes dbpedia_restricted_selection_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes dbpedia_pool_probe_summary_20261215",
       "passed": true
     },
     {
@@ -532,15 +940,23 @@
       "passed": true
     },
     {
-      "name": "paper includes External check and expanded budgeted benchmark",
+      "name": "paper includes BEIR NQ (restricted probe)",
       "passed": true
     },
     {
-      "name": "paper includes not an open-corpus dense top-100 protocol",
+      "name": "paper includes BEIR DBPedia-Entity (restricted probe)",
       "passed": true
     },
     {
-      "name": "paper includes CQADupStack, DBPedia-Entity, NQ, Climate-FEVER",
+      "name": "paper includes External checks and expanded budgeted benchmark",
+      "passed": true
+    },
+    {
+      "name": "paper includes are not open-corpus dense top-100 protocols",
+      "passed": true
+    },
+    {
+      "name": "paper includes CQADupStack and Climate-FEVER",
       "passed": true
     },
     {
@@ -549,6 +965,14 @@
     },
     {
       "name": "script exists: budgeted_system_benchmark.py",
+      "passed": true
+    },
+    {
+      "name": "script exists: new_dataset_pipeline.py",
+      "passed": true
+    },
+    {
+      "name": "script exists: bm25_pool_probe.py",
       "passed": true
     },
     {

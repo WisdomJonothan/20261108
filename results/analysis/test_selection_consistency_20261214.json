@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 502,
+  "n_checks": 513,
   "n_failures": 0,
   "checks": [
     {
@@ -2184,7 +2184,7 @@
       "detail": ""
     },
     {
-      "name": "report includes 4.20 External validation on Quora",
+      "name": "report includes 4.20 External validation on Quora, NQ, and DBPedia-Entity",
       "ok": true,
       "detail": ""
     },
@@ -2200,6 +2200,31 @@
     },
     {
       "name": "report includes quora_pool_probe_summary_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes nq_restricted_selection_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes nq_pool_probe_summary_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes dbpedia_restricted_selection_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes dbpedia_pool_probe_summary_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 246 checks",
       "ok": true,
       "detail": ""
     },
@@ -2324,6 +2349,16 @@
       "detail": ""
     },
     {
+      "name": "paper NQ restricted row reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper DBPedia restricted row reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "paper missing external datasets stated",
       "ok": true,
       "detail": ""
@@ -2412,6 +2447,26 @@
       "name": "second-phase artifact exists: quora_pool_probe_summary_20261215.json",
       "ok": true,
       "detail": "D:\\RETECO\\github_repo\\results\\analysis\\quora_pool_probe_summary_20261215.json"
+    },
+    {
+      "name": "second-phase artifact exists: nq_restricted_selection_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\nq_restricted_selection_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: nq_pool_probe_summary_20261215.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\nq_pool_probe_summary_20261215.json"
+    },
+    {
+      "name": "second-phase artifact exists: dbpedia_restricted_selection_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\dbpedia_restricted_selection_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: dbpedia_pool_probe_summary_20261215.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\dbpedia_pool_probe_summary_20261215.json"
     },
     {
       "name": "second-phase artifact exists: budgeted_system_benchmark_scifact_20261215.json",
