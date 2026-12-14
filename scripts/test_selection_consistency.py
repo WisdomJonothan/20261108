@@ -2,6 +2,7 @@
 """Consistency tests for the fixed-budget selection experiments."""
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -610,7 +611,13 @@ def main():
                    "selection_permutation_{fiqa,nfcorpus,scifact}_20261215",
                    "4.17 Real component timing", "trec_covid_pool_probe",
                    "touche2020_pool_probe", "Touché-2020 restricted",
-                   "end_to_end_scifact_20261214.json", "restricted BM25-pool"):
+                   "end_to_end_scifact_20261214.json", "restricted BM25-pool",
+                   "4.19 Utility-aware candidate selection",
+                   "two_stage_selection_20261215", "two_stage_decomposition_20261215",
+                   "two_stage_axes_20261215", "shared_ranking_causes_20261215",
+                   "unjudged_doc_audit_20261215", "oracle_reference_20261215",
+                   "utility_hypotheses_20261215", "two_round_budget_20261215",
+                   "utility_aware_methods_20261215"):
         check(f"report includes {phrase}", phrase in report_text)
 
     # 7. No stale FiQA value / old oracle name in the report.
@@ -637,6 +644,46 @@ def main():
           "scidocs_global_selection" in report)
     check("three-way K100 support baseline reported",
           "support20" in report and "three_way_k100" in report)
+
+    # 8. Second-phase two-stage, oracle, and utility-aware artifacts.
+    expected_artifacts = [
+        "two_stage_selection_20261215.json.gz",
+        "two_stage_decomposition_20261215.json.gz",
+        "two_stage_axes_20261215.json.gz",
+        "shared_ranking_causes_20261215.json.gz",
+        "unjudged_doc_audit_20261215.json.gz",
+        "oracle_reference_20261215.json.gz",
+        "utility_hypotheses_20261215.json.gz",
+        "two_round_budget_20261215.json.gz",
+        "utility_aware_methods_20261215.json.gz",
+    ]
+    for name in expected_artifacts:
+        path = ANALYSIS / name
+        check(f"second-phase artifact exists: {name}", path.exists(), str(path))
+    with gzip.open(ANALYSIS / "two_stage_selection_20261215.json.gz", "rt", encoding="utf-8") as f:
+        sel = json.load(f)
+    macro = sel.get("reranker_average", {}).get("macro", {})
+    check("two-stage macro baseline", abs(macro.get("baseline_ndcg", 0.0) - 0.5556002867250477) < 1e-12, macro)
+    check("two-stage macro result", abs(macro.get("two_stage_ndcg", 0.0) - 0.5579796704624497) < 1e-12, macro)
+    with gzip.open(ANALYSIS / "utility_aware_methods_20261215.json.gz", "rt", encoding="utf-8") as f:
+        util = json.load(f)
+    umacro = util["macro"]
+    check("utility V1 macro", abs(umacro["v1_per_doc_utility"] - 0.5499941528713568) < 1e-12, umacro["v1_per_doc_utility"])
+    check("utility V2 macro", abs(umacro["v2_decomposed_local_exchange"] - 0.5588251852003533) < 1e-12, umacro["v2_decomposed_local_exchange"])
+    check("utility V3 macro", abs(umacro["v3_with_ce"] - 0.5572246542052374) < 1e-12, umacro["v3_with_ce"])
+    check("utility V3 oracle macro", abs(umacro["v3_greedy_oracle"] - 0.5690301947459862) < 1e-12, umacro["v3_greedy_oracle"])
+    check("utility V3 baseline alignment", abs(umacro["_v3check_two_stage"] - 0.5579796704624497) < 1e-12, umacro["_v3check_two_stage"])
+    check("utility V4 skipped", util.get("v4_decision", {}).get("status") == "skipped", util.get("v4_decision"))
+    v2 = util["comparisons"].get("v2_decomposed_local_exchange_minus_policy_two_stage_k15")
+    check("utility V2 comparison exists", isinstance(v2, dict), v2)
+    if isinstance(v2, dict):
+        check("utility V2 vs two-stage unresolved", v2.get("bootstrap", {}).get("ci95", [0, 0])[0] < 0 < v2.get("bootstrap", {}).get("ci95", [0, 0])[1], v2)
+    with gzip.open(ANALYSIS / "utility_hypotheses_20261215.json.gz", "rt", encoding="utf-8") as f:
+        hyp = json.load(f)
+    check("utility exchange identity closes", hyp.get("identity", {}).get("max_abs_error", 1.0) < 1e-12, hyp.get("identity"))
+    with gzip.open(ANALYSIS / "unjudged_doc_audit_20261215.json.gz", "rt", encoding="utf-8") as f:
+        aud = json.load(f)
+    check("unjudged audit provisional", "provisional" in json.dumps(aud.get("protocol", {})).lower() or "provisional" in json.dumps(aud.get("summary", {})).lower(), aud.get("summary"))
 
     payload = {
         "status": "passed" if not failures else "failed",
