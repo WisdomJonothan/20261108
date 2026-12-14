@@ -983,6 +983,27 @@ PYTHONUTF8=1 python scripts/k75_equivalence.py   --out results/analysis/k75_equi
 
 # SemEval frozen-artifact audit (no model calls)
 PYTHONUTF8=1 python scripts/semeval_stability_audit.py   --root . --out results/analysis/semeval_stability_audit_20261213.json
+
+# 2026-12-14 follow-up: restricted BM25-pool probes on the server.
+# $ZIP is incoming/trec-covid.zip or incoming/webis-touche2020.zip; $WORK is a
+# server scratch directory. BM25 top-100 lists define a union, and dense and
+# reranker models score only that union (batch 2, one window). Qrels are not
+# used by selection. The 18 MB SciDocs full score report remains on the server.
+PYTHONUTF8=1 python scripts/new_dataset_pipeline.py --zip $ZIP --work $WORK --out-dir $WORK --dataset trec_covid --stages bm25
+PYTHONUTF8=1 python scripts/bm25_pool_probe.py --zip $ZIP --bm25 $WORK/trec_covid_bm25_top100.json.gz --work $WORK/probe_work --out-dir $WORK/pool_probe --dataset trec_covid --mxbai $MODELS/mxbai-embed-large-v1 --e5 $MODELS/e5-large-v2 --bge $MODELS/bge-reranker-v2-m3 --qwen $MODELS/qwen3-reranker-0.6b --device cuda:0 --dense-batch 2 --max-length 512
+PYTHONUTF8=1 python scripts/new_dataset_selection_analysis.py --rows $WORK/pool_probe/trec_covid_mxbai_report.json.gz --e5 $WORK/pool_probe/trec_covid_e5_report.json.gz --qwen $WORK/pool_probe/trec_covid_qwen_report.json.gz --qrels $QRELS --dataset trec_covid --protocol restricted_bm25_pool_probe --out results/analysis/trec_covid_pool_probe_20261214.json
+# Use --dataset touche2020 and the matching zip/BM25 cache for Touché-2020.
+
+# 2026-12-14 follow-up: calibration, set-level learner, dynamic budget, direct
+# triage and query-budget strata (frozen K25; LODO on the primary collections).
+PYTHONUTF8=1 python scripts/selection_calibration.py --out results/analysis/selection_calibration_20261214.json
+PYTHONUTF8=1 python scripts/learned_set_selector.py --out results/analysis/learned_set_selector_exchange_20261214.json
+PYTHONUTF8=1 python scripts/dynamic_budget.py --out results/analysis/dynamic_budget_20261214.json
+PYTHONUTF8=1 python scripts/direct_triage.py --out results/analysis/direct_triage_20261214.json
+PYTHONUTF8=1 python scripts/budget_query_strata.py
+
+# 2026-12-14 follow-up: real component timing on SciFact (5,183 docs, 20 queries).
+PYTHONUTF8=1 python scripts/end_to_end_benchmark.py --zip $ZIP --work $WORK/benchmark --out results/analysis/end_to_end_scifact_20261214.json --dataset scifact --mxbai $MODELS/mxbai-embed-large-v1 --e5 $MODELS/e5-large-v2 --bge $MODELS/bge-reranker-v2-m3 --qwen $MODELS/qwen3-reranker-0.6b --device cuda:1 --num-queries 20 --dense-batch 64 --ce-batch 2 --max-length 512 --qwen-max-length 1024
 ```
 
 The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,step` and silently collapsed the grid to λ=0; that output is invalid and has been overwritten. The earlier commands in this report used stale flags (`--queries`, `--folds`, `--bootstrap`) that are not in the current parser; the commands above are the ones that reproduce the canonical artifacts.
