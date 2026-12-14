@@ -257,6 +257,8 @@ All six point estimates exceed K100, but only the two FiQA intervals exclude zer
 
 The mechanism is supported by a fixed-head, fixed-count competition experiment. We keep the mxbai top-30 and add ten non-relevant documents from either the mxbai tail or the BM25 tail. Replacing BM25 tail documents with mxbai tail documents reduces nDCG@10 in all six dataset/reranker cells: FiQA −.0209/−.0162, NFCorpus −.0257/−.0103, SciFact −.0051/−.0065 (BGE/Qwen); five of six intervals exclude zero. The composition of the added slots, not only their number, changes the result.
 
+We also swept seven label-free selectors (sequential, random, E5, BM25, RRF, consensus, and disagreement). Only FiQA has resolved gains: RRF adds +.0040/+0032 over sequential for BGE/Qwen, and consensus adds +.0027 for Qwen; E5 and BM25 are unresolved there, and no rule separates from sequential on NFCorpus or SciFact. The selector is therefore not a robust method yet.
+
 A label-oracle selector, which greedily chooses the ten tail documents that maximize final nDCG@10, bounds the headroom. It beats sequential selection by +.0082/+.0042 (FiQA BGE/Qwen), +.0062/+.0043 (NFCorpus), and +.0051/+.0074 (SciFact), all with resolved intervals. Label-free E5 selection is resolved only on FiQA. The oracle is not deployable; it shows that a better selector has room to improve, but the current prototype does not capture it.
 
 ## 5. What Would a Method Need?

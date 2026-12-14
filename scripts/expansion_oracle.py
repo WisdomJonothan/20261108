@@ -53,6 +53,14 @@ def choose(strategy, docs, tail, dense, rerank, e5rank, bmrank, rel, rng):
             d = docs[i]
             return -sum(1.0 / (60.0 + r.get(d, 1000)) for r in (e5rank, bmrank))
         return sorted(tail, key=rrf)[:10]
+    if strategy == "consensus":
+        def consensus_key(i):
+            d = docs[i]
+            ranks = (i + 1, e5rank.get(d, 1000), bmrank.get(d, 1000))
+            support = sum(1 for r in ranks if r <= 50)
+            mean_rank = sum(min(r, 1000) for r in ranks) / 3.0
+            return (-support, mean_rank, i)
+        return sorted(tail, key=consensus_key)[:10]
     if strategy == "disagreement":
         return sorted(
             tail,
@@ -81,7 +89,7 @@ def evaluate(dataset, dense_report, e5_report, bm25_report, qwen_report, qrels_p
     bm_rows = rows_by_qid(bm25_report)
     qwen_rows = rows_by_qid(qwen_report) if qwen_report else {}
     qrels = load_qrels(dataset, qrels_path)
-    strategies = ("sequential", "random", "e5", "bm25", "rrf", "disagreement", "oracle")
+    strategies = ("sequential", "random", "e5", "bm25", "rrf", "consensus", "disagreement", "oracle")
     per_query = []
     for qid in sorted(set(dense_rows) & set(e5_rows) & set(bm_rows) & set(qrels)):
         dr, er, br = dense_rows[qid], e5_rows[qid], bm_rows[qid]
@@ -128,7 +136,7 @@ def evaluate(dataset, dense_report, e5_report, bm25_report, qwen_report, qrels_p
             summaries[name][strategy] = float(np.mean(vals))
         summaries[name]["k100"] = float(np.mean([r[name]["k100"] for r in rows]))
         summaries[name]["k100_no_e5"] = float(np.mean([r[name]["k100_no_e5"] for r in rows]))
-        for strategy in ("e5", "bm25", "rrf", "oracle"):
+        for strategy in ("e5", "bm25", "rrf", "consensus", "oracle"):
             diffs = [r[name][strategy] - r[name]["sequential"] for r in rows]
             rng = np.random.default_rng(20261214)
             idx = rng.integers(0, len(diffs), size=(10000, len(diffs)))

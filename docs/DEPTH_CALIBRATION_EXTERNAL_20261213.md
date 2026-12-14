@@ -462,18 +462,18 @@ To isolate the competition mechanism without changing the candidate count, we fi
 
 Six point estimates are negative and five intervals exclude zero. This is the cleanest evidence that *which* documents occupy the added slots matters, not merely how many are added: replacing BM25 tail documents with mxbai tail documents at fixed head and fixed count reliably hurts. The magnitudes depend on the tail-selection rule; the review's independent implementation used a slightly different tail rule and obtained the same sign pattern with somewhat smaller FiQA/NFCorpus effects.
 
-A label-oracle upper bound selects the ten tail documents greedily to maximize the same final nDCG@10. It is not deployable, but it bounds how much a better selector could gain over sequential selection under the selective-fusion scorer:
+We compare seven label-free selection rules on the same 40-document budget: sequential (the next ten mxbai documents), random, E5 support, BM25 support, reciprocal-rank fusion (RRF) of the three retrievers, consensus support (how many retrievers place the document in their top 50), and disagreement (largest mxbai–E5 rank gap). The table reports each rule minus sequential selection; positive means the rule improves nDCG@10.
 
-| Dataset | Reranker | Sequential | E5 selector | RRF selector | Oracle | Oracle−sequential |
-|---|---|---|---:|---:|---:|---:|---|
-| FiQA | BGE | .488668 | .492022 | .492667 | .496868 | **+.008200 [+.005202,+.011639]** |
-| FiQA | Qwen | .486144 | .488742 | .489336 | .490377 | **+.004233 [+.002286,+.006607]** |
-| NFCorpus | BGE | .401036 | .400996 | .401013 | .407248 | **+.006211 [+.003744,+.009238]** |
-| NFCorpus | Qwen | .406904 | .407438 | .407471 | .411178 | **+.004273 [+.002263,+.006622]** |
-| SciFact | BGE | .775007 | .776665 | .776169 | .780073 | **+.005066 [+.001337,+.009862]** |
-| SciFact | Qwen | .774764 | .775843 | .775926 | .782146 | **+.007381 [+.001091,+.016622]** |
+| Dataset | Reranker | E5 | BM25 | RRF | Consensus | Oracle |
+|---|---|---:|---:|---:|---:|---:|
+| FiQA | BGE | +.003354 [−.000264,+.007086] | +.002590 [−.000760,+.006042] | **+.003999 [+.000429,+.007658]** | +.002394 [−.000583,+.005490] | **+.008200 [+.005202,+.011639]** |
+| FiQA | Qwen | +.002598 [−.000072,+.005310] | +.001609 [−.000954,+.004278] | **+.003192 [+.000307,+.006199]** | **+.002737 [+.000249,+.005352]** | **+.004233 [+.002286,+.006607]** |
+| NFCorpus | BGE | −.000040 [−.002362,+.002260] | +.000433 [−.002011,+.003069] | −.000023 [−.002437,+.002396] | +.000335 [−.001570,+.002316] | **+.006211 [+.003744,+.009238]** |
+| NFCorpus | Qwen | +.000534 [−.002792,+.003241] | +.001120 [−.001228,+.003510] | +.000566 [−.002866,+.003417] | +.000911 [−.001004,+.002928] | **+.004273 [+.002263,+.006622]** |
+| SciFact | BGE | +.001658 [−.001244,+.005705] | +.001598 [−.001374,+.005656] | +.001162 [−.001872,+.005256] | +.001983 [−.000785,+.005963] | **+.005066 [+.001337,+.009862]** |
+| SciFact | Qwen | +.001078 [−.003977,+.006594] | +.002078 [−.003480,+.007991] | +.001162 [−.003893,+.006661] | +.001185 [−.003821,+.006667] | **+.007381 [+.001091,+.016622]** |
 
-The oracle gains are resolved in all six cells, so there is real selection headroom. Label-free E5 selection is resolved only on FiQA; RRF is resolved only on FiQA. The gap between the best label-free selector and the oracle is still .002–.007 nDCG, which is the space a learned marginal-utility selector would need to close. This table is an upper bound under one scorer, not a claim that a deployable selector can reach it.
+The strategy comparison sharpens the negative result. Only FiQA has any resolved label-free improvement: RRF is resolved for both rerankers (+.0040 BGE, +.0032 Qwen), and consensus is resolved for Qwen (+.0027). On NFCorpus and SciFact no label-free rule separates from sequential selection, and random or disagreement-based selection does not help. The label-oracle gains are resolved in all six cells (+.0042 to +.0082), so the headroom is real, but none of the simple heuristics captures it consistently. The gap between the best label-free rule and the oracle is .002–.008 nDCG, which is the space a learned marginal-utility selector would need to close. This table is an upper bound under one scorer, not a claim that a deployable selector can reach it.
 
 Artifacts: `results/analysis/selective_expansion_{fiqa,nfcorpus,scifact}_20261214.json`, `results/analysis/support_fusion_ablation_20261214.json`, `results/analysis/controlled_tail_{fiqa,nfcorpus,scifact}_20261214.json`, `results/analysis/expansion_oracle_{fiqa,nfcorpus,scifact}_20261214.json`; scripts `selective_expansion.py`, `support_fusion_ablation.py`, `controlled_tail_competition.py`, `expansion_oracle.py`.
 
@@ -828,13 +828,15 @@ PYTHONUTF8=1 python scripts/controlled_tail_competition.py --dataset nfcorpus --
 PYTHONUTF8=1 python scripts/controlled_tail_competition.py --dataset scifact --dense-report results/analysis/scifact_official_depth_20261213.json.gz --bm25-report results/analysis/bm25_scifact_v2_20261213.json.gz --qwen-dense-report results/analysis/qwen_scifact_20261213.json.gz --qwen-bm25-report results/analysis/qwen_bm25_scifact_20261213.json.gz --out results/analysis/controlled_tail_scifact_20261214.json
 
 # Selective K40 expansion and its ablation
-PYTHONUTF8=1 python scripts/selective_expansion.py --dataset fiqa --dense-report results/analysis/fiqa_untouched_20261213.json.gz --e5-report D:/RETECO/tmp_e5_fiqa_fixed.json.gz --qwen-report results/analysis/qwen_fiqa_20261213.json.gz --out results/analysis/selective_expansion_fiqa_20261214.json
+PYTHONUTF8=1 python scripts/selective_expansion.py --dataset fiqa --dense-report results/analysis/fiqa_untouched_20261213.json.gz --e5-report results/analysis/e5_fiqa_fixed_20261214.json.gz --qwen-report results/analysis/qwen_fiqa_20261213.json.gz --out results/analysis/selective_expansion_fiqa_20261214.json
 PYTHONUTF8=1 python scripts/selective_expansion.py --dataset nfcorpus --dense-report results/analysis/nfcorpus_official_depth_20261213.json.gz --e5-report results/analysis/e5_nfcorpus_fixed_20261214.json.gz --qwen-report results/analysis/qwen_nfcorpus_20261213.json.gz --out results/analysis/selective_expansion_nfcorpus_20261214.json
 PYTHONUTF8=1 python scripts/selective_expansion.py --dataset scifact --dense-report results/analysis/scifact_official_depth_20261213.json.gz --e5-report results/analysis/e5_scifact_fixed_20261214.json.gz --qwen-report results/analysis/qwen_scifact_20261213.json.gz --out results/analysis/selective_expansion_scifact_20261214.json
 PYTHONUTF8=1 python scripts/support_fusion_ablation.py --inputs results/analysis/selective_expansion_fiqa_20261214.json results/analysis/selective_expansion_nfcorpus_20261214.json results/analysis/selective_expansion_scifact_20261214.json --out results/analysis/support_fusion_ablation_20261214.json
 
 # Label-oracle upper bound (qrels used only in the oracle arm)
-PYTHONUTF8=1 python scripts/expansion_oracle.py --dataset fiqa --dense-report results/analysis/fiqa_untouched_20261213.json.gz --e5-report D:/RETECO/tmp_e5_fiqa_fixed.json.gz --bm25-report results/analysis/bm25_fiqa_v2_20261213.json.gz --qwen-report results/analysis/qwen_fiqa_20261213.json.gz --out results/analysis/expansion_oracle_fiqa_20261214.json
+PYTHONUTF8=1 python scripts/expansion_oracle.py --dataset fiqa --dense-report results/analysis/fiqa_untouched_20261213.json.gz --e5-report results/analysis/e5_fiqa_fixed_20261214.json.gz --bm25-report results/analysis/bm25_fiqa_v2_20261213.json.gz --qwen-report results/analysis/qwen_fiqa_20261213.json.gz --out results/analysis/expansion_oracle_fiqa_20261214.json
+PYTHONUTF8=1 python scripts/expansion_oracle.py --dataset nfcorpus --dense-report results/analysis/nfcorpus_official_depth_20261213.json.gz --e5-report results/analysis/e5_nfcorpus_fixed_20261214.json.gz --bm25-report results/analysis/bm25_nfcorpus_v2_20261213.json.gz --qwen-report results/analysis/qwen_nfcorpus_20261213.json.gz --out results/analysis/expansion_oracle_nfcorpus_20261214.json
+PYTHONUTF8=1 python scripts/expansion_oracle.py --dataset scifact --dense-report results/analysis/scifact_official_depth_20261213.json.gz --e5-report results/analysis/e5_scifact_fixed_20261214.json.gz --bm25-report results/analysis/bm25_scifact_v2_20261213.json.gz --qwen-report results/analysis/qwen_scifact_20261213.json.gz --out results/analysis/expansion_oracle_scifact_20261214.json
 
 # Random two-annotator audit (sample and agreement)
 PYTHONUTF8=1 python scripts/sample_deep_audit.py
