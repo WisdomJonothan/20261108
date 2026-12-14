@@ -1,0 +1,9645 @@
+{
+ "dataset": "scifact",
+ "queries": 300,
+ "draws": 10000,
+ "summaries": {
+  "bge_standard": {
+   "queries": 300,
+   "true": 0.7766745002574176,
+   "swapped_mean_others": 0.7766651966478475,
+   "gain": 9.303609570050127e-06,
+   "permutation_p_one_sided": 0.35726427357264273,
+   "permutation_p_two_sided": 0.5804419558044196,
+   "draws": 10000
+  },
+  "qwen_standard": {
+   "queries": 300,
+   "true": 0.7759974137402946,
+   "swapped_mean_others": 0.7774553628150082,
+   "gain": -0.0014579490747136325,
+   "permutation_p_one_sided": 0.8462153784621538,
+   "permutation_p_two_sided": 0.36096390360963904,
+   "draws": 10000
+  },
+  "bge_legacy": {
+   "queries": 300,
+   "true": 0.7761687565979835,
+   "swapped_mean_others": 0.7767088412071285,
+   "gain": -0.0005400846091449531,
+   "permutation_p_one_sided": 0.7612238776122388,
+   "permutation_p_two_sided": 0.6588341165883411,
+   "draws": 10000
+  },
+  "qwen_legacy": {
+   "queries": 300,
+   "true": 0.775926478760056,
+   "swapped_mean_others": 0.7776244702923757,
+   "gain": -0.001697991532319629,
+   "permutation_p_one_sided": 0.8919108089191081,
+   "permutation_p_two_sided": 0.26617338266173385,
+   "draws": 10000
+  }
+ },
+ "per_query": [
+  {
+   "qid": "1",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "100",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1012",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1014",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1019",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1020",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1021",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1024",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.05172921930352205,
+   "gain": 0.378947338769871
+  },
+  {
+   "qid": "1029",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.9674679834891693,
+   "swapped_mean_others": 0.9674679834891694,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1041",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.4227898344066503,
+   "swapped_mean_others": 0.4227898344066503,
+   "gain": 0.0
+  },
+  {
+   "qid": "1049",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1062",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1086",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1088",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1089",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1099",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "1100",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "1104",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1107",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1110",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1121",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "113",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1130",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1132",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.2640681225725909,
+   "swapped_mean_others": 0.2640681225725908,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1137",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1140",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1144",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1146",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "115",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1150",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1163",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1175",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1179",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "118",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1180",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1185",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1187",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1191",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.3667900320557926,
+   "gain": -0.010582844947770398
+  },
+  {
+   "qid": "1194",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1196",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "1197",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "1199",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1200",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.412902002077626,
+   "gain": 0.01777455599576705
+  },
+  {
+   "qid": "1202",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1204",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1207",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1213",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1216",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1221",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1225",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1226",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.33333333333333337,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1232",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "124",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1241",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1245",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1259",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1262",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1266",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "127",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1270",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1271",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1272",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1273",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1274",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.9325210919548239,
+   "swapped_mean_others": 0.932521091954824,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1278",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1279",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "128",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1280",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1281",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.3335030761586727,
+   "gain": -0.00016974282533938068
+  },
+  {
+   "qid": "1282",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "129",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1290",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1292",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1298",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "13",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "130",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1303",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1316",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1319",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "132",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1320",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "133",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.7756199604526248,
+   "swapped_mean_others": 0.7784009035463633,
+   "gain": -0.0027809430937384416
+  },
+  {
+   "qid": "1332",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1335",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1336",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1337",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1339",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1344",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1352",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1359",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1362",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1363",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1368",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "137",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1370",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1379",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "1382",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1385",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1389",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1395",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "141",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.9197207891481876,
+   "swapped_mean_others": 0.9197207891481874,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "142",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "143",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "146",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "148",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "163",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "171",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "179",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "180",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "183",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "185",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "198",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "208",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "212",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "213",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "216",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "217",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "218",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "219",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "230",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "232",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "233",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "236",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "237",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "238",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.34217183783416283,
+   "gain": -0.008838504500829514
+  },
+  {
+   "qid": "239",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "248",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "249",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "261",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.45749452618986164,
+   "swapped_mean_others": 0.4574945261898616,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "268",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "269",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "274",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "275",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.7039180890341347,
+   "swapped_mean_others": 0.7039180890341347,
+   "gain": 0.0
+  },
+  {
+   "qid": "279",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "294",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.49976814902365685,
+   "gain": 0.00023185097634315088
+  },
+  {
+   "qid": "295",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "298",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "3",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "300",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "303",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.3425134753164861,
+   "gain": -0.009180141983152812
+  },
+  {
+   "qid": "312",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "314",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "324",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "327",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "338",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "343",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6509209298071326,
+   "swapped_mean_others": 0.6509209298071327,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "350",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "354",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "36",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3065735963827292,
+   "swapped_mean_others": 0.2991813400679225,
+   "gain": 0.007392256314806667
+  },
+  {
+   "qid": "362",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "380",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "384",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.43038342261627693,
+   "gain": 0.00029313545711612266
+  },
+  {
+   "qid": "385",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6934264036172708,
+   "swapped_mean_others": 0.6934264036172709,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "386",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "388",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "399",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "410",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "411",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "415",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.42434545438284343,
+   "gain": 0.006331103690549622
+  },
+  {
+   "qid": "42",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "421",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.2890648263178879,
+   "swapped_mean_others": 0.2890648263178879,
+   "gain": 0.0
+  },
+  {
+   "qid": "431",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "436",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "437",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "439",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "440",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "443",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "452",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "475",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.2890648263178879,
+   "swapped_mean_others": 0.2890648263178879,
+   "gain": 0.0
+  },
+  {
+   "qid": "478",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "48",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "49",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "491",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "5",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "50",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "501",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "502",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "507",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "508",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.312616522316889,
+   "gain": -0.011586526652907825
+  },
+  {
+   "qid": "51",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "513",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "514",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "516",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "517",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.33333333333333337,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "521",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "525",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "527",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "528",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "53",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "532",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "533",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "535",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3221580779005506,
+   "gain": -0.006693201114821856
+  },
+  {
+   "qid": "536",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "539",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "54",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "540",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3065735963827292,
+   "swapped_mean_others": 0.3065735963827292,
+   "gain": 0.0
+  },
+  {
+   "qid": "544",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "549",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "551",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "552",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "554",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "56",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "560",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "569",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "57",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "575",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "577",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "578",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "587",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "589",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "593",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "597",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "598",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3154648767857288,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "613",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "619",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.48247555939075504,
+   "swapped_mean_others": 0.46072760229243637,
+   "gain": 0.02174795709831867
+  },
+  {
+   "qid": "623",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.38522431452099687,
+   "gain": -0.029017127412974686
+  },
+  {
+   "qid": "628",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "636",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "637",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "641",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.8175295903539445,
+   "swapped_mean_others": 0.8175295903539446,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "644",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "649",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "659",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "660",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "674",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "684",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "690",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "691",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "692",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "693",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "70",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "700",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "702",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "715",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3872925104202157,
+   "gain": -0.0004397031856740452
+  },
+  {
+   "qid": "716",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "718",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "72",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "721",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "723",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "727",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.4295040162449288,
+   "gain": 0.0011725418284642686
+  },
+  {
+   "qid": "728",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.8503449055347546,
+   "swapped_mean_others": 0.8503449055347546,
+   "gain": 0.0
+  },
+  {
+   "qid": "729",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "742",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "743",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "744",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "75",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "756",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "759",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "768",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "770",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "775",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.26897093285080653,
+   "gain": -0.26897093285080653
+  },
+  {
+   "qid": "781",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "783",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.30112655005275546,
+   "gain": -9.655438877426148e-05
+  },
+  {
+   "qid": "784",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "785",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "793",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "800",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "805",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "808",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "811",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "814",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "820",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "821",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "823",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "830",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "831",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3867503135217439,
+   "gain": 0.00010249371279774655
+  },
+  {
+   "qid": "832",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "834",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "837",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "839",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "845",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "847",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "852",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "859",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "870",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.36461167155743557,
+   "gain": -0.008404484449413385
+  },
+  {
+   "qid": "873",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.7372449353281585,
+   "swapped_mean_others": 0.7372449353281585,
+   "gain": 0.0
+  },
+  {
+   "qid": "879",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "880",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "882",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "887",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.07444144356681394,
+   "gain": -0.07444144356681394
+  },
+  {
+   "qid": "903",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "904",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "907",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "911",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "913",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "914",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "921",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "922",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "936",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "94",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "956",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "957",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "960",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "967",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "971",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.8927537907700456,
+   "swapped_mean_others": 0.8927537907700456,
+   "gain": 0.0
+  },
+  {
+   "qid": "975",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "982",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "985",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "99",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "993",
+   "model": "bge",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.30724522994531117,
+   "gain": 0.008219646840417594
+  },
+  {
+   "qid": "100",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1012",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1014",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1019",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1020",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1021",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1024",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.06688963210702341,
+   "gain": 0.4331103678929766
+  },
+  {
+   "qid": "1029",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.9217868789962071,
+   "swapped_mean_others": 0.9237254993967599,
+   "gain": -0.0019386204005527041
+  },
+  {
+   "qid": "1041",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38162168437253385,
+   "swapped_mean_others": 0.3816216843725338,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1049",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "1062",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1086",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1088",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1089",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1099",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3154648767857288,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1100",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3136303433990184,
+   "gain": -0.01260034773503721
+  },
+  {
+   "qid": "1104",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1107",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1110",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1121",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "113",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1130",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1132",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.4415801103577823,
+   "swapped_mean_others": 0.4416739233292182,
+   "gain": -9.381297143590261e-05
+  },
+  {
+   "qid": "1137",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1140",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1144",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1146",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "115",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1150",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1163",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1175",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.11713618399426699,
+   "gain": -0.11713618399426699
+  },
+  {
+   "qid": "1179",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "118",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1180",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1185",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1187",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1191",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6217340183707868,
+   "gain": 0.00919573520067074
+  },
+  {
+   "qid": "1194",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1196",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1197",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1199",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1200",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1202",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1204",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1207",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1213",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1216",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1221",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1225",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1226",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1232",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "124",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1241",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1245",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1259",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1262",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1266",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "127",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1270",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1271",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1272",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1273",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1274",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.8710785440003369,
+   "swapped_mean_others": 0.8710785440003369,
+   "gain": 0.0
+  },
+  {
+   "qid": "1278",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1279",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "128",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1280",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1281",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "1282",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "129",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1290",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1292",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1298",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "13",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "130",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1303",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1316",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1319",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "132",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1320",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "133",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.888111130388384,
+   "swapped_mean_others": 0.888111130388384,
+   "gain": 0.0
+  },
+  {
+   "qid": "1332",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1335",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1336",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1337",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1339",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1344",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1352",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1359",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1362",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1363",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1368",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "137",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1370",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1379",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "1382",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1385",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1389",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1395",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "141",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.9197207891481876,
+   "swapped_mean_others": 0.9197207891481874,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "142",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "143",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "146",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "148",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "163",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "171",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "179",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "180",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "183",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "185",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "198",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.8620766192546626,
+   "gain": -0.3620766192546626
+  },
+  {
+   "qid": "208",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "212",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "213",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "216",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "217",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "218",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "219",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "230",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "232",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "233",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "236",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "237",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "238",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "239",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "248",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "249",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "261",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.46845052016107697,
+   "swapped_mean_others": 0.468450520161077,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "268",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "269",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "274",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "275",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.8451850618939637,
+   "swapped_mean_others": 0.8451850618939636,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "279",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "294",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "295",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "298",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "3",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.49559483144947986,
+   "gain": 0.004405168550520144
+  },
+  {
+   "qid": "300",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "303",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.33333333333333337,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "312",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.33733533642989405,
+   "gain": -0.004002003096560736
+  },
+  {
+   "qid": "314",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "324",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "327",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "338",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "343",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6934264036172708,
+   "swapped_mean_others": 0.6934264036172709,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "350",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "354",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "36",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "362",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "380",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "384",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.4281849066879065,
+   "gain": 0.0024916513854865707
+  },
+  {
+   "qid": "385",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6934264036172708,
+   "swapped_mean_others": 0.6934264036172709,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "386",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "388",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "399",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "410",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "411",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "415",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "42",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "421",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "431",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "436",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "437",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "439",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "440",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "443",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "452",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "475",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.2890648263178879,
+   "swapped_mean_others": 0.2890648263178879,
+   "gain": 0.0
+  },
+  {
+   "qid": "478",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "48",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "49",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "491",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "5",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "50",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "501",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "502",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "507",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "508",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3154648767857288,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "51",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "513",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "514",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "516",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "517",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "521",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "525",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "527",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "528",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "53",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "532",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "533",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "535",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3869993749630996,
+   "gain": -0.00014656772855797806
+  },
+  {
+   "qid": "536",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "539",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "54",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "540",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6131471927654584,
+   "swapped_mean_others": 0.6131471927654584,
+   "gain": 0.0
+  },
+  {
+   "qid": "544",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "549",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "551",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "552",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "554",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.3484805676055354,
+   "gain": -0.015147234272202104
+  },
+  {
+   "qid": "56",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "560",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "569",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "57",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "575",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "577",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "578",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "587",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "589",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "593",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "597",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "598",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "613",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "619",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6240505200038379,
+   "swapped_mean_others": 0.6240505200038379,
+   "gain": 0.0
+  },
+  {
+   "qid": "623",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.49443557656776393,
+   "gain": 0.005564423432236065
+  },
+  {
+   "qid": "628",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "636",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "637",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "641",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.8175295903539445,
+   "swapped_mean_others": 0.8175295903539446,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "644",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "649",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "659",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "660",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "674",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "684",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "690",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "691",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "692",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "693",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "70",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "700",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "702",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "715",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "716",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "718",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "72",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "721",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "723",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "727",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "728",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.9197207891481876,
+   "swapped_mean_others": 0.9197207891481874,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "729",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "742",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "743",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "744",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "75",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "756",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "759",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "768",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.48979855704090064,
+   "gain": 0.01020144295909936
+  },
+  {
+   "qid": "770",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "775",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.26897093285080653,
+   "gain": -0.26897093285080653
+  },
+  {
+   "qid": "781",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "783",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "784",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "785",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "793",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "800",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "805",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "808",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "811",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "814",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "820",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.1392151671898858,
+   "gain": -0.1392151671898858
+  },
+  {
+   "qid": "821",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "823",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "830",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "831",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "832",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "834",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "837",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "839",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "845",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "847",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "852",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "859",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "870",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3047105459672544,
+   "gain": 0.010754330818474378
+  },
+  {
+   "qid": "873",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.7042299872433241,
+   "swapped_mean_others": 0.704229987243324,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "879",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "880",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "882",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "887",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "903",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "904",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "907",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "911",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "913",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "914",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "921",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "922",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "936",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "94",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "956",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "957",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "960",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "967",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "971",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.9558295932317544,
+   "swapped_mean_others": 0.9558295932317548,
+   "gain": -3.3306690738754696e-16
+  },
+  {
+   "qid": "975",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "982",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "985",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "99",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "993",
+   "model": "qwen",
+   "strategy": "standard",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "100",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1012",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1014",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1019",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1020",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1021",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1024",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.06180428876470639,
+   "gain": 0.36887226930868666
+  },
+  {
+   "qid": "1029",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.9674679834891693,
+   "swapped_mean_others": 0.9674679834891694,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1041",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.4227898344066503,
+   "swapped_mean_others": 0.4227898344066503,
+   "gain": 0.0
+  },
+  {
+   "qid": "1049",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1062",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1086",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1088",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1089",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1099",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "1100",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "1104",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1107",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1110",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1121",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "113",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1130",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1132",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.2640681225725909,
+   "swapped_mean_others": 0.2640681225725908,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1137",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1140",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1144",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1146",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "115",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1150",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1163",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1175",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1179",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "118",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1180",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1185",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1187",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1191",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.3617693165343255,
+   "gain": -0.005562129426303297
+  },
+  {
+   "qid": "1194",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1196",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "1197",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "1199",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1200",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.4022291317863865,
+   "gain": -0.015376324551844844
+  },
+  {
+   "qid": "1202",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1204",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1207",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1213",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1216",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1221",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1225",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1226",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.33333333333333337,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1232",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "124",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1241",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1245",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1259",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1262",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1266",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "127",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1270",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1271",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1272",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1273",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1274",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.9325210919548239,
+   "swapped_mean_others": 0.932521091954824,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1278",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1279",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "128",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1280",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1281",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.33323055234380783,
+   "gain": 0.00010278098952548609
+  },
+  {
+   "qid": "1282",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "129",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1290",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1292",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1298",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "13",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "130",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1303",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1316",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1319",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "132",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1320",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "133",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.7860137352654724,
+   "swapped_mean_others": 0.777914238504959,
+   "gain": 0.008099496760513358
+  },
+  {
+   "qid": "1332",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1335",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1336",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1337",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1339",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1344",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1352",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1359",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1362",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1363",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1368",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "137",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1370",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1379",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "1382",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1385",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1389",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1395",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "141",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.9197207891481876,
+   "swapped_mean_others": 0.9197207891481874,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "142",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "143",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "146",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "148",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "163",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "171",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "179",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "180",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "183",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "185",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "198",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "208",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "212",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "213",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "216",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "217",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "218",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "219",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "230",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "232",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "233",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "236",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "237",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "238",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.34669213507323277,
+   "gain": -0.01335880173989945
+  },
+  {
+   "qid": "239",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "248",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "249",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "261",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.45749452618986164,
+   "swapped_mean_others": 0.4574945261898616,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "268",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "269",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "274",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "275",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.7039180890341347,
+   "swapped_mean_others": 0.7039180890341347,
+   "gain": 0.0
+  },
+  {
+   "qid": "279",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "294",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.49976814902365685,
+   "gain": 0.00023185097634315088
+  },
+  {
+   "qid": "295",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "298",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "3",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "300",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "303",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.3382294090576815,
+   "gain": -0.004896075724348192
+  },
+  {
+   "qid": "312",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "314",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "324",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "327",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "338",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "343",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6509209298071326,
+   "swapped_mean_others": 0.6509209298071327,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "350",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "354",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "36",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3065735963827292,
+   "swapped_mean_others": 0.28786092922911244,
+   "gain": 0.018712667153616747
+  },
+  {
+   "qid": "362",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "380",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "384",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.42994371943060294,
+   "gain": -0.043090912196061315
+  },
+  {
+   "qid": "385",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6934264036172708,
+   "swapped_mean_others": 0.6934264036172709,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "386",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "388",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "399",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "410",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "411",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "415",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.42118042102353315,
+   "gain": -0.06497323391551096
+  },
+  {
+   "qid": "42",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "421",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.2890648263178879,
+   "swapped_mean_others": 0.2890648263178879,
+   "gain": 0.0
+  },
+  {
+   "qid": "431",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.3561306859248293,
+   "gain": 7.650118319285637e-05
+  },
+  {
+   "qid": "436",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "437",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "439",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "440",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "443",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "452",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "475",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.2890648263178879,
+   "swapped_mean_others": 0.2890648263178879,
+   "gain": 0.0
+  },
+  {
+   "qid": "478",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "48",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "49",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "491",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "5",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "50",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "501",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "502",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "507",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "508",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3129544626775988,
+   "gain": -0.011924467013617601
+  },
+  {
+   "qid": "51",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "513",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "514",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "516",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "517",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.33333333333333337,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "521",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "525",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "527",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "528",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "53",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "532",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "533",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "535",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.31934932386129505,
+   "gain": -0.0038844470755662885
+  },
+  {
+   "qid": "536",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "539",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "54",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "540",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3065735963827292,
+   "swapped_mean_others": 0.3065735963827292,
+   "gain": 0.0
+  },
+  {
+   "qid": "544",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "549",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "551",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "552",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "554",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "56",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "560",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "569",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "57",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "575",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "577",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "578",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "587",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "589",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "593",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "597",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "598",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3154648767857288,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "613",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "619",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.48247555939075504,
+   "swapped_mean_others": 0.4639628355797895,
+   "gain": 0.018512723810965526
+  },
+  {
+   "qid": "623",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.3809615786553948,
+   "gain": -0.024754391547372634
+  },
+  {
+   "qid": "628",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "636",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "637",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "641",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.8175295903539445,
+   "swapped_mean_others": 0.8175295903539446,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "644",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "649",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "659",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "660",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "674",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "684",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "690",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "691",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "692",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "693",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "70",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "700",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "702",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "715",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.38758564587733174,
+   "gain": -0.0007328386427901123
+  },
+  {
+   "qid": "716",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "718",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "72",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "721",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "723",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "727",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.42979715170204474,
+   "gain": 0.0008794063713483125
+  },
+  {
+   "qid": "728",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.8503449055347546,
+   "swapped_mean_others": 0.8503449055347546,
+   "gain": 0.0
+  },
+  {
+   "qid": "729",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "742",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "743",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "744",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "75",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "756",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "759",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "768",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "770",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "775",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.2864401491999399,
+   "gain": -0.2864401491999399
+  },
+  {
+   "qid": "781",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "783",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.30136793602469103,
+   "gain": -0.0003379403607098319
+  },
+  {
+   "qid": "784",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "785",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "793",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "800",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "805",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "808",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "811",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "814",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "820",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "821",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "823",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "830",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "831",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3865453260961484,
+   "gain": 0.00030748113839323965
+  },
+  {
+   "qid": "832",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "834",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "837",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "839",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "845",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "847",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "852",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "859",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "870",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.3649191526958288,
+   "gain": -0.008711965587806625
+  },
+  {
+   "qid": "873",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.7372449353281585,
+   "swapped_mean_others": 0.7372449353281585,
+   "gain": 0.0
+  },
+  {
+   "qid": "879",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "880",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "882",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "887",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.09377688345429808,
+   "gain": -0.09377688345429808
+  },
+  {
+   "qid": "903",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "904",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "907",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "911",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "913",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "914",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "921",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "922",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "936",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "94",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "956",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "957",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "960",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "967",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "971",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.8927537907700456,
+   "swapped_mean_others": 0.8927537907700456,
+   "gain": 0.0
+  },
+  {
+   "qid": "975",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "982",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "985",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "99",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "993",
+   "model": "bge",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3095643839853068,
+   "gain": 0.005900492800421986
+  },
+  {
+   "qid": "100",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1012",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1014",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1019",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1020",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1021",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1024",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.07525083612040134,
+   "gain": 0.42474916387959866
+  },
+  {
+   "qid": "1029",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.9325210919548239,
+   "swapped_mean_others": 0.9268847326421055,
+   "gain": 0.005636359312718442
+  },
+  {
+   "qid": "1041",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38162168437253385,
+   "swapped_mean_others": 0.3816216843725338,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1049",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "1062",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1086",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1088",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1089",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1099",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3154648767857288,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1100",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.31483727325869637,
+   "gain": 0.0006276035270323943
+  },
+  {
+   "qid": "1104",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1107",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1110",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1121",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "113",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1130",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1132",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.4415801103577823,
+   "swapped_mean_others": 0.4416270168435002,
+   "gain": -4.690648571792355e-05
+  },
+  {
+   "qid": "1137",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1140",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1144",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1146",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "115",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1150",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1163",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1175",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.1288418696129961,
+   "gain": -0.1288418696129961
+  },
+  {
+   "qid": "1179",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "118",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1180",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1185",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1187",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1191",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6191066654563093,
+   "gain": 0.011823088115148206
+  },
+  {
+   "qid": "1194",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1196",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1197",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1199",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1200",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1202",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1204",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1207",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1213",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1216",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1221",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1225",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1226",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "1232",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "124",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1241",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1245",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1259",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1262",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1266",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "127",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1270",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1271",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1272",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1273",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1274",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.8710785440003369,
+   "swapped_mean_others": 0.8710785440003369,
+   "gain": 0.0
+  },
+  {
+   "qid": "1278",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1279",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "128",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1280",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "1281",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.3010299956639812,
+   "swapped_mean_others": 0.3010299956639812,
+   "gain": 0.0
+  },
+  {
+   "qid": "1282",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "129",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1290",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1292",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1298",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "13",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "130",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1303",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1316",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1319",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "132",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1320",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "133",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.888111130388384,
+   "swapped_mean_others": 0.888111130388384,
+   "gain": 0.0
+  },
+  {
+   "qid": "1332",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1335",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1336",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1337",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1339",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1344",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1352",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1359",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1362",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1363",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1368",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "137",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1370",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1379",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "1382",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1385",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "1389",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "1395",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "141",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.9197207891481876,
+   "swapped_mean_others": 0.9197207891481874,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "142",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "143",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "146",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "148",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "163",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "171",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "179",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.9709286432396583,
+   "swapped_mean_others": 0.9709286432396586,
+   "gain": -2.220446049250313e-16
+  },
+  {
+   "qid": "180",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "183",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "185",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "198",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.8592493576087004,
+   "gain": -0.35924935760870036
+  },
+  {
+   "qid": "208",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "212",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "213",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "216",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "217",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "218",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "219",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "230",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "232",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "233",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "236",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "237",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "238",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "239",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "248",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "249",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "261",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.46845052016107697,
+   "swapped_mean_others": 0.468450520161077,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "268",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "269",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "274",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "275",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.8451850618939637,
+   "swapped_mean_others": 0.8451850618939636,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "279",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "294",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "295",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "298",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "3",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.4840022826323215,
+   "gain": 0.01599771736767852
+  },
+  {
+   "qid": "300",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "303",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.3334863356997192,
+   "gain": 0.02272085140830299
+  },
+  {
+   "qid": "312",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.3443829846310236,
+   "gain": -0.01104965129769031
+  },
+  {
+   "qid": "314",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "324",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "327",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "338",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "343",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6934264036172708,
+   "swapped_mean_others": 0.6934264036172709,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "350",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "354",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "36",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "362",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "380",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "384",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.4217359266313531,
+   "gain": 0.008940631442039937
+  },
+  {
+   "qid": "385",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6934264036172708,
+   "swapped_mean_others": 0.6934264036172709,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "386",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "388",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "399",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "410",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "411",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "415",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "42",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "421",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "431",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "436",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "437",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "439",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "440",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "443",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "452",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "475",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.2890648263178879,
+   "swapped_mean_others": 0.2890648263178879,
+   "gain": 0.0
+  },
+  {
+   "qid": "478",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "48",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "49",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "491",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "5",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "50",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "501",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "502",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "507",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "508",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3154648767857288,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "51",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "513",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "514",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "516",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "517",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "521",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "525",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "527",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "528",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "53",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "532",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "533",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "535",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.38714594269165764,
+   "gain": -0.00029313545711601163
+  },
+  {
+   "qid": "536",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "539",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "54",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "540",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6131471927654584,
+   "swapped_mean_others": 0.6131471927654584,
+   "gain": 0.0
+  },
+  {
+   "qid": "544",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "549",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "551",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "552",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "554",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.3333333333333333,
+   "swapped_mean_others": 0.3532236409634977,
+   "gain": -0.01989030763016436
+  },
+  {
+   "qid": "56",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "560",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "569",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "57",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "575",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "577",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "578",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "587",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "589",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "593",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "597",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "598",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "613",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "619",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6240505200038379,
+   "swapped_mean_others": 0.6240505200038379,
+   "gain": 0.0
+  },
+  {
+   "qid": "623",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.48214747482157605,
+   "gain": 0.01785252517842395
+  },
+  {
+   "qid": "628",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "636",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "637",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "641",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.8175295903539445,
+   "swapped_mean_others": 0.8175295903539446,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "644",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "649",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "659",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "660",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "674",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "684",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "690",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.4318358129551088,
+   "gain": -0.0011592548817157544
+  },
+  {
+   "qid": "691",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "692",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "693",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "70",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "700",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "702",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "715",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "716",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "718",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "72",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "721",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "723",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "727",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "728",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.9197207891481876,
+   "swapped_mean_others": 0.9197207891481874,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "729",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "742",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "743",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "744",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "75",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "756",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "759",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "768",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.47264158479150636,
+   "gain": -0.04196502671811331
+  },
+  {
+   "qid": "770",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "775",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.2864401491999399,
+   "gain": -0.2864401491999399
+  },
+  {
+   "qid": "781",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "783",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.3562071871080222,
+   "swapped_mean_others": 0.35620718710802224,
+   "gain": -5.551115123125783e-17
+  },
+  {
+   "qid": "784",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "785",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "793",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "800",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.43067655807339306,
+   "swapped_mean_others": 0.430676558073393,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "805",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "808",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "811",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "814",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "820",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.18078636294797673,
+   "gain": -0.18078636294797673
+  },
+  {
+   "qid": "821",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "823",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "830",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.5,
+   "swapped_mean_others": 0.5,
+   "gain": 0.0
+  },
+  {
+   "qid": "831",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.38685280723454163,
+   "swapped_mean_others": 0.3868528072345416,
+   "gain": 5.551115123125783e-17
+  },
+  {
+   "qid": "832",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "834",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "837",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "839",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "845",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.6309297535714575,
+   "swapped_mean_others": 0.6309297535714576,
+   "gain": -1.1102230246251565e-16
+  },
+  {
+   "qid": "847",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "852",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "859",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "870",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.31546487678572877,
+   "swapped_mean_others": 0.3093887476728493,
+   "gain": 0.006076129112879469
+  },
+  {
+   "qid": "873",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.7042299872433241,
+   "swapped_mean_others": 0.704229987243324,
+   "gain": 1.1102230246251565e-16
+  },
+  {
+   "qid": "879",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "880",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "882",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "887",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "903",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "904",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "907",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "911",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "913",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "914",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "921",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "922",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "936",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "94",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "956",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "957",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "960",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "967",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "971",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.9558295932317544,
+   "swapped_mean_others": 0.9558295932317548,
+   "gain": -3.3306690738754696e-16
+  },
+  {
+   "qid": "975",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 0.0,
+   "swapped_mean_others": 0.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "982",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "985",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "99",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  },
+  {
+   "qid": "993",
+   "model": "qwen",
+   "strategy": "legacy",
+   "true": 1.0,
+   "swapped_mean_others": 1.0,
+   "gain": 0.0
+  }
+ ]
+}

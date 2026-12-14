@@ -81,6 +81,98 @@ def global_selection(docs, e5rank, bmrank, k):
     return top_indices_by_score(scores, k, list(range(min(100, len(docs)))))
 
 
+def two_way_rrf_scores(docs, e5rank):
+    """Standard truncated mxbai+E5 RRF; missing E5 rank contributes zero."""
+    return np.asarray(
+        [
+            1.0 / (60.0 + i + 1)
+            + (1.0 / (60.0 + e5rank[d]) if d in e5rank else 0.0)
+            for i, d in enumerate(docs)
+        ],
+        dtype=float,
+    )
+
+
+def protected_selection(docs, e5rank, bmrank, k, head, method="three_way_rrf"):
+    """Protect mxbai ranks 1..head and select k-head from ranks head+1..100.
+
+    ``method='sequential'`` is the ordinary mxbai top-k baseline regardless of
+    ``head``.  ``two_way_rrf`` uses mxbai+E5 and ``three_way_rrf`` uses all
+    three retrievers.  The head documents are guaranteed to enter the
+    candidate set; final ordering is still decided by the fused scores.
+    """
+    if not (0 <= head <= k <= 100):
+        raise ValueError(f"invalid protected-head budget: k={k}, head={head}")
+    if method == "sequential":
+        return list(range(k))
+    if method == "two_way_rrf":
+        scores = two_way_rrf_scores(docs, e5rank)
+    elif method == "three_way_rrf":
+        scores = triple_rrf_scores(docs, e5rank, bmrank)
+    else:
+        raise ValueError(f"unknown selection method: {method}")
+    head_pool = list(range(head))
+    tail_pool = top_indices_by_score(scores, k - head, list(range(head, min(100, len(docs)))))
+    return head_pool + tail_pool
+
+
+def _report_is_qwen(path, report):
+    text = (
+        str(Path(path).name)
+        + " "
+        + str(report.get("protocol", ""))
+        + " "
+        + str(report.get("reranker", ""))
+    ).lower()
+    return "qwen" in text
+
+
+def audit_reranker_pair(bge_path, qwen_path, max_equal_rows=0):
+    """Fail loudly when a Qwen report was passed as the BGE report.
+
+    The earlier marginal-utility pilot accidentally used Qwen scores in both
+    slots.  This guard checks both the report metadata/path and the actual
+    pairwise score vectors, so a silent cache swap cannot recur.
+    """
+    bge = load_json(Path(bge_path))
+    qwen = load_json(Path(qwen_path))
+    if _report_is_qwen(bge_path, bge):
+        raise ValueError(f"BGE slot received a Qwen report: {bge_path}")
+    if not _report_is_qwen(qwen_path, qwen):
+        raise ValueError(f"Qwen slot did not receive a Qwen report: {qwen_path}")
+    br = {str(r["qid"]): r for r in bge.get("rows", [])}
+    qr = {str(r["qid"]): r for r in qwen.get("rows", [])}
+    compared = equal_rows = 0
+    max_diff = 0.0
+    for qid in sorted(set(br) & set(qr)):
+        bm = score_map(br[qid])
+        qm = score_map(qr[qid])
+        common = sorted(set(bm) & set(qm))
+        if not common:
+            continue
+        diffs = [abs(bm[d] - qm[d]) for d in common]
+        compared += 1
+        max_diff = max(max_diff, max(diffs))
+        if max(diffs) <= 1e-9:
+            equal_rows += 1
+    if compared == 0:
+        raise ValueError("no overlapping (query, document) scores to audit")
+    if equal_rows > max_equal_rows:
+        raise ValueError(
+            f"BGE and Qwen reports have {equal_rows}/{compared} identical rows; "
+            "suspected cache/model mix"
+        )
+    return {
+        "bge_path": str(bge_path),
+        "qwen_path": str(qwen_path),
+        "queries_compared": int(compared),
+        "identical_rows": int(equal_rows),
+        "max_abs_score_difference": float(max_diff),
+        "bge_report_protocol": str(bge.get("protocol", bge.get("reranker", ""))),
+        "qwen_report_protocol": str(qwen.get("protocol", "")),
+    }
+
+
 def e5_term(docs, e5rank):
     return np.asarray(
         [20.0 / (19.0 + e5rank[d]) if d in e5rank else 0.0 for d in docs],

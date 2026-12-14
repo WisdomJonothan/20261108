@@ -207,13 +207,28 @@ def main():
         ("scifact", "bge"): (0.776169, 0.776709, -0.000540),
         ("scifact", "qwen"): (0.775926, 0.777624, -0.001698),
     }
+    standard_targets = {
+        ("fiqa", "bge"): (0.492299, 0.001565),
+        ("fiqa", "qwen"): (0.488367, 0.000610),
+        ("nfcorpus", "bge"): (0.401271, 0.001595),
+        ("nfcorpus", "qwen"): (0.408405, 0.003432),
+        ("scifact", "bge"): (0.776675, 0.000009),
+        ("scifact", "qwen"): (0.775997, -0.001458),
+    }
     for ds in ("fiqa", "nfcorpus", "scifact"):
-        path = ANALYSIS / f"selection_permutation_{ds}_20261214.json"
+        path = ANALYSIS / f"selection_permutation_{ds}_20261215.json"
         check(f"permutation artifact exists: {ds}", path.exists(), str(path))
         if not path.exists():
             continue
         d = load(path)
         for model in ("bge", "qwen"):
+            st = d["summaries"][f"{model}_standard"]
+            st_tgt = standard_targets[(ds, model)]
+            check(f"standard permutation target {ds}/{model}",
+                  abs(round(st["true"], 6) - st_tgt[0]) < 2e-6
+                  and abs(round(st["gain"], 6) - st_tgt[1]) < 2e-6,
+                  {"got": (round(st["true"], 6), round(st["gain"], 6)),
+                   "target": st_tgt})
             s = d["summaries"][f"{model}_legacy"]
             tgt = perm_targets[(ds, model)]
             got = (round(s["true"], 6), round(s["swapped_mean_others"], 6), round(s["gain"], 6))
@@ -248,8 +263,8 @@ def main():
         bge = d["summaries"]["original"]["bge"]["mean"]
         check("symmetric original BGE reproduction", abs(bge - expected_original[0]) < 1e-9, bge)
 
-    # 6b. Marginal-utility binary pilot: values and CI/identity consistency.
-    marginal_path = ANALYSIS / "marginal_utility_pilot_20261214.json"
+    # 6b. Marginal-utility binary pilot: corrected BGE/Qwen separation and CI.
+    marginal_path = ANALYSIS / "marginal_utility_pilot_20261215.json"
     check("marginal-utility artifact exists", marginal_path.exists(), str(marginal_path))
     if marginal_path.exists():
         d = load(marginal_path)
@@ -266,9 +281,18 @@ def main():
             check(f"marginal-utility CI order {ds}", ci[0] <= reported <= ci[1], ci)
             check(f"marginal-utility selected tail {ds}",
                   all(len(r["selected_tail"]) == 10 for r in d[ds]["per_query"]))
+            audit = d[ds].get("report_audit")
+            check(f"marginal-utility reranker audit {ds}",
+                  audit is not None and audit["identical_rows"] == 0, audit)
+        s = d["fiqa"]["summaries"]
+        check("marginal-utility BGE/Qwen scores are distinct",
+              abs(s["sequential_e5_bge"] - s["sequential_e5_qwen"]) > 1e-4,
+              (s["sequential_e5_bge"], s["sequential_e5_qwen"]))
+        check("marginal-utility corrected FiQA BGE baseline",
+              abs(s["rrf_k40_e5_bge"] - 0.494334) < 1e-6, s["rrf_k40_e5_bge"])
 
-    # 6c. ArguAna distribution-shift check: frozen K25 is negative.
-    arguana_path = ANALYSIS / "arguana_global_selection_20261214.json"
+    # 6c. ArguAna after removing the query's own document from all three lists.
+    arguana_path = ANALYSIS / "arguana_global_selection_20261215.json"
     check("ArguAna selection artifact exists", arguana_path.exists(), str(arguana_path))
     if arguana_path.exists():
         a = load(arguana_path)
@@ -277,10 +301,11 @@ def main():
         check("ArguAna budgets", a["budgets"] == [10, 15, 20, 25, 30, 40, 50, 100],
               a["budgets"])
         targets = {
-            "rrf_k25": 0.4715280152248359,
-            "sequential_k25": 0.4795269959657671,
-            "k100_e5": 0.4760847296668813,
-            "k100_support20": 0.4822982806966829,
+            "rrf_k25": 0.68048943903671,
+            "sequential_k25": 0.6951574203331342,
+            "k100_e5": 0.6851988700095101,
+            "k100_support20": 0.68972077658995,
+            "k100_support10": 0.690821692614643,
         }
         for name, target in targets.items():
             check(f"ArguAna target {name}", abs(a["means"][name] - target) < 1e-12,
@@ -289,13 +314,15 @@ def main():
         check("ArguAna K25 vs K100+E5 difference",
               abs(c["mean"] - (a["means"]["rrf_k25"] - a["means"]["k100_e5"])) < 1e-12,
               c["mean"])
-        check("ArguAna K25 vs K100+E5 negative", c["mean"] < 0 and c["ci95"][1] < 0,
-              c)
+        check("ArguAna K25 vs K100+E5 unresolved", c["ci95"][0] < 0 < c["ci95"][1], c)
+        cs = a["comparisons"]["rrf_k25_vs_sequential_k25"]
+        check("ArguAna K25 below sequential is resolved",
+              cs["mean"] < 0 and cs["ci95"][1] < 0, cs)
         check("ArguAna selection head+tail",
               abs(a["selection"]["rrf_top25_mean_head"] +
                   a["selection"]["rrf_top25_mean_tail"] - 25.0) < 1e-9,
               a["selection"])
-        rows_path = ANALYSIS / "arguana_global_selection_rows_20261214.json.gz"
+        rows_path = ANALYSIS / "arguana_global_selection_rows_20261215.json.gz"
         check("ArguAna rows artifact exists", rows_path.exists(), str(rows_path))
         if rows_path.exists():
             import gzip
@@ -308,8 +335,8 @@ def main():
                           ("rrf_k25", "sequential_k25", "k100_e5", "k100_support20"))
                       for r in rows))
 
-    # 6d. Calibration methods on the frozen K25 candidate set.
-    cal_path = ANALYSIS / "selection_calibration_20261214.json"
+    # 6d. Calibration methods on the frozen K25 candidate set (with true cost).
+    cal_path = ANALYSIS / "selection_calibration_20261215.json"
     check("calibration artifact exists", cal_path.exists(), str(cal_path))
     if cal_path.exists():
         cal = load(cal_path)["summary"]
@@ -338,6 +365,16 @@ def main():
         check("calibration difference identity",
               abs(diff - cal["comparisons_vs_pool_z"]["fiqa|bge|k25|head_z"]["mean"]) < 1e-9,
               diff)
+        check("calibration Head Z records real rerank cost",
+              abs(cal["mean_rerank_cost"]["fiqa|bge|k25|head_z"] - 38.06172839506173) < 1e-6,
+              cal["mean_rerank_cost"].get("fiqa|bge|k25|head_z"))
+        check("calibration Pool Z cost is K25",
+              cal["mean_rerank_cost"]["fiqa|bge|k25|pool_z"] == 25.0)
+        audit = cal.get("report_audit", {})
+        check("calibration owner audit exists",
+              all(k in audit for k in ("fiqa", "nfcorpus", "scifact")), list(audit))
+        check("calibration owner audit has no identical rows",
+              all(audit[k]["identical_rows"] == 0 for k in audit), audit)
 
     # 6e. Dynamic-budget and direct-triage negatives.
     dyn_path = ANALYSIS / "dynamic_budget_20261214.json"
@@ -349,7 +386,7 @@ def main():
         check("dynamic-budget mean budget above K25", s["mean_budget"] > 25, s["mean_budget"])
         check("dynamic-budget finite", np.isfinite(s["mean_ndcg"]))
         check("dynamic-budget oracle present", "oracle_ndcg" in s and s["oracle_ndcg"] > s["mean_ndcg"] - 1e-9)
-    tri_path = ANALYSIS / "direct_triage_20261214.json"
+    tri_path = ANALYSIS / "direct_triage_20261215.json"
     check("direct-triage artifact exists", tri_path.exists(), str(tri_path))
     if tri_path.exists():
         tri = load(tri_path)
@@ -359,25 +396,125 @@ def main():
         s20 = tri["summaries"]["fiqa|bge|filter_bottom|r=20"]
         check("direct-triage reranked at r10", abs(s10["mean_reranked"] - 15.0) < 1e-9, s10["mean_reranked"])
         check("direct-triage reranked at r20", abs(s20["mean_reranked"] - 5.0) < 1e-9, s20["mean_reranked"])
-        check("direct-triage FiQA BGE retain r10 value", abs(s10["mean_ndcg"] - 0.489460) < 1e-6,
-              s10["mean_ndcg"])
+        check("direct-triage FiQA BGE retain r10 corrected value",
+              abs(s10["mean_ndcg"] - 0.481437) < 1e-6, s10["mean_ndcg"])
+        check("direct-triage report audit",
+              tri.get("report_audit") and tri["report_audit"]["fiqa"]["identical_rows"] == 0)
+        check("direct-triage causal test artifact exists",
+              (ROOT / "scripts" / "test_unscored_invariance.py").exists())
 
     # 6f. Set-level marginal-utility learner and relevance learner.
-    learned_path = ANALYSIS / "learned_set_selector_exchange_20261214.json"
+    learned_path = ANALYSIS / "learned_set_selector_20261215.json"
     check("learned set-selector artifact exists", learned_path.exists(), str(learned_path))
     if learned_path.exists():
         learned = load(learned_path)
-        for key in ("protocol", "features", "label_variants", "summaries", "comparisons_vs_rrf"):
+        for key in ("protocol", "features", "label_variants", "exchange_grid", "summaries",
+                    "comparisons_vs_rrf", "reranker_audit"):
             check(f"learned selector key {key}", key in learned)
         c = learned["comparisons_vs_rrf"]
         check("learned relevance FiQA negative",
               c["fiqa|bge|relevance|k25"]["mean"] < 0 and c["fiqa|bge|relevance|k25"]["ci95"][1] < 0,
               c["fiqa|bge|relevance|k25"])
-        check("learned utility FiQA catastrophic",
-              c["fiqa|bge|utility|k25"]["mean"] < -0.1, c["fiqa|bge|utility|k25"])
+        check("learned utility FiQA is not resolved positive",
+              c["fiqa|bge|utility|k25"]["mean"] < 0.003, c["fiqa|bge|utility|k25"])
+        check("learned exchange grid is full 25x75",
+              learned["exchange_grid"] == {"inside": 25, "outside": 75,
+                                            "pairs_per_query_per_reranker": 1875},
+              learned["exchange_grid"])
+        check("learned utility label sign corrected",
+              learned.get("utility_label_sign") == "inside=-mean(delta); outside=mean(delta)",
+              learned.get("utility_label_sign"))
         for name, entry in c.items():
             check(f"learned selector CI order {name}",
                   entry["ci95"][0] <= entry["mean"] <= entry["ci95"][1], entry)
+
+    # 6f-2. Protected-head grid, global K25 decomposition, local exchange,
+    # adaptive-head regret, and independent reranker identity audit.
+    protected_path = ANALYSIS / "protected_head_selection_20261215.json"
+    check("protected-head artifact exists", protected_path.exists(), str(protected_path))
+    if protected_path.exists():
+        p = load(protected_path)
+        expected = {
+            "fiqa|bge": 0.493616, "fiqa|qwen": 0.491357,
+            "nfcorpus|bge": 0.400460, "nfcorpus|qwen": 0.408047,
+            "scifact|bge": 0.776721, "scifact|qwen": 0.778162,
+            "scidocs|bge": 0.228101, "arguana|bge": 0.688699,
+        }
+        for key, target in expected.items():
+            cell = p["key_protected_h10_k25"].get(key)
+            check(f"protected H10 K25 target {key}",
+                  cell is not None and abs(cell["means"]["protected_h10_k25"] - target) < 1e-6,
+                  None if cell is None else cell["means"]["protected_h10_k25"])
+        check("protected grid covers K/H grid",
+              p["hs"] == [0, 5, 10, 15, 20, 25] and p["ks"] == [15, 20, 25, 30, 40],
+              (p["hs"], p["ks"]))
+        fiqa = p["key_protected_h10_k25"]["fiqa|bge"]["comparisons"]
+        check("protected FiQA beats sequential resolved",
+              fiqa["protected_vs_sequential_k25"]["mean"] > 0
+              and fiqa["protected_vs_sequential_k25"]["ci95"][0] > 0, fiqa)
+        check("protected FiQA below RRF resolved",
+              fiqa["protected_vs_rrf_k25"]["mean"] < 0
+              and fiqa["protected_vs_rrf_k25"]["ci95"][1] < 0, fiqa)
+
+    decomp_path = ANALYSIS / "global_k25_decomposition_20261215.json"
+    check("global K25 decomposition artifact exists", decomp_path.exists(), str(decomp_path))
+    if decomp_path.exists():
+        d = load(decomp_path)
+        targets = {
+            "fiqa|bge": (0.005957, 0.003478),
+            "fiqa|qwen": (0.007670, 0.003674),
+            "nfcorpus|bge": (0.003505, -0.001907),
+            "nfcorpus|qwen": (0.002451, 0.002419),
+            "scifact|bge": (-0.001825, 0.002165),
+            "scifact|qwen": (-0.001231, 0.002485),
+        }
+        for key, (cand, scale) in targets.items():
+            s = d["summaries"][key]
+            check(f"K25 decomposition target {key}",
+                  abs(s["candidate"] - cand) < 2e-6 and abs(s["scale"] - scale) < 2e-6,
+                  (s["candidate"], s["scale"]))
+            check(f"K25 decomposition identity {key}",
+                  s["max_abs_identity_error"] < 1e-12, s["max_abs_identity_error"])
+
+    local_path = ANALYSIS / "local_exchange_selector_20261215.json"
+    check("local-exchange artifact exists", local_path.exists(), str(local_path))
+    if local_path.exists():
+        x = load(local_path)
+        check("local-exchange max steps", x["steps"] == [3, 5], x["steps"])
+        check("local-exchange outside pool", x["outside_r"] == 20, x["outside_r"])
+        fiqa = x["summary"]["fiqa|bge|B5|tau0.0"]
+        check("local-exchange FiQA below RRF",
+              fiqa["mean_local"] < fiqa["mean_rrf_k25"], fiqa)
+        sci = x["summary"]["scifact|qwen|B5|tau0.0"]
+        check("local-exchange SciFact Qwen point estimate above RRF",
+              abs(sci["mean_local"] - 0.7812369855245229) < 1e-6, sci)
+        check("local-exchange report audit",
+              x.get("report_audit") and x["report_audit"]["fiqa"]["identical_rows"] == 0)
+
+    regret_path = ANALYSIS / "selection_regret_analysis_20261215.json"
+    check("adaptive-head regret artifact exists", regret_path.exists(), str(regret_path))
+    if regret_path.exists():
+        g = load(regret_path)
+        check("adaptive-head H grid", g["H_grid"] == [0, 5, 10, 15, 20, 25], g["H_grid"])
+        check("adaptive-head FiQA point estimate below RRF",
+              g["summaries"]["fiqa|bge"]["adaptive"]
+              < g["summaries"]["fiqa|bge"]["fixed_h0_rrf_k25"])
+        check("adaptive-head oracle headroom present",
+              g["summaries"]["fiqa|bge"]["oracle_h_k25"]
+              >= g["summaries"]["fiqa|bge"]["adaptive"])
+        audit = g.get("report_audit", {})
+        check("adaptive-head owner audit no identical rows",
+              all(audit[k]["identical_rows"] == 0 for k in audit), audit)
+
+    audit_path = ANALYSIS / "reranker_identity_audit_20261215.json"
+    check("reranker identity audit exists", audit_path.exists(), str(audit_path))
+    if audit_path.exists():
+        ia = load(audit_path)
+        check("reranker identity audit covers three datasets",
+              set(ia["datasets"]) == {"fiqa", "nfcorpus", "scifact"},
+              list(ia["datasets"]))
+        check("reranker identity audit no identical rows",
+              all(ia["datasets"][ds]["identical_rows"] == 0 for ds in ia["datasets"]))
 
     # 6g. TREC-COVID restricted BM25-pool probe and SciFact component timing.
     trec_meta_path = ANALYSIS / "trec_covid_pool_probe_summary_20261214.json"
@@ -462,8 +599,15 @@ def main():
 
     report_path = ROOT / "docs" / "DEPTH_CALIBRATION_EXTERNAL_20261213.md"
     report_text = report_path.read_text(encoding="utf-8")
-    for phrase in ("4.16 Calibration", "Pool Z", "dynamic_budget", "direct_triage",
-                   "selection_calibration", "learned_set_selector_exchange",
+    for phrase in ("4.16 Calibration", "4.18 Corrected labels", "Pool Z",
+                   "dynamic_budget", "direct_triage", "selection_calibration",
+                   "learned_set_selector_20261215", "marginal_utility_pilot_20261215",
+                   "protected_head_selection_20261215",
+                   "global_k25_decomposition_20261215",
+                   "selection_regret_analysis_20261215",
+                   "local_exchange_selector_20261215",
+                   "reranker_identity_audit_20261215",
+                   "selection_permutation_{fiqa,nfcorpus,scifact}_20261215",
                    "4.17 Real component timing", "trec_covid_pool_probe",
                    "touche2020_pool_probe", "Touché-2020 restricted",
                    "end_to_end_scifact_20261214.json", "restricted BM25-pool"):
@@ -477,7 +621,16 @@ def main():
     check("greedy oracle named in report", "Greedy Oracle" in report or "greedy_oracle" in report)
     check("standard RRF described in report", "标准" in report or "standard truncated" in report)
     check("marginal-utility pilot reported", "marginal-utility" in report.lower())
-    check("marginal-utility artifact listed", "marginal_utility_pilot_20261214.json" in report)
+    check("marginal-utility artifact listed", "marginal_utility_pilot_20261215.json" in report)
+    check("old ArguAna value is not in a current table",
+          "| **.471528** | **.479527** |" not in report)
+    check("corrected ArguAna value present", ".680489" in report)
+    paper_text = (ROOT / "docs" / "PAPER_DRAFT_DEPTH_20261213.md").read_text(encoding="utf-8")
+    check("paper old ArguAna claim removed",
+          "the same frozen K25 selector scores .4715, below sequential" not in paper_text)
+    check("paper corrected ArguAna value present", ".680489" in paper_text)
+    check("paper corrected exchange labels reported", "25×75" in paper_text)
+    check("paper protected-head result reported", "protected-head" in paper_text)
     check("SciDocs frozen K25 negative result reported",
           "SciDocs" in report and "−.002716" in report)
     check("SciDocs frozen K25 script/artifact named",

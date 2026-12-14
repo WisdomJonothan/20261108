@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 365,
+  "n_checks": 441,
   "n_failures": 0,
   "checks": [
     {
@@ -516,7 +516,12 @@
     {
       "name": "permutation artifact exists: fiqa",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_fiqa_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_fiqa_20261215.json"
+    },
+    {
+      "name": "standard permutation target fiqa/bge",
+      "ok": true,
+      "detail": "{'got': (0.492299, 0.001565), 'target': (0.492299, 0.001565)}"
     },
     {
       "name": "legacy permutation target fiqa/bge",
@@ -526,7 +531,7 @@
     {
       "name": "permutation p in [0,1] fiqa/bge",
       "ok": true,
-      "detail": "0.011498850114988501"
+      "detail": "0.012698730126987301"
     },
     {
       "name": "permutation gain identity fiqa/bge",
@@ -539,6 +544,11 @@
       "detail": ""
     },
     {
+      "name": "standard permutation target fiqa/qwen",
+      "ok": true,
+      "detail": "{'got': (0.488367, 0.00061), 'target': (0.488367, 0.00061)}"
+    },
+    {
       "name": "legacy permutation target fiqa/qwen",
       "ok": true,
       "detail": "{'got': (0.489336, 0.488059, 0.001276), 'target': (0.489336, 0.488059, 0.001276)}"
@@ -546,7 +556,7 @@
     {
       "name": "permutation p in [0,1] fiqa/qwen",
       "ok": true,
-      "detail": "0.022497750224977502"
+      "detail": "0.020597940205979402"
     },
     {
       "name": "permutation gain identity fiqa/qwen",
@@ -561,7 +571,12 @@
     {
       "name": "permutation artifact exists: nfcorpus",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_nfcorpus_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_nfcorpus_20261215.json"
+    },
+    {
+      "name": "standard permutation target nfcorpus/bge",
+      "ok": true,
+      "detail": "{'got': (0.401271, 0.001595), 'target': (0.401271, 0.001595)}"
     },
     {
       "name": "legacy permutation target nfcorpus/bge",
@@ -571,7 +586,7 @@
     {
       "name": "permutation p in [0,1] nfcorpus/bge",
       "ok": true,
-      "detail": "0.030596940305969402"
+      "detail": "0.027997200279972004"
     },
     {
       "name": "permutation gain identity nfcorpus/bge",
@@ -584,6 +599,11 @@
       "detail": ""
     },
     {
+      "name": "standard permutation target nfcorpus/qwen",
+      "ok": true,
+      "detail": "{'got': (0.408405, 0.003432), 'target': (0.408405, 0.003432)}"
+    },
+    {
       "name": "legacy permutation target nfcorpus/qwen",
       "ok": true,
       "detail": "{'got': (0.407471, 0.404939, 0.002532), 'target': (0.407471, 0.404939, 0.002532)}"
@@ -591,7 +611,7 @@
     {
       "name": "permutation p in [0,1] nfcorpus/qwen",
       "ok": true,
-      "detail": "0.001999800019998"
+      "detail": "0.0023997600239976003"
     },
     {
       "name": "permutation gain identity nfcorpus/qwen",
@@ -606,7 +626,12 @@
     {
       "name": "permutation artifact exists: scifact",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_scifact_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_scifact_20261215.json"
+    },
+    {
+      "name": "standard permutation target scifact/bge",
+      "ok": true,
+      "detail": "{'got': (0.776675, 9e-06), 'target': (0.776675, 9e-06)}"
     },
     {
       "name": "legacy permutation target scifact/bge",
@@ -616,7 +641,7 @@
     {
       "name": "permutation p in [0,1] scifact/bge",
       "ok": true,
-      "detail": "0.7505249475052495"
+      "detail": "0.7612238776122388"
     },
     {
       "name": "permutation gain identity scifact/bge",
@@ -629,6 +654,11 @@
       "detail": ""
     },
     {
+      "name": "standard permutation target scifact/qwen",
+      "ok": true,
+      "detail": "{'got': (0.775997, -0.001458), 'target': (0.775997, -0.001458)}"
+    },
+    {
       "name": "legacy permutation target scifact/qwen",
       "ok": true,
       "detail": "{'got': (0.775926, 0.777624, -0.001698), 'target': (0.775926, 0.777624, -0.001698)}"
@@ -636,7 +666,7 @@
     {
       "name": "permutation p in [0,1] scifact/qwen",
       "ok": true,
-      "detail": "0.8948105189481051"
+      "detail": "0.8919108089191081"
     },
     {
       "name": "permutation gain identity scifact/qwen",
@@ -781,7 +811,7 @@
     {
       "name": "marginal-utility artifact exists",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\marginal_utility_pilot_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\marginal_utility_pilot_20261215.json"
     },
     {
       "name": "marginal-utility target fiqa",
@@ -791,17 +821,22 @@
     {
       "name": "marginal-utility difference fiqa",
       "ok": true,
-      "detail": "(-0.002614130938150161, -0.0026141309381501636)"
+      "detail": "(-0.003216490897438251, -0.003216490897438213)"
     },
     {
       "name": "marginal-utility CI order fiqa",
       "ok": true,
-      "detail": "[-0.005613099607262125, 0.00044595459218488065]"
+      "detail": "[-0.006999267649137695, 0.0003914453278046269]"
     },
     {
       "name": "marginal-utility selected tail fiqa",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "marginal-utility reranker audit fiqa",
+      "ok": true,
+      "detail": "{'bge_path': 'results\\\\analysis\\\\fiqa_untouched_20261213.json.gz', 'qwen_path': 'results\\\\analysis\\\\qwen_fiqa_20261213.json.gz', 'queries_compared': 648, 'identical_rows': 0, 'max_abs_score_difference': 11.404296875, 'bge_report_protocol': 'bge-reranker-v2-m3 public', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}"
     },
     {
       "name": "marginal-utility target nfcorpus",
@@ -811,17 +846,22 @@
     {
       "name": "marginal-utility difference nfcorpus",
       "ok": true,
-      "detail": "(-0.00568700775182962, -0.005687007751829598)"
+      "detail": "(-0.0008941379910470948, -0.0008941379910470449)"
     },
     {
       "name": "marginal-utility CI order nfcorpus",
       "ok": true,
-      "detail": "[-0.010192670176305388, -0.0018296817591678554]"
+      "detail": "[-0.00506684280328395, 0.002819098716153049]"
     },
     {
       "name": "marginal-utility selected tail nfcorpus",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "marginal-utility reranker audit nfcorpus",
+      "ok": true,
+      "detail": "{'bge_path': 'results\\\\analysis\\\\nfcorpus_official_depth_20261213.json.gz', 'qwen_path': 'results\\\\analysis\\\\qwen_nfcorpus_20261213.json.gz', 'queries_compared': 323, 'identical_rows': 0, 'max_abs_score_difference': 11.0830078125, 'bge_report_protocol': '', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}"
     },
     {
       "name": "marginal-utility target scifact",
@@ -831,12 +871,12 @@
     {
       "name": "marginal-utility difference scifact",
       "ok": true,
-      "detail": "(0.0010594740782854384, 0.001059474078285289)"
+      "detail": "(-0.0003949066066505358, -0.0003949066066504701)"
     },
     {
       "name": "marginal-utility CI order scifact",
       "ok": true,
-      "detail": "[-0.0047285342177725755, 0.006835282364825839]"
+      "detail": "[-0.004286152847363506, 0.002776218881475624]"
     },
     {
       "name": "marginal-utility selected tail scifact",
@@ -844,9 +884,24 @@
       "detail": ""
     },
     {
+      "name": "marginal-utility reranker audit scifact",
+      "ok": true,
+      "detail": "{'bge_path': 'results\\\\analysis\\\\scifact_official_depth_20261213.json.gz', 'qwen_path': 'results\\\\analysis\\\\qwen_scifact_20261213.json.gz', 'queries_compared': 300, 'identical_rows': 0, 'max_abs_score_difference': 11.031276881694794, 'bge_report_protocol': '', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}"
+    },
+    {
+      "name": "marginal-utility BGE/Qwen scores are distinct",
+      "ok": true,
+      "detail": "(0.488667986111102, 0.48614397790397207)"
+    },
+    {
+      "name": "marginal-utility corrected FiQA BGE baseline",
+      "ok": true,
+      "detail": "0.49433448109654193"
+    },
+    {
       "name": "ArguAna selection artifact exists",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_20261215.json"
     },
     {
       "name": "ArguAna dataset",
@@ -866,42 +921,52 @@
     {
       "name": "ArguAna target rrf_k25",
       "ok": true,
-      "detail": "(0.4715280152248359, 0.4715280152248359)"
+      "detail": "(0.68048943903671, 0.68048943903671)"
     },
     {
       "name": "ArguAna target sequential_k25",
       "ok": true,
-      "detail": "(0.4795269959657671, 0.4795269959657671)"
+      "detail": "(0.6951574203331342, 0.6951574203331342)"
     },
     {
       "name": "ArguAna target k100_e5",
       "ok": true,
-      "detail": "(0.4760847296668813, 0.4760847296668813)"
+      "detail": "(0.6851988700095101, 0.6851988700095101)"
     },
     {
       "name": "ArguAna target k100_support20",
       "ok": true,
-      "detail": "(0.4822982806966829, 0.4822982806966829)"
+      "detail": "(0.68972077658995, 0.68972077658995)"
+    },
+    {
+      "name": "ArguAna target k100_support10",
+      "ok": true,
+      "detail": "(0.690821692614643, 0.690821692614643)"
     },
     {
       "name": "ArguAna K25 vs K100+E5 difference",
       "ok": true,
-      "detail": "-0.004556714442045367"
+      "detail": "-0.004709430972800219"
     },
     {
-      "name": "ArguAna K25 vs K100+E5 negative",
+      "name": "ArguAna K25 vs K100+E5 unresolved",
       "ok": true,
-      "detail": "{'mean': -0.004556714442045367, 'ci95': [-0.00863875999583735, -0.0005198038563114274], 'p_bootstrap': 0.0254, 'queries': 1406}"
+      "detail": "{'mean': -0.004709430972800219, 'ci95': [-0.010186382322637053, 0.00042921526617004796], 'p_bootstrap': 0.0748, 'queries': 1406}"
+    },
+    {
+      "name": "ArguAna K25 below sequential is resolved",
+      "ok": true,
+      "detail": "{'mean': -0.014667981296424295, 'ci95': [-0.020895926841490903, -0.008675355137149758], 'p_bootstrap': 0.0, 'queries': 1406}"
     },
     {
       "name": "ArguAna selection head+tail",
       "ok": true,
-      "detail": "{'rrf_top25_mean_head': 19.55832147937411, 'rrf_top25_mean_tail': 5.441678520625889}"
+      "detail": "{'rrf_top25_mean_head': 19.36842105263158, 'rrf_top25_mean_tail': 5.631578947368421}"
     },
     {
       "name": "ArguAna rows artifact exists",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_rows_20261214.json.gz"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_rows_20261215.json.gz"
     },
     {
       "name": "ArguAna row count",
@@ -916,7 +981,7 @@
     {
       "name": "calibration artifact exists",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_calibration_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_calibration_20261215.json"
     },
     {
       "name": "calibration methods",
@@ -981,307 +1046,327 @@
     {
       "name": "calibration CI order fiqa|bge|k25|head_z",
       "ok": true,
-      "detail": "{'mean': -0.004604195874901408, 'ci95': [-0.00919013808366365, -0.0001526971531684916], 'p_bootstrap': 0.0425, 'queries': 648}"
+      "detail": "{'mean': -0.004604195874901408, 'ci95': [-0.009211509919985284, -0.00030053032263315356], 'p_bootstrap': 0.034, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k25|dense100",
       "ok": true,
-      "detail": "{'mean': -0.0019512791173643704, 'ci95': [-0.004968351284022798, 0.0010542148216478612], 'p_bootstrap': 0.2, 'queries': 648}"
+      "detail": "{'mean': -0.0019512791173643704, 'ci95': [-0.005003596774537806, 0.0009762075700559012], 'p_bootstrap': 0.187, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k25|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.0031016178806688387, 'ci95': [-0.006592110114306158, 0.0002594268323584759], 'p_bootstrap': 0.0635, 'queries': 648}"
+      "detail": "{'mean': -0.0031016178806688387, 'ci95': [-0.006493196738406589, 0.00015824427400864882], 'p_bootstrap': 0.056, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k25|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.020526596030612763, 'ci95': [-0.031926575919126544, -0.010300963012515535], 'p_bootstrap': 0.0, 'queries': 648}"
+      "detail": "{'mean': -0.020526596030612763, 'ci95': [-0.03144670152988113, -0.010066481455370558], 'p_bootstrap': 0.0, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k25|learned",
       "ok": true,
-      "detail": "{'mean': -0.004314904428597288, 'ci95': [-0.012613898964398233, 0.00383690223359175], 'p_bootstrap': 0.2845, 'queries': 648}"
+      "detail": "{'mean': -0.004314904428597288, 'ci95': [-0.012868062268291082, 0.0038369022335917493], 'p_bootstrap': 0.273, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k40|head_z",
       "ok": true,
-      "detail": "{'mean': -0.004969226098241507, 'ci95': [-0.009857704185245833, -0.0001972029698922092], 'p_bootstrap': 0.041, 'queries': 648}"
+      "detail": "{'mean': -0.004969226098241507, 'ci95': [-0.009884178360538719, -0.00034765033729698713], 'p_bootstrap': 0.033, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k40|dense100",
       "ok": true,
-      "detail": "{'mean': -0.0028488273162741314, 'ci95': [-0.006515961170067945, 0.0008890287498569253], 'p_bootstrap': 0.127, 'queries': 648}"
+      "detail": "{'mean': -0.0028488273162741314, 'ci95': [-0.006531102065863232, 0.0007326338539102573], 'p_bootstrap': 0.121, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k40|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.0023472582977828883, 'ci95': [-0.005341279829116123, 0.0006557804860500136], 'p_bootstrap': 0.125, 'queries': 648}"
+      "detail": "{'mean': -0.0023472582977828883, 'ci95': [-0.005341279829116123, 0.0005814128914838217], 'p_bootstrap': 0.114, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k40|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.015426178325878448, 'ci95': [-0.025890143479032367, -0.005497741375839395], 'p_bootstrap': 0.0005, 'queries': 648}"
+      "detail": "{'mean': -0.015426178325878448, 'ci95': [-0.025903473868239997, -0.005204242278221275], 'p_bootstrap': 0.0, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|bge|k40|learned",
       "ok": true,
-      "detail": "{'mean': -0.0009193156485693516, 'ci95': [-0.009298348570724209, 0.0074574534827777685], 'p_bootstrap': 0.8025, 'queries': 648}"
+      "detail": "{'mean': -0.0009193156485693516, 'ci95': [-0.009444693343195315, 0.007549820001055939], 'p_bootstrap': 0.772, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k25|head_z",
       "ok": true,
-      "detail": "{'mean': -0.003171949114488784, 'ci95': [-0.006568777378019784, 9.554692174476413e-05], 'p_bootstrap': 0.0565, 'queries': 648}"
+      "detail": "{'mean': -0.003171949114488784, 'ci95': [-0.006581535318346054, 4.223957630518302e-05], 'p_bootstrap': 0.051, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k25|dense100",
       "ok": true,
-      "detail": "{'mean': -0.0011975381492097443, 'ci95': [-0.0034252328160870194, 0.0008467893683060093], 'p_bootstrap': 0.2705, 'queries': 648}"
+      "detail": "{'mean': -0.0011975381492097443, 'ci95': [-0.0034106488322003144, 0.0008436060254907445], 'p_bootstrap': 0.287, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k25|robust_z",
       "ok": true,
-      "detail": "{'mean': 0.0008677333012652712, 'ci95': [-0.004203946090895627, 0.006108381982473379], 'p_bootstrap': 0.766, 'queries': 648}"
+      "detail": "{'mean': 0.0008677333012652712, 'ci95': [-0.004203946090895627, 0.0060033627031473285], 'p_bootstrap': 0.772, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k25|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.01488708684417956, 'ci95': [-0.027916869631031398, -0.0022714035925046343], 'p_bootstrap': 0.0205, 'queries': 648}"
+      "detail": "{'mean': -0.01488708684417956, 'ci95': [-0.027977665372324535, -0.002334538894912598], 'p_bootstrap': 0.019, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k25|learned",
       "ok": true,
-      "detail": "{'mean': -0.00454871832322204, 'ci95': [-0.012680916909571014, 0.003307991926812147], 'p_bootstrap': 0.266, 'queries': 648}"
+      "detail": "{'mean': -0.00454871832322204, 'ci95': [-0.012572132562180854, 0.003131706734294414], 'p_bootstrap': 0.267, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k40|head_z",
       "ok": true,
-      "detail": "{'mean': -0.004456857757379771, 'ci95': [-0.007970483846417135, -0.0011773395095893168], 'p_bootstrap': 0.0095, 'queries': 648}"
+      "detail": "{'mean': -0.004456857757379771, 'ci95': [-0.008078908649115939, -0.0012287450934866811], 'p_bootstrap': 0.007, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k40|dense100",
       "ok": true,
-      "detail": "{'mean': -0.002598147411786472, 'ci95': [-0.005004595344343802, -0.00029010942407188035], 'p_bootstrap': 0.023, 'queries': 648}"
+      "detail": "{'mean': -0.002598147411786472, 'ci95': [-0.005141284746114547, -0.00032403676632273193], 'p_bootstrap': 0.019, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k40|robust_z",
       "ok": true,
-      "detail": "{'mean': 0.0019996751307170117, 'ci95': [-0.0029692294062221426, 0.0072813505891987295], 'p_bootstrap': 0.4265, 'queries': 648}"
+      "detail": "{'mean': 0.0019996751307170117, 'ci95': [-0.002988376668768097, 0.007159848562433775], 'p_bootstrap': 0.43, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k40|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.009753964340945553, 'ci95': [-0.021831942288673353, 0.0017624056122960592], 'p_bootstrap': 0.0975, 'queries': 648}"
+      "detail": "{'mean': -0.009753964340945553, 'ci95': [-0.02191474768984001, 0.0015410720238194279], 'p_bootstrap': 0.092, 'queries': 648}"
     },
     {
       "name": "calibration CI order fiqa|qwen|k40|learned",
       "ok": true,
-      "detail": "{'mean': 0.0002106381130389811, 'ci95': [-0.007511591580308768, 0.007864865162520053], 'p_bootstrap': 0.977, 'queries': 648}"
+      "detail": "{'mean': 0.0002106381130389811, 'ci95': [-0.007489057820623679, 0.0077170190460280905], 'p_bootstrap': 0.974, 'queries': 648}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k25|head_z",
       "ok": true,
-      "detail": "{'mean': 0.0025062949776914235, 'ci95': [-0.00121802015440717, 0.006362759059301747], 'p_bootstrap': 0.1765, 'queries': 323}"
+      "detail": "{'mean': 0.0025062949776914235, 'ci95': [-0.001221640112442563, 0.0064214983178452175], 'p_bootstrap': 0.191, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k25|dense100",
       "ok": true,
-      "detail": "{'mean': 0.001158212664769743, 'ci95': [-0.0010159842284608311, 0.0033750354412945553], 'p_bootstrap': 0.275, 'queries': 323}"
+      "detail": "{'mean': 0.001158212664769743, 'ci95': [-0.0010631659872764657, 0.0033236735925734565], 'p_bootstrap': 0.288, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k25|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.0020378099314111607, 'ci95': [-0.005133477704690416, 0.0007669820437601413], 'p_bootstrap': 0.166, 'queries': 323}"
+      "detail": "{'mean': -0.0020378099314111607, 'ci95': [-0.005140456734210492, 0.0008133699902788883], 'p_bootstrap': 0.168, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k25|rank_fusion",
       "ok": true,
-      "detail": "{'mean': 0.00032526404756942385, 'ci95': [-0.007734680156546312, 0.008895624321933427], 'p_bootstrap': 0.9475, 'queries': 323}"
+      "detail": "{'mean': 0.00032526404756942385, 'ci95': [-0.007378821891192307, 0.008673474727903883], 'p_bootstrap': 0.932, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k25|learned",
       "ok": true,
-      "detail": "{'mean': 0.0005085766214656566, 'ci95': [-0.0033362804694648017, 0.0045759388774907605], 'p_bootstrap': 0.805, 'queries': 323}"
+      "detail": "{'mean': 0.0005085766214656566, 'ci95': [-0.0032550292233760824, 0.004504397552427998], 'p_bootstrap': 0.808, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k40|head_z",
       "ok": true,
-      "detail": "{'mean': -0.0004381531317388238, 'ci95': [-0.0039501865362172785, 0.002995986674883147], 'p_bootstrap': 0.834, 'queries': 323}"
+      "detail": "{'mean': -0.0004381531317388238, 'ci95': [-0.0039931227714968265, 0.0030913783047965874], 'p_bootstrap': 0.846, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k40|dense100",
       "ok": true,
-      "detail": "{'mean': 0.0004798255525642786, 'ci95': [-0.0012964217832175165, 0.0022873674418293446], 'p_bootstrap': 0.603, 'queries': 323}"
+      "detail": "{'mean': 0.0004798255525642786, 'ci95': [-0.0013510565723347393, 0.0023257349508123003], 'p_bootstrap': 0.626, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k40|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.0007717149046825551, 'ci95': [-0.0041839108180376835, 0.002589383211495966], 'p_bootstrap': 0.6275, 'queries': 323}"
+      "detail": "{'mean': -0.0007717149046825551, 'ci95': [-0.0041839108180376835, 0.0025587004724009817], 'p_bootstrap': 0.622, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k40|rank_fusion",
       "ok": true,
-      "detail": "{'mean': 0.002065652339238394, 'ci95': [-0.006011027285706724, 0.01055203730946702], 'p_bootstrap': 0.6105, 'queries': 323}"
+      "detail": "{'mean': 0.002065652339238394, 'ci95': [-0.005861082543536418, 0.010426474073306352], 'p_bootstrap': 0.589, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|bge|k40|learned",
       "ok": true,
-      "detail": "{'mean': 0.0007131512054807115, 'ci95': [-0.003346279449330677, 0.004989753273680445], 'p_bootstrap': 0.7435, 'queries': 323}"
+      "detail": "{'mean': 0.0007131512054807115, 'ci95': [-0.003346279449330677, 0.004943487533663176], 'p_bootstrap': 0.73, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k25|head_z",
       "ok": true,
-      "detail": "{'mean': -0.0028091146357166648, 'ci95': [-0.008099862194905837, 0.0007828804070135151], 'p_bootstrap': 0.1865, 'queries': 323}"
+      "detail": "{'mean': -0.0028091146357166648, 'ci95': [-0.008073182621379184, 0.0007063948802589707], 'p_bootstrap': 0.185, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k25|dense100",
       "ok": true,
-      "detail": "{'mean': -0.00011678436887763013, 'ci95': [-0.0014841602843436283, 0.0012718084766247442], 'p_bootstrap': 0.895, 'queries': 323}"
+      "detail": "{'mean': -0.00011678436887763013, 'ci95': [-0.001489115278840888, 0.001282600614013197], 'p_bootstrap': 0.89, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k25|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.002782613640512788, 'ci95': [-0.010225716577898706, 0.003791082353234089], 'p_bootstrap': 0.422, 'queries': 323}"
+      "detail": "{'mean': -0.002782613640512788, 'ci95': [-0.010530812761570751, 0.003627773414299497], 'p_bootstrap': 0.443, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k25|rank_fusion",
       "ok": true,
-      "detail": "{'mean': 0.0005648514092825602, 'ci95': [-0.007373690675184237, 0.008826520171807423], 'p_bootstrap': 0.89, 'queries': 323}"
+      "detail": "{'mean': 0.0005648514092825602, 'ci95': [-0.0070515880571386455, 0.008845496565246363], 'p_bootstrap': 0.9, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k25|learned",
       "ok": true,
-      "detail": "{'mean': 0.0022442567954011356, 'ci95': [-0.0005817381510920215, 0.005227244435426821], 'p_bootstrap': 0.1225, 'queries': 323}"
+      "detail": "{'mean': 0.0022442567954011356, 'ci95': [-0.0005708809658170183, 0.0052885595402736955], 'p_bootstrap': 0.118, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k40|head_z",
       "ok": true,
-      "detail": "{'mean': -0.0028363220473306143, 'ci95': [-0.008222616349999838, 0.0007165140880268495], 'p_bootstrap': 0.163, 'queries': 323}"
+      "detail": "{'mean': -0.0028363220473306143, 'ci95': [-0.008039416805829157, 0.0007203650366790202], 'p_bootstrap': 0.165, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k40|dense100",
       "ok": true,
-      "detail": "{'mean': 0.00028251675493031544, 'ci95': [-0.001170229400608276, 0.0017761933498499868], 'p_bootstrap': 0.7, 'queries': 323}"
+      "detail": "{'mean': 0.00028251675493031544, 'ci95': [-0.0011744625051246192, 0.00175224299261914], 'p_bootstrap': 0.722, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k40|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.0031687372203812415, 'ci95': [-0.011661100173523854, 0.004358183425155106], 'p_bootstrap': 0.4145, 'queries': 323}"
+      "detail": "{'mean': -0.0031687372203812415, 'ci95': [-0.011857629376073302, 0.004297255197406907], 'p_bootstrap': 0.422, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k40|rank_fusion",
       "ok": true,
-      "detail": "{'mean': 0.0023751922840278073, 'ci95': [-0.006242307222219933, 0.011246167523315557], 'p_bootstrap': 0.578, 'queries': 323}"
+      "detail": "{'mean': 0.0023751922840278073, 'ci95': [-0.0059488715447198245, 0.011024116404651986], 'p_bootstrap': 0.574, 'queries': 323}"
     },
     {
       "name": "calibration CI order nfcorpus|qwen|k40|learned",
       "ok": true,
-      "detail": "{'mean': -0.0007241318696007315, 'ci95': [-0.00484051891599166, 0.0030326639509522025], 'p_bootstrap': 0.73, 'queries': 323}"
+      "detail": "{'mean': -0.0007241318696007315, 'ci95': [-0.004786444792209078, 0.002840961232002502], 'p_bootstrap': 0.731, 'queries': 323}"
     },
     {
       "name": "calibration CI order scifact|bge|k25|head_z",
       "ok": true,
-      "detail": "{'mean': -0.0002090304340268818, 'ci95': [-0.002023363119527363, 0.0015142101569448967], 'p_bootstrap': 0.7985, 'queries': 300}"
+      "detail": "{'mean': -0.0002090304340268818, 'ci95': [-0.0019867002709870016, 0.00142897660017102], 'p_bootstrap': 0.811, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k25|dense100",
       "ok": true,
-      "detail": "{'mean': -8.918055620302474e-05, 'ci95': [-0.0011983221564923843, 0.0010215699366795642], 'p_bootstrap': 0.8765, 'queries': 300}"
+      "detail": "{'mean': -8.918055620302474e-05, 'ci95': [-0.0011956819759668285, 0.0009848890495712857], 'p_bootstrap': 0.883, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k25|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.00015032928863307305, 'ci95': [-0.003866925861427594, 0.0035358812540021655], 'p_bootstrap': 0.9245, 'queries': 300}"
+      "detail": "{'mean': -0.00015032928863307305, 'ci95': [-0.003870162867415626, 0.003449245143999242], 'p_bootstrap': 0.952, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k25|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.01102561185979067, 'ci95': [-0.022413699251608132, 0.00010566463863305688], 'p_bootstrap': 0.052, 'queries': 300}"
+      "detail": "{'mean': -0.01102561185979067, 'ci95': [-0.022874338036467344, -0.00029610822822333076], 'p_bootstrap': 0.044, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k25|learned",
       "ok": true,
-      "detail": "{'mean': -0.005149374024355227, 'ci95': [-0.013139883908200832, 0.002090111350944471], 'p_bootstrap': 0.163, 'queries': 300}"
+      "detail": "{'mean': -0.005149374024355227, 'ci95': [-0.013257910509141812, 0.0019364314800586445], 'p_bootstrap': 0.158, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k40|head_z",
       "ok": true,
-      "detail": "{'mean': 0.0005410774961100491, 'ci95': [-0.0013108011455569375, 0.0024553554281428855], 'p_bootstrap': 0.6145, 'queries': 300}"
+      "detail": "{'mean': 0.0005410774961100491, 'ci95': [-0.0012979870236533243, 0.002439246855358713], 'p_bootstrap': 0.598, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k40|dense100",
       "ok": true,
-      "detail": "{'mean': 0.0005538537591691463, 'ci95': [-3.263183097972667e-05, 0.0012864183749482351], 'p_bootstrap': 0.068, 'queries': 300}"
+      "detail": "{'mean': 0.0005538537591691463, 'ci95': [-3.944639445085583e-05, 0.0012661178291794258], 'p_bootstrap': 0.071, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k40|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.0008170849341348451, 'ci95': [-0.003941858870918399, 0.0025241747126750827], 'p_bootstrap': 0.604, 'queries': 300}"
+      "detail": "{'mean': -0.0008170849341348451, 'ci95': [-0.004034890548163996, 0.002359878551761121], 'p_bootstrap': 0.608, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k40|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.01346870045220004, 'ci95': [-0.02478532297749651, -0.003693915321522538], 'p_bootstrap': 0.0045, 'queries': 300}"
+      "detail": "{'mean': -0.01346870045220004, 'ci95': [-0.024785994255425808, -0.0036905132597868334], 'p_bootstrap': 0.001, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|bge|k40|learned",
       "ok": true,
-      "detail": "{'mean': -0.003921997869275454, 'ci95': [-0.011618063278088533, 0.003521383048002375], 'p_bootstrap': 0.294, 'queries': 300}"
+      "detail": "{'mean': -0.003921997869275454, 'ci95': [-0.011618063278088533, 0.0033334432996317332], 'p_bootstrap': 0.296, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k25|head_z",
       "ok": true,
-      "detail": "{'mean': -0.0031981550552414176, 'ci95': [-0.007402915993058678, -0.00011862483396129375], 'p_bootstrap': 0.035, 'queries': 300}"
+      "detail": "{'mean': -0.0031981550552414176, 'ci95': [-0.007525493292738149, -0.00015906289611999924], 'p_bootstrap': 0.033, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k25|dense100",
       "ok": true,
-      "detail": "{'mean': -0.003425006915193355, 'ci95': [-0.007589492526379721, -0.000300162035599701], 'p_bootstrap': 0.021, 'queries': 300}"
+      "detail": "{'mean': -0.003425006915193355, 'ci95': [-0.007658362017428331, -0.0003427541575707166], 'p_bootstrap': 0.016, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k25|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.002794733625483067, 'ci95': [-0.012127948928231233, 0.006737800593703785], 'p_bootstrap': 0.564, 'queries': 300}"
+      "detail": "{'mean': -0.002794733625483067, 'ci95': [-0.012241032455083168, 0.006538261796440311], 'p_bootstrap': 0.583, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k25|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.0102519832699076, 'ci95': [-0.020954911011145, 0.00032489048758189867], 'p_bootstrap': 0.057, 'queries': 300}"
+      "detail": "{'mean': -0.0102519832699076, 'ci95': [-0.020813449267877468, 4.757269627633002e-05], 'p_bootstrap': 0.053, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k25|learned",
       "ok": true,
-      "detail": "{'mean': -0.008912541084914703, 'ci95': [-0.017493955676980703, -0.0002726478430638899], 'p_bootstrap': 0.044, 'queries': 300}"
+      "detail": "{'mean': -0.008912541084914703, 'ci95': [-0.017214043903973783, -0.000586786896497077], 'p_bootstrap': 0.038, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k40|head_z",
       "ok": true,
-      "detail": "{'mean': -0.0008724985837814368, 'ci95': [-0.005134636458031382, 0.0035862505649427163], 'p_bootstrap': 0.673, 'queries': 300}"
+      "detail": "{'mean': -0.0008724985837814368, 'ci95': [-0.005148020138034129, 0.0036058386552130393], 'p_bootstrap': 0.662, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k40|dense100",
       "ok": true,
-      "detail": "{'mean': -0.0020363309479454325, 'ci95': [-0.00564352356900668, 0.0005485669667188852], 'p_bootstrap': 0.1855, 'queries': 300}"
+      "detail": "{'mean': -0.0020363309479454325, 'ci95': [-0.005673522010122312, 0.0005121705385059214], 'p_bootstrap': 0.193, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k40|robust_z",
       "ok": true,
-      "detail": "{'mean': -0.002943315101791992, 'ci95': [-0.01555242106331342, 0.010072137746403507], 'p_bootstrap': 0.6595, 'queries': 300}"
+      "detail": "{'mean': -0.002943315101791992, 'ci95': [-0.015578704456835258, 0.01027252512811798], 'p_bootstrap': 0.682, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k40|rank_fusion",
       "ok": true,
-      "detail": "{'mean': -0.006267334310718262, 'ci95': [-0.017314373204787004, 0.004223547497220378], 'p_bootstrap': 0.256, 'queries': 300}"
+      "detail": "{'mean': -0.006267334310718262, 'ci95': [-0.017067561618163318, 0.004128839700425403], 'p_bootstrap': 0.228, 'queries': 300}"
     },
     {
       "name": "calibration CI order scifact|qwen|k40|learned",
       "ok": true,
-      "detail": "{'mean': -0.006598511701765639, 'ci95': [-0.015199975411982158, 0.0020812963910371634], 'p_bootstrap': 0.133, 'queries': 300}"
+      "detail": "{'mean': -0.006598511701765639, 'ci95': [-0.015007909172946726, 0.001884656076586521], 'p_bootstrap': 0.132, 'queries': 300}"
     },
     {
       "name": "calibration difference identity",
       "ok": true,
       "detail": "-0.004604195874901407"
+    },
+    {
+      "name": "calibration Head Z records real rerank cost",
+      "ok": true,
+      "detail": "38.06172839506173"
+    },
+    {
+      "name": "calibration Pool Z cost is K25",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "calibration owner audit exists",
+      "ok": true,
+      "detail": "['fiqa', 'nfcorpus', 'scifact']"
+    },
+    {
+      "name": "calibration owner audit has no identical rows",
+      "ok": true,
+      "detail": "{'fiqa': {'pair_audit': {'bge_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\fiqa_untouched_20261213.json.gz', 'qwen_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\qwen_fiqa_20261213.json.gz', 'queries_compared': 648, 'identical_rows': 0, 'max_abs_score_difference': 11.404296875, 'bge_report_protocol': 'bge-reranker-v2-m3 public', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}, 'queries_compared': 648, 'identical_rows': 0, 'max_abs_score_difference': 11.404296875, 'dense_score_max_abs_difference': 0.0, 'bge_score_hash': 'd2b61bf9a48337577a5821b6d980fd52088a7bf3851e4c2bddc0f46626c99294', 'qwen_score_hash': 'e15d2702381db204ea24e4753619dfff7cb45aeea1e6294521e233e83bb4b439', 'bge_metadata': 'bge-reranker-v2-m3 public', 'qwen_metadata': 'frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10'}, 'nfcorpus': {'pair_audit': {'bge_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\nfcorpus_official_depth_20261213.json.gz', 'qwen_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\qwen_nfcorpus_20261213.json.gz', 'queries_compared': 323, 'identical_rows': 0, 'max_abs_score_difference': 11.0830078125, 'bge_report_protocol': '', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}, 'queries_compared': 323, 'identical_rows': 0, 'max_abs_score_difference': 11.0830078125, 'dense_score_max_abs_difference': 0.0, 'bge_score_hash': 'abe37c97f1539881dc222882cfdb4785013446eac00bd5a77ded1969f220a87b', 'qwen_score_hash': 'de5522efa53d741f48e86dc476f1e33fcae3105b396ea68b64d8d7a77766d0bb', 'bge_metadata': '', 'qwen_metadata': 'frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10'}, 'scifact': {'pair_audit': {'bge_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\scifact_official_depth_20261213.json.gz', 'qwen_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\qwen_scifact_20261213.json.gz', 'queries_compared': 300, 'identical_rows': 0, 'max_abs_score_difference': 11.031276881694794, 'bge_report_protocol': '', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}, 'queries_compared': 300, 'identical_rows': 0, 'max_abs_score_difference': 11.031276881694794, 'dense_score_max_abs_difference': 0.0, 'bge_score_hash': '97bd90c002e22c0b43f6a75f92885877d91a3da8e4c57c437f556fa097ba4019', 'qwen_score_hash': '94c7489356928eb0ca69e78f6a9c588745ba4811724233d00dc57addde053ad7', 'bge_metadata': '', 'qwen_metadata': 'frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10'}}"
     },
     {
       "name": "dynamic-budget artifact exists",
@@ -1311,7 +1396,7 @@
     {
       "name": "direct-triage artifact exists",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\direct_triage_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\direct_triage_20261215.json"
     },
     {
       "name": "direct-triage policies",
@@ -1334,14 +1419,24 @@
       "detail": "5.0"
     },
     {
-      "name": "direct-triage FiQA BGE retain r10 value",
+      "name": "direct-triage FiQA BGE retain r10 corrected value",
       "ok": true,
-      "detail": "0.4894596705547919"
+      "detail": "0.48143671997284604"
+    },
+    {
+      "name": "direct-triage report audit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "direct-triage causal test artifact exists",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "learned set-selector artifact exists",
       "ok": true,
-      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\learned_set_selector_exchange_20261214.json"
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\learned_set_selector_20261215.json"
     },
     {
       "name": "learned selector key protocol",
@@ -1359,6 +1454,11 @@
       "detail": ""
     },
     {
+      "name": "learned selector key exchange_grid",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "learned selector key summaries",
       "ok": true,
       "detail": ""
@@ -1369,14 +1469,29 @@
       "detail": ""
     },
     {
+      "name": "learned selector key reranker_audit",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "learned relevance FiQA negative",
       "ok": true,
       "detail": "{'mean': -0.0074076166326372496, 'ci95': [-0.012694924237151003, -0.002193976861818972], 'p_bootstrap': 0.0055, 'queries': 648}"
     },
     {
-      "name": "learned utility FiQA catastrophic",
+      "name": "learned utility FiQA is not resolved positive",
       "ok": true,
-      "detail": "{'mean': -0.1495787456979889, 'ci95': [-0.17350457665878533, -0.12597530189096995], 'p_bootstrap': 0.0, 'queries': 648}"
+      "detail": "{'mean': -0.0012020190062597802, 'ci95': [-0.0033017938143413443, 0.000797518631375906], 'p_bootstrap': 0.2105, 'queries': 648}"
+    },
+    {
+      "name": "learned exchange grid is full 25x75",
+      "ok": true,
+      "detail": "{'inside': 25, 'outside': 75, 'pairs_per_query_per_reranker': 1875}"
+    },
+    {
+      "name": "learned utility label sign corrected",
+      "ok": true,
+      "detail": "inside=-mean(delta); outside=mean(delta)"
     },
     {
       "name": "learned selector CI order fiqa|bge|relevance|k25",
@@ -1391,12 +1506,12 @@
     {
       "name": "learned selector CI order fiqa|bge|utility|k25",
       "ok": true,
-      "detail": "{'mean': -0.1495787456979889, 'ci95': [-0.17350457665878533, -0.12597530189096995], 'p_bootstrap': 0.0, 'queries': 648}"
+      "detail": "{'mean': -0.0012020190062597802, 'ci95': [-0.0033017938143413443, 0.000797518631375906], 'p_bootstrap': 0.2105, 'queries': 648}"
     },
     {
       "name": "learned selector CI order fiqa|bge|utility|k40",
       "ok": true,
-      "detail": "{'mean': -0.10567047880573771, 'ci95': [-0.12651183451749742, -0.08569545297456861], 'p_bootstrap': 0.0, 'queries': 648}"
+      "detail": "{'mean': -0.00054703689836381, 'ci95': [-0.0031687677068470603, 0.0018488504823872696], 'p_bootstrap': 0.674, 'queries': 648}"
     },
     {
       "name": "learned selector CI order fiqa|qwen|relevance|k25",
@@ -1411,12 +1526,12 @@
     {
       "name": "learned selector CI order fiqa|qwen|utility|k25",
       "ok": true,
-      "detail": "{'mean': -0.14816986591585887, 'ci95': [-0.17183814222440438, -0.12501520142256858], 'p_bootstrap': 0.0, 'queries': 648}"
+      "detail": "{'mean': -0.01071951923120735, 'ci95': [-0.01756618087156715, -0.004789478153925059], 'p_bootstrap': 0.0, 'queries': 648}"
     },
     {
       "name": "learned selector CI order fiqa|qwen|utility|k40",
       "ok": true,
-      "detail": "{'mean': -0.10205277492746445, 'ci95': [-0.12262486432960032, -0.08271991091329282], 'p_bootstrap': 0.0, 'queries': 648}"
+      "detail": "{'mean': -0.007830291474457936, 'ci95': [-0.013332604423435613, -0.0032445596178741617], 'p_bootstrap': 0.0, 'queries': 648}"
     },
     {
       "name": "learned selector CI order nfcorpus|bge|relevance|k25",
@@ -1431,12 +1546,12 @@
     {
       "name": "learned selector CI order nfcorpus|bge|utility|k25",
       "ok": true,
-      "detail": "{'mean': -0.07781528897898166, 'ci95': [-0.1028140425473691, -0.054788316089528034], 'p_bootstrap': 0.0, 'queries': 323}"
+      "detail": "{'mean': -0.002498594829838122, 'ci95': [-0.005839254235293169, 0.00013481987145558722], 'p_bootstrap': 0.062, 'queries': 323}"
     },
     {
       "name": "learned selector CI order nfcorpus|bge|utility|k40",
       "ok": true,
-      "detail": "{'mean': -0.07226288847294995, 'ci95': [-0.09640904661490693, -0.04960333290444041], 'p_bootstrap': 0.0, 'queries': 323}"
+      "detail": "{'mean': -0.0013705140079941496, 'ci95': [-0.0042987807190234175, 0.0011784233120164596], 'p_bootstrap': 0.3215, 'queries': 323}"
     },
     {
       "name": "learned selector CI order nfcorpus|qwen|relevance|k25",
@@ -1451,12 +1566,12 @@
     {
       "name": "learned selector CI order nfcorpus|qwen|utility|k25",
       "ok": true,
-      "detail": "{'mean': -0.08698110516814231, 'ci95': [-0.11120044910576493, -0.06421241517158023], 'p_bootstrap': 0.0, 'queries': 323}"
+      "detail": "{'mean': -0.003251173050193897, 'ci95': [-0.01093511837605155, 0.002024858672476927], 'p_bootstrap': 0.356, 'queries': 323}"
     },
     {
       "name": "learned selector CI order nfcorpus|qwen|utility|k40",
       "ok": true,
-      "detail": "{'mean': -0.08030133289639098, 'ci95': [-0.104018791556905, -0.0586053015201744], 'p_bootstrap': 0.0, 'queries': 323}"
+      "detail": "{'mean': -0.0037810283461989073, 'ci95': [-0.011722185980194881, 0.0012901683184926662], 'p_bootstrap': 0.2705, 'queries': 323}"
     },
     {
       "name": "learned selector CI order scifact|bge|relevance|k25",
@@ -1471,12 +1586,12 @@
     {
       "name": "learned selector CI order scifact|bge|utility|k25",
       "ok": true,
-      "detail": "{'mean': -0.5761378309427502, 'ci95': [-0.6328084295076525, -0.5170238445096457], 'p_bootstrap': 0.0, 'queries': 300}"
+      "detail": "{'mean': -0.010895939296224521, 'ci95': [-0.02382980973399976, -0.0009586458848959762], 'p_bootstrap': 0.03, 'queries': 300}"
     },
     {
       "name": "learned selector CI order scifact|bge|utility|k40",
       "ok": true,
-      "detail": "{'mean': -0.5551033221718769, 'ci95': [-0.6114737522546674, -0.497093324593392], 'p_bootstrap': 0.0, 'queries': 300}"
+      "detail": "{'mean': -0.00429570236641607, 'ci95': [-0.012847265029504113, 0.0004148326993397568], 'p_bootstrap': 0.217, 'queries': 300}"
     },
     {
       "name": "learned selector CI order scifact|qwen|relevance|k25",
@@ -1491,12 +1606,207 @@
     {
       "name": "learned selector CI order scifact|qwen|utility|k25",
       "ok": true,
-      "detail": "{'mean': -0.5701516581600907, 'ci95': [-0.6269552095293964, -0.5101799471412917], 'p_bootstrap': 0.0, 'queries': 300}"
+      "detail": "{'mean': -0.0007957288752755114, 'ci95': [-0.006705584568781963, 0.0046820930184127444], 'p_bootstrap': 0.8125, 'queries': 300}"
     },
     {
       "name": "learned selector CI order scifact|qwen|utility|k40",
       "ok": true,
-      "detail": "{'mean': -0.5485866426585905, 'ci95': [-0.6050221932769789, -0.48955113534706546], 'p_bootstrap': 0.0, 'queries': 300}"
+      "detail": "{'mean': 0.0001976672415049674, 'ci95': [-0.0019799366729245788, 0.002985641849432978], 'p_bootstrap': 0.9135, 'queries': 300}"
+    },
+    {
+      "name": "protected-head artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\protected_head_selection_20261215.json"
+    },
+    {
+      "name": "protected H10 K25 target fiqa|bge",
+      "ok": true,
+      "detail": "0.4936162040761807"
+    },
+    {
+      "name": "protected H10 K25 target fiqa|qwen",
+      "ok": true,
+      "detail": "0.491357117097372"
+    },
+    {
+      "name": "protected H10 K25 target nfcorpus|bge",
+      "ok": true,
+      "detail": "0.4004600436695214"
+    },
+    {
+      "name": "protected H10 K25 target nfcorpus|qwen",
+      "ok": true,
+      "detail": "0.40804699140479356"
+    },
+    {
+      "name": "protected H10 K25 target scifact|bge",
+      "ok": true,
+      "detail": "0.7767214493369619"
+    },
+    {
+      "name": "protected H10 K25 target scifact|qwen",
+      "ok": true,
+      "detail": "0.7781615000213726"
+    },
+    {
+      "name": "protected H10 K25 target scidocs|bge",
+      "ok": true,
+      "detail": "0.2281006999977524"
+    },
+    {
+      "name": "protected H10 K25 target arguana|bge",
+      "ok": true,
+      "detail": "0.6886992942733822"
+    },
+    {
+      "name": "protected grid covers K/H grid",
+      "ok": true,
+      "detail": "([0, 5, 10, 15, 20, 25], [15, 20, 25, 30, 40])"
+    },
+    {
+      "name": "protected FiQA beats sequential resolved",
+      "ok": true,
+      "detail": "{'protected_vs_sequential_k25': {'mean': 0.005655171083084219, 'ci95': [0.00021165615810421693, 0.011431205809516726], 'p_bootstrap': 0.041, 'queries': 648}, 'protected_vs_rrf_k25': {'mean': -0.0037805371772003373, 'ci95': [-0.006708103170995325, -0.000781508751766978], 'p_bootstrap': 0.0148, 'queries': 648}, 'protected_vs_k100_e5': {'mean': 0.0011744574113603584, 'ci95': [-0.0032529109088740922, 0.005639179001005841], 'p_bootstrap': 0.6028, 'queries': 648}}"
+    },
+    {
+      "name": "protected FiQA below RRF resolved",
+      "ok": true,
+      "detail": "{'protected_vs_sequential_k25': {'mean': 0.005655171083084219, 'ci95': [0.00021165615810421693, 0.011431205809516726], 'p_bootstrap': 0.041, 'queries': 648}, 'protected_vs_rrf_k25': {'mean': -0.0037805371772003373, 'ci95': [-0.006708103170995325, -0.000781508751766978], 'p_bootstrap': 0.0148, 'queries': 648}, 'protected_vs_k100_e5': {'mean': 0.0011744574113603584, 'ci95': [-0.0032529109088740922, 0.005639179001005841], 'p_bootstrap': 0.6028, 'queries': 648}}"
+    },
+    {
+      "name": "global K25 decomposition artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\global_k25_decomposition_20261215.json"
+    },
+    {
+      "name": "K25 decomposition target fiqa|bge",
+      "ok": true,
+      "detail": "(0.005957213061483339, 0.0034784951988012175)"
+    },
+    {
+      "name": "K25 decomposition identity fiqa|bge",
+      "ok": true,
+      "detail": "2.7755575615628914e-17"
+    },
+    {
+      "name": "K25 decomposition target fiqa|qwen",
+      "ok": true,
+      "detail": "(0.0076699957504051085, 0.0036738229772253746)"
+    },
+    {
+      "name": "K25 decomposition identity fiqa|qwen",
+      "ok": true,
+      "detail": "5.551115123125783e-17"
+    },
+    {
+      "name": "K25 decomposition target nfcorpus|bge",
+      "ok": true,
+      "detail": "(0.003504638216114494, -0.001906944298824978)"
+    },
+    {
+      "name": "K25 decomposition identity nfcorpus|bge",
+      "ok": true,
+      "detail": "1.3877787807814457e-17"
+    },
+    {
+      "name": "K25 decomposition target nfcorpus|qwen",
+      "ok": true,
+      "detail": "(0.0024505030333639073, 0.0024192660662133835)"
+    },
+    {
+      "name": "K25 decomposition identity nfcorpus|qwen",
+      "ok": true,
+      "detail": "2.7755575615628914e-17"
+    },
+    {
+      "name": "K25 decomposition target scifact|bge",
+      "ok": true,
+      "detail": "(-0.001824709337366701, 0.0021649614310367588)"
+    },
+    {
+      "name": "K25 decomposition identity scifact|bge",
+      "ok": true,
+      "detail": "5.551115123125783e-17"
+    },
+    {
+      "name": "K25 decomposition target scifact|qwen",
+      "ok": true,
+      "detail": "(-0.0012309890672127517, 0.002484755934438043)"
+    },
+    {
+      "name": "K25 decomposition identity scifact|qwen",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "local-exchange artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\local_exchange_selector_20261215.json"
+    },
+    {
+      "name": "local-exchange max steps",
+      "ok": true,
+      "detail": "[3, 5]"
+    },
+    {
+      "name": "local-exchange outside pool",
+      "ok": true,
+      "detail": "20"
+    },
+    {
+      "name": "local-exchange FiQA below RRF",
+      "ok": true,
+      "detail": "{'dataset': 'fiqa', 'reranker': 'bge', 'B': 5, 'tau': 0.0, 'mean_local': 0.4804057356857344, 'mean_sequential_k25': 0.4879610329930964, 'mean_rrf_k25': 0.497396741253381, 'mean_k100_e5': 0.4924417466648203}"
+    },
+    {
+      "name": "local-exchange SciFact Qwen point estimate above RRF",
+      "ok": true,
+      "detail": "{'dataset': 'scifact', 'reranker': 'qwen', 'B': 5, 'tau': 0.0, 'mean_local': 0.7812369855245229, 'mean_sequential_k25': 0.7758233370260311, 'mean_rrf_k25': 0.7770771038932563, 'mean_k100_e5': 0.7768999260069452}"
+    },
+    {
+      "name": "local-exchange report audit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "adaptive-head regret artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_regret_analysis_20261215.json"
+    },
+    {
+      "name": "adaptive-head H grid",
+      "ok": true,
+      "detail": "[0, 5, 10, 15, 20, 25]"
+    },
+    {
+      "name": "adaptive-head FiQA point estimate below RRF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "adaptive-head oracle headroom present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "adaptive-head owner audit no identical rows",
+      "ok": true,
+      "detail": "{'fiqa': {'pair_audit': {'bge_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\fiqa_untouched_20261213.json.gz', 'qwen_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\qwen_fiqa_20261213.json.gz', 'queries_compared': 648, 'identical_rows': 0, 'max_abs_score_difference': 11.404296875, 'bge_report_protocol': 'bge-reranker-v2-m3 public', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}, 'queries_compared': 648, 'identical_rows': 0, 'max_abs_score_difference': 11.404296875, 'dense_score_max_abs_difference': 0.0, 'bge_score_hash': 'd2b61bf9a48337577a5821b6d980fd52088a7bf3851e4c2bddc0f46626c99294', 'qwen_score_hash': 'e15d2702381db204ea24e4753619dfff7cb45aeea1e6294521e233e83bb4b439', 'bge_metadata': 'bge-reranker-v2-m3 public', 'qwen_metadata': 'frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10'}, 'nfcorpus': {'pair_audit': {'bge_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\nfcorpus_official_depth_20261213.json.gz', 'qwen_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\qwen_nfcorpus_20261213.json.gz', 'queries_compared': 323, 'identical_rows': 0, 'max_abs_score_difference': 11.0830078125, 'bge_report_protocol': '', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}, 'queries_compared': 323, 'identical_rows': 0, 'max_abs_score_difference': 11.0830078125, 'dense_score_max_abs_difference': 0.0, 'bge_score_hash': 'abe37c97f1539881dc222882cfdb4785013446eac00bd5a77ded1969f220a87b', 'qwen_score_hash': 'de5522efa53d741f48e86dc476f1e33fcae3105b396ea68b64d8d7a77766d0bb', 'bge_metadata': '', 'qwen_metadata': 'frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10'}, 'scifact': {'pair_audit': {'bge_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\scifact_official_depth_20261213.json.gz', 'qwen_path': 'D:\\\\RETECO\\\\github_repo\\\\results\\\\analysis\\\\qwen_scifact_20261213.json.gz', 'queries_compared': 300, 'identical_rows': 0, 'max_abs_score_difference': 11.031276881694794, 'bge_report_protocol': '', 'qwen_report_protocol': 'frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10'}, 'queries_compared': 300, 'identical_rows': 0, 'max_abs_score_difference': 11.031276881694794, 'dense_score_max_abs_difference': 0.0, 'bge_score_hash': '97bd90c002e22c0b43f6a75f92885877d91a3da8e4c57c437f556fa097ba4019', 'qwen_score_hash': '94c7489356928eb0ca69e78f6a9c588745ba4811724233d00dc57addde053ad7', 'bge_metadata': '', 'qwen_metadata': 'frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10'}}"
+    },
+    {
+      "name": "reranker identity audit exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\reranker_identity_audit_20261215.json"
+    },
+    {
+      "name": "reranker identity audit covers three datasets",
+      "ok": true,
+      "detail": "['fiqa', 'nfcorpus', 'scifact']"
+    },
+    {
+      "name": "reranker identity audit no identical rows",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "TREC probe summary exists",
@@ -1729,6 +2039,11 @@
       "detail": ""
     },
     {
+      "name": "report includes 4.18 Corrected labels",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "report includes Pool Z",
       "ok": true,
       "detail": ""
@@ -1749,7 +2064,42 @@
       "detail": ""
     },
     {
-      "name": "report includes learned_set_selector_exchange",
+      "name": "report includes learned_set_selector_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes marginal_utility_pilot_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes protected_head_selection_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes global_k25_decomposition_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes selection_regret_analysis_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes local_exchange_selector_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes reranker_identity_audit_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes selection_permutation_{fiqa,nfcorpus,scifact}_20261215",
       "ok": true,
       "detail": ""
     },
@@ -1810,6 +2160,36 @@
     },
     {
       "name": "marginal-utility artifact listed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "old ArguAna value is not in a current table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corrected ArguAna value present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper old ArguAna claim removed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper corrected ArguAna value present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper corrected exchange labels reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper protected-head result reported",
       "ok": true,
       "detail": ""
     },

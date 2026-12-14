@@ -18,6 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from selection_common import (  # noqa: E402
+    audit_reranker_pair,
     bootstrap,
     global_selection,
     pool_ndcg,
@@ -117,6 +118,7 @@ def evaluate_dataset(dataset, data):
                     [r[key] - r[ref] for r in per_query]
                 )
     return {"dataset": dataset, "queries": len(per_query),
+            "report_audit": data[dataset][0].get("report_audit"),
             "summaries": summary, "per_query": per_query}
 
 
@@ -137,6 +139,7 @@ def main():
         bpath = Path(args.bm25[i]) if len(args.bm25) == 3 else Path(args.bm25[0])
         qpath = Path(args.qwen[i]) if len(args.qwen) == 3 else Path(args.qwen[0])
         qrpath = args.qrels[i] if len(args.qrels) == 3 else (args.qrels[0] if args.qrels else None)
+        audit = audit_reranker_pair(dpath, qpath)
         queries = add_gain_labels(
             learned.feature_table(ds, dpath, epath, bpath, qrpath)
         )
@@ -148,6 +151,8 @@ def main():
             qm = learned.score_map(qr)
             if all(d in qm for d in q["docs"]):
                 q["qwen"] = [qm[d] for d in q["docs"]]
+        for q in queries:
+            q["report_audit"] = audit
         data[ds] = queries
     out = {ds: evaluate_dataset(ds, data) for ds in names}
     args.out.parent.mkdir(parents=True, exist_ok=True)

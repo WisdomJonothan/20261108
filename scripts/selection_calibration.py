@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -30,6 +31,7 @@ from sklearn.linear_model import LogisticRegression
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from depth_analysis_common import load_json, load_qrels, ndcg10  # noqa: E402
 from selection_common import (  # noqa: E402
+    audit_reranker_pair,
     bootstrap,
     e5_term,
     global_selection,
@@ -61,6 +63,66 @@ DATASETS = {
     },
 }
 METHODS = ("pool_z", "head_z", "dense100", "robust_z", "rank_fusion", "learned")
+
+
+def _score_hash(path):
+    report = load_json(path)
+    h = hashlib.sha256()
+    for row in sorted(report["rows"], key=lambda r: str(r["qid"])):
+        h.update(str(row["qid"]).encode("utf-8"))
+        for value in row["bge"]:
+            h.update(("%.8f," % float(value)).encode("ascii"))
+    return h.hexdigest()
+
+
+def audit_primary_reports():
+    """Prove that BGE and Qwen primary reports are distinct and aligned.
+
+    This is deliberately stricter than a file-name check: it compares dense
+    mxbai scores, checks the reranker metadata/path, hashes the full score
+    vectors, and requires at least one genuinely different score vector.
+    """
+    out = {}
+    for ds, cfg in DATASETS.items():
+        pair = audit_reranker_pair(cfg["dense"], cfg["qwen"])
+        bge = load_json(cfg["dense"])
+        qwen = load_json(cfg["qwen"])
+        bge_meta = (str(bge.get("reranker", "")) + " " + str(bge.get("protocol", ""))).lower()
+        qwen_meta = (str(qwen.get("reranker", "")) + " " + str(qwen.get("protocol", ""))).lower()
+        if "qwen" in bge_meta:
+            raise ValueError(f"{ds}: BGE report metadata identifies Qwen: {bge_meta}")
+        if "qwen" not in qwen_meta:
+            raise ValueError(f"{ds}: Qwen report metadata does not identify Qwen: {qwen_meta}")
+        br = {str(r["qid"]): r for r in bge["rows"]}
+        qr = {str(r["qid"]): r for r in qwen["rows"]}
+        common = sorted(set(br) & set(qr))
+        if not common:
+            raise ValueError(f"{ds}: no shared query ids")
+        dense_max = 0.0
+        for q in common:
+            bd = [float(x) for x in br[q]["dense"]]
+            qd = [float(x) for x in qr[q]["dense"]]
+            if len(bd) != len(qd):
+                raise ValueError(f"{ds}/{q}: dense vectors have different lengths")
+            if bd:
+                dense_max = max(dense_max, max(abs(a - b) for a, b in zip(bd, qd)))
+        if dense_max > 1e-6:
+            raise ValueError(f"{ds}: dense score slots differ (max={dense_max})")
+        bh, qh = _score_hash(cfg["dense"]), _score_hash(cfg["qwen"])
+        if bh == qh:
+            raise ValueError(f"{ds}: BGE and Qwen score hashes are identical")
+        out[ds] = {
+            "pair_audit": pair,
+            "queries_compared": int(pair["queries_compared"]),
+            "identical_rows": int(pair["identical_rows"]),
+            "max_abs_score_difference": float(pair["max_abs_score_difference"]),
+            "dense_score_max_abs_difference": float(dense_max),
+            "bge_score_hash": bh,
+            "qwen_score_hash": qh,
+            "bge_metadata": bge_meta.strip()[:200],
+            "qwen_metadata": qwen_meta.strip()[:200],
+        }
+    return out
 
 
 def external_dataset(name, mxbai_path, reranker="bge"):
@@ -255,18 +317,28 @@ def evaluate(datasets, do_bootstrap=True, budgets=(25, 40), draws=10000):
             model = models[(name, rr)]
             for q, qrow in entry["queries"].items():
                 values = {}
+                costs = {}
                 for k in budgets:
+                    selected = global_selection(qrow["docs"], qrow["e5rank"], qrow["bmrank"], k)
+                    selected_set = set(selected)
+                    head_union = set(range(min(30, len(qrow["docs"])))) | selected_set
                     for method in METHODS:
                         values[f"k{k}_{method}"] = float(
                             select_scores(qrow, method, k, model if method == "learned" else None)
                         )
-                rows.append({"dataset": name, "reranker": rr, "qid": q, **values})
+                        # Head Z needs reranker scores for the original top-30
+                        # in addition to the selected pool.  Other methods
+                        # only rerank the selected K documents.
+                        costs[f"cost_k{k}_{method}"] = int(
+                            len(head_union) if method == "head_z" else len(selected_set)
+                        )
+                rows.append({"dataset": name, "reranker": rr, "qid": q, **values, **costs})
     summary = {
         "protocol": "fixed RRF K selection; same selected set, only fusion/calibration changes",
         "methods": list(METHODS),
         "budgets": list(budgets),
         "learned": "logistic regression on [pool-z dense, pool-z reranker, E5 support]; leave-dataset-out for primary, train on all three primary datasets for external",
-        "means": {}, "comparisons_vs_pool_z": {},
+        "means": {}, "comparisons_vs_pool_z": {}, "mean_rerank_cost": {},
     }
     for ds in sorted({r["dataset"] for r in rows}):
         for rr in ("bge", "qwen"):
@@ -277,6 +349,9 @@ def evaluate(datasets, do_bootstrap=True, budgets=(25, 40), draws=10000):
                 for method in METHODS:
                     summary["means"][f"{ds}|{rr}|k{k}|{method}"] = float(
                         np.mean([r[f"k{k}_{method}"] for r in cell])
+                    )
+                    summary["mean_rerank_cost"][f"{ds}|{rr}|k{k}|{method}"] = float(
+                        np.mean([r[f"cost_k{k}_{method}"] for r in cell])
                     )
                 if do_bootstrap:
                     base = np.asarray([r[f"k{k}_pool_z"] for r in cell])
@@ -302,6 +377,7 @@ def main():
     if args.extra_name:
         datasets.update(external_dataset(args.extra_name, args.extra_mxbai_report, args.extra_reranker))
     result = evaluate(datasets, draws=args.draws)
+    result["summary"]["report_audit"] = audit_primary_reports()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(result["summary"], ensure_ascii=False, indent=1))

@@ -1,0 +1,62 @@
+{
+ "protocol": "Compare primary BGE and Qwen reports: metadata/path guard, pairwise reranker score equality, mxbai dense score equality, and full per-query score hashes.  Histories do not carry a cryptographic model signature; this audit detects accidental slot swaps but not an adversarial relabeling of an entire cache.",
+ "datasets": {
+  "fiqa": {
+   "pair_audit": {
+    "bge_path": "D:\\RETECO\\github_repo\\results\\analysis\\fiqa_untouched_20261213.json.gz",
+    "qwen_path": "D:\\RETECO\\github_repo\\results\\analysis\\qwen_fiqa_20261213.json.gz",
+    "queries_compared": 648,
+    "identical_rows": 0,
+    "max_abs_score_difference": 11.404296875,
+    "bge_report_protocol": "bge-reranker-v2-m3 public",
+    "qwen_report_protocol": "frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10"
+   },
+   "queries_compared": 648,
+   "identical_rows": 0,
+   "max_abs_score_difference": 11.404296875,
+   "dense_score_max_abs_difference": 0.0,
+   "bge_score_hash": "d2b61bf9a48337577a5821b6d980fd52088a7bf3851e4c2bddc0f46626c99294",
+   "qwen_score_hash": "e15d2702381db204ea24e4753619dfff7cb45aeea1e6294521e233e83bb4b439",
+   "bge_metadata": "bge-reranker-v2-m3 public",
+   "qwen_metadata": "frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10"
+  },
+  "nfcorpus": {
+   "pair_audit": {
+    "bge_path": "D:\\RETECO\\github_repo\\results\\analysis\\nfcorpus_official_depth_20261213.json.gz",
+    "qwen_path": "D:\\RETECO\\github_repo\\results\\analysis\\qwen_nfcorpus_20261213.json.gz",
+    "queries_compared": 323,
+    "identical_rows": 0,
+    "max_abs_score_difference": 11.0830078125,
+    "bge_report_protocol": "",
+    "qwen_report_protocol": "frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10"
+   },
+   "queries_compared": 323,
+   "identical_rows": 0,
+   "max_abs_score_difference": 11.0830078125,
+   "dense_score_max_abs_difference": 0.0,
+   "bge_score_hash": "abe37c97f1539881dc222882cfdb4785013446eac00bd5a77ded1969f220a87b",
+   "qwen_score_hash": "de5522efa53d741f48e86dc476f1e33fcae3105b396ea68b64d8d7a77766d0bb",
+   "bge_metadata": "",
+   "qwen_metadata": "frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10"
+  },
+  "scifact": {
+   "pair_audit": {
+    "bge_path": "D:\\RETECO\\github_repo\\results\\analysis\\scifact_official_depth_20261213.json.gz",
+    "qwen_path": "D:\\RETECO\\github_repo\\results\\analysis\\qwen_scifact_20261213.json.gz",
+    "queries_compared": 300,
+    "identical_rows": 0,
+    "max_abs_score_difference": 11.031276881694794,
+    "bge_report_protocol": "",
+    "qwen_report_protocol": "frozen mxbai top100 -> Qwen3-Reranker-0.6B, official nDCG@10"
+   },
+   "queries_compared": 300,
+   "identical_rows": 0,
+   "max_abs_score_difference": 11.031276881694794,
+   "dense_score_max_abs_difference": 0.0,
+   "bge_score_hash": "97bd90c002e22c0b43f6a75f92885877d91a3da8e4c57c437f556fa097ba4019",
+   "qwen_score_hash": "94c7489356928eb0ca69e78f6a9c588745ba4811724233d00dc57addde053ad7",
+   "bge_metadata": "",
+   "qwen_metadata": "frozen mxbai top100 -> qwen3-reranker-0.6b, official ndcg@10"
+  }
+ }
+}

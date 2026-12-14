@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from depth_analysis_common import ndcg10  # noqa: E402
 from learned_set_selector import feature_frame  # noqa: E402
 from selection_common import bootstrap, e5_term, global_selection  # noqa: E402
-from selection_calibration import all_primary  # noqa: E402
+from selection_calibration import all_primary, audit_primary_reports  # noqa: E402
 
 R_VALUES = (0, 5, 10, 15, 20)
 POLICIES = ("retain_high", "filter_bottom")
@@ -38,6 +38,12 @@ def zscore(x):
 
 
 def query_rows(qrow):
+    """Return candidate indices plus the scores actually available at stage 1.
+
+    ``raw_r`` is retained so a policy can standardize only the reranker scores
+    it really computes.  It must never standardize with scores from documents
+    that the policy chooses not to rerank.
+    """
     docs = qrow["docs"]
     sel = global_selection(docs, qrow["e5rank"], qrow["bmrank"], 25)
     dense = np.asarray(qrow["dense"], float)
@@ -45,7 +51,7 @@ def query_rows(qrow):
     z_d, _, _ = zscore(dense[sel])
     z_r, _, _ = zscore(rerank[sel])
     X = feature_frame(qrow)[np.asarray(sel, dtype=int)]
-    return sel, z_d, z_r, X
+    return sel, z_d, z_r, X, dense[sel].copy(), rerank[sel].copy()
 
 
 def fused_ndcg(docs, sel, z_d, z_r, e5rank, rel, topk=10):
@@ -60,8 +66,11 @@ def build_table(entry):
         qrow = entry["queries"][q]
         if len(qrow["docs"]) < 40:
             continue
-        sel, z_d, z_r, X = query_rows(qrow)
-        table[q] = {"qrow": qrow, "sel": sel, "z_d": z_d, "z_r": z_r, "X": X}
+        sel, z_d, z_r, X, raw_d, raw_r = query_rows(qrow)
+        table[q] = {
+            "qrow": qrow, "sel": sel, "z_d": z_d, "z_r": z_r, "X": X,
+            "raw_d": raw_d, "raw_r": raw_r,
+        }
     return table
 
 
@@ -84,25 +93,45 @@ def train_models(tables, reranker):
 
 
 def run_policy(item, pred, policy, r):
+    """Apply a causal retain/filter policy and return (nDCG, rerank count).
+
+    Both branches standardize only the reranker scores that are actually used:
+    retained documents use the model prediction, reranked documents use their
+    real score, and dropped documents use neither.  In particular, changing a
+    score of a document that this policy does not rerank cannot change output.
+    """
     qrow = item["qrow"]; docs = qrow["docs"]; sel = item["sel"]
     order = np.argsort(-pred, kind="stable")
+    raw_r = np.asarray(item["raw_r"], float)
+    raw_d = np.asarray(item["raw_d"], float)
+    r = int(r)
     if policy == "retain_high":
         keep = np.ones(len(sel), dtype=bool)
-        z_r = item["z_r"].copy()
-        z_r[order[:r]] = pred[order[:r]]
-        eval_sel = sel
+        if r == 0:
+            z_r = zscore(raw_r)[0]
+            z_d = zscore(raw_d)[0]
+            eval_sel = sel
+        else:
+            retained = order[:r]
+            reranked = np.setdiff1d(np.arange(len(sel)), retained)
+            z_r = np.empty(len(sel), float)
+            # Each used group is standardized internally; no uncomputed score
+            # enters either the prediction or the normalization.
+            z_r[retained] = zscore(pred[retained])[0]
+            z_r[reranked] = zscore(raw_r[reranked])[0]
+            z_d = zscore(raw_d)[0]
+            eval_sel = sel
         cost = len(sel) - r
     else:  # filter_bottom
         drop = set(order[-r:].tolist()) if r else set()
         keep = np.asarray([i not in drop for i in range(len(sel))])
         eval_sel = [sel[i] for i in range(len(sel)) if keep[i]]
-        z_r = item["z_r"][keep]
-        z_d = item["z_d"][keep]
+        z_r = zscore(raw_r[keep])[0]
+        z_d = zscore(raw_d[keep])[0]
         cost = len(sel) - r
-    if policy == "retain_high":
-        z_d = item["z_d"]
     value = fused_ndcg(docs, eval_sel, z_d, z_r, qrow["e5rank"], qrow["rel"])
     return value, cost
+
 
 
 def main():
@@ -111,6 +140,7 @@ def main():
     ap.add_argument("--draws", type=int, default=2000)
     args = ap.parse_args()
     datasets = all_primary()
+    report_audit = audit_primary_reports()
     tables = {}
     for key, entry in datasets.items():
         ds, rr = key.split("::")
@@ -153,6 +183,7 @@ def main():
         "features": "learned_set_selector.FEATURES",
         "policies": list(POLICIES), "r_values": list(R_VALUES),
         "budget": 25, "summaries": summaries, "comparisons": comps,
+        "report_audit": report_audit,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

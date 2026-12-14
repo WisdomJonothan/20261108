@@ -61,6 +61,11 @@ def ndcg_matrix(S, dense, rerank, e5rank, rel, docs):
     return dc / ideal if ideal else np.zeros(n)
 
 
+def permutation_matrix(n, m, rng):
+    """Return m independent permutations of 0..n-1, each without replacement."""
+    return np.stack([rng.permutation(n) for _ in range(m)])
+
+
 def permutation_means(matrix, draws, seed):
     n = matrix.shape[0]
     rng = np.random.default_rng(seed)
@@ -69,7 +74,9 @@ def permutation_means(matrix, draws, seed):
     chunk = 1000
     for start in range(0, draws, chunk):
         m = min(chunk, draws - start)
-        idx = rng.integers(0, n, size=(m, n))
+        # True permutation without replacement.  The earlier implementation used
+        # rng.integers (bootstrap resampling), which is not a query permutation.
+        idx = permutation_matrix(n, m, rng)
         out[start:start + m] = matrix[rows[None, :], idx].mean(axis=1)
     return out
 

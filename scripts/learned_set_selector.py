@@ -35,10 +35,11 @@ import lightgbm as lgb
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from depth_analysis_common import ndcg10  # noqa: E402
+from depth_analysis_common import dcg, ndcg10  # noqa: E402
 from selection_calibration import (  # noqa: E402
     DATASETS,
     all_primary,
+    audit_primary_reports,
     external_dataset,
 )
 from selection_common import (  # noqa: E402
@@ -165,30 +166,60 @@ def fixed_pool_metric(qrow, indices):
 
 
 def marginal_labels(qrow, k=25):
+    """Full k x (100-k) exchange marginal labels, with the correct sign.
+
+    For inside document i, ``-mean_j delta(i,j)`` is its *retention value*:
+    replacing an important document lowers nDCG, so the sign flip makes a
+    positive label mean "this document should be kept".  For outside document
+    j, ``mean_i delta(i,j)`` is its exchange value.  All outside documents are
+    labelled; no unevaluated document gets a neutral pseudo-label.
+
+    The metric M is the fixed top-100 calibrated equal-z dense+reranker fusion
+    with E5 support, so the label measures candidate membership rather than a
+    changing within-pool scale.  Each row's ideal DCG is fixed by the query's
+    full qrels, exactly as in ndcg10().
+    """
     docs = qrow["docs"]
     base = list(global_selection(docs, qrow["e5rank"], qrow["bmrank"], k))
-    base_set = set(base)
-    base_metric = fixed_pool_metric(qrow, base)
+    base = np.asarray(base, dtype=int)
+    base_set = set(base.tolist())
+    outside = np.asarray([i for i in range(len(docs)) if i not in base_set], dtype=int)
     labels = np.zeros(len(docs), dtype=np.float32)
-    rrf = triple_rrf_scores(docs, qrow["e5rank"], qrow["bmrank"])
-    # sample the strongest alternatives outside the frozen set by RRF
-    outside = [i for i in range(len(docs)) if i not in base_set]
-    outside.sort(key=lambda i: (-rrf[i], i))
-    alternatives = outside[:12]
-    if not base or not alternatives:
+    if len(base) == 0 or len(outside) == 0:
         return labels
-    # exact 25*12 exchange grid keeps cardinality fixed and is small enough
-    deltas = np.zeros((len(base), len(alternatives)), dtype=float)
-    for ii, i in enumerate(base):
-        for jj, j in enumerate(alternatives):
-            swapped = [x for x in base if x != i] + [j]
-            deltas[ii, jj] = fixed_pool_metric(qrow, swapped) - base_metric
-    inside_sum = deltas.mean(axis=1)
+    dense = np.asarray(qrow["dense"], float)
+    rerank = np.asarray(qrow["rerank"], float)
+    all_idx = np.arange(len(docs))
+    md, sd = float(dense.mean()), float(dense.std(ddof=0))
+    mr, sr = float(rerank.mean()), float(rerank.std(ddof=0))
+    fused = ((dense - md) / (sd or 1.0)) + ((rerank - mr) / (sr or 1.0))
+    fused = fused + e5_term(docs, qrow["e5rank"])
+    rel = qrow["rel"]
+    rel_vec = np.asarray([float(rel.get(d, 0)) for d in docs], dtype=float)
+    discounts = 1.0 / np.log2(2.0 + np.arange(10, dtype=float))
+    ideal = sorted((float(v) for v in rel.values()), reverse=True)[:10]
+    denom = float(dcg(ideal)) if ideal else 0.0
+    base_rel = rel_vec[base]
+    out_rel = rel_vec[outside]
+    base_scores = fused[base]
+    base_order = np.argsort(-base_scores, kind="stable")[:10]
+    base_dcg = float(np.sum(base_rel[base_order] * discounts[:len(base_order)]))
+    base_metric = base_dcg / denom if denom else 0.0
+    # Vectorised over all outside alternatives for each inside position.
+    deltas = np.empty((len(base), len(outside)), dtype=float)
+    m = len(outside)
+    for ii in range(len(base)):
+        mat = np.tile(base_scores, (m, 1))
+        mat[:, ii] = fused[outside]
+        cols = np.argsort(-mat, axis=1, kind="stable")[:, :10]
+        gains = np.where(cols == ii, out_rel[:, None], base_rel[cols])
+        dcg_vals = np.sum(gains * discounts[:cols.shape[1]], axis=1)
+        metrics = dcg_vals / denom if denom else np.zeros(m)
+        deltas[ii, :] = metrics - base_metric
+    inside_sum = -deltas.mean(axis=1)
     outside_sum = deltas.mean(axis=0)
-    for idx, val in zip(base, inside_sum):
-        labels[idx] = val
-    for idx, val in zip(alternatives, outside_sum):
-        labels[idx] = val
+    labels[base] = inside_sum
+    labels[outside] = outside_sum
     return labels
 
 
@@ -199,7 +230,12 @@ def grade_from_utility(u):
 
 
 def gather_primary(datasets):
-    """Return per-dataset query rows with BGE/Qwen scores, features and labels."""
+    """Return per-dataset query rows with per-reranker utility labels.
+
+    Features never contain BGE/Qwen scores.  Utility labels are computed
+    separately for BGE and Qwen with their own full 25x75 exchange grid; the
+    earlier averaged label and 25x12 subsample are intentionally not used.
+    """
     grouped = {}
     for key, entry in datasets.items():
         name, rr = key.split("::")
@@ -211,44 +247,41 @@ def gather_primary(datasets):
         for q, qrow in base_entry["queries"].items():
             if q not in rr_entries.get("qwen", {}).get("queries", {}):
                 continue
-            qr = rr_entries["qwen"]["queries"][q]
-            # qwen has its own rerank vector; features still use first stage
-            qrows[q] = {
+            qwen_row = rr_entries["qwen"]["queries"][q]
+            # Features use first-stage signals only (no rerank score).
+            item = {
                 "base": qrow,
-                "rerank_qwen": qr["rerank"],
+                "rerank_qwen": qwen_row["rerank"],
                 "X": feature_frame(qrow),
                 "rel": qrow["rel"],
             }
-        data[ds] = qrows
-    # utility labels need per-reranker metric; construct per query and average
-    for ds, qrows in data.items():
-        for q, item in qrows.items():
-            base = item["base"]; qr = item["rerank_qwen"]
-            b = dict(base)
-            q = dict(base)
-            b["rerank"] = base["rerank"]
-            q["rerank"] = qr
-            ub = marginal_labels(b, 25)
-            uq = marginal_labels(q, 25)
-            u = 0.5 * (ub + uq)
-            item["utility"] = u
+            b = dict(qrow)
+            b["rerank"] = qrow["rerank"]
+            qq = dict(qrow)
+            qq["rerank"] = qwen_row["rerank"]
+            item["utility_bge"] = marginal_labels(b, 25)
+            item["utility_qwen"] = marginal_labels(qq, 25)
             item["relevance"] = np.asarray(
-                [1.0 if base["rel"].get(d, 0) > 0 else 0.0 for d in base["docs"]], dtype=np.float32
+                [1.0 if qrow["rel"].get(d, 0) > 0 else 0.0 for d in qrow["docs"]],
+                dtype=np.float32,
             )
-            item["ids"] = base["docs"]
-        print(f"labels {ds}: {len(qrows)} queries", flush=True)
+            item["ids"] = qrow["docs"]
+            qrows[q] = item
+        data[ds] = qrows
+        print(f"labels {ds}: {len(qrows)} queries (full 25x75 per reranker)", flush=True)
     return data
 
 
-def frame_from_queries(qrows, label_field, folds):
+def frame_from_queries(qrows, label_field, folds, reranker_key="bge"):
     Xs, ys, gs, qids = [], [], [], []
+    ykey = "utility_" + reranker_key
     for q in sorted(qrows):
         item = qrows[q]
         if not folds(q):
             continue
         X = item["X"]
         if label_field == "utility":
-            y = grade_from_utility(item["utility"])
+            y = grade_from_utility(item[ykey])
         else:
             y = item["relevance"].astype(np.int32)
         Xs.append(X); ys.append(y); gs.append(len(y)); qids.append(q)
@@ -311,8 +344,20 @@ def make_external_data(extra_name, path, reranker="bge"):
     entry = entries[key]
     out = {}
     for q, qrow in entry["queries"].items():
-        out[q] = {"base": qrow, "rerank_qwen": qrow["rerank"], "X": feature_frame(qrow),
-                  "rel": qrow["rel"]}
+        item = {
+            "base": qrow,
+            "rerank_qwen": qrow["rerank"],
+            "X": feature_frame(qrow),
+            "rel": qrow["rel"],
+        }
+        item["utility_bge"] = marginal_labels(qrow, 25)
+        item["utility_qwen"] = item["utility_bge"]
+        item["relevance"] = np.asarray(
+            [1.0 if qrow["rel"].get(d, 0) > 0 else 0.0 for d in qrow["docs"]],
+            dtype=np.float32,
+        )
+        item["ids"] = qrow["docs"]
+        out[q] = item
     return {extra_name: out}
 
 
@@ -324,6 +369,7 @@ def main():
     ap.add_argument("--only-extra", action="store_true")
     args = ap.parse_args()
     datasets = all_primary()
+    report_audit = audit_primary_reports()
     data = gather_primary(datasets)
     rows = []
     models_report = {}
@@ -348,7 +394,9 @@ def main():
                     for train_ds, qrowmap in data.items():
                         if train_ds == ds:
                             continue
-                        X, y, g, _ = frame_from_queries(qrowmap, "utility", lambda q: True)
+                        X, y, g, _ = frame_from_queries(
+                            qrowmap, "utility", lambda q: True, reranker_key=rr
+                        )
                         Xs.append(X); ys.append(y); gs.extend(g)
                     X = np.vstack(Xs); y = np.concatenate(ys)
                 model = train_model(X, y, gs)
@@ -375,7 +423,9 @@ def main():
         for label_field in ("relevance", "utility"):
             Xs, ys, gs = [], [], []
             for ds, qrowmap in data.items():
-                X, y, g, _ = frame_from_queries(qrowmap, label_field, lambda q: True)
+                X, y, g, _ = frame_from_queries(
+                    qrowmap, label_field, lambda q: True, reranker_key="bge"
+                )
                 Xs.append(X); ys.append(y); gs.extend(g)
             model = train_model(np.vstack(Xs), np.concatenate(ys), gs)
             vals = evaluate_selector(qmap, model, "bge", 25)
@@ -402,9 +452,17 @@ def main():
             key = f"{r['dataset']}|{r['reranker']}|{r['label']}"
             summaries[key] = {k: v for k, v in r.items() if k not in ("kind",)}
     out = {
-        "protocol": "LightGBM LambdaRank selector; first-stage features only; leave-one-dataset-out primary; external trained on all primary",
+        "protocol": (
+            "LightGBM LambdaRank selector; first-stage features only; "
+            "leave-one-dataset-out primary; external trained on all primary; "
+            "utility labels are full 25x75 exchanges per reranker with "
+            "retention value -mean_j delta(i,j) for inside docs"
+        ),
         "features": list(FEATURES),
         "label_variants": ["relevance", "utility"],
+        "exchange_grid": {"inside": 25, "outside": 75, "pairs_per_query_per_reranker": 1875},
+        "utility_label_sign": "inside=-mean(delta); outside=mean(delta)",
+        "reranker_audit": report_audit,
         "summaries": summaries,
         "comparisons_vs_rrf": comparisons,
     }
