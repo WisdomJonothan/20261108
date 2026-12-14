@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 485,
+  "n_checks": 492,
   "n_failures": 0,
   "checks": [
     {
@@ -2214,6 +2214,26 @@
       "detail": ""
     },
     {
+      "name": "report includes 4.22 Blinded audit package",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes blind_audit_package_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes blind_audit_sheets_20261215.zip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_blind_audit_package.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "stale FiQA -0.01568 removed",
       "ok": true,
       "detail": ""
@@ -2294,6 +2314,11 @@
       "detail": ""
     },
     {
+      "name": "paper blind audit package status stated",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "SciDocs frozen K25 negative result reported",
       "ok": true,
       "detail": ""
@@ -2367,6 +2392,16 @@
       "name": "second-phase artifact exists: budgeted_system_benchmark_scifact_20261215.json",
       "ok": true,
       "detail": "D:\\RETECO\\github_repo\\results\\analysis\\budgeted_system_benchmark_scifact_20261215.json"
+    },
+    {
+      "name": "second-phase artifact exists: blind_audit_package_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\blind_audit_package_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: blind_audit_sheets_20261215.zip",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\blind_audit_sheets_20261215.zip"
     },
     {
       "name": "two-stage macro baseline",

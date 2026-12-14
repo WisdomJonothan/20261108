@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "n_checks": 33,
+  "n_failures": 0,
+  "checks": [
+    {
+      "name": "blind audit status prepared-only",
+      "passed": true
+    },
+    {
+      "name": "blind audit does not claim human labels",
+      "passed": true
+    },
+    {
+      "name": "blind audit count in 150-200",
+      "passed": true
+    },
+    {
+      "name": "blind audit n matches items",
+      "passed": true
+    },
+    {
+      "name": "blind audit dataset counts",
+      "passed": true
+    },
+    {
+      "name": "blind audit role counts",
+      "passed": true
+    },
+    {
+      "name": "blind audit roles blinded",
+      "passed": true
+    },
+    {
+      "name": "blind audit item ids unique",
+      "passed": true
+    },
+    {
+      "name": "blind audit all have query/doc",
+      "passed": true
+    },
+    {
+      "name": "blind audit key matches items",
+      "passed": true
+    },
+    {
+      "name": "blind audit no labels in items",
+      "passed": true
+    },
+    {
+      "name": "blind audit zip names exact",
+      "passed": true
+    },
+    {
+      "name": "blind audit readme prepared-only",
+      "passed": true
+    },
+    {
+      "name": "blind audit readme grading rubric",
+      "passed": true
+    },
+    {
+      "name": "blind audit CSV row counts",
+      "passed": true
+    },
+    {
+      "name": "blind audit CSV headers",
+      "passed": true
+    },
+    {
+      "name": "blind audit sheets only blinded columns",
+      "passed": true
+    },
+    {
+      "name": "blind audit grades blank",
+      "passed": true
+    },
+    {
+      "name": "blind audit sheet item sets",
+      "passed": true
+    },
+    {
+      "name": "blind audit sheet order differs",
+      "passed": true
+    },
+    {
+      "name": "blind audit sheet A unique",
+      "passed": true
+    },
+    {
+      "name": "blind audit sheet B unique",
+      "passed": true
+    },
+    {
+      "name": "blind audit CSV text matches package",
+      "passed": true
+    },
+    {
+      "name": "blind audit no provenance leaked",
+      "passed": true
+    },
+    {
+      "name": "report names blind audit: blind_audit_package_20261215.json.gz",
+      "passed": true
+    },
+    {
+      "name": "report names blind audit: blind_audit_sheets_20261215.zip",
+      "passed": true
+    },
+    {
+      "name": "report names blind audit: blind_audit_package.py",
+      "passed": true
+    },
+    {
+      "name": "report names blind audit: test_blind_audit_package.py",
+      "passed": true
+    },
+    {
+      "name": "report names blind audit: 189 unique disputed",
+      "passed": true
+    },
+    {
+      "name": "report names blind audit: not a completed double-blind audit",
+      "passed": true
+    },
+    {
+      "name": "paper names blind audit status: blinded audit package",
+      "passed": true
+    },
+    {
+      "name": "paper names blind audit status: 189 disputed",
+      "passed": true
+    },
+    {
+      "name": "paper names blind audit status: not completed",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "metric": "blind audit package structure; no human labels"
+}
