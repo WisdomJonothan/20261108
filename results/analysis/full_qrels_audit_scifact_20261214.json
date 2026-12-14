@@ -1,0 +1,73 @@
+{
+ "dataset": "scifact",
+ "qrels": "default mapping",
+ "qrels_queries": 300,
+ "cache_dir": "D:\\RETECO\\github_repo\\results\\analysis",
+ "files_checked": 6,
+ "files_passed": 6,
+ "files_failed": 0,
+ "failures": [],
+ "entries": [
+  {
+   "file": "bm25_scifact_20261213.json.gz",
+   "dataset": "scifact",
+   "rows": 300,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "bm25_scifact_v2_20261213.json.gz",
+   "dataset": "scifact",
+   "rows": 300,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "qwen_bm25_scifact_20261213.json.gz",
+   "dataset": "scifact",
+   "rows": 300,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "qwen_scifact_20261213.json.gz",
+   "dataset": "scifact",
+   "rows": 300,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "scifact_official_depth_20261213.json.gz",
+   "dataset": "scifact",
+   "rows": 300,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "scifact_tuned_bge_official_20261213.json.gz",
+   "dataset": "scifact",
+   "rows": 300,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  }
+ ],
+ "protocol": "cached positives must equal official qrels positives for covered queries; cache rel is never used as the evaluation source"
+}

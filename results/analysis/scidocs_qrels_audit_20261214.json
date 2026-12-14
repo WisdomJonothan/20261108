@@ -1,0 +1,43 @@
+{
+ "dataset": "scidocs",
+ "qrels": "/homeC/wujiaheng/RETECO/incoming/scidocs.zip::scidocs/qrels/test.tsv",
+ "qrels_queries": 1000,
+ "cache_dir": ".",
+ "files_checked": 3,
+ "files_passed": 3,
+ "files_failed": 0,
+ "failures": [],
+ "entries": [
+  {
+   "file": "e5_scidocs_20261214.json.gz",
+   "dataset": "scidocs",
+   "rows": 1000,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "e5_scidocs_fixed_20261214.json.gz",
+   "dataset": "scidocs",
+   "rows": 1000,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "qwen_e5_scidocs_20261214.json.gz",
+   "dataset": "scidocs",
+   "rows": 1000,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  }
+ ],
+ "protocol": "cached positives must equal official qrels positives for covered queries; cache rel is never used as the evaluation source"
+}

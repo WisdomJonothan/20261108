@@ -19,7 +19,7 @@ import numpy as np
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from depth_analysis_common import mean_ci, ndcg10
+from depth_analysis_common import load_qrels, mean_ci, ndcg10
 
 RATIOS = [(30, 0), (28, 2), (20, 10), (10, 20), (2, 28), (0, 30)]
 
@@ -97,11 +97,13 @@ def main():
     ap.add_argument("--dense-report", type=Path, required=True)
     ap.add_argument("--bm25-report", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--qrels", default=None, help="TSV or archive.zip::member")
     args = ap.parse_args()
 
+    qrels = load_qrels(args.dataset, args.qrels)
     dense = row_map(load_report(args.dense_report))
     bm25 = row_map(load_report(args.bm25_report))
-    qids = sorted(set(dense) & set(bm25))
+    qids = sorted(set(dense) & set(bm25) & set(qrels))
     print(f"{args.dataset}: {len(qids)} queries", flush=True)
 
     per_query = []
@@ -111,7 +113,7 @@ def main():
         bm25_docs = [str(x) for x in br["docs"]]
         dense_map = {str(d): float(s) for d, s in zip(dr["docs"], dr["bge"])}
         bm25_map = {str(d): float(s) for d, s in zip(br["docs"], br["bge"])}
-        rel = {str(d): int(g) for d, g in dr["rel"].items()}
+        rel = {str(d): int(g) for d, g in qrels[qid].items()}
         gold = {d for d, g in rel.items() if g > 0}
 
         fixed100 = round_robin(bm25_docs, dense_docs, 100)

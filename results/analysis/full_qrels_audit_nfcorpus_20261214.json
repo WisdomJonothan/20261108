@@ -1,0 +1,73 @@
+{
+ "dataset": "nfcorpus",
+ "qrels": "default mapping",
+ "qrels_queries": 323,
+ "cache_dir": "D:\\RETECO\\github_repo\\results\\analysis",
+ "files_checked": 6,
+ "files_passed": 6,
+ "files_failed": 0,
+ "failures": [],
+ "entries": [
+  {
+   "file": "bm25_nfcorpus_20261213.json.gz",
+   "dataset": "nfcorpus",
+   "rows": 323,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "bm25_nfcorpus_v2_20261213.json.gz",
+   "dataset": "nfcorpus",
+   "rows": 323,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "nfcorpus_official_depth_20261213.json.gz",
+   "dataset": "nfcorpus",
+   "rows": 323,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "nfcorpus_tuned_bge_official_20261213.json.gz",
+   "dataset": "nfcorpus",
+   "rows": 323,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "qwen_bm25_nfcorpus_20261213.json.gz",
+   "dataset": "nfcorpus",
+   "rows": 323,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "qwen_nfcorpus_20261213.json.gz",
+   "dataset": "nfcorpus",
+   "rows": 323,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  }
+ ],
+ "protocol": "cached positives must equal official qrels positives for covered queries; cache rel is never used as the evaluation source"
+}

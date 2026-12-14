@@ -19,6 +19,7 @@ QRELS = {
     "scifact": ("D:/RETECO/experiments/second-retriever-scifact-20261203/scifact.zip", "scifact/qrels/test.tsv"),
     "nfcorpus": ("D:/RETECO/experiments/source-corroboration-nfcorpus-20261203/nfcorpus.zip", "nfcorpus/qrels/test.tsv"),
     "fiqa": ("D:/RETECO/data/fiqa/qrels/test.tsv", None),
+    "scidocs": ("/homeC/wujiaheng/RETECO/incoming/scidocs.zip", "scidocs/qrels/test.tsv"),
 }
 
 
@@ -31,24 +32,40 @@ def load_json(path: Path | str) -> dict:
         return json.load(stream)
 
 
-def load_qrels(dataset: str) -> dict[str, dict[str, int]]:
+def read_qrels(path, member=None):
+    """Read a qrels TSV, optionally from a member of a zip archive."""
+    if member is None:
+        with open(path, encoding="utf-8") as stream:
+            lines = stream.read().splitlines()
+    else:
+        with zipfile.ZipFile(path) as archive:
+            lines = archive.read(member).decode("utf-8").splitlines()
+    out = {}
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        qid, docid, grade = line.split("	")[:3]
+        out.setdefault(str(qid), {})[str(docid)] = int(grade)
+    return out
+
+
+def load_qrels(dataset, path=None):
+    """Load full official qrels.
+
+    ``path`` may be a qrels TSV or ``archive.zip::member``.  An explicit path
+    is preferred so cluster runs do not depend on one machine's layout.
+    """
+    if path:
+        text = str(path)
+        if "::" in text:
+            archive, member = text.split("::", 1)
+            return read_qrels(archive, member)
+        return read_qrels(text)
     key = dataset.lower()
-    for name, (path, member) in QRELS.items():
+    for name, (qpath, member) in QRELS.items():
         if name in key:
-            if member is None:
-                with open(path, encoding="utf-8") as stream:
-                    lines = stream.read().splitlines()
-            else:
-                with zipfile.ZipFile(path) as archive:
-                    lines = archive.read(member).decode("utf-8").splitlines()
-            out: dict[str, dict[str, int]] = {}
-            for line in lines[1:]:
-                if not line.strip():
-                    continue
-                qid, docid, grade = line.split("\t")[:3]
-                out.setdefault(str(qid), {})[str(docid)] = int(grade)
-            return out
-    raise SystemExit(f"no qrels mapping for {dataset!r}")
+            return read_qrels(qpath, member)
+    raise SystemExit(f"no qrels mapping for {dataset!r}; pass --qrels")
 
 
 def dcg(grades) -> float:

@@ -9,6 +9,7 @@ therefore a sensitivity check, not a claim of nine independent replications.
 """
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
 import sys
@@ -17,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from depth_analysis_common import ndcg10
+from depth_analysis_common import load_qrels, ndcg10
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results/analysis/cross_dataset_multiplicity_20261214.json"
@@ -46,11 +47,11 @@ def load(path):
         return json.load(f)
 
 
-def ndcg_at(row, k):
+def ndcg_at(row, k, rel):
     n = min(k, len(row["docs"]))
     order = np.argsort(-np.asarray(row["bge"][:n], dtype=float), kind="mergesort")
     ranking = [row["docs"][i] for i in order[:10]]
-    return ndcg10(ranking, row["rel"])
+    return ndcg10(ranking, rel)
 
 
 def bootstrap_gain(g, B=4000, seed=20261214):
@@ -87,13 +88,25 @@ def bh(pvals):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--qrels", action="append", default=[], metavar="DATASET=PATH",
+                    help="override qrels path; repeat for datasets")
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args()
+    overrides = {}
+    for item in args.qrels:
+        if "=" not in item:
+            raise SystemExit("--qrels must be DATASET=PATH")
+        key, value = item.split("=", 1)
+        overrides[key] = value
+    qrels = {dataset: load_qrels(dataset, overrides.get(dataset)) for dataset in DATASETS}
     cells = []
     for dataset, specs in DATASETS.items():
         for setting, name in specs.items():
             rows = {str(r["qid"]): r for r in load(name)["rows"]}
             gains = []
             for qid, r in rows.items():
-                gains.append(ndcg_at(r, 100) - ndcg_at(r, 30))
+                gains.append(ndcg_at(r, 100, qrels[dataset][qid]) - ndcg_at(r, 30, qrels[dataset][qid]))
             mean, ci, p = bootstrap_gain(gains)
             cells.append({
                 "dataset": dataset,
@@ -115,7 +128,8 @@ def main():
         "note": "Queries are paired within dataset; the nine tests reuse query sets across settings, so Holm/BH is a sensitivity check rather than nine independent replications.",
         "cells": cells,
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(payload, ensure_ascii=False, indent=1))
 
 

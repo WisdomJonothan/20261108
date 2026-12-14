@@ -1,0 +1,84 @@
+{
+ "dataset": "fiqa",
+ "qrels": "default mapping",
+ "qrels_queries": 648,
+ "cache_dir": "D:\\RETECO\\github_repo\\results\\analysis",
+ "files_checked": 5,
+ "files_passed": 3,
+ "files_failed": 2,
+ "failures": [
+  {
+   "file": "fiqa_untouched_20261213.json.gz",
+   "dataset": "FiQA test (untouched)",
+   "rows": 648,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 244,
+   "missing_positive_documents": 420,
+   "extra_positive_documents": 0,
+   "status": "failed"
+  },
+  {
+   "file": "qwen_fiqa_20261213.json.gz",
+   "dataset": "FiQA test (untouched)",
+   "rows": 648,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 244,
+   "missing_positive_documents": 420,
+   "extra_positive_documents": 0,
+   "status": "failed"
+  }
+ ],
+ "entries": [
+  {
+   "file": "bm25_fiqa_20261213.json.gz",
+   "dataset": "fiqa",
+   "rows": 648,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "bm25_fiqa_v2_20261213.json.gz",
+   "dataset": "fiqa",
+   "rows": 648,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "fiqa_untouched_20261213.json.gz",
+   "dataset": "FiQA test (untouched)",
+   "rows": 648,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 244,
+   "missing_positive_documents": 420,
+   "extra_positive_documents": 0,
+   "status": "failed"
+  },
+  {
+   "file": "qwen_bm25_fiqa_20261213.json.gz",
+   "dataset": "fiqa",
+   "rows": 648,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 0,
+   "missing_positive_documents": 0,
+   "extra_positive_documents": 0,
+   "status": "passed"
+  },
+  {
+   "file": "qwen_fiqa_20261213.json.gz",
+   "dataset": "FiQA test (untouched)",
+   "rows": 648,
+   "missing_query_ids": 0,
+   "queries_with_missing_positives": 244,
+   "missing_positive_documents": 420,
+   "extra_positive_documents": 0,
+   "status": "failed"
+  }
+ ],
+ "protocol": "cached positives must equal official qrels positives for covered queries; cache rel is never used as the evaluation source"
+}

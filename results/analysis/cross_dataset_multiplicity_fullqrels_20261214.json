@@ -1,0 +1,124 @@
+{
+ "protocol": "paired K100-K30 depth gain; official linear-gain nDCG@10; full qrels",
+ "family_size": 9,
+ "note": "Queries are paired within dataset; the nine tests reuse query sets across settings, so Holm/BH is a sensitivity check rather than nine independent replications.",
+ "cells": [
+  {
+   "dataset": "scifact",
+   "setting": "dense",
+   "n_queries": 300,
+   "depth_gain": -0.012836722532896435,
+   "ci95": [
+    -0.02221073994969755,
+    -0.001726446256480701
+   ],
+   "p_bootstrap": 0.0225,
+   "holm_p": 0.09,
+   "bh_p": 0.033749999999999995
+  },
+  {
+   "dataset": "scifact",
+   "setting": "bm25",
+   "n_queries": 300,
+   "depth_gain": 0.008778442212376338,
+   "ci95": [
+    -0.0026099588794780333,
+    0.02166180747160377
+   ],
+   "p_bootstrap": 0.1385,
+   "holm_p": 0.277,
+   "bh_p": 0.15581250000000002
+  },
+  {
+   "dataset": "scifact",
+   "setting": "qwen_bm25",
+   "n_queries": 300,
+   "depth_gain": 0.016137392780887896,
+   "ci95": [
+    0.0036006229835174033,
+    0.031456687395957195
+   ],
+   "p_bootstrap": 0.009,
+   "holm_p": 0.045,
+   "bh_p": 0.0162
+  },
+  {
+   "dataset": "nfcorpus",
+   "setting": "dense",
+   "n_queries": 323,
+   "depth_gain": -0.018178039705520444,
+   "ci95": [
+    -0.026931170359095372,
+    -0.009851350526219096
+   ],
+   "p_bootstrap": 0.0,
+   "holm_p": 0.0,
+   "bh_p": 0.0
+  },
+  {
+   "dataset": "nfcorpus",
+   "setting": "bm25",
+   "n_queries": 323,
+   "depth_gain": 0.001832285140054488,
+   "ci95": [
+    -0.003865413222727071,
+    0.00779999529544088
+   ],
+   "p_bootstrap": 0.5685,
+   "holm_p": 0.5685,
+   "bh_p": 0.5685
+  },
+  {
+   "dataset": "nfcorpus",
+   "setting": "qwen_bm25",
+   "n_queries": 323,
+   "depth_gain": 0.006211210417059202,
+   "ci95": [
+    -0.0004391104028449823,
+    0.01363709095296921
+   ],
+   "p_bootstrap": 0.071,
+   "holm_p": 0.21299999999999997,
+   "bh_p": 0.09128571428571428
+  },
+  {
+   "dataset": "fiqa",
+   "setting": "dense",
+   "n_queries": 648,
+   "depth_gain": -0.014960227603751926,
+   "ci95": [
+    -0.021812549934679758,
+    -0.008005152391931974
+   ],
+   "p_bootstrap": 0.0,
+   "holm_p": 0.0,
+   "bh_p": 0.0
+  },
+  {
+   "dataset": "fiqa",
+   "setting": "bm25",
+   "n_queries": 648,
+   "depth_gain": 0.03528705456976865,
+   "ci95": [
+    0.02362736485168819,
+    0.04762617380791409
+   ],
+   "p_bootstrap": 0.0,
+   "holm_p": 0.0,
+   "bh_p": 0.0
+  },
+  {
+   "dataset": "fiqa",
+   "setting": "qwen_bm25",
+   "n_queries": 648,
+   "depth_gain": 0.043459103517842775,
+   "ci95": [
+    0.030388085890769616,
+    0.05757177022432073
+   ],
+   "p_bootstrap": 0.0,
+   "holm_p": 0.0,
+   "bh_p": 0.0
+  }
+ ]
+}
