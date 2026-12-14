@@ -1,0 +1,131 @@
+"""Shared helpers for fixed-budget global candidate selection.
+
+All rankings are restricted to the first-stage mxbai top-100.  E5 and BM25
+ranks are read from their own top-100 reports; a document outside a report
+contributes zero to truncated reciprocal-rank fusion.  Evaluation uses linear
+gain nDCG@10 with the full official qrels.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from depth_analysis_common import load_json, ndcg10
+
+
+def rows_by_qid(path):
+    return {str(r["qid"]): r for r in load_json(Path(path))["rows"]}
+
+
+def score_map(row):
+    return {str(d): float(s) for d, s in zip(row["docs"], row["bge"])}
+
+
+def rank_map(row):
+    return {str(d): i + 1 for i, d in enumerate(row["docs"])}
+
+
+def triple_rrf_scores(docs, e5rank, bmrank):
+    """Standard truncated RRF over mxbai, E5 and BM25.
+
+    This is the corrected definition: a missing rank contributes zero.  The
+    mxbai rank is the document's 1-based position in ``docs``.
+    """
+    return np.asarray(
+        [
+            1.0 / (60.0 + i + 1)
+            + (1.0 / (60.0 + e5rank[d]) if d in e5rank else 0.0)
+            + (1.0 / (60.0 + bmrank[d]) if d in bmrank else 0.0)
+            for i, d in enumerate(docs)
+        ],
+        dtype=float,
+    )
+
+
+def legacy_rrf_scores(docs, e5rank, bmrank):
+    """Historical E5+BM25 RRF with a 1000-rank fallback.
+
+    Kept only to audit the old table and its decomposition.  New methods use
+    :func:`triple_rrf_scores`.
+    """
+    return np.asarray(
+        [
+            1.0 / (60.0 + e5rank.get(d, 1000))
+            + 1.0 / (60.0 + bmrank.get(d, 1000))
+            for d in docs
+        ],
+        dtype=float,
+    )
+
+
+def top_indices_by_score(scores, k, candidates=None):
+    candidates = list(range(len(scores))) if candidates is None else list(candidates)
+    ordered = sorted(candidates, key=lambda i: (-float(scores[i]), i))
+    return ordered[:k]
+
+
+def tail_selection(docs, e5rank, bmrank, count=10, legacy=False, head=30):
+    """Select ``count`` tail documents from mxbai ranks 31--100."""
+    tail = list(range(head, min(100, len(docs))))
+    if legacy:
+        scores = legacy_rrf_scores(docs, e5rank, bmrank)
+    else:
+        scores = triple_rrf_scores(docs, e5rank, bmrank)
+    return top_indices_by_score(scores, count, tail)
+
+
+def global_selection(docs, e5rank, bmrank, k):
+    """Select k documents from the mxbai top-100 by standard three-way RRF."""
+    scores = triple_rrf_scores(docs, e5rank, bmrank)
+    return top_indices_by_score(scores, k, list(range(min(100, len(docs)))))
+
+
+def e5_term(docs, e5rank):
+    return np.asarray(
+        [20.0 / (19.0 + e5rank[d]) if d in e5rank else 0.0 for d in docs],
+        dtype=float,
+    )
+
+
+def pool_ndcg(docs, dense, rerank, pool, rel, e5rank=None, stats=None, topk=10):
+    """Fuse and evaluate a candidate pool.
+
+    ``stats`` optionally gives the document indices used to estimate the
+    means and standard deviations.  It defaults to the evaluated pool.  The
+    statistics are always applied to ``pool``; this is what makes the
+    candidate-set and calibration axes separable in the decomposition.
+    """
+    pool = list(pool)
+    stats = pool if stats is None else list(stats)
+    md = float(np.mean(dense[stats]))
+    sd = float(np.std(dense[stats], ddof=0))
+    mr = float(np.mean(rerank[stats]))
+    sr = float(np.std(rerank[stats], ddof=0))
+    fused = (dense[pool] - md) / (sd if sd else 1.0) + (rerank[pool] - mr) / (
+        sr if sr else 1.0
+    )
+    if e5rank is not None:
+        fused = fused + e5_term([docs[i] for i in pool], e5rank)
+    order = np.argsort(-fused, kind="stable")[:topk]
+    return ndcg10([docs[pool[i]] for i in order], rel)
+
+
+def bootstrap(values, draws=10000, seed=20261214):
+    values = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(values), size=(draws, len(values)))
+    means = values[idx].mean(axis=1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    p = 2.0 * min(float((means <= 0).mean()), float((means >= 0).mean()))
+    return {
+        "mean": float(values.mean()),
+        "ci95": [float(lo), float(hi)],
+        "p_bootstrap": float(min(1.0, p)),
+        "queries": int(len(values)),
+    }
+
+
+def mean_or_none(values):
+    values = list(values)
+    return float(np.mean(values)) if values else None

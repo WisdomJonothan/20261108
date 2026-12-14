@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Candidate-selection strategies and a label-oracle upper bound for K40.
+"""Candidate-selection strategies and a greedy K40 oracle.
 
 The head is always the mxbai top-30.  A strategy selects ten additional
 documents from the mxbai 31--100 tail; the final ranking uses the selective
-fusion score from ``selective_expansion.py``.  The oracle greedily adds the
-tail document with the largest *evaluated* nDCG@10 gain and is therefore an
-upper bound that uses qrels; all other strategies are label-free selectors.
+fusion score from ``selective_expansion.py``.  ``greedy_oracle`` adds one tail
+document at a time by evaluated nDCG@10 gain.  It is a greedy label-assisted
+heuristic, not an upper bound: pool re-standardization means an unlabeled
+strategy can exceed it.  Use ``fixed_scale_exact_oracle.py`` for the exact
+fixed-scale bound.
 """
 from __future__ import annotations
 
@@ -19,6 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from depth_analysis_common import load_json, load_qrels, ndcg10, zscore  # noqa: E402
+from selection_common import triple_rrf_scores  # noqa: E402
 
 
 def rows_by_qid(path):
@@ -49,10 +52,10 @@ def choose(strategy, docs, tail, dense, rerank, e5rank, bmrank, rel, rng):
     if strategy == "bm25":
         return sorted(tail, key=lambda i: (bmrank.get(docs[i], 10**9), i))[:10]
     if strategy == "rrf":
-        def rrf(i):
-            d = docs[i]
-            return -sum(1.0 / (60.0 + r.get(d, 1000)) for r in (e5rank, bmrank))
-        return sorted(tail, key=rrf)[:10]
+        # Corrected standard truncated RRF: mxbai, E5 and BM25; a missing
+        # rank contributes zero rather than a 1000-rank fallback.
+        scores = triple_rrf_scores(docs, e5rank, bmrank)
+        return sorted(tail, key=lambda i: (-float(scores[i]), i))[:10]
     if strategy == "consensus":
         def consensus_key(i):
             d = docs[i]
@@ -66,7 +69,7 @@ def choose(strategy, docs, tail, dense, rerank, e5rank, bmrank, rel, rng):
             tail,
             key=lambda i: (-abs(e5rank.get(docs[i], 101) - (i + 1)), i),
         )[:10]
-    if strategy == "oracle":
+    if strategy == "greedy_oracle":
         chosen = []
         remaining = list(tail)
         for _ in range(min(10, len(remaining))):
@@ -89,7 +92,7 @@ def evaluate(dataset, dense_report, e5_report, bm25_report, qwen_report, qrels_p
     bm_rows = rows_by_qid(bm25_report)
     qwen_rows = rows_by_qid(qwen_report) if qwen_report else {}
     qrels = load_qrels(dataset, qrels_path)
-    strategies = ("sequential", "random", "e5", "bm25", "rrf", "consensus", "disagreement", "oracle")
+    strategies = ("sequential", "random", "e5", "bm25", "rrf", "consensus", "disagreement", "greedy_oracle")
     per_query = []
     for qid in sorted(set(dense_rows) & set(e5_rows) & set(bm_rows) & set(qrels)):
         dr, er, br = dense_rows[qid], e5_rows[qid], bm_rows[qid]
@@ -136,7 +139,7 @@ def evaluate(dataset, dense_report, e5_report, bm25_report, qwen_report, qrels_p
             summaries[name][strategy] = float(np.mean(vals))
         summaries[name]["k100"] = float(np.mean([r[name]["k100"] for r in rows]))
         summaries[name]["k100_no_e5"] = float(np.mean([r[name]["k100_no_e5"] for r in rows]))
-        for strategy in ("e5", "bm25", "rrf", "consensus", "oracle"):
+        for strategy in ("e5", "bm25", "rrf", "consensus", "greedy_oracle"):
             diffs = [r[name][strategy] - r[name]["sequential"] for r in rows]
             rng = np.random.default_rng(20261214)
             idx = rng.integers(0, len(diffs), size=(10000, len(diffs)))

@@ -1,0 +1,103 @@
+{
+  "protocol": "proportional replay estimate from measured K100 Qwen CE metadata; selection latency measured locally",
+  "datasets": {
+    "fiqa": {
+      "queries": 648,
+      "measured_k100": {
+        "pairs": 64800,
+        "seconds": 2106.8275757530355,
+        "tokens": 20053771,
+        "peak_mib": 2557.439453125
+      },
+      "estimates": {
+        "25": {
+          "pairs": 16200,
+          "seconds": 526.71,
+          "tokens": 5013443,
+          "pairs_saved_vs_k100": 48600,
+          "fraction_of_k100": 0.25
+        },
+        "40": {
+          "pairs": 25920,
+          "seconds": 842.73,
+          "tokens": 8021508,
+          "pairs_saved_vs_k100": 38880,
+          "fraction_of_k100": 0.4
+        }
+      },
+      "selector_latency": {
+        "repeats": 2000,
+        "mean_ms": 0.1245802,
+        "median_ms": 0.1066,
+        "p95_ms": 0.1815
+      }
+    },
+    "nfcorpus": {
+      "queries": 323,
+      "measured_k100": {
+        "pairs": 32300,
+        "seconds": 1241.1819669689867,
+        "tokens": 14336325,
+        "peak_mib": 2557.439453125
+      },
+      "estimates": {
+        "25": {
+          "pairs": 8075,
+          "seconds": 310.3,
+          "tokens": 3584081,
+          "pairs_saved_vs_k100": 24225,
+          "fraction_of_k100": 0.25
+        },
+        "40": {
+          "pairs": 12920,
+          "seconds": 496.47,
+          "tokens": 5734530,
+          "pairs_saved_vs_k100": 19380,
+          "fraction_of_k100": 0.4
+        }
+      },
+      "selector_latency": {
+        "repeats": 2000,
+        "mean_ms": 0.10792375,
+        "median_ms": 0.1045,
+        "p95_ms": 0.1204
+      }
+    },
+    "scifact": {
+      "queries": 300,
+      "measured_k100": {
+        "pairs": 30000,
+        "seconds": 1076.3069956850377,
+        "tokens": 12904903,
+        "peak_mib": 2557.439453125
+      },
+      "estimates": {
+        "25": {
+          "pairs": 7500,
+          "seconds": 269.08,
+          "tokens": 3226226,
+          "pairs_saved_vs_k100": 22500,
+          "fraction_of_k100": 0.25
+        },
+        "40": {
+          "pairs": 12000,
+          "seconds": 430.52,
+          "tokens": 5161961,
+          "pairs_saved_vs_k100": 18000,
+          "fraction_of_k100": 0.4
+        }
+      },
+      "selector_latency": {
+        "repeats": 2000,
+        "mean_ms": 0.1081015,
+        "median_ms": 0.1044,
+        "p95_ms": 0.122
+      }
+    }
+  },
+  "caveats": [
+    "Selection latency covers only CPU RRF over cached ranked lists, not GPU encoding, index lookup, disk I/O, or network.",
+    "K25/K40 timings assume constant per-pair cost for the same cross-encoder and query lengths; no new GPU run was performed.",
+    "Peak memory is the measured K100 model peak and is not expected to fall with candidate count."
+  ]
+}

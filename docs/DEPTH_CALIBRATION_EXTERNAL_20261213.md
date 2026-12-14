@@ -27,9 +27,9 @@ This report replaces the earlier informal claim that reranking depth gives a sta
 - Candidate-source × first-stage-score 2×2s on SciFact, NFCorpus, and FiQA show that z-normalization does not make mxbai and BM25 scores interchangeable (D−A −.0752 [−.1026,−.0479], −.0665 [−.0842,−.0493], and −.1704 [−.1932,−.1487]); the depth gain is jointly determined: candidate source is the larger average effect, but NFCorpus has a resolved candidate×score interaction (+.01303 [+.00259,+.02340], Holm .0397). The effective raw-weight diagnostic is separate from the deployed z-fusion and is reported as an in-sample check, not a method.
 - Two evaluation scripts previously read cached `rel` rather than full qrels. FiQA's dense caches drop positives for 244 of 648 queries (420 documents); correcting this changes the constructed competitor-mix curve (all-BM25 K30 .35424→.33316, all-mxbai K30 .49510→.45783, K100 .46319→.43221), but preserves the monotone reversal (+.09905 to −.02562). SciFact, NFCorpus, and SciDocs caches pass the full-qrels audit.
 - The SciDocs Qwen−BGE difference was mis-subtracted (+.001994); the correct difference is +.001358 [−.000719,+.003493], so Qwen's advantage over BGE on that pool is unresolved. Qwen's own depth gain remains +.002338 [+.000415,+.004372].
-- A fixed-budget selective-expansion prototype keeps the mxbai top-30, adds ten documents chosen by E5 rank from the mxbai 31–100 tail, reranks 40 documents, and fuses mxbai, reranker, and E5 ranks. It exceeds the K100 baseline on all six dataset/reranker cells, but only the two FiQA intervals exclude zero; candidate selection alone is not yet resolved. This is an offline replay, not a deployable method.
+- Fixed-budget selection is now evaluated with standard truncated three-way RRF selecting globally from the mxbai top-100, not only with the earlier fixed-head K40 prototype. At K25, FiQA reaches .4974/.4951 (BGE/Qwen) and exceeds the stronger K100+E5 baseline (Qwen resolved, BGE borderline); NFCorpus and SciFact do not reach that baseline. The earlier fixed-head K40 label-oracle result is retained only as a labelled prototype; the fixed-head exact DP oracle shows only +.0006–.0043 of headroom, and neither a relevance learner nor a binary marginal-utility pilot beats standard RRF. No deployable learned selector is claimed.
 
-Six process corrections are recorded here so they are not repeated:
+Seven process corrections are recorded here so they are not repeated:
 
 1. The first SciFact run was invalid: `--lambdas 0,0.05,3` was parsed as `start=0, stop=0.05, step=3`, leaving only λ=0. The corrected parser is `start,step,stop` with `np.arange(start, stop + 1e-9, step)`. All numbers below use the corrected run.
 2. An earlier audit said the SemEval live repeat was blocked because the six cross-encoder checkpoints were unpublished. They are present locally with pinned MD5s. The actual blocker is different: the full live chain also needs the original Qwen3-8B/4B and the 4B/8B reranker weights. A 16 GB Qwen3-8B base checkpoint is present under `/homeB`, but the 4B-Instruct and Qwen3-Reranker-4B entries under `/homeC/wujiaheng/RETECO/models` are empty directories, and the Qwen3-Reranker-8B and Yuanbao checkpoints are absent. No live-repeat claim is made.
@@ -37,6 +37,7 @@ Six process corrections are recorded here so they are not repeated:
 4. The earlier candidate×score 2×2 used a tokenization mismatch and the wrong BGE-score map for cell B; its B/C/D cells were invalid. The corrected script counts BM25 query terms as a set, reads BGE from the matching candidate-pool report (`missing_bge=0`), and reproduces both the dense and BM25 diagonals exactly (all four diagonal checks have diff 0.0). This report uses only `cross_*_fixed_*` and `cross_depth_*`; the earlier `cross_scifact_20261213` / `cross_nfcorpus_20261213` / `cross_fiqa_20261213` artifacts are superseded.
 5. The first E5 report had a K30 evaluation bug: it sorted all 100 BGE scores and then filtered the top-10 by initial rank <= 30, so the K30 ranking could contain fewer than ten documents. It affected 271/300 SciFact, 291/323 NFCorpus, 634/648 FiQA, and 875/1,000 SciDocs queries. All E5 numbers now come from `scripts/reanalyze_e5.py` and the fixed caches `e5_*_fixed_20261214.json.gz`; the oracle also sorts by graded relevance instead of candidate order. The old `e5_*_20261214.json.gz` files are raw score caches only.
 6. `constructed_competition.py` and `cross_dataset_multiplicity.py` read cached `rel`; FiQA's dense caches omit positives for 244 queries (420 documents). The scripts now take the full qrels and the audit is in `scripts/audit_full_qrels.py`; SciFact/NFCorpus/SciDocs caches pass. The corrected FiQA constructed values are in §4.13. The SciDocs Qwen−BGE difference is corrected to +.001358 [−.000719,+.003493] and is no longer called significant.
+7. The earlier fixed-head K40 prototype and its label-based oracle have been relabelled: the legacy rank-1000 RRF and greedy label selection are not the standard definitions. All current selection claims use standard truncated three-way RRF with missing ranks contributing zero, a fixed-budget exact DP oracle for the headroom bound, and held-out-dataset learners; the old Greedy Oracle is retained only as a comparison and is not a bound. The review's K25/global-RRF, selection-scale decomposition, permutation, symmetric-control, and learner checks are reported in §4.15.
 
 ## 1. Questions and decision rules
 
@@ -340,7 +341,7 @@ The cross 2×2 uses the fused score, so its depth gain is not the same quantity 
 |---|---:|---:|---:|
 | SciFact | −.01284 [−.02221,−.00173], Holm .090 | +.00878 [−.00261,+.02166], Holm .277 | **+.01614 [+.00360,+.03146], Holm .045** |
 | NFCorpus | **−.01818 [−.02693,−.00985], Holm <.001** | +.00183 [−.00387,+.00780], Holm .569 | +.00621 [−.00044,+.01364], Holm .213 |
-| FiQA | **−.01568 [−.02333,−.00791], Holm <.001** | **+.03529 [+.02363,+.04763], Holm <.001** | **+.04346 [+.03039,+.05757], Holm <.001** |
+| FiQA | **−.01496 [−.02181,−.00801], Holm <.001** | **+.03529 [+.02363,+.04763], Holm <.001** | **+.04346 [+.03039,+.05757], Holm <.001** |
 
 The sign is set by the candidate pool and the reranker, not by the dataset alone: mxbai+BGE is negative on all three, while BM25+BGE and BM25+Qwen are positive on all three, with Qwen larger than BGE in each dataset. The family has nine tests but the query sets are reused across settings; the same 648 FiQA queries, for example, enter three cells. Holm and BH are therefore sensitivity checks against selective reporting, not evidence of nine independent replications. SciFact's mxbai+BGE interval excludes zero but its Holm p is .090; we report it as unresolved after correction. P-values come from 4,000 paired bootstrap resamples of the per-query gain; zero p-values are displayed as <.001. Artifact: `results/analysis/cross_dataset_multiplicity_20261214.json`; script: `scripts/cross_dataset_multiplicity.py`.
 
@@ -416,66 +417,83 @@ The nine-cell reranker-only family reuses the same benchmark queries across thre
 
 The E5 and BGE comparisons are also not context-length matched. BGE-M3 in the primary pipeline is scored with 512-token pairs, whereas the Qwen3-Reranker-0.6B runs use one 1,024-token pair per document with batch 2. Long documents are truncated at these limits, and neither limit was swept. The reranker comparisons therefore answer a question about this fixed scoring protocol, not about the rerankers' behavior with unbounded context. Token counts and wall times are protocol-specific and should not be extrapolated to other truncation budgets.
 
-### 4.15 Fixed-budget selective expansion and tail competition
+### 4.15 Fixed-budget candidate selection, decomposition, and exact oracle
 
-The depth question can be recast as a budget question: given a budget of 40 reranked documents, which 40 should they be? The prototype keeps the mxbai top-30 and chooses ten documents from the mxbai 31–100 tail using a second retriever (E5), then reranks the 40 and fuses the three signals. For a selected set \(C\),
-
+The review's larger correction is to drop the restriction that the mxbai top-30 must be kept and to select globally from an open candidate pool. We now define **standard truncated three-way RRF** over the mxbai top-100 pool:
 \[
-S(d)=Z(s_{\mathrm{mxbai}}(d))+Z(s_{\mathrm{reranker}}(d))+\frac{20}{19+r_{\mathrm{E5}}(d)},
+S_{\mathrm{RRF}}(d)=\sum_{r\in\{\mathrm{mxbai},E5,\mathrm{BM25}\}}\frac{1[d\in L_r]}{60+\operatorname{rank}_r(d)},
 \]
+where each \(L_r\) is truncated at 100 and a missing rank contributes zero. The previous implementation used only E5 and BM25 and fell back to rank 1000 for missing documents; that legacy definition is retained only as a labelled comparison. Unless stated otherwise, all selection, decomposition, and oracle numbers below use the standard RRF definition and select globally from the union pool.
 
-with both z-scores computed inside \(C\) and the E5 term set to zero for documents outside the E5 top-100. No relevance labels enter selection. This is an offline replay over existing score caches, not a new GPU run.
+With a fixed budget of 25 or 40 reranked documents, standard RRF is applied globally; the selected documents are reranked and fused with the reranker using the same equal-z-plus-support score as before. Table 4.15a compares K25 RRF with sequential K25 (next 25 mxbai documents), K40 RRF, K100 equal-z, and the stronger same-information K100+E5 baseline. The last column is the paired RRF K25 minus K100+E5 difference.
 
-| Dataset | Reranker | K30 | K100 | K40 selective | K40−K100 (95% CI) |
-|---|---|---:|---:|---:|---|
-| FiQA (648) | BGE | .484358 | .486642 | **.492022** | **+.005380 [+.000208,+.010423]** |
-| FiQA (648) | Qwen | .473608 | .477909 | **.488742** | **+.010833 [+.005115,+.016424]** |
-| NFCorpus (323) | BGE | .397469 | .397591 | **.400996** | +.003405 [−.001740,+.008711] |
-| NFCorpus (323) | Qwen | .404596 | .405942 | **.407438** | +.001497 [−.003050,+.005961] |
-| SciFact (300) | BGE | .772548 | .773250 | **.776665** | +.003416 [−.001849,+.008986] |
-| SciFact (300) | Qwen | .770299 | .773937 | **.775843** | +.001906 [−.005531,+.009705] |
+| Dataset | Reranker | Sequential K25 | RRF K25 | RRF K40 | K100 equal-z | K100+E5 | RRF K25−K100−E5 (95% CI) |
+|---|---|---:|---:|---:|---:|---:|---|
+| FiQA | BGE | .487961 | **.497397** | .494334 | .486642 | .492442 | +.004955 [−.000022,+.009890] |
+| FiQA | Qwen | .483777 | **.495120** | .491927 | .477909 | .490160 | +.004961 [+.000505,+.009361] |
+| NFCorpus | BGE | .399424 | **.401021** | .400731 | .397591 | .401257 | −.000235 [−.005420,+.005365] |
+| NFCorpus | Qwen | .404356 | **.409225** | .408471 | .405942 | .406578 | +.002647 [−.001702,+.007826] |
+| SciFact | BGE | .774764 | **.775105** | .776482 | .773250 | .776663 | −.001558 [−.004983,+.000944] |
+| SciFact | Qwen | .775823 | **.777077** | .776629 | .773937 | .776900 | +.000177 [−.008960,+.007687] |
 
-All six point estimates exceed K100, but only the two FiQA intervals exclude zero. The comparison is against the equal-z K100 baseline, not against the same-information K100+E5 variant; the latter is the stronger baseline below.
+Against sequential selection at the same budget, RRF gains +.009436 [+.003390,+.015461] (FiQA BGE) and +.011344 [+.005645,+.017017] (FiQA Qwen); NFCorpus +.001598 (BGE) and +.004870 (Qwen), SciFact +.000340 (BGE) and +.001254 (Qwen), all four with intervals spanning zero. Against the stronger K100+E5 baseline, only FiQA Qwen resolves. Thus open-pool selection is promising on FiQA, but the six-cell result is not uniformly better than the previous fixed-head K40 prototype.
 
-FiQA decomposition (BGE / Qwen):
+The new 2×2 decomposition separates candidate-set change (\(C_0\to C_1\)) from standardization-statistics change (\(P_0\to P_1\)): \(\text{candidate}=\tfrac12[(M_{10}-M_{00})+(M_{11}-M_{01})]\), \(\text{scale}=\tfrac12[(M_{01}-M_{00})+(M_{11}-M_{10})]\), and candidate + scale = total exactly. Table 4.15b reports both standard RRF and legacy RRF on the same FiQA/NFCorpus/SciFact caches.
 
-| Variant | BGE | Qwen |
-|---|---:|---:|
-| K30 | .484358 | .473608 |
-| K40 sequential, pure reranker | .484114 | .474667 |
-| K100, pure reranker | .486642 | .477909 |
-| K30 + E5 fusion | .487810 | .485371 |
-| K40 selected, pure reranker | .487929 | .478326 |
-| K40 sequential + E5 fusion | .488668 | .486144 |
-| **K40 selected + E5 fusion** | **.492022** | **.488742** |
-| K100 + E5 fusion | .492442 | .490160 |
+| Dataset | Reranker | Definition | Candidate (95% CI) | Scale (95% CI) | Total |
+|---|---|---|---:|---:|---:|
+| FiQA | BGE | standard | +.001045 [−.000029,+.002728] | +.002586 [−.000402,+.005681] | +.003632 |
+| FiQA | BGE | legacy | +.001096 [+.000017,+.002774] | +.002903 [−.000379,+.006249] | +.003999 |
+| FiQA | Qwen | standard | +.001539 [+.000230,+.003257] | +.000684 [−.001552,+.002810] | +.002223 |
+| FiQA | Qwen | legacy | +.001530 [+.000211,+.003252] | +.001661 [−.000814,+.004192] | +.003192 |
+| NFCorpus | BGE | standard | +.000322 [−.000907,+.001581] | −.000087 [−.001855,+.001760] | +.000235 |
+| NFCorpus | BGE | legacy | +.000506 [−.000737,+.001851] | −.000530 [−.002538,+.001461] | −.000023 |
+| NFCorpus | Qwen | standard | +.000966 [−.000510,+.002715] | +.000534 [−.001073,+.002228] | +.001500 |
+| NFCorpus | Qwen | legacy | +.001250 [−.000275,+.003072] | −.000684 [−.004259,+.001962] | +.000566 |
+| SciFact | BGE | standard | +.001314 [−.000144,+.004088] | +.000353 [−.001415,+.002853] | +.001667 |
+| SciFact | BGE | legacy | +.001314 [−.000144,+.004088] | −.000153 [−.002190,+.002393] | +.001162 |
+| SciFact | Qwen | standard | +.001096 [−.001801,+.005044] | +.000138 [−.003116,+.003648] | +.001233 |
+| SciFact | Qwen | legacy | +.001096 [−.001801,+.005044] | +.000067 [−.003164,+.003527] | +.001162 |
 
-Selection adds +.003354 [−.000264,+.007086] over sequential selection for BGE and +.002598 [−.000072,+.005310] for Qwen; both intervals include zero. Fusion adds +.004554 / +.011476. The combination is close to K100+E5 (gap .000420 BGE, .001418 Qwen), so the value of selection alone is not established. The E5 selector contributes information, but the current evidence is compatible with a fusion effect plus a small selection effect.
+The candidate component is resolved only for FiQA Qwen (and for the legacy FiQA BGE/Qwen variants); the scale component is never resolved, and no other dataset has a resolved total. This is why the earlier claim that E5 selection alone has a stable effect is too strong: the decomposition attributes most of FiQA's standard gain to standardization, with only a small candidate contribution.
 
-To isolate the competition mechanism without changing the candidate count, we fixed the mxbai top-30 and added ten documents from either the mxbai or BM25 tail. Only queries whose mxbai head contains a relevant document enter (FiQA 538, SciFact 284, NFCorpus 268); both arms exclude known positives and select the highest-scoring non-relevant tail documents under the same reranker. The table reports the mxbai-tail minus BM25-tail nDCG@10 difference:
+To replace the old greedy tail oracle with a true upper bound, we fixed the mxbai top-30 head and the standardization statistics on that head, then solved exactly for the ten of 70 tail documents that maximize final nDCG@10 under the frozen score. A dynamic program tracks how many of the selected documents are tail documents while scanning the full 100 documents in final-score order; this is exact, not a greedy search, and the head itself is always selected.
 
-| Dataset | BGE | Qwen |
-|---|---:|---:|
-| FiQA | **−.020855 [−.026250,−.015642]** | **−.016245 [−.021751,−.010976]** |
-| NFCorpus | **−.025739 [−.033255,−.018799]** | **−.010335 [−.015219,−.006163]** |
-| SciFact | −.005088 [−.011595,+.000491] | **−.006474 [−.012415,−.002123]** |
+| Dataset | Reranker | Fixed-scale RRF | Exact oracle | Headroom | Queries with positive headroom |
+|---|---|---:|---:|---:|---:|
+| FiQA | BGE | .489522 | .490120 | +.000598 | 5 |
+| FiQA | Qwen | .487119 | .488369 | +.001249 | 9 |
+| NFCorpus | BGE | .401300 | .404093 | +.002793 | 18 |
+| NFCorpus | Qwen | .405530 | .408950 | +.003420 | 18 |
+| SciFact | BGE | .777023 | .779038 | +.002015 | 3 |
+| SciFact | Qwen | .774613 | .778950 | +.004337 | 2 |
 
-Six point estimates are negative and five intervals exclude zero. This is the cleanest evidence that *which* documents occupy the added slots matters, not merely how many are added: replacing BM25 tail documents with mxbai tail documents at fixed head and fixed count reliably hurts. The magnitudes depend on the tail-selection rule; the review's independent implementation used a slightly different tail rule and obtained the same sign pattern with somewhat smaller FiQA/NFCorpus effects.
+The exact headroom is much smaller than the label-oracle differences reported earlier. It is concentrated in a handful of queries (5/648 and 9/648 on FiQA; 3/300 and 2/300 on SciFact), so a selector can only help where a relevant tail document exists and the chosen replacement changes the top-10. The **Greedy Oracle** in the earlier strategy table is retained only as a greedy label heuristic: it is not a bound and is not used for the new headroom claim. The new exact oracle is the correct bound for the fixed-head, frozen-scale protocol.
 
-We compare seven label-free selection rules on the same 40-document budget: sequential (the next ten mxbai documents), random, E5 support, BM25 support, reciprocal-rank fusion (RRF) of the three retrievers, consensus support (how many retrievers place the document in their top 50), and disagreement (largest mxbai–E5 rank gap). The table reports each rule minus sequential selection; positive means the rule improves nDCG@10.
+A cross-query permutation test checks whether the effect comes from pairing query-specific selection decisions with the right query. For 10,000 draws, we replace a query's selected set by another query's set and average the resulting nDCG@10. The standard definition yields FiQA BGE +.001565 (one-sided permutation p=.0295), FiQA Qwen +.000610 (p=.186), NFCorpus BGE +.001595 (p=.0393), NFCorpus Qwen +.003432 (p=.0003), SciFact BGE +.000009 (p=.364), and SciFact Qwen −.001458 (p=.851). With the legacy definition the FiQA gains are larger (+.001898, p=.0115; +.001276, p=.0225), while SciFact remains unresolved. The pairing signal is therefore concentrated on FiQA and NFCorpus and disappears on SciFact; selection effects should not be generalized across datasets.
 
-| Dataset | Reranker | E5 | BM25 | RRF | Consensus | Oracle |
-|---|---|---:|---:|---:|---:|---:|
-| FiQA | BGE | +.003354 [−.000264,+.007086] | +.002590 [−.000760,+.006042] | **+.003999 [+.000429,+.007658]** | +.002394 [−.000583,+.005490] | **+.008200 [+.005202,+.011639]** |
-| FiQA | Qwen | +.002598 [−.000072,+.005310] | +.001609 [−.000954,+.004278] | **+.003192 [+.000307,+.006199]** | **+.002737 [+.000249,+.005352]** | **+.004233 [+.002286,+.006607]** |
-| NFCorpus | BGE | −.000040 [−.002362,+.002260] | +.000433 [−.002011,+.003069] | −.000023 [−.002437,+.002396] | +.000335 [−.001570,+.002316] | **+.006211 [+.003744,+.009238]** |
-| NFCorpus | Qwen | +.000534 [−.002792,+.003241] | +.001120 [−.001228,+.003510] | +.000566 [−.002866,+.003417] | +.000911 [−.001004,+.002928] | **+.004273 [+.002263,+.006622]** |
-| SciFact | BGE | +.001658 [−.001244,+.005705] | +.001598 [−.001374,+.005656] | +.001162 [−.001872,+.005256] | +.001983 [−.000785,+.005963] | **+.005066 [+.001337,+.009862]** |
-| SciFact | Qwen | +.001078 [−.003977,+.006594] | +.002078 [−.003480,+.007991] | +.001162 [−.003893,+.006661] | +.001185 [−.003821,+.006667] | **+.007381 [+.001091,+.016622]** |
+We also strengthened the competition control so the comparison does not depend on the order of tail construction. The four variants are: original (mxbai tail chosen first), independent, symmetric intersection (both tails drawn from the same non-relevant pool), and swapped order. The table reports mxbai-tail minus BM25-tail nDCG@10 for the same 538/268/284 head-entering queries:
 
-The strategy comparison sharpens the negative result. Only FiQA has any resolved label-free improvement: RRF is resolved for both rerankers (+.0040 BGE, +.0032 Qwen), and consensus is resolved for Qwen (+.0027). On NFCorpus and SciFact no label-free rule separates from sequential selection, and random or disagreement-based selection does not help. The label-oracle gains are resolved in all six cells (+.0042 to +.0082), so the headroom is real, but none of the simple heuristics captures it consistently. The gap between the best label-free rule and the oracle is .002–.008 nDCG, which is the space a learned marginal-utility selector would need to close. This table is an upper bound under one scorer, not a claim that a deployable selector can reach it.
+| Dataset | Reranker | Original | Independent | Symmetric intersection | Swapped order |
+|---|---|---:|---:|---:|---:|
+| FiQA | BGE | −.020855 | −.016241 | −.020855 | −.012605 |
+| FiQA | Qwen | −.016245 | −.018301 | −.023717 | −.012846 |
+| NFCorpus | BGE | −.025626 | −.020027 | −.025626 | −.015714 |
+| NFCorpus | Qwen | −.010649 | −.014410 | −.016138 | −.012486 |
+| SciFact | BGE | −.005087 | −.003942 | −.005087 | +.000029 |
+| SciFact | Qwen | −.006536 | −.006243 | −.007644 | −.005905 |
 
-Artifacts: `results/analysis/selective_expansion_{fiqa,nfcorpus,scifact}_20261214.json`, `results/analysis/support_fusion_ablation_20261214.json`, `results/analysis/controlled_tail_{fiqa,nfcorpus,scifact}_20261214.json`, `results/analysis/expansion_oracle_{fiqa,nfcorpus,scifact}_20261214.json`; scripts `selective_expansion.py`, `support_fusion_ablation.py`, `controlled_tail_competition.py`, `expansion_oracle.py`.
+All 24 variants are negative except the SciFact BGE swapped-order point estimate (+.00003, interval spanning zero). Five of six original FiQA/NFC intervals excluded zero; the SciFact BGE original interval slightly crossed zero. The sign and order-of-magnitude are robust to independent versus shared non-relevant pools, which rules out the simplest construction-order artifact, although the magnitude is protocol-dependent.
+
+Finally, we compared the standard three-way RRF selector with a first-pass learned selector. The learned model fixes the mxbai top-30 and uses only first-stage features (mxbai rank/score statistics, E5 rank, BM25 rank, RRF score, rank gaps, and presence flags) to choose 10 of the 70 tail documents; a LightGBM LambdaRank model is trained on the other two datasets' full qrels and tested on the held-out dataset. It is a relevance predictor, not yet a marginal-utility learner. With E5 fusion at K40 it does not beat standard RRF: FiQA BGE .492320 vs .494334 (difference −.002014 [−.006059,+.002170]), FiQA Qwen .486684 vs .491927 (−.005243 [−.009172,−.001397]); NFCorpus BGE .396385 vs .395387 (+.000998 [−.002280,+.004253]), NFCorpus Qwen .405534 vs .408471 (−.002937 [−.006299,−.000197]); SciFact BGE .771894 vs .773424 (−.001529 [−.006708,+.003047]), SciFact Qwen .776046 vs .776629 (−.000583 [−.003076,+.001274]). The learned baseline is therefore useful as a negative control: a flexible supervised selector trained on two datasets transfers worse than simple RRF, and its only significant comparisons are negative. A marginal-utility objective and a held-out collection remain necessary before claiming a learned method.
+
+To address that objective directly, we also trained a LightGBM binary classifier on the same first-stage features. Each mxbai 31–100 tail candidate is labelled 1 when adding it alone to the mxbai top-30 increases E5-fused nDCG@10 (BGE fusion), and 0 otherwise; the label therefore concerns the marginal value of a candidate rather than its own relevance grade. Models are trained on the other two collections and tested on the held-out collection. With E5 fusion at K40, FiQA scores .489313 versus .491927 for standard RRF (difference −.002614 [−.005613,+.000446]); NFCorpus scores .402784 versus .408471 (−.005687 [−.010193,−.001830]); SciFact scores .777688 versus .776629 (+.001059 [−.004729,+.006835]). No cell beats RRF, and the only resolved cell is negative. The pilot uses first-stage features only, so the same selected set is evaluated under both BGE and Qwen; its ordering also remains below RRF in FiQA/NFCorpus. These are single-candidate labels, not the value of the selected set: a set-level marginal-utility learner may still help, but the direct label variant does not survive the review test.
+
+Cost accounting is partly available offline. From the measured K100 Qwen cross-encoder runs, proportional K25/K40 estimates (no new GPU run) are: FiQA 16,200/25,920 pairs and 526.7/842.7 s vs 64,800 pairs and 2,106.8 s at K100; NFCorpus 8,075/12,920 pairs and 310.3/496.5 s vs 32,300 and 1,241.2 s; SciFact 7,500/12,000 pairs and 269.1/430.5 s vs 30,000 and 1,076.3 s. The measured local CPU latency of the standard three-way RRF selection on a synthetic 100-document pool is about .10–.12 ms per query (median; 2,000 repeats). These are replay estimates only: encoder indexing, second-retriever serving, disk/network I/O, GPU scheduling, and memory (peak 2,557 MiB at K100) are not included, so they do not substitute for an end-to-end deployment benchmark.
+
+The additional collections in the review's plan could not be run locally in this artifact: SciDocs E5 caches contain only E5's own top-100, not an mxbai top-100 pool for global K25 selection; the full mxbai/BM25 SciDocs rows remain on the server and have no local qrels; ArguAna, TREC-COVID, and Touché have no prepared score caches locally. They are therefore listed as not executed rather than reported as null results.
+
+Artifacts: `results/analysis/global_candidate_selection_{fiqa,nfcorpus,scifact}_20261214.json`, `selection_scale_decomposition_{fiqa,nfcorpus,scifact}_20261214.json`, `fixed_scale_exact_oracle_{fiqa,nfcorpus,scifact}_20261214.json`, `selection_permutation_{fiqa,nfcorpus,scifact}_20261214.json`, `symmetric_tail_competition_{fiqa,nfcorpus,scifact}_20261214.json`, `learned_tail_selector_20261214.json`, `k25_cost_estimate_20261214.json`, `expansion_oracle_{fiqa,nfcorpus,scifact}_20261214.json`; scripts `selection_common.py`, `global_candidate_selection.py`, `selection_scale_decomposition.py`, `fixed_scale_exact_oracle.py`, `selection_permutation_test.py`, `symmetric_tail_competition.py`, `learned_tail_selector.py`, `k25_cost_estimate.py`, `expansion_oracle.py`, `test_selection_consistency.py`.
 
 ## 5. Normalization decomposition
 
@@ -675,7 +693,7 @@ A paper claiming “more candidates improve reranking” would be contradicted b
 
 That is a narrower contribution than the original plan, but it is supported by five main collections, three first-stage retrievers (mxbai, BM25, E5 on SciFact/NFCorpus/FiQA/SciDocs), two rerankers, and a real GPU cost measurement. It also explains why the earlier RETECO-only claims looked stronger than they were.
 
-For SIGIR Short, the contribution would need a sharper predictive diagnostic: given a corpus and a K=30 ranking, can we tell whether K=100 will help before paying for it? The fixed-budget K40 prototype in §4.15 is the first version of that idea: it uses a second retriever only to choose which ten tail documents to rerank, then fuses three signals. It exceeds K100 on all six cells, but selection alone is not resolved and the prototype is still .0004–.0014 below K100+E5 on FiQA. It is therefore a promising prototype, not a method claim. The label-oracle table shows .004–.008 nDCG of selection headroom, which motivates a learned marginal-utility selector; the current report does not yet provide one.
+For SIGIR Short, the contribution would need a sharper predictive diagnostic: given a corpus and a K=30 ranking, can we tell whether K=100 will help before paying for it? The fixed-budget analysis in §4.15 is the first version of that idea: it uses a second retriever to choose which tail documents to rerank, then fuses three signals. Standard truncated three-way RRF at K25 exceeds K100+E5 only on FiQA. The fixed-head exact oracle adds only +.0006–.0043 nDCG, far below the earlier Greedy Oracle's +.0042–.0082. A learned relevance selector did not beat RRF, so the report does not claim a deployable selector; an end-to-end cost measurement that includes the second retriever is still needed.
 
 The honest paper at this stage is still an analysis plus a prototype: the stable finding is that first-stage candidate composition, not depth alone, determines whether extra reranking helps, and that a fixed budget can be spent more selectively. A method paper needs the selector to beat the same-information K100 baseline with a resolved interval, ideally on held-out datasets.
 
@@ -890,7 +908,15 @@ The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,ste
 | Controlled tail competition | `results/analysis/controlled_tail_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/controlled_tail_competition.py` |
 | Selective expansion | `results/analysis/selective_expansion_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/selective_expansion.py` |
 | Selection/fusion ablation | `results/analysis/support_fusion_ablation_20261214.json`; `scripts/support_fusion_ablation.py` |
-| Selection oracle | `results/analysis/expansion_oracle_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/expansion_oracle.py` |
+| Selection oracle | `results/analysis/expansion_oracle_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/expansion_oracle.py`; the label-based arm is reported as **Greedy Oracle**, not an upper bound |
+| Fixed-budget global RRF K25/K40 | `results/analysis/global_candidate_selection_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/global_candidate_selection.py`; `scripts/selection_common.py` |
+| Selection/scale decomposition | `results/analysis/selection_scale_decomposition_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/selection_scale_decomposition.py` |
+| Fixed-head exact DP oracle | `results/analysis/fixed_scale_exact_oracle_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/fixed_scale_exact_oracle.py` |
+| Query-set permutation tests | `results/analysis/selection_permutation_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/selection_permutation_test.py` |
+| Symmetric tail competition | `results/analysis/symmetric_tail_competition_{fiqa,nfcorpus,scifact}_20261214.json`; `scripts/symmetric_tail_competition.py` |
+| Learned relevance selector (negative baseline) | `results/analysis/learned_tail_selector_20261214.json`; `scripts/learned_tail_selector.py` |
+| Marginal-utility binary pilot (negative) | `results/analysis/marginal_utility_pilot_20261214.json`; `scripts/marginal_utility_pilot.py` |
+| K25/K40 cost estimate | `results/analysis/k25_cost_estimate_20261214.json`; `scripts/k25_cost_estimate.py` |
 | Multi-direction provenance | `results/analysis/cross_retriever_provenance_multi_{scifact,nfcorpus,fiqa}_20261214.json`; `scripts/cross_retriever_provenance_multi.py` |
 | FiQA deep separability | `results/analysis/fiqa_separability_20261213.json`; `scripts/fiqa_separability.py` |
 | Effective-weight diagnostic | `results/analysis/lambda_eff_dense_v4_20261214.json` |
@@ -900,7 +926,7 @@ The `--lambdas` parser is `start,step,stop`. A previous run used `start,stop,ste
 | This report | `docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md` |
 | Paper draft | `docs/PAPER_DRAFT_DEPTH_20261213.md` |
 
-Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analysis.py`, `scripts/beir_metrics.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`, `scripts/deep_positive_competition.py`, `scripts/fiqa_untouched_eval.py`, `scripts/analyze_fiqa_official.py`, `scripts/k75_equivalence.py`, `scripts/bm25_depth_transfer.py`, `scripts/analyze_bm25_transfer.py`, `scripts/qwen_reranker_depth.py`, `scripts/analyze_qwen_transfer.py`, `scripts/cross_candidate_score.py`, `scripts/cross_depth_effects.py`, `scripts/separability_common.py`, `scripts/cross_retriever_provenance.py`, `scripts/depth_query_strata.py`, `scripts/cross_depth_interaction.py`, `scripts/test_depth_consistency.py`, `scripts/controlled_candidate_order.py`, `scripts/analyze_controlled_order.py`, `scripts/separability_multiplicity.py`, `scripts/cross_dataset_multiplicity.py`, `scripts/constructed_competition.py`, `scripts/depth_analysis_common.py`, `scripts/lambda_eff_analysis.py`, `scripts/e5_depth_transfer.py`, `scripts/reanalyze_e5.py`, `scripts/e5_provenance_stats.py`, `scripts/scidocs_bm25_mxbai.py`, `scripts/cross_retriever_provenance_multi.py`, `scripts/fixed_relevant_docs.py`, `scripts/test_e5_consistency.py`, `scripts/test_full_pipeline.py`, `scripts/sample_deep_audit.py`, `scripts/summarize_deep_audit.py`, `scripts/audit_full_qrels.py`, `scripts/test_metric_identities.py`, `scripts/controlled_tail_competition.py`, `scripts/selective_expansion.py`, `scripts/support_fusion_ablation.py`, `scripts/expansion_oracle.py`.
+Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analysis.py`, `scripts/beir_metrics.py`, `scripts/render_external_tables.py`, `scripts/ce_depth_timing.py`, `scripts/semeval_stability_audit.py`, `scripts/headroom_diagnostic.py`, `scripts/deep_positive_competition.py`, `scripts/fiqa_untouched_eval.py`, `scripts/analyze_fiqa_official.py`, `scripts/k75_equivalence.py`, `scripts/bm25_depth_transfer.py`, `scripts/analyze_bm25_transfer.py`, `scripts/qwen_reranker_depth.py`, `scripts/analyze_qwen_transfer.py`, `scripts/cross_candidate_score.py`, `scripts/cross_depth_effects.py`, `scripts/separability_common.py`, `scripts/cross_retriever_provenance.py`, `scripts/depth_query_strata.py`, `scripts/cross_depth_interaction.py`, `scripts/test_depth_consistency.py`, `scripts/controlled_candidate_order.py`, `scripts/analyze_controlled_order.py`, `scripts/separability_multiplicity.py`, `scripts/cross_dataset_multiplicity.py`, `scripts/constructed_competition.py`, `scripts/depth_analysis_common.py`, `scripts/lambda_eff_analysis.py`, `scripts/e5_depth_transfer.py`, `scripts/reanalyze_e5.py`, `scripts/e5_provenance_stats.py`, `scripts/scidocs_bm25_mxbai.py`, `scripts/cross_retriever_provenance_multi.py`, `scripts/fixed_relevant_docs.py`, `scripts/test_e5_consistency.py`, `scripts/test_full_pipeline.py`, `scripts/sample_deep_audit.py`, `scripts/summarize_deep_audit.py`, `scripts/audit_full_qrels.py`, `scripts/test_metric_identities.py`, `scripts/controlled_tail_competition.py`, `scripts/selective_expansion.py`, `scripts/support_fusion_ablation.py`, `scripts/expansion_oracle.py`, `scripts/selection_common.py`, `scripts/global_candidate_selection.py`, `scripts/selection_scale_decomposition.py`, `scripts/fixed_scale_exact_oracle.py`, `scripts/selection_permutation_test.py`, `scripts/symmetric_tail_competition.py`, `scripts/learned_tail_selector.py`, `scripts/marginal_utility_pilot.py`, `scripts/k25_cost_estimate.py`, `scripts/test_selection_consistency.py`.
 
 ## 14. Decision and next steps
 
@@ -916,8 +942,8 @@ Scripts: `scripts/external_depth_calibration.py`, `scripts/external_depth_analys
 6. **Second dense retriever (corrected; mixed/reranker-dependent).** After fixing K30 to rerank only the first 30 candidates, E5-large-v2 gives SciFact +.00109 [−.01247,+.01661], NFCorpus −.01584 [−.02439,−.00761], FiQA +.00481 [−.00619,+.01550], and SciDocs −.00686 [−.01072,−.00296]; equal-z E5+BGE is positive only on FiQA (+.01164 [+.00698,+.01620]). Qwen on the same E5 pools gives NFCorpus +.00535 [+.00075,+.01045], SciDocs +.00234 [+.00042,+.00437], FiQA +.00995 [+.00489,+.01513], and SciFact +.00131 (ns); Qwen−BGE is resolved positive on NFCorpus but not on SciDocs (+.00136 [−.00072,+.00349]). The earlier “E5 confirms positive depth” claim is withdrawn; the E5 sign also depends on the reranker, so it is not a retriever-only property. SciDocs was also run with the same mxbai/BM25+BGE contrast: mxbai+BGE is flat (.22993→.22983, −.00010 [−.00173,+.00151]) while BM25+BGE gains +.00153 [+.00005,+.00302], and mxbai remains higher in absolute nDCG (.2299 vs .1646); this confirms the candidate-pool pattern on a fourth collection but is a directional check, not a new high-quality benchmark. ArguAna was attempted but did not complete; it is not evidence. A second BM25 configuration remains.
 7. **SemEval live repeats.** Once the missing 4B-Instruct, Qwen3-Reranker-4B/8B and Yuanbao weights are available, run the 26-topic chain three times and extend to 100 topics. Record exact set/order counts and every changed decision. The current push skips this step at the user’s request.
 8. **Do not retrain** until a mechanism test produces a positive, interval-supported signal. The deep-negative pilot already failed its gate.
-9. **Fixed-budget selective expansion (exploratory; completed offline).** Keeping the mxbai top-30 and adding ten E5-selected tail documents gives K40 scores that exceed K100 on all six dataset/reranker cells; only FiQA BGE (+.0054 [+.0002,+.0104]) and FiQA Qwen (+.0108 [+.0051,+.0164]) are resolved. The ablation shows selection alone is unresolved, and K40+E5 is still slightly below K100+E5 on FiQA. The label-oracle bound is +.0042 to +.0082 over sequential selection and is resolved in all six cells.
-10. **Learned marginal-utility selector (next).** Train a label-free selector on features that exclude the candidate's own reranker score (cross-retriever rank gaps, score separation, query difficulty), validate on a held-out dataset, and report token/GPU cost against K100+E5. The fixed-budget prototype is not yet a deployable method and must not be presented as one.
+9. **Fixed-budget selection (completed offline; narrower conclusion).** Standard truncated three-way RRF selecting globally from the mxbai top-100 reaches FiQA K25 nDCG@10 .4974/.4951 (BGE/Qwen), above K100+E5 (difference +.00496 for both; BGE 95% CI [−.00002,+.00989], Qwen [+.00051,+.00936]), but does not beat it on NFCorpus or SciFact. The standard 2×2 candidate component is resolved only for FiQA Qwen; the scale component is unresolved in both FiQA cells. The fixed-head exact DP oracle adds only +.0006–.0043 (2–18 queries per cell), far below the earlier greedy oracle's +.0042–.0082. The old label oracle is retained and relabelled **Greedy Oracle**, not a bound.
+10. **Learned selectors (completed; both negative).** A LightGBM relevance predictor trained on the other two collections and using reranker-head features does not beat standard RRF on the same E5-fused K40 budget: FiQA Qwen is −.00524 [−.00917,−.00140], NFCorpus Qwen −.00294 [−.00630,−.00020], and the other four cells are unresolved. A second LightGBM classifier trained on whether adding one tail candidate increases E5-fused nDCG@10 also fails to beat RRF: FiQA −.002614 [−.005613,+.000446], NFCorpus −.005687 [−.010193,−.001830], SciFact +.001059 [−.004729,+.006835]. The only resolved marginal-utility comparison is negative, and no learned selector is claimed as a method; a set-level marginal-utility learner remains open. An end-to-end GPU/token measurement that includes the second retriever is still needed.
 11. **Full-qrels audit (completed).** FiQA dense caches omit 420 positives over 244 queries; the two affected scripts now use official qrels. SciFact/NFCorpus/SciDocs pass; the SciDocs Qwen−BGE difference is corrected to +.001358 and is unresolved.
 
 The project should not present the current K50/K60 frontier as a deployable method; it remains an in-domain cost-accuracy observation. The selective-expansion prototype is a separate exploratory result and is reported with its unresolved selection effect.

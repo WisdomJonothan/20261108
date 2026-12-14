@@ -1,0 +1,769 @@
+{
+  "status": "passed",
+  "n_checks": 152,
+  "n_failures": 0,
+  "checks": [
+    {
+      "name": "rrf standard formula",
+      "ok": true,
+      "detail": "{'got': [0.03278688524590164, 0.016129032258064516, 0.032266458495966696], 'expected': [0.03278688524590164, 0.016129032258064516, 0.032266458495966696]}"
+    },
+    {
+      "name": "rrf missing contributes zero",
+      "ok": true,
+      "detail": "0.016129032258064516"
+    },
+    {
+      "name": "rrf three-way includes mxbai",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global artifact exists: fiqa",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\global_candidate_selection_fiqa_20261214.json"
+    },
+    {
+      "name": "K25 target fiqa/bge",
+      "ok": true,
+      "detail": "{'got': 0.4974, 'target': 0.4974}"
+    },
+    {
+      "name": "K25 finite fiqa/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K25 target fiqa/qwen",
+      "ok": true,
+      "detail": "{'got': 0.49512, 'target': 0.49512}"
+    },
+    {
+      "name": "K25 finite fiqa/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K25 budgets fiqa",
+      "ok": true,
+      "detail": "[10, 15, 20, 25, 30, 40, 50, 100]"
+    },
+    {
+      "name": "K25 query count fiqa",
+      "ok": true,
+      "detail": "648"
+    },
+    {
+      "name": "global artifact exists: nfcorpus",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\global_candidate_selection_nfcorpus_20261214.json"
+    },
+    {
+      "name": "K25 target nfcorpus/bge",
+      "ok": true,
+      "detail": "{'got': 0.40102, 'target': 0.40102}"
+    },
+    {
+      "name": "K25 finite nfcorpus/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K25 target nfcorpus/qwen",
+      "ok": true,
+      "detail": "{'got': 0.40923, 'target': 0.40923}"
+    },
+    {
+      "name": "K25 finite nfcorpus/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K25 budgets nfcorpus",
+      "ok": true,
+      "detail": "[10, 15, 20, 25, 30, 40, 50, 100]"
+    },
+    {
+      "name": "K25 query count nfcorpus",
+      "ok": true,
+      "detail": "323"
+    },
+    {
+      "name": "global artifact exists: scifact",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\global_candidate_selection_scifact_20261214.json"
+    },
+    {
+      "name": "K25 target scifact/bge",
+      "ok": true,
+      "detail": "{'got': 0.7751, 'target': 0.7751}"
+    },
+    {
+      "name": "K25 finite scifact/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K25 target scifact/qwen",
+      "ok": true,
+      "detail": "{'got': 0.77708, 'target': 0.77708}"
+    },
+    {
+      "name": "K25 finite scifact/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K25 budgets scifact",
+      "ok": true,
+      "detail": "[10, 15, 20, 25, 30, 40, 50, 100]"
+    },
+    {
+      "name": "K25 query count scifact",
+      "ok": true,
+      "detail": "300"
+    },
+    {
+      "name": "K25 unique count",
+      "ok": true,
+      "detail": "25"
+    },
+    {
+      "name": "K25 deterministic repeat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K25 tail count matches artifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decomposition artifact exists: fiqa",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_scale_decomposition_fiqa_20261214.json"
+    },
+    {
+      "name": "decomposition identity fiqa",
+      "ok": true,
+      "detail": "5.551115123125783e-17"
+    },
+    {
+      "name": "legacy decomposition fiqa/bge",
+      "ok": true,
+      "detail": "{'got': (0.003999, 0.001096, 0.002903), 'target': (0.003999, 0.001096, 0.002903)}"
+    },
+    {
+      "name": "standard decomposition finite fiqa/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy decomposition fiqa/qwen",
+      "ok": true,
+      "detail": "{'got': (0.003192, 0.00153, 0.001661), 'target': (0.003192, 0.00153, 0.001661)}"
+    },
+    {
+      "name": "standard decomposition finite fiqa/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decomposition artifact exists: nfcorpus",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_scale_decomposition_nfcorpus_20261214.json"
+    },
+    {
+      "name": "decomposition identity nfcorpus",
+      "ok": true,
+      "detail": "1.3877787807814457e-17"
+    },
+    {
+      "name": "legacy decomposition nfcorpus/bge",
+      "ok": true,
+      "detail": "{'got': (-2.3e-05, 0.000506, -0.00053), 'target': (-2.3e-05, 0.000506, -0.00053)}"
+    },
+    {
+      "name": "standard decomposition finite nfcorpus/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy decomposition nfcorpus/qwen",
+      "ok": true,
+      "detail": "{'got': (0.000566, 0.00125, -0.000684), 'target': (0.000566, 0.00125, -0.000684)}"
+    },
+    {
+      "name": "standard decomposition finite nfcorpus/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decomposition artifact exists: scifact",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_scale_decomposition_scifact_20261214.json"
+    },
+    {
+      "name": "decomposition identity scifact",
+      "ok": true,
+      "detail": "5.551115123125783e-17"
+    },
+    {
+      "name": "legacy decomposition scifact/bge",
+      "ok": true,
+      "detail": "{'got': (0.001162, 0.001314, -0.000153), 'target': (0.001162, 0.001314, -0.000153)}"
+    },
+    {
+      "name": "standard decomposition finite scifact/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy decomposition scifact/qwen",
+      "ok": true,
+      "detail": "{'got': (0.001162, 0.001096, 6.7e-05), 'target': (0.001162, 0.001096, 6.7e-05)}"
+    },
+    {
+      "name": "standard decomposition finite scifact/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed oracle artifact exists: fiqa",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\fixed_scale_exact_oracle_fiqa_20261214.json"
+    },
+    {
+      "name": "exact oracle dominates fixed RRF fiqa/bge",
+      "ok": true,
+      "detail": "(0.4901204505441077, 0.48952243544323887)"
+    },
+    {
+      "name": "exact oracle never below fixed RRF per query fiqa/bge",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact oracle target fiqa/bge",
+      "ok": true,
+      "detail": "(0.49012, 0.49012)"
+    },
+    {
+      "name": "fixed RRF target fiqa/bge",
+      "ok": true,
+      "detail": "(0.489522, 0.489522)"
+    },
+    {
+      "name": "positive headroom queries fiqa/bge",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "exact oracle tail count fiqa/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "exact oracle dominates fixed RRF fiqa/qwen",
+      "ok": true,
+      "detail": "(0.488368619683879, 0.4871192164320259)"
+    },
+    {
+      "name": "exact oracle never below fixed RRF per query fiqa/qwen",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact oracle target fiqa/qwen",
+      "ok": true,
+      "detail": "(0.488369, 0.488369)"
+    },
+    {
+      "name": "fixed RRF target fiqa/qwen",
+      "ok": true,
+      "detail": "(0.487119, 0.487119)"
+    },
+    {
+      "name": "positive headroom queries fiqa/qwen",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "exact oracle tail count fiqa/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed oracle artifact exists: nfcorpus",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\fixed_scale_exact_oracle_nfcorpus_20261214.json"
+    },
+    {
+      "name": "exact oracle dominates fixed RRF nfcorpus/bge",
+      "ok": true,
+      "detail": "(0.4040930241826175, 0.40130015874161973)"
+    },
+    {
+      "name": "exact oracle never below fixed RRF per query nfcorpus/bge",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact oracle target nfcorpus/bge",
+      "ok": true,
+      "detail": "(0.404093, 0.404093)"
+    },
+    {
+      "name": "fixed RRF target nfcorpus/bge",
+      "ok": true,
+      "detail": "(0.401297, 0.401297)"
+    },
+    {
+      "name": "exact oracle tail count nfcorpus/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "exact oracle dominates fixed RRF nfcorpus/qwen",
+      "ok": true,
+      "detail": "(0.40894984797589723, 0.40553027931407803)"
+    },
+    {
+      "name": "exact oracle never below fixed RRF per query nfcorpus/qwen",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact oracle target nfcorpus/qwen",
+      "ok": true,
+      "detail": "(0.40895, 0.40895)"
+    },
+    {
+      "name": "fixed RRF target nfcorpus/qwen",
+      "ok": true,
+      "detail": "(0.405396, 0.405396)"
+    },
+    {
+      "name": "exact oracle tail count nfcorpus/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed oracle artifact exists: scifact",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\fixed_scale_exact_oracle_scifact_20261214.json"
+    },
+    {
+      "name": "exact oracle dominates fixed RRF scifact/bge",
+      "ok": true,
+      "detail": "(0.7790382589025691, 0.7770231598922237)"
+    },
+    {
+      "name": "exact oracle never below fixed RRF per query scifact/bge",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact oracle target scifact/bge",
+      "ok": true,
+      "detail": "(0.779038, 0.779038)"
+    },
+    {
+      "name": "fixed RRF target scifact/bge",
+      "ok": true,
+      "detail": "(0.777023, 0.777023)"
+    },
+    {
+      "name": "exact oracle tail count scifact/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "exact oracle dominates fixed RRF scifact/qwen",
+      "ok": true,
+      "detail": "(0.7789498880165194, 0.7746131213643063)"
+    },
+    {
+      "name": "exact oracle never below fixed RRF per query scifact/qwen",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "exact oracle target scifact/qwen",
+      "ok": true,
+      "detail": "(0.77895, 0.77895)"
+    },
+    {
+      "name": "fixed RRF target scifact/qwen",
+      "ok": true,
+      "detail": "(0.774613, 0.774613)"
+    },
+    {
+      "name": "exact oracle tail count scifact/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "permutation artifact exists: fiqa",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_fiqa_20261214.json"
+    },
+    {
+      "name": "legacy permutation target fiqa/bge",
+      "ok": true,
+      "detail": "{'got': (0.492667, 0.490769, 0.001898), 'target': (0.492667, 0.490769, 0.001898)}"
+    },
+    {
+      "name": "permutation p in [0,1] fiqa/bge",
+      "ok": true,
+      "detail": "0.011498850114988501"
+    },
+    {
+      "name": "permutation gain identity fiqa/bge",
+      "ok": true,
+      "detail": "6.310056643865636e-17"
+    },
+    {
+      "name": "standard permutation present fiqa/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy permutation target fiqa/qwen",
+      "ok": true,
+      "detail": "{'got': (0.489336, 0.488059, 0.001276), 'target': (0.489336, 0.488059, 0.001276)}"
+    },
+    {
+      "name": "permutation p in [0,1] fiqa/qwen",
+      "ok": true,
+      "detail": "0.022497750224977502"
+    },
+    {
+      "name": "permutation gain identity fiqa/qwen",
+      "ok": true,
+      "detail": "9.8879238130678e-17"
+    },
+    {
+      "name": "standard permutation present fiqa/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "permutation artifact exists: nfcorpus",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_nfcorpus_20261214.json"
+    },
+    {
+      "name": "legacy permutation target nfcorpus/bge",
+      "ok": true,
+      "detail": "{'got': (0.401013, 0.399394, 0.001619), 'target': (0.401013, 0.399394, 0.001619)}"
+    },
+    {
+      "name": "permutation p in [0,1] nfcorpus/bge",
+      "ok": true,
+      "detail": "0.030596940305969402"
+    },
+    {
+      "name": "permutation gain identity nfcorpus/bge",
+      "ok": true,
+      "detail": "3.209238430557093e-17"
+    },
+    {
+      "name": "standard permutation present nfcorpus/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy permutation target nfcorpus/qwen",
+      "ok": true,
+      "detail": "{'got': (0.407471, 0.404939, 0.002532), 'target': (0.407471, 0.404939, 0.002532)}"
+    },
+    {
+      "name": "permutation p in [0,1] nfcorpus/qwen",
+      "ok": true,
+      "detail": "0.001999800019998"
+    },
+    {
+      "name": "permutation gain identity nfcorpus/qwen",
+      "ok": true,
+      "detail": "6.071532165918825e-18"
+    },
+    {
+      "name": "standard permutation present nfcorpus/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "permutation artifact exists: scifact",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_scifact_20261214.json"
+    },
+    {
+      "name": "legacy permutation target scifact/bge",
+      "ok": true,
+      "detail": "{'got': (0.776169, 0.776709, -0.00054), 'target': (0.776169, 0.776709, -0.00054)}"
+    },
+    {
+      "name": "permutation p in [0,1] scifact/bge",
+      "ok": true,
+      "detail": "0.7505249475052495"
+    },
+    {
+      "name": "permutation gain identity scifact/bge",
+      "ok": true,
+      "detail": "5.5294310796760726e-17"
+    },
+    {
+      "name": "standard permutation present scifact/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy permutation target scifact/qwen",
+      "ok": true,
+      "detail": "{'got': (0.775926, 0.777624, -0.001698), 'target': (0.775926, 0.777624, -0.001698)}"
+    },
+    {
+      "name": "permutation p in [0,1] scifact/qwen",
+      "ok": true,
+      "detail": "0.8948105189481051"
+    },
+    {
+      "name": "permutation gain identity scifact/qwen",
+      "ok": true,
+      "detail": "1.3660947373317356e-17"
+    },
+    {
+      "name": "standard permutation present scifact/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric artifact exists: fiqa",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\symmetric_tail_competition_fiqa_20261214.json"
+    },
+    {
+      "name": "symmetric cell exists fiqa/original/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/original/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/original/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric cell exists fiqa/original/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/original/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/original/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric cell exists fiqa/independent/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/independent/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/independent/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric cell exists fiqa/independent/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/independent/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/independent/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric cell exists fiqa/symmetric_intersection/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/symmetric_intersection/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/symmetric_intersection/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric cell exists fiqa/symmetric_intersection/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/symmetric_intersection/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/symmetric_intersection/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric cell exists fiqa/swapped_order/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/swapped_order/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/swapped_order/bge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric cell exists fiqa/swapped_order/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric finite fiqa/swapped_order/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric CI order fiqa/swapped_order/qwen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "symmetric original BGE reproduction",
+      "ok": true,
+      "detail": "-0.02085449430120102"
+    },
+    {
+      "name": "marginal-utility artifact exists",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\marginal_utility_pilot_20261214.json"
+    },
+    {
+      "name": "marginal-utility target fiqa",
+      "ok": true,
+      "detail": "positive_marginal_ndcg_gain_added_to_K30_BGE_E5"
+    },
+    {
+      "name": "marginal-utility difference fiqa",
+      "ok": true,
+      "detail": "(-0.002614130938150161, -0.0026141309381501636)"
+    },
+    {
+      "name": "marginal-utility CI order fiqa",
+      "ok": true,
+      "detail": "[-0.005613099607262125, 0.00044595459218488065]"
+    },
+    {
+      "name": "marginal-utility selected tail fiqa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "marginal-utility target nfcorpus",
+      "ok": true,
+      "detail": "positive_marginal_ndcg_gain_added_to_K30_BGE_E5"
+    },
+    {
+      "name": "marginal-utility difference nfcorpus",
+      "ok": true,
+      "detail": "(-0.00568700775182962, -0.005687007751829598)"
+    },
+    {
+      "name": "marginal-utility CI order nfcorpus",
+      "ok": true,
+      "detail": "[-0.010192670176305388, -0.0018296817591678554]"
+    },
+    {
+      "name": "marginal-utility selected tail nfcorpus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "marginal-utility target scifact",
+      "ok": true,
+      "detail": "positive_marginal_ndcg_gain_added_to_K30_BGE_E5"
+    },
+    {
+      "name": "marginal-utility difference scifact",
+      "ok": true,
+      "detail": "(0.0010594740782854384, 0.001059474078285289)"
+    },
+    {
+      "name": "marginal-utility CI order scifact",
+      "ok": true,
+      "detail": "[-0.0047285342177725755, 0.006835282364825839]"
+    },
+    {
+      "name": "marginal-utility selected tail scifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stale FiQA -0.01568 removed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "correct FiQA -0.01496 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "greedy oracle named in report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standard RRF described in report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "marginal-utility pilot reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "marginal-utility artifact listed",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "metric": "linear-gain nDCG@10, full official qrels"
+}
