@@ -77,7 +77,11 @@ def report_paths(ds):
 
 
 def by_qid(payload):
-    return {str(r["qid"]): r for r in rows_of(payload)}
+    rows = rows_of(payload)
+    out = {str(r["qid"]): r for r in rows}
+    if not out or len(out) != len(rows):
+        raise ValueError("empty or duplicate query IDs")
+    return out
 
 
 def make_requests(datasets, out_dir):
@@ -182,8 +186,15 @@ def evaluate(datasets, scores_dir, out_path):
         e5_rows = by_qid(load_json(paths["e5"]))
         bm25 = by_qid(load_json(paths["bm25"]))
         qwen_bm25 = by_qid(load_json(paths["qwen_bm25"]))
-        scores = by_qid(load_json(scores_dir / f"m2_scores_{ds}.json.gz"))
-        qids = sorted(set(dense) & set(e5_rows) & set(bm25) & set(qwen_bm25) & set(scores))
+        cache = load_json(scores_dir / f"m2_scores_{ds}.json.gz")
+        if cache.get("dataset") != ds or cache["protocol"].get("bm25_alignment") != "doc-id-v2":
+            raise ValueError(f"{ds}: check domain and repair legacy cache with repair_m2_scores.py")
+        scores = by_qid(cache)
+        qids = sorted(dense)
+        for other in (e5_rows, bm25, qwen_bm25, scores,
+                      *(primary[f"{ds}::{rr}"]["queries"] for rr in RERANKERS)):
+            if set(dense) != set(other):
+                raise ValueError(f"{ds}: query coverage mismatch")
         ds_out = {"qids": qids, "protocols": {p: {rr: {} for rr in RERANKERS}
                                              for p in ("A", "B", "C", "D")},
                   "per_query": {p: {rr: {} for rr in RERANKERS}
@@ -202,6 +213,19 @@ def evaluate(datasets, scores_dir, out_path):
             mx_pool = [str(d) for d in srow["mxbai_pool_docs"]]
             bm_pool = [str(d) for d in srow["bm25_pool_docs"]]
 
+            for prefix, pool, orig in (("mxbai_pool", mx_pool, drow), ("bm25_pool", bm_pool, brow)):
+                if len(pool) != 100 or len(set(pool)) != 100 or pool != list(map(str, orig["docs"][:100])):
+                    raise ValueError(f"{ds}/{q}: {prefix} ID or order mismatch")
+                for scorer in ("bm25", "e5", "mxbai"):
+                    arr = np.asarray(srow[f"{prefix}_{scorer}_scores"], dtype=float)
+                    if arr.shape != (100,) or not np.isfinite(arr).all():
+                        raise ValueError(f"{ds}/{q}: invalid scores for {prefix}/{scorer}")
+            # Cross-check against independently built primary float32 BM25 results by ID.
+            ref_bm = dict(zip(bm_pool, brow["dense"], strict=True))
+            for prefix, pool in (("mxbai_pool", mx_pool), ("bm25_pool", bm_pool)):
+                for doc, val in zip(pool, srow[prefix + "_bm25_scores"]):
+                    if doc in ref_bm and not np.isclose(val, ref_bm[doc], rtol=1e-5, atol=1e-5):
+                        raise ValueError(f"{ds}/{q}/{doc}: BM25 score does not match primary cache")
             # mxbai-pool restricted scores/ranks
             mp_mx_scores = srow["mxbai_pool_mxbai_scores"]
             mp_e5_scores = srow["mxbai_pool_e5_scores"]
@@ -224,6 +248,8 @@ def evaluate(datasets, scores_dir, out_path):
 
             for rr in RERANKERS:
                 prow = primary[f"{ds}::{rr}"]["queries"][q]
+                if list(map(str, prow["docs"])) != mx_pool:
+                    raise ValueError(f"{ds}/{q}: dense scores out of order")
                 prow_rel = prow["rel"]
                 bge_primary = {str(d): float(v) for d, v in zip(prow["docs"], prow["rerank"])}
                 # A and B use the same mxbai candidate pool and primary dense/rerank.
@@ -320,6 +346,7 @@ def evaluate(datasets, scores_dir, out_path):
             }
     out = {
         "protocol": {
+            "bm25_alignment": "doc-id-v2",
             "datasets": list(datasets),
             "rerankers": list(RERANKERS),
             "budgets": {"rerank_k": 15, "stage1_k": 25, "full_k": 100},
@@ -338,7 +365,7 @@ def evaluate(datasets, scores_dir, out_path):
         "comparisons": comp,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(out_path, "wt", encoding="utf-8") as f:
+    with gzip.open(out_path, "xt", encoding="utf-8") as f:
         json.dump(out, f)
     print("wrote", out_path)
 
