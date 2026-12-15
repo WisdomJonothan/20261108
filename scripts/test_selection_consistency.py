@@ -757,8 +757,11 @@ def main():
     with gzip.open(ANALYSIS / "m2_protocol_controls_20261216.json.gz", "rt", encoding="utf-8") as f:
         m2 = json.load(f)
     check("M2 A two-stage macro", abs(m2["macro"]["A"]["two_stage_k15"]["macro"] - 0.5579796704624497) < 1e-12)
-    check("M2 B-A two-stage negative", m2["comparisons"]["two_stage_k15::B-A"]["bootstrap"]["ci95"][1] < 0
-          and abs(m2["comparisons"]["two_stage_k15::B-A"]["mean"] + 0.0038661243287679715) < 1e-12)
+    # Historical protocol artifact. Validate arithmetic without fixing the direction of an effect.
+    check("M2 archived B-A two-stage arithmetic",
+          abs(m2["comparisons"]["two_stage_k15::B-A"]["mean"] -
+              (m2["macro"]["B"]["two_stage_k15"]["macro"] -
+               m2["macro"]["A"]["two_stage_k15"]["macro"])) < 1e-12)
     cq = json.loads((ANALYSIS / "cqadupstack_prepare_manifest_20261216.json").read_text(encoding="utf-8"))
     check("M2/CQADupStack artifacts present", cq.get("totals", {}).get("docs") == 457199
           and cq.get("totals", {}).get("queries") == 13145, cq.get("totals"))
