@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import sys
 import tempfile
@@ -32,9 +33,13 @@ from selection_common import stratified_bootstrap  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 DOMAINS = ("android", "english", "gaming", "gis", "mathematica", "physics",
            "programmers", "stats", "tex", "unix", "webmasters", "wordpress")
-METHODS = ("two_way_rrf_k15", "two_stage_k15", "rrf_k15", "rrf_k25",
+METHODS = ("bm25_swap_k15", "dense_swap_k15", "two_way_rrf_k15", "two_stage_k15", "rrf_k15", "rrf_k25",
            "sequential_k15", "k100", "k100_e5")
 PAIRS = {
+    "bm25_swap_minus_two_way": ("bm25_swap_k15", "two_way_rrf_k15"),
+    "bm25_swap_minus_dense_swap": ("bm25_swap_k15", "dense_swap_k15"),
+    "bm25_swap_minus_three_way": ("bm25_swap_k15", "rrf_k15"),
+    "bm25_swap_minus_two_stage": ("bm25_swap_k15", "two_stage_k15"),
     "two_stage_k15_minus_two_way_k15": ("two_stage_k15", "two_way_rrf_k15"),
     "two_stage_k15_minus_rrf_k15": ("two_stage_k15", "rrf_k15"),
     "two_stage_k15_minus_rrf_k25": ("two_stage_k15", "rrf_k25"),
@@ -58,13 +63,23 @@ def main():
     args = ap.parse_args()
 
     manifest = json.loads((args.prepared_root / "manifest.json").read_text())
-    if manifest["totals"] != {"domains": 12, "docs": 457199, "queries": 13145} and \
-            (manifest["totals"].get("domains") != 12 or manifest["totals"].get("docs") != 457199 or
-             manifest["totals"].get("queries") != 13145):
-        # manifest also carries qrels_rows; only the three identity totals are checked
-        pass
-
+    expected = json.loads((ROOT / "results/analysis/cqadupstack_prepare_manifest_20261216.json")
+                          .read_text(encoding="utf-8"))
+    if manifest["totals"] != expected["totals"] or set(manifest["domains"]) != set(DOMAINS):
+        raise ValueError("expected the complete 12-domain CQADupStack snapshot")
+    if args.out.exists():
+        raise FileExistsError(args.out)
     domains = list(DOMAINS) if args.domains == "all" else [d.strip() for d in args.domains.split(",")]
+    if len(domains) != len(set(domains)) or not set(domains) <= set(DOMAINS):
+        raise ValueError("unknown or duplicate domain")
+    for domain in domains:
+        meta = expected["domains"][domain]
+        with zipfile.ZipFile(args.prepared_root / f"{domain}.zip") as archive:
+            for suffix, key in (("corpus.jsonl", "corpus_sha256"), ("queries.jsonl", "queries_sha256"),
+                                ("qrels/test.tsv", "qrels_sha256")):
+                names = [n for n in archive.namelist() if n == suffix or n.endswith("/" + suffix)]
+                if len(names) != 1 or hashlib.sha256(archive.read(names[0])).hexdigest() != meta[key]:
+                    raise ValueError(f"{domain}: release hash mismatch for {suffix}")
     per_domain = {}
     domain_means = {m: {} for m in METHODS}
     per_query_diffs = {name: {} for name in PAIRS}
@@ -82,9 +97,28 @@ def main():
                 qrels_name = next(n for n in zf.namelist() if n.endswith("qrels/test.tsv"))
                 qp = Path(tmp.name) / f"{domain}_qrels.tsv"
                 qp.write_bytes(zf.read(qrels_name))
+            n = expected["domains"][domain]["queries"]
+            ids = None
+            for report, doc_key in ((rows, "mxbai_docs"), (e5, "docs"), (qwen, "docs")):
+                items = load_gz(report)["rows"]
+                qids = {str(r["qid"]) for r in items}
+                if len(items) != n or len(qids) != n or (ids is not None and qids != ids):
+                    raise ValueError(f"{domain}: query coverage error in {report.name}")
+                ids = qids
+                for row in items:
+                    for field in ([doc_key, "bm25_docs"] if report == rows else [doc_key]):
+                        if len(row[field]) != 100 or len(set(map(str, row[field]))) != 100:
+                            raise ValueError(f"{domain}: invalid top-100 in {field}")
+                    for field in (["mxbai_dense", "mxbai_bge"] if report == rows else
+                                  ["bge"] if report == qwen else []):
+                        x = np.asarray(row[field], dtype=float)
+                        if x.shape != (100,) or not np.isfinite(x).all():
+                            raise ValueError(f"{domain}: bad scores in {field}")
+                del items
             res = evaluate(rows, e5, qp, ds, qwen_path=qwen,
                            protocol="full-corpus mxbai top100 candidates; full-corpus BM25/E5 ranks")
-            per_domain[domain] = res
+            if res["summary"]["queries"] != n or set(res["per_query"]) != {"bge", "qwen"}:
+                raise ValueError(f"{domain}: missing queries or reranker")
             # Per reranker metrics and reranker-averaged per-query arrays.
             rr_macro = {}
             per_query_avg = {}
@@ -96,9 +130,12 @@ def main():
                 vals = []
                 for rr in ("bge", "qwen"):
                     rows_rr = {str(r["qid"]): r[m] for r in res["per_query"].get(rr, []) if m in r}
-                    if rows_rr:
-                        vals.append(rows_rr)
-                qids = sorted(set(vals[0]) & set(vals[1])) if len(vals) == 2 else sorted(vals[0]) if vals else []
+                    if set(rows_rr) != ids or len(res["per_query"][rr]) != n:
+                        raise ValueError(f"{domain}/{rr}/{m}: incomplete paired scores")
+                    if not all(0 <= v <= 1 + 1e-12 for v in rows_rr.values()):
+                        raise ValueError(f"{domain}/{rr}/{m}: invalid nDCG")
+                    vals.append(rows_rr)
+                qids = sorted(ids)
                 avg = [float(np.mean([v[q] for v in vals])) for q in qids]
                 per_query_avg[m] = dict(zip(qids, avg))
                 domain_means[m][domain] = float(np.mean(avg)) if avg else float("nan")
@@ -116,7 +153,9 @@ def main():
 
     summary = {
         "protocol": {
-            "dataset": "CQADupStack (official BEIR, 12 domains)",
+            "dataset": "CQADupStack (official BEIR)",
+            "complete": len(domains) == 12,
+            "phase4_primary": "bm25_swap_minus_two_way",
             "domains": domains,
             "macro": "equal-weight domain macro average; rerankers paired per query",
             "bootstrap": "domain-stratified paired bootstrap over queries, 10000 draws",
@@ -139,10 +178,11 @@ def main():
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     if args.out.suffix == ".gz":
-        with gzip.open(args.out, "wt", encoding="utf-8") as f:
-            json.dump(summary, f, ensure_ascii=False)
+        with gzip.open(args.out, "xt", encoding="utf-8") as f:
+            json.dump(summary, f, ensure_ascii=False, allow_nan=False)
     else:
-        args.out.write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+        with args.out.open("x", encoding="utf-8") as f:
+            json.dump(summary, f, ensure_ascii=False, indent=1, allow_nan=False)
     print("wrote", args.out)
 
 
