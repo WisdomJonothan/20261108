@@ -15,6 +15,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import unicodedata
 from pathlib import Path
 
@@ -22,8 +23,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-BRIGHT = ROOT.parent / "experiments" / "bright-full-pipeline-20261202"
-OUT = ROOT / "results" / "analysis" / "bright_depth_weight_transfer_20261213.json.gz"
+BRIGHT = Path(os.environ.get("RETECO_BRIGHT", ROOT.parent / "experiments" / "bright-full-pipeline-20261202"))
+OUT = Path(os.environ.get("RETECO_BRIGHT_OUT", ROOT / "results" / "analysis" / "bright_depth_weight_transfer_stratified.json.gz"))
 
 DOMAINS = [
     "aops", "biology", "earth_science", "economics", "leetcode", "pony",
@@ -67,8 +68,17 @@ def macro(rows: list[dict], values: list[float]) -> float:
 
 
 def paired_ci(rows: list[dict], values: list[float], reference: list[float]) -> list[float]:
-    diff = np.array(values, dtype=float) - np.array(reference, dtype=float)
-    draws = np.array([RNG.choice(diff, size=len(diff), replace=True).mean() for _ in range(2000)])
+    # Resample paired differences within domains. Match macro()'s equal domain weights.
+    groups = {}
+    for row, v, ref in zip(rows, values, reference, strict=True):
+        groups.setdefault(row["domain"], []).append(float(v) - float(ref))
+    if not groups:
+        raise ValueError("no paired rows")
+    rng = np.random.default_rng(20261213)
+    draws = np.zeros(2000)
+    for name in sorted(groups):
+        x = np.asarray(groups[name])
+        draws += rng.choice(x, size=(len(draws), len(x)), replace=True).mean(axis=1) / len(groups)
     return [float(np.quantile(draws, 0.025)), float(np.quantile(draws, 0.975))]
 
 
@@ -213,7 +223,7 @@ def main() -> None:
     result["overlap_removed"] = clean_result
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(OUT, "wt", encoding="utf-8") as handle:
+    with gzip.open(OUT, "xt", encoding="utf-8") as handle:
         json.dump(result, handle, ensure_ascii=False, indent=2)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
