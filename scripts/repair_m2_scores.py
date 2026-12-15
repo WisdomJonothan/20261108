@@ -53,7 +53,12 @@ def main():
         cache = json.load(f)
     if len(corpus) != cache["corpus_docs"] or len(cache["rows"]) != cache["protocol"]["queries"]:
         raise ValueError("check domain and input sizes")
-    scorer = BM25(corpus)
+    # Match the historical primary caches used for the paired M2 controls.
+    ds = cache["dataset"]
+    if ds not in ("scifact", "nfcorpus", "fiqa"):
+        raise ValueError("unsupported M2 dataset")
+    body_only = ds in ("scifact", "nfcorpus")
+    scorer = BM25([dict(r, title="") for r in corpus] if body_only else corpus)
     totals = {k: 0 for k in POOLS}
     altered = 0
     seen = set()
@@ -71,6 +76,7 @@ def main():
             totals[key] += diffs[key]
     cache["protocol"]["bm25_alignment"] = "doc-id-v2"
     cache["repair"] = {
+        "text_mode": "body_only" if body_only else "title_body",
         "source_sha256": hashlib.sha256(args.scores.read_bytes()).hexdigest(),
         "changed_entries": totals, "queries_changed": altered, "queries": len(seen),
         "timings": "original run only"
