@@ -20,4 +20,7 @@ and disputed-document provenance; it must not be given to annotators, and it
 is not inside this zip.
 
 This is a prepared package, not a completed human audit. No human labels are
-present in the sheets.
+present in the sheets. The 189 disputed pairs cover only 63 independent
+queries and were selected as targeted disputes (not a random sample), so they
+can support case-level review but cannot estimate a dataset- or corpus-level
+false-negative/unjudged rate.

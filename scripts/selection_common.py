@@ -218,6 +218,43 @@ def bootstrap(values, draws=10000, seed=20261214):
     }
 
 
+def stratified_bootstrap(diffs_by_dataset, draws=10000, seed=20261215):
+    """Paired stratified bootstrap with equal dataset weights.
+
+    ``diffs_by_dataset`` maps dataset name to an array of per-query paired
+    differences.  Rerankers must already be averaged per query (or the caller
+    can supply per-reranker arrays separately).  Each bootstrap replicate
+    resamples queries within each dataset independently and averages the
+    dataset means with equal weight, so dataset size does not determine the
+    macro estimand.
+    """
+    datasets = sorted(diffs_by_dataset)
+    if not datasets:
+        raise ValueError("stratified_bootstrap requires at least one dataset")
+    arrays = [np.asarray(diffs_by_dataset[d], dtype=float) for d in datasets]
+    if any(len(a) == 0 for a in arrays):
+        raise ValueError("stratified_bootstrap requires non-empty dataset arrays")
+    rng = np.random.default_rng(seed)
+    boot = np.zeros(int(draws), dtype=float)
+    for a in arrays:
+        idx = rng.integers(0, len(a), size=(int(draws), len(a)))
+        boot += a[idx].mean(axis=1) / float(len(arrays))
+    observed = float(np.mean([float(a.mean()) for a in arrays]))
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    p = 2.0 * min(float((boot <= 0).mean()), float((boot >= 0).mean()))
+    return {
+        "mean": observed,
+        "ci95": [float(lo), float(hi)],
+        "p_bootstrap": float(min(1.0, p)),
+        "queries": int(sum(len(a) for a in arrays)),
+        "n_datasets": int(len(datasets)),
+        "per_dataset_queries": {d: int(len(a)) for d, a in zip(datasets, arrays)},
+        "unit": "query-with-rerankers-averaged",
+        "stratified_by_dataset": True,
+        "equal_dataset_weights": True,
+    }
+
+
 def mean_or_none(values):
     values = list(values)
     return float(np.mean(values)) if values else None

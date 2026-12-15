@@ -123,7 +123,7 @@ def main():
     ok(abs(methods["macro"]["v3_with_ce"] - methods["macro"]["v3_no_ce"]) < 1e-3,
        "V3 CE feature near-zero effect")
     t2 = methods["targets"]["v2_decomposed_local_exchange"]
-    ok(abs(t2["diff_vs_two_stage"] - 0.0008455147379036188) < 1e-12,
+    ok(abs(t2["diff_vs_two_stage"] - 0.0005191250322181068) < 1e-12,
        "V2 macro diff vs two-stage")
     ok(not t2["passes_min_same_budget"], "V2 misses +0.003 target")
     ok(t2["passes_k100_min"], "V2 within K100 tolerance")

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 518,
+  "n_checks": 549,
   "n_failures": 0,
   "checks": [
     {
@@ -2289,6 +2289,81 @@
       "detail": ""
     },
     {
+      "name": "report includes 4.24 Truncated multi-retriever ranks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes truncation_mechanism_20261216",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes mechanism_experiments_20261216",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes stage1_width_controls_20261216",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes m2_protocol_controls_20261216",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes cqadupstack_prepare_manifest_20261216",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_truncation_mechanism.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_mechanism_experiments.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_stage1_width_controls.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_m2_protocol_controls.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_cqadupstack_prepare.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 106 checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 81 checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 278 checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 457,199",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "stale FiQA -0.01568 removed",
       "ok": true,
       "detail": ""
@@ -2374,7 +2449,7 @@
       "detail": ""
     },
     {
-      "name": "paper missing external dataset stated",
+      "name": "paper CQADupStack prepared but unscored stated",
       "ok": true,
       "detail": ""
     },
@@ -2514,6 +2589,31 @@
       "detail": "D:\\RETECO\\github_repo\\results\\analysis\\budget_sweep_20261215.json.gz"
     },
     {
+      "name": "second-phase artifact exists: truncation_mechanism_20261216.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\truncation_mechanism_20261216.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: mechanism_experiments_20261216.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\mechanism_experiments_20261216.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: stage1_width_controls_20261216.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\stage1_width_controls_20261216.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: m2_protocol_controls_20261216.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\m2_protocol_controls_20261216.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: cqadupstack_prepare_manifest_20261216.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\cqadupstack_prepare_manifest_20261216.json"
+    },
+    {
       "name": "two-stage macro baseline",
       "ok": true,
       "detail": "{'baseline_ndcg': 0.5556002867250477, 'two_stage_ndcg': 0.5579796704624497, 'delta_ndcg': 0.0023793837374019855}"
@@ -2531,7 +2631,7 @@
     {
       "name": "utility V2 macro",
       "ok": true,
-      "detail": "0.5588251852003533"
+      "detail": "0.5584987954946677"
     },
     {
       "name": "utility V3 macro",
@@ -2556,17 +2656,17 @@
     {
       "name": "utility V2 comparison exists",
       "ok": true,
-      "detail": "{'bootstrap': {'ci95': [-0.0027848523235776052, 0.0034648693949672284], 'mean': 0.0003809762400816339, 'p_bootstrap': 0.809, 'queries': 1271}, 'macro': 0.0003809762400816339, 'per_dataset': {'fiqa': -0.0009441782855582993, 'nfcorpus': 0.0022535469741228353, 'scifact': 0.0012271755251461948}}"
+      "detail": "{'bootstrap': {'ci95': [-0.002009489649719258, 0.0030260564946022962], 'equal_dataset_weights': True, 'mean': 0.0005191250322181068, 'n_datasets': 3, 'p_bootstrap': 0.6938, 'per_dataset_means': {'fiqa': -0.0006181296787437334, 'nfcorpus': 0.0011060300057780443, 'scifact': 0.0010694747696200098}, 'per_dataset_queries': {'fiqa': 648, 'nfcorpus': 323, 'scifact': 300}, 'queries': 1271, 'stratified_by_dataset': True, 'unit': 'query-with-rerankers-averaged'}, 'macro': 0.0005191250322181068, 'per_dataset': {'fiqa': -0.0006181296787437334, 'nfcorpus': 0.0011060300057780443, 'scifact': 0.0010694747696200098}}"
     },
     {
       "name": "utility V2 vs two-stage unresolved",
       "ok": true,
-      "detail": "{'bootstrap': {'ci95': [-0.0027848523235776052, 0.0034648693949672284], 'mean': 0.0003809762400816339, 'p_bootstrap': 0.809, 'queries': 1271}, 'macro': 0.0003809762400816339, 'per_dataset': {'fiqa': -0.0009441782855582993, 'nfcorpus': 0.0022535469741228353, 'scifact': 0.0012271755251461948}}"
+      "detail": "{'bootstrap': {'ci95': [-0.002009489649719258, 0.0030260564946022962], 'equal_dataset_weights': True, 'mean': 0.0005191250322181068, 'n_datasets': 3, 'p_bootstrap': 0.6938, 'per_dataset_means': {'fiqa': -0.0006181296787437334, 'nfcorpus': 0.0011060300057780443, 'scifact': 0.0010694747696200098}, 'per_dataset_queries': {'fiqa': 648, 'nfcorpus': 323, 'scifact': 300}, 'queries': 1271, 'stratified_by_dataset': True, 'unit': 'query-with-rerankers-averaged'}, 'macro': 0.0005191250322181068, 'per_dataset': {'fiqa': -0.0006181296787437334, 'nfcorpus': 0.0011060300057780443, 'scifact': 0.0010694747696200098}}"
     },
     {
       "name": "utility exchange identity closes",
       "ok": true,
-      "detail": "{'max_abs_error': 2.220446049250313e-16}"
+      "detail": "{'max_abs_error': 2.220446049250313e-16, 'v2_budget_over_queries': 0, 'v2_known_contains_e': 0, 'v2_budget_max_union': 15}"
     },
     {
       "name": "budget sweep five budgets",
@@ -2587,6 +2687,61 @@
       "name": "budget sweep K25 stage width",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "F4 BM25 single swap macro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F5 boundary direct macro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F6 external two-stage vs three-way negative",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M1 boundary L100 macro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M3 one BM25 replacement macro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M4 unique diagnostics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P1 K15 current width macro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P1 K25 current is direct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M2 A two-stage macro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M2 B-A two-stage negative",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M2/CQADupStack artifacts present",
+      "ok": true,
+      "detail": "{'domains': 12, 'docs': 457199, 'queries': 13145, 'qrels_rows': 23703}"
     },
     {
       "name": "unjudged audit provisional",

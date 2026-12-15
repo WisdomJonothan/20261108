@@ -7,14 +7,15 @@ baselines are unchanged; only the budget K (and its matching two-stage
 stage-1 width max(25, K)) and the top-K extraction are varied.  Budget K=15 is
 the original pre-registered budget and is copied from the committed artifact.
 
-Parts are written incrementally under C:/RETECO_offload_tmp so that a shared
-machine interruption does not lose completed budgets.
+Parts are written incrementally under --parts-dir (default: RETECO_OFFLOAD_TMP or
+ROOT/.cache) so that a shared machine interruption does not lose completed budgets.
 """
 from __future__ import annotations
 
 import argparse
 import gzip
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,8 +26,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import utility_hypotheses as uh  # noqa: E402
 from selection_calibration import all_primary  # noqa: E402
+from selection_common import stratified_bootstrap  # noqa: E402
 
-TMP = Path("C:/RETECO_offload_tmp")
+TMP = Path(os.environ.get("RETECO_OFFLOAD_TMP", ROOT / ".cache"))
 K15_ARTIFACT = ROOT / "results/analysis/utility_hypotheses_20261215.json.gz"
 LABELS = {}
 
@@ -52,6 +54,11 @@ PAIRS = [
     ("e11_whole_set_oracle", "policy_two_stage_k15"),
     ("policy_full_mxbai100", "policy_two_stage_k15"),
     ("local_oracle_swap", "policy_two_way_rrf_k15"),
+    ("local_rule_bm25_top", "policy_two_way_rrf_k15"),
+    ("local_rule_bm25_top", "local_rule_dense_top"),
+    ("local_rule_bm25_top", "local_rule_rrf3_top"),
+    ("local_rule_bm25_top", "policy_two_stage_k15"),
+    ("local_rule_bm25_top", "policy_full_mxbai100"),
 ]
 
 
@@ -71,13 +78,13 @@ def per_reranker(results, tables):
                 a in res["per_query_ndcg"][ds] and b in res["per_query_ndcg"][ds]
                 for ds in uh.DATASETS
             ):
-                diff = np.concatenate([
-                    np.asarray(res["per_query_ndcg"][ds][a], float)
+                diffs = {
+                    ds: np.asarray(res["per_query_ndcg"][ds][a], float)
                     - np.asarray(res["per_query_ndcg"][ds][b], float)
                     for ds in uh.DATASETS
-                ])
-                out["bootstrap"][rr][f"{a}_minus_{b}"] = uh.bootstrap(
-                    diff, draws=4000, seed=uh.SEED
+                }
+                out["bootstrap"][rr][f"{a}_minus_{b}"] = stratified_bootstrap(
+                    diffs, draws=10000, seed=uh.SEED
                 )
     return out
 

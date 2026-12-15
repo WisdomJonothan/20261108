@@ -1,0 +1,198 @@
+{
+ "protocol": {
+  "source_repo": "BeIR/cqadupstack",
+  "qrels_repo": "BeIR/cqadupstack-qrels",
+  "mirror": "https://hf-mirror.com/datasets",
+  "expected_total_docs": 457199,
+  "expected_total_queries": 13145,
+  "note": "Official BEIR CQADupStack 12-domain release; qrels from separate BeIR repo. No retrieval scores computed here."
+ },
+ "domains": {
+  "android": {
+   "docs": 22998,
+   "queries": 699,
+   "qrels_rows": 1696,
+   "corpus_jsonl_bytes": 14667792,
+   "corpus_sha256": "dd621460dbfb5db6cfd77d6a767ac7740921f4d8d1a20e4de96613491502fc42",
+   "queries_sha256": "42e6f44c3819d8a8fe14acd94c5d661cc8680268043e4902f7756579a302db8f",
+   "qrels_sha256": "8965c2259e76144f857a36b197f2dedf073e838c5196e6720990ba10251e322b",
+   "zip_sha256": "86e0a660f146e935c5e83e685f9f8e12859b3a6692dce0849b248d0f7f591605",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/android/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/android/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/android/test.tsv"
+   }
+  },
+  "english": {
+   "docs": 40221,
+   "queries": 1570,
+   "qrels_rows": 3765,
+   "corpus_jsonl_bytes": 21410394,
+   "corpus_sha256": "ee3ce604ad0f726aa13b5030ff3b428d6b7c8c1dd49ef1e8de203623527eccd3",
+   "queries_sha256": "ac61e552fd60a709caafcf5a35b4ab1fc7e962f32caa2f0fb52e1fbcda96e2bb",
+   "qrels_sha256": "d9377c26abd502f470a5ff331e36209662fc5d091fe824201e663620b5434b6a",
+   "zip_sha256": "11c10e7bfe1663ab7cb53c839a4dbbae9a4b2c313e5ddfee2ff5f996a326bfe6",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/english/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/english/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/english/test.tsv"
+   }
+  },
+  "gaming": {
+   "docs": 45301,
+   "queries": 1595,
+   "qrels_rows": 2263,
+   "corpus_jsonl_bytes": 24151036,
+   "corpus_sha256": "9e62b4bc18f6ffaaf856a91eb7878cac113acd8e44e1b51437725dae46d8ba76",
+   "queries_sha256": "467e3784b70af8c6ba1e9318dba5c024ec1b023bcc39e443f1c381b81ef8e996",
+   "qrels_sha256": "a39736b2be1cf8922ed3a7c56017c02a5492131cc75156d77c6c3825124ba4dc",
+   "zip_sha256": "c46a2d392048714da38ad97da0e6eb362f8a19164c82e71e406b2c7d50b1ee1f",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/gaming/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/gaming/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/gaming/test.tsv"
+   }
+  },
+  "gis": {
+   "docs": 37637,
+   "queries": 885,
+   "qrels_rows": 1114,
+   "corpus_jsonl_bytes": 39962815,
+   "corpus_sha256": "f848aaba56151656c7d656f823cd13262edb53ae9e887078d9fa8e2466469c3f",
+   "queries_sha256": "ce9eed554635e691b3006d04610990401d58ed4e468485bc216768fa27f65417",
+   "qrels_sha256": "45a27e08f2371d72dcffff27a7d5d66e282fa2f022e6f46e2b7dc3f1dbf66b2e",
+   "zip_sha256": "198a2bb39bad0a5eac0033bcaab06582b16a9ac853642372722628dd7207c6f4",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/gis/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/gis/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/gis/test.tsv"
+   }
+  },
+  "mathematica": {
+   "docs": 16705,
+   "queries": 804,
+   "qrels_rows": 1358,
+   "corpus_jsonl_bytes": 20135542,
+   "corpus_sha256": "2b483d7afcdafb1b68d8254a3da72e5230c2ac12e3cc3a5d897e89b2c5310cb9",
+   "queries_sha256": "5540379466a20881f6374ca003c1f9e07f8d69133dd96781b4b58891b8a38ec4",
+   "qrels_sha256": "328d123124f9cffde8508a39c05954ec8dce81fd1eae8658b729022c374cd342",
+   "zip_sha256": "af71591f9f7cd7fec4992bab55ee2c07038fa2548adb5781687f1aa6a203c5e5",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/mathematica/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/mathematica/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/mathematica/test.tsv"
+   }
+  },
+  "physics": {
+   "docs": 38316,
+   "queries": 1039,
+   "qrels_rows": 1933,
+   "corpus_jsonl_bytes": 33348880,
+   "corpus_sha256": "a58f10f6f3efa1d96cb29f3b2764984d11e43ce21b46a1e892e073fd6a1c7f8c",
+   "queries_sha256": "d0e09ed9e73f77b735afe3d62df56bf2ef89c79de584c8669f4ab8e4fdd6c361",
+   "qrels_sha256": "3550c476a608c75550dfdda2a9d9551416f514660e6268b8153131d80df393df",
+   "zip_sha256": "b52b86ab74150752ffe919d50173ab83afff1d9ab76b56f32d4e7b17a69de116",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/physics/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/physics/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/physics/test.tsv"
+   }
+  },
+  "programmers": {
+   "docs": 32176,
+   "queries": 876,
+   "qrels_rows": 1675,
+   "corpus_jsonl_bytes": 35442537,
+   "corpus_sha256": "65c40c73bf95943a8e389bd1f658f4f03dabda0140f35c7d69eabe758ad07f69",
+   "queries_sha256": "b4c520798ad8892460cbcb2535da38913a4a764d6c555e63bb0fd98e8f90dbc0",
+   "qrels_sha256": "ed69afa873c64d34298792d694c82c4293e4b7e3c6ea3edc7a73662d4b0cba76",
+   "zip_sha256": "671c36f9ada0fe188cfe3fe3e200c1f8e5bdebfbabaae7b8bf0d03e2044d49d1",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/programmers/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/programmers/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/programmers/test.tsv"
+   }
+  },
+  "stats": {
+   "docs": 42269,
+   "queries": 652,
+   "qrels_rows": 913,
+   "corpus_jsonl_bytes": 46671609,
+   "corpus_sha256": "0c64e8f7183eceb889cd7f07194bf0bc25656b30364267231018ac30a2b5ade4",
+   "queries_sha256": "135fa1c1cba6c258b9c743828449fb20ea3b867fe4665f92a5df5ca934366660",
+   "qrels_sha256": "819b62de1d83923cf83def7f161726e7bff88f69c0840cb391b50c2f7f0f89e8",
+   "zip_sha256": "7a3554fad2e501279f145b16598c7ea484c4f92ea8d241141ed872f9c88fc63d",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/stats/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/stats/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/stats/test.tsv"
+   }
+  },
+  "tex": {
+   "docs": 68184,
+   "queries": 2906,
+   "qrels_rows": 5154,
+   "corpus_jsonl_bytes": 93255787,
+   "corpus_sha256": "dac74d970df897e8e71f69c7cfe522f81ec8a915caab9c4106b5023eb34c5f2a",
+   "queries_sha256": "0563f98d5896eb1df35fd9cef3c3b422fb7d73060ae64354d65909ce1b1aec17",
+   "qrels_sha256": "ec6952e95a549782a8d3b304ef0effaf12f24c567a7cbc0ae9f6d6328a43ff04",
+   "zip_sha256": "8618f027572a5f7fb7eb35ca8084ab9304373c50730f0af2c0642a3879f1fc9c",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/tex/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/tex/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/tex/test.tsv"
+   }
+  },
+  "unix": {
+   "docs": 47382,
+   "queries": 1072,
+   "qrels_rows": 1693,
+   "corpus_jsonl_bytes": 49847141,
+   "corpus_sha256": "70286150a987f85f26dd4adf5a7940eab673f1c409848264ada1ae9c91ad1a9d",
+   "queries_sha256": "c4b2d79c354e0812b5341ea01b0cb6d1138babf6f3e5c478280e28eac17434f1",
+   "qrels_sha256": "a7bd24ce081b0bb892602e9b0067017dc66fd03e7593563ad095cb3cd05e92ed",
+   "zip_sha256": "dc426575f1be97324715f8b26030918f115447fbb2ac4cf064657e01abf80864",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/unix/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/unix/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/unix/test.tsv"
+   }
+  },
+  "webmasters": {
+   "docs": 17405,
+   "queries": 506,
+   "qrels_rows": 1395,
+   "corpus_jsonl_bytes": 13096518,
+   "corpus_sha256": "7c979f66417edcb8ab9709ade846d2ec454eafc375edbc08365566bdc0cfe03f",
+   "queries_sha256": "d667747cfea3e7fb484cb42e80d8e090f33fc62f0f1c9059a0e9fe2b87b30902",
+   "qrels_sha256": "6b56b9ff5ee60346934d12453dab985648c01ad2b2c67abec1d225e08ecc28de",
+   "zip_sha256": "7db22d9b9b9689ee20da07f81f267b339b8344c449e6ba5e6823330158263184",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/webmasters/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/webmasters/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/webmasters/test.tsv"
+   }
+  },
+  "wordpress": {
+   "docs": 48605,
+   "queries": 541,
+   "qrels_rows": 744,
+   "corpus_jsonl_bytes": 57033514,
+   "corpus_sha256": "f82e5305eca406ffba47528f40cce339b4ddc39162102bf60ee422fc2eb138cc",
+   "queries_sha256": "0c03f7d9184e01a236c1865d2fdd5e417e3a1e8bda4137cd44af41d385d7d53f",
+   "qrels_sha256": "bfd319c103eac106e054399160f874466a018b54548b6a474645ed80a2281b78",
+   "zip_sha256": "2b7cdd29afb33669f99ad24a5b92171882b970e56af4c9c6b84c1c9e5c050f5d",
+   "source": {
+    "corpus": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/wordpress/corpus/corpus-00000-of-00001.parquet",
+    "queries": "https://hf-mirror.com/datasets/BeIR/cqadupstack/resolve/main/wordpress/queries/queries-00000-of-00001.parquet",
+    "qrels": "https://hf-mirror.com/datasets/BeIR/cqadupstack-qrels/resolve/main/wordpress/test.tsv"
+   }
+  }
+ },
+ "totals": {
+  "domains": 12,
+  "docs": 457199,
+  "queries": 13145,
+  "qrels_rows": 23703
+ }
+}

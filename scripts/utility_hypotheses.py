@@ -31,6 +31,7 @@ import argparse
 import gzip
 import json
 import math
+import os
 import pickle
 import sys
 import zlib
@@ -49,6 +50,7 @@ from selection_calibration import all_primary  # noqa: E402
 from selection_common import (  # noqa: E402
     bootstrap,
     e5_term,
+    stratified_bootstrap,
     triple_rrf_scores,
     two_way_rrf_scores,
 )
@@ -213,6 +215,7 @@ def build_bundle(primary, rr, limit=None):
         weight_policy = []
         ws_init, ws_partial, y_ws = [], [], []
         n_queries = 0
+        v2_budget_unions, v2_budget_overs, v2_known_contains_e_list = [], [], []
         for qid in qs:
             row = rows[qid]
             if len(row["docs"]) != 100:
@@ -259,7 +262,10 @@ def build_bundle(primary, rr, limit=None):
             s0_rrf = sorted((float(rrf2[i]) for i in s0), reverse=True)
             ctx += [float(s0_rrf[9] - s0_rrf[10]) if len(s0_rrf) > 10 else 0.0]
 
-            known = list(common[:10])
+            # V2 must never rerank a document that it then removes: e is
+            # already scored only if it is in ``known``; excluding it keeps
+            # |known union final_selected| <= K for every swap candidate.
+            known = [j for j in common if j != e][:min(10, K - 1)]
             if known:
                 kv = rerank[np.asarray(known, int)]
                 kmean, kstd = float(kv.mean()), float(kv.std())
@@ -293,6 +299,15 @@ def build_bundle(primary, rr, limit=None):
                 intercept = 0.0
 
             outsiders = [i for i in range(100) if i not in s0]
+            v2_budget_max_union = max(
+                (len(set(known) | set(base_minus_e + [j])) for j in outsiders),
+                default=K,
+            )
+            v2_budget_over = int(v2_budget_max_union > K)
+            v2_known_contains_e = int(e in known)
+            v2_budget_unions.append(v2_budget_max_union)
+            v2_budget_overs.append(v2_budget_over)
+            v2_known_contains_e_list.append(v2_known_contains_e)
             deltas = []
             start = len(y_delta)
             for j in outsiders:
@@ -440,6 +455,9 @@ def build_bundle(primary, rr, limit=None):
             "ws_init": np.asarray(ws_init, dtype=np.float32),
             "ws_partial": np.asarray(ws_partial, dtype=np.float32),
             "y_ws": np.asarray(y_ws, float),
+            "v2_budget_union_sizes": np.asarray(v2_budget_unions, int),
+            "v2_budget_over_queries": int(sum(v2_budget_overs)),
+            "v2_known_contains_e": int(sum(v2_known_contains_e_list)),
         }
     return {"cells": cells, "identity_errors": identity_errors}
 
@@ -775,11 +793,14 @@ def aggregate(results_by_rr, bundle_by_rr):
         tables["macro"][m] = float(
             np.mean([np.mean(per_query_avg[m][ds]) for ds in DATASETS])
         )
-    # Key paired bootstrap comparisons.
-    def flat(m):
-        return np.asarray([
-            v for ds in DATASETS for v in per_query_avg[m][ds]
-        ])
+    # Key paired bootstrap comparisons: rerankers are averaged per query,
+    # then datasets are resampled independently and weighted equally.
+    def paired_by_dataset(a, b):
+        return {
+            ds: np.asarray(per_query_avg[a][ds], dtype=float)
+            - np.asarray(per_query_avg[b][ds], dtype=float)
+            for ds in DATASETS
+        }
     comps = {}
     pairs = [
         ("A_direct", "policy_two_way_rrf_k15"),
@@ -809,11 +830,17 @@ def aggregate(results_by_rr, bundle_by_rr):
         ("local_rule_rrf2_top", "policy_two_way_rrf_k15"),
         ("local_rule_true_relevance_top", "policy_two_way_rrf_k15"),
         ("local_rule_true_relevance_top", "A_direct"),
+        ("local_rule_bm25_top", "policy_two_way_rrf_k15"),
+        ("local_rule_bm25_top", "local_rule_dense_top"),
+        ("local_rule_bm25_top", "local_rule_rrf3_top"),
+        ("local_rule_bm25_top", "policy_two_stage_k15"),
+        ("local_rule_bm25_top", "C_decomposed"),
+        ("local_rule_bm25_top", "policy_full_mxbai100"),
     ]
     for a, b in pairs:
         if a in per_query_avg and b in per_query_avg:
-            comps[f"{a}_minus_{b}"] = bootstrap(
-                flat(a) - flat(b), draws=4000, seed=SEED
+            comps[f"{a}_minus_{b}"] = stratified_bootstrap(
+                paired_by_dataset(a, b), draws=4000, seed=SEED
             )
     tables["bootstrap"] = comps
     return tables
@@ -835,7 +862,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None, help="debug: first N queries per dataset")
     ap.add_argument("--rerankers", default="bge,qwen")
-    ap.add_argument("--cache-dir", type=Path, default=Path("C:/RETECO_offload_tmp/utility_cache"))
+    ap.add_argument(
+        "--cache-dir", type=Path,
+        default=Path(os.environ.get("RETECO_CACHE_DIR", str(ROOT / ".cache" / "utility"))),
+    )
     ap.add_argument("--reuse-cache", action="store_true")
     ap.add_argument("--out", type=Path, default=ROOT / "results/analysis/utility_hypotheses_20261215.json.gz")
     args = ap.parse_args()
@@ -862,7 +892,8 @@ def main():
             "datasets": list(DATASETS),
             "rerankers": list(rrs),
             "K": K,
-            "note": "E7-E12 diagnostic offline hypotheses; qrel labels appear only in targets/oracles, never features",
+            "note": ("E7-E12 diagnostic offline hypotheses; qrel labels appear only in targets/oracles, never features. "
+                     "V2 revision: e is excluded from the revealed known set so the reranked union never exceeds K."),
         },
         "feature_names": {
             "single": list(FEATURES),
@@ -872,7 +903,19 @@ def main():
         "identity": {
             "max_abs_error": max(
                 r["identity"]["max_abs_error"] for r in results.values()
-            )
+            ),
+            "v2_budget_over_queries": int(sum(
+                b["cells"][ds]["v2_budget_over_queries"]
+                for b in bundles.values() for ds in DATASETS
+            )),
+            "v2_known_contains_e": int(sum(
+                b["cells"][ds]["v2_known_contains_e"]
+                for b in bundles.values() for ds in DATASETS
+            )),
+            "v2_budget_max_union": int(max(
+                int(b["cells"][ds]["v2_budget_union_sizes"].max())
+                for b in bundles.values() for ds in DATASETS
+            )),
         },
         "results": results,
         "macro": aggregate(results, bundles),

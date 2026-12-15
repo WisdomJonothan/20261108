@@ -33,6 +33,8 @@ check("blind audit count in 150-200", 150 <= summary["n_items"] <= 200, summary.
 check("blind audit n matches items", summary["n_items"] == len(items) == len(key) == 189, (len(items), len(key)))
 check("blind audit dataset counts", summary["by_dataset"] == {"fiqa": 75, "nfcorpus": 105, "scifact": 9}, summary["by_dataset"])
 check("blind audit role counts", summary["leaver_role_items"] == 71 and summary["entrant_role_items"] == 118, summary)
+check("blind audit independent query count", summary.get("n_independent_queries") == 63, summary)
+check("blind audit coverage caveat", "cannot estimate" in summary.get("independent_query_note", "").lower(), summary)
 check("blind audit roles blinded", protocol["roles_blinded_from_annotators"] is True, protocol)
 check("blind audit item ids unique", len(set(items)) == len(items))
 check("blind audit all have query/doc", all(v["query"] and v["doc_text"] for v in items.values()))
@@ -47,6 +49,7 @@ with zipfile.ZipFile(ANALYSIS / "blind_audit_sheets_20261215.zip") as zf:
     readme = zf.read("README.md").decode("utf-8")
     check("blind audit readme prepared-only", "prepared package" in readme and "not a completed human audit" in readme, readme[:200])
     check("blind audit readme grading rubric", "partially relevant" in readme and "not relevant" in readme and "directly addresses" in readme)
+    check("blind audit readme query caveat", "63 independent" in readme and "cannot estimate" in readme, readme[-400:])
     a_text = zf.read("blind_audit_A_20261215.csv").decode("utf-8")
     b_text = zf.read("blind_audit_B_20261215.csv").decode("utf-8")
 

@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from selection_common import bootstrap  # noqa: E402
+from selection_common import stratified_bootstrap  # noqa: E402
 
 DATASETS = ("fiqa", "nfcorpus", "scifact")
 RERANKERS = ("bge", "qwen")
@@ -131,16 +131,19 @@ def _align_and_avg(vectors):
 
 
 def _diff(vectors, a, b):
-    """Paired per-query difference over common qids, then dataset/macro stats."""
+    """Paired query difference; dataset-stratified, equal-dataset macro CI."""
     out = {"per_dataset": {}, "macro": {}, "bootstrap": {}}
-    all_diffs = []
+    diffs = {}
     for ds in DATASETS:
         qids = sorted(set(vectors[a][ds]) & set(vectors[b][ds]))
         d = [vectors[a][ds][q] - vectors[b][ds][q] for q in qids]
+        diffs[ds] = np.asarray(d, dtype=float)
         out["per_dataset"][ds] = float(np.mean(d)) if d else None
-        all_diffs.extend(d)
-    out["macro"] = float(np.mean(all_diffs)) if all_diffs else None
-    out["bootstrap"] = bootstrap(np.asarray(all_diffs), draws=4000, seed=SEED)
+    out["macro"] = float(np.mean([float(diffs[ds].mean()) for ds in DATASETS]))
+    out["bootstrap"] = stratified_bootstrap(diffs, draws=10000, seed=SEED)
+    out["bootstrap"]["per_dataset_means"] = {
+        ds: float(diffs[ds].mean()) for ds in DATASETS
+    }
     return out
 
 
@@ -150,21 +153,23 @@ def _targets(per_query, macro, method):
     k100 = "policy_full_mxbai100"
     bdiff = float(macro[method] - macro[baseline])
     kdiff = float(macro[method] - macro[k100])
-    # severe regression relative to full K100, threshold 0.10 nDCG points
-    all_m = []
-    all_b = []
+    # severe regression relative to full K100, threshold 0.10 nDCG points;
+    # dataset-equal weighting, matching the macro estimand used elsewhere.
+    rates_m, rates_b, rates_m5, rates_b5 = {}, {}, {}, {}
     for ds in DATASETS:
         qids = sorted(set(per_query[method][ds]) & set(per_query[k100][ds]))
-        all_m.extend([per_query[method][ds][q] - per_query[k100][ds][q] for q in qids])
-        all_b.extend([per_query["policy_two_way_rrf_k15"][ds][q] - per_query[k100][ds][q]
-                      for q in qids])
-    m = np.asarray(all_m)
-    b = np.asarray(all_b)
-    severe_m = float((m <= -0.10).mean())
-    severe_b = float((b <= -0.10).mean())
+        m = np.asarray([per_query[method][ds][q] - per_query[k100][ds][q] for q in qids], float)
+        b = np.asarray([per_query["policy_two_way_rrf_k15"][ds][q] - per_query[k100][ds][q]
+                        for q in qids], float)
+        rates_m[ds] = float((m <= -0.10).mean())
+        rates_b[ds] = float((b <= -0.10).mean())
+        rates_m5[ds] = float((m <= -0.05).mean())
+        rates_b5[ds] = float((b <= -0.05).mean())
+    severe_m = float(np.mean([rates_m[ds] for ds in DATASETS]))
+    severe_b = float(np.mean([rates_b[ds] for ds in DATASETS]))
     red10 = ((severe_b - severe_m) / severe_b) if severe_b > 0 else None
-    severe_m5 = float((m <= -0.05).mean())
-    severe_b5 = float((b <= -0.05).mean())
+    severe_m5 = float(np.mean([rates_m5[ds] for ds in DATASETS]))
+    severe_b5 = float(np.mean([rates_b5[ds] for ds in DATASETS]))
     red5 = ((severe_b5 - severe_m5) / severe_b5) if severe_b5 > 0 else None
     return {
         "baseline_for_targets": baseline,
@@ -185,6 +190,8 @@ def _targets(per_query, macro, method):
         "severe_regression_threshold": 0.10,
         "severe_regression_rate_method": severe_m,
         "severe_regression_rate_two_way_k15": severe_b,
+        "severe_regression_rate_method_by_dataset": rates_m,
+        "severe_regression_rate_two_way_k15_by_dataset": rates_b,
         "severe_regression_relative_reduction": red10,
         "passes_severe_reduction_10pct": (
             bool(red10 >= 0.10) if red10 is not None else False

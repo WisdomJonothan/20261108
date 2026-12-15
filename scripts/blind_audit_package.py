@@ -19,18 +19,20 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import random
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ("fiqa", "nfcorpus", "scifact")
+DATA_ROOT = Path(os.environ.get("RETECO_DATA_ROOT", "D:/RETECO"))
 CORPUS_PATHS = {
-    "fiqa": ("D:/RETECO/data/fiqa/corpus.jsonl", "D:/RETECO/data/fiqa/queries.jsonl"),
-    "nfcorpus": ("D:/RETECO/experiments/_official_nfcorpus_work/nfcorpus/corpus.jsonl",
-                 "D:/RETECO/experiments/_official_nfcorpus_work/nfcorpus/queries.jsonl"),
-    "scifact": ("D:/RETECO/experiments/_official_scifact_work/scifact/corpus.jsonl",
-                "D:/RETECO/experiments/_official_scifact_work/scifact/queries.jsonl"),
+    "fiqa": (DATA_ROOT / "data/fiqa/corpus.jsonl", DATA_ROOT / "data/fiqa/queries.jsonl"),
+    "nfcorpus": (DATA_ROOT / "experiments/_official_nfcorpus_work/nfcorpus/corpus.jsonl",
+                 DATA_ROOT / "experiments/_official_nfcorpus_work/nfcorpus/queries.jsonl"),
+    "scifact": (DATA_ROOT / "experiments/_official_scifact_work/scifact/corpus.jsonl",
+                DATA_ROOT / "experiments/_official_scifact_work/scifact/queries.jsonl"),
 }
 SEED_ASSIGN = 20261215
 SEED_A = 20261216
@@ -59,7 +61,10 @@ and disputed-document provenance; it must not be given to annotators, and it
 is not inside this zip.
 
 This is a prepared package, not a completed human audit. No human labels are
-present in the sheets.
+present in the sheets. The 189 disputed pairs cover only 63 independent
+queries and were selected as targeted disputes (not a random sample), so they
+can support case-level review but cannot estimate a dataset- or corpus-level
+false-negative/unjudged rate.
 """
 
 
@@ -117,7 +122,7 @@ def collect_disputes(e4):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", type=Path, default=Path("C:/RETECO_offload_tmp"))
+    ap.add_argument("--out-dir", type=Path, default=Path(os.environ.get("RETECO_OFFLOAD_TMP", ROOT / ".cache")))
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     e4 = load_e4()
@@ -207,7 +212,7 @@ def main():
             "sheets": ["A", "B"],
             "annotator_grade": {"0": "not relevant", "1": "partially relevant", "2": "relevant"},
             "seed_assign": SEED_ASSIGN, "seed_A": SEED_A, "seed_B": SEED_B,
-            "warning": "No human labels exist in this package; do not report it as completed double-blind adjudication.",
+            "warning": "No human labels exist in this package; do not report it as completed double-blind adjudication. The 189 disputed pairs cover only 63 independent queries and are a targeted dispute set, not a random sample; they cannot estimate a dataset-level false-negative rate.",
             "items": "see key mapping; annotator sheets are in blind_audit_sheets_20261215.zip (README + A/B CSV, no key)",
         },
         "summary": {
@@ -215,6 +220,8 @@ def main():
             "by_dataset": {ds: sum(1 for v in item_by_id.values() if v["dataset"] == ds) for ds in DATASETS},
             "leaver_role_items": sum(1 for v in item_by_id.values() if any(r.startswith("leaver_") for r in v["roles"])),
             "entrant_role_items": sum(1 for v in item_by_id.values() if any(r.startswith("entrant_") for r in v["roles"])),
+            "n_independent_queries": len({(v["dataset"], v["qid"]) for v in item_by_id.values()}),
+            "independent_query_note": "targeted dispute set, not a random sample; 189 pairs cover only 63 dataset-query pairs and cannot estimate a dataset-level false-negative rate",
         },
         "key": {iid: {k: v for k, v in item.items() if k not in ("query", "doc_title", "doc_text")}
                 for iid, item in item_by_id.items()},

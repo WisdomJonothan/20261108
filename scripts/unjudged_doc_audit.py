@@ -17,27 +17,30 @@ import argparse
 import collections
 import gzip
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OFFLOAD = Path("C:/RETECO_offload_tmp")
+ROOT = Path(__file__).resolve().parents[1]
+OFFLOAD = Path(os.environ.get("RETECO_OFFLOAD_TMP", ROOT / ".cache"))
+DATA_ROOT = Path(os.environ.get("RETECO_DATA_ROOT", "D:/RETECO"))
 E4_PATH = ROOT / "results/analysis/shared_ranking_causes_20261215.json.gz"
 DATASETS = ("fiqa", "nfcorpus", "scifact")
 RERANKERS = ("bge", "qwen")
 
 CORPUS_PATHS = {
     "fiqa": (
-        "D:/RETECO/data/fiqa/corpus.jsonl",
-        "D:/RETECO/data/fiqa/queries.jsonl",
+        DATA_ROOT / "data/fiqa/corpus.jsonl",
+        DATA_ROOT / "data/fiqa/queries.jsonl",
     ),
     "nfcorpus": (
-        "D:/RETECO/experiments/_official_nfcorpus_work/nfcorpus/corpus.jsonl",
-        "D:/RETECO/experiments/_official_nfcorpus_work/nfcorpus/queries.jsonl",
+        DATA_ROOT / "experiments/_official_nfcorpus_work/nfcorpus/corpus.jsonl",
+        DATA_ROOT / "experiments/_official_nfcorpus_work/nfcorpus/queries.jsonl",
     ),
     "scifact": (
-        "D:/RETECO/experiments/_official_scifact_work/scifact/corpus.jsonl",
-        "D:/RETECO/experiments/_official_scifact_work/scifact/queries.jsonl",
+        DATA_ROOT / "experiments/_official_scifact_work/scifact/corpus.jsonl",
+        DATA_ROOT / "experiments/_official_scifact_work/scifact/queries.jsonl",
     ),
 }
 

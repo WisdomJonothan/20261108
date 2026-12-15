@@ -22,6 +22,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -41,24 +42,24 @@ from selection_common import (  # noqa: E402
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OFFLOAD = Path("C:/RETECO_offload_tmp")
+E5_DIR = Path(os.environ.get("RETECO_E5_DIR", str(ROOT / "results/analysis/e5_raw")))
 DATASETS = {
     "fiqa": {
         "dense": ROOT / "results/analysis/fiqa_untouched_20261213.json.gz",
         "qwen": ROOT / "results/analysis/qwen_fiqa_20261213.json.gz",
-        "e5": OFFLOAD / "e5_raw/e5_fiqa_20261214.json.gz",
+        "e5": E5_DIR / "e5_fiqa_20261214.json.gz",
         "bm25": ROOT / "results/analysis/bm25_fiqa_v2_20261213.json.gz",
     },
     "nfcorpus": {
         "dense": ROOT / "results/analysis/nfcorpus_official_depth_20261213.json.gz",
         "qwen": ROOT / "results/analysis/qwen_nfcorpus_20261213.json.gz",
-        "e5": OFFLOAD / "e5_raw/e5_nfcorpus_20261214.json.gz",
+        "e5": E5_DIR / "e5_nfcorpus_20261214.json.gz",
         "bm25": ROOT / "results/analysis/bm25_nfcorpus_v2_20261213.json.gz",
     },
     "scifact": {
         "dense": ROOT / "results/analysis/scifact_official_depth_20261213.json.gz",
         "qwen": ROOT / "results/analysis/qwen_scifact_20261213.json.gz",
-        "e5": OFFLOAD / "e5_raw/e5_scifact_20261214.json.gz",
+        "e5": E5_DIR / "e5_scifact_20261214.json.gz",
         "bm25": ROOT / "results/analysis/bm25_scifact_v2_20261213.json.gz",
     },
 }

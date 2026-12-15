@@ -286,18 +286,24 @@ def main():
             ]
             if len(vals) == 2:
                 avg[key] = float(np.mean(vals))
-        for label, short in (
-            ("oracle_K15_minus_two_stage", "oracle_K15_minus_two_stage"),
-            ("full100_minus_two_stage", "full100_minus_two_stage"),
+        for label, short, headroom_key in (
+            ("oracle_K15_minus_two_stage", "oracle_K15_minus_two_stage", "headroom_oracle_K15"),
+            ("full100_minus_two_stage", "full100_minus_two_stage", "headroom_full100"),
         ):
-            dicts = [result["datasets"][ds][rr]["summary"][label] for rr in RERANKERS]
-            avg[short] = {
-                "mean": float(np.mean([d["mean"] for d in dicts])),
-                "ci95": [
-                    float(np.mean([d["ci95"][0] for d in dicts])),
-                    float(np.mean([d["ci95"][1] for d in dicts])),
-                ],
-            }
+            # Pair the two rerankers per query before bootstrapping; averaging
+            # CI endpoints is not a valid reranker-average interval.
+            maps = {}
+            for rr in RERANKERS:
+                maps[rr] = {
+                    str(q["qid"]): float(q[headroom_key])
+                    for q in result["datasets"][ds][rr]["per_query"]
+                }
+            common = sorted(set(maps[RERANKERS[0]]) & set(maps[RERANKERS[1]]))
+            paired = np.asarray([
+                (maps[RERANKERS[0]][q] + maps[RERANKERS[1]][q]) / 2.0
+                for q in common
+            ], dtype=float)
+            avg[short] = bootstrap(paired.tolist(), draws=10000, seed=20261215)
         result["reranker_average"][ds] = avg
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

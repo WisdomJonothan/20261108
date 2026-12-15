@@ -383,7 +383,7 @@ def run_v3(primary, out_path, seed=SEED):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="C:/RETECO_offload_tmp/two_round_budget_20261215.json.gz")
+    ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "results/analysis/two_round_budget_20261215.json.gz")
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args()
     primary = all_primary()

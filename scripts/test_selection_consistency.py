@@ -628,7 +628,14 @@ def main():
                    "4.22 Blinded audit package", "4.23 Budget robustness",
                    "budget_sweep_20261215", "test_budget_sweep.py", "1,038 checks",
                    "blind_audit_package_20261215",
-                   "blind_audit_sheets_20261215.zip", "test_blind_audit_package.py"):
+                   "blind_audit_sheets_20261215.zip", "test_blind_audit_package.py",
+                   "4.24 Truncated multi-retriever ranks", "truncation_mechanism_20261216",
+                   "mechanism_experiments_20261216", "stage1_width_controls_20261216",
+                   "m2_protocol_controls_20261216", "cqadupstack_prepare_manifest_20261216",
+                   "test_truncation_mechanism.py", "test_mechanism_experiments.py",
+                   "test_stage1_width_controls.py", "test_m2_protocol_controls.py",
+                   "test_cqadupstack_prepare.py", "106 checks", "81 checks", "278 checks",
+                   "457,199"):
         check(f"report includes {phrase}", phrase in report_text)
 
     # 7. No stale FiQA value / old oracle name in the report.
@@ -654,8 +661,8 @@ def main():
     check("paper NQ restricted row reported", "BEIR NQ (restricted probe)" in paper_text)
     check("paper DBPedia restricted row reported", "BEIR DBPedia-Entity (restricted probe)" in paper_text)
     check("paper Climate-FEVER restricted row reported", "BEIR Climate-FEVER (restricted probe)" in paper_text)
-    check("paper missing external dataset stated",
-          "CQADupStack was not run" in paper_text)
+    check("paper CQADupStack prepared but unscored stated",
+          "CQADupStack was prepared" in paper_text and "no CQADupStack scores were computed" in paper_text)
     check("paper human audit limitation stated", "23-pair unjudged-competitor audit" in paper_text)
     check("paper blind audit package status stated", "blinded audit package of 189 disputed" in paper_text and "**not completed**" in paper_text)
     check("paper budget robustness stated", "Budget robustness (K=10/20/25/40)" in paper_text and "1,038-check multi-budget" in paper_text)
@@ -689,6 +696,11 @@ def main():
         "blind_audit_package_20261215.json.gz",
         "blind_audit_sheets_20261215.zip",
         "budget_sweep_20261215.json.gz",
+        "truncation_mechanism_20261216.json.gz",
+        "mechanism_experiments_20261216.json.gz",
+        "stage1_width_controls_20261216.json.gz",
+        "m2_protocol_controls_20261216.json.gz",
+        "cqadupstack_prepare_manifest_20261216.json",
     ]
     for name in expected_artifacts:
         path = ANALYSIS / name
@@ -702,7 +714,7 @@ def main():
         util = json.load(f)
     umacro = util["macro"]
     check("utility V1 macro", abs(umacro["v1_per_doc_utility"] - 0.5499941528713568) < 1e-12, umacro["v1_per_doc_utility"])
-    check("utility V2 macro", abs(umacro["v2_decomposed_local_exchange"] - 0.5588251852003533) < 1e-12, umacro["v2_decomposed_local_exchange"])
+    check("utility V2 macro", abs(umacro["v2_decomposed_local_exchange"] - 0.5584987954946677) < 1e-12, umacro["v2_decomposed_local_exchange"])
     check("utility V3 macro", abs(umacro["v3_with_ce"] - 0.5572246542052374) < 1e-12, umacro["v3_with_ce"])
     check("utility V3 oracle macro", abs(umacro["v3_greedy_oracle"] - 0.5690301947459862) < 1e-12, umacro["v3_greedy_oracle"])
     check("utility V3 baseline alignment", abs(umacro["_v3check_two_stage"] - 0.5579796704624497) < 1e-12, umacro["_v3check_two_stage"])
@@ -720,6 +732,33 @@ def main():
     check("budget sweep K10 two-stage", abs(bsw["by_budget"]["10"]["aggregate"]["macro"]["policy_two_stage_k15"] - 0.555073) < 5e-7)
     check("budget sweep K40 two-stage", abs(bsw["by_budget"]["40"]["aggregate"]["macro"]["policy_two_stage_k15"] - 0.558096) < 5e-7)
     check("budget sweep K25 stage width", bsw["by_budget"]["25"]["stage1_k"] == 25)
+    with gzip.open(ANALYSIS / "truncation_mechanism_20261216.json.gz", "rt", encoding="utf-8") as f:
+        tm = json.load(f)
+    check("F4 BM25 single swap macro", abs(tm["F4_bm25_single_swap"]["macro"]["bm25_top"]["macro"] + 0.5556002867250477 - 0.5601171037820484) < 1e-12)
+    check("F5 boundary direct macro", abs(tm["F5_missing_rank_intervention"]["macro"]["boundary"]["macro"]["direct"] - 0.558150571967356) < 1e-12)
+    check("F6 external two-stage vs three-way negative",
+          tm["F6_external_three_way_comparator"]["comparisons"]["two_stage_vs_three_way_same_information"]["ci95"][1] < 0)
+    with gzip.open(ANALYSIS / "mechanism_experiments_20261216.json.gz", "rt", encoding="utf-8") as f:
+        me = json.load(f)
+    check("M1 boundary L100 macro",
+          abs(me["M1_visible_depth"]["by_dataset_reranker"]["bm25"]["100"]["boundary"]["direct"]["macro"] - 0.558150571967356) < 1e-12)
+    check("M3 one BM25 replacement macro",
+          abs(me["M3_swap_counts"]["macro_table"]["1"]["bm25_top"] - 0.5601171037820484) < 1e-12)
+    check("M4 unique diagnostics", me["M4_bm25_swap_diagnostics"]["unique_total"]["j_e5_missing"] == 655
+          and me["M4_bm25_swap_diagnostics"]["unique_total"]["removed_doc_top10"] == 326)
+    with gzip.open(ANALYSIS / "stage1_width_controls_20261216.json.gz", "rt", encoding="utf-8") as f:
+        wc = json.load(f)
+    check("P1 K15 current width macro", abs(wc["by_budget"]["15"]["metric_macro"]["current"]["macro"] - 0.5579796704624497) < 1e-12)
+    check("P1 K25 current is direct", wc["by_budget"]["25"]["degenerate_current"] is True
+          and abs(wc["by_budget"]["25"]["metric_macro"]["current"]["macro"] - wc["by_budget"]["25"]["metric_macro"]["direct_three_way_k"]["macro"]) < 1e-12)
+    with gzip.open(ANALYSIS / "m2_protocol_controls_20261216.json.gz", "rt", encoding="utf-8") as f:
+        m2 = json.load(f)
+    check("M2 A two-stage macro", abs(m2["macro"]["A"]["two_stage_k15"]["macro"] - 0.5579796704624497) < 1e-12)
+    check("M2 B-A two-stage negative", m2["comparisons"]["two_stage_k15::B-A"]["bootstrap"]["ci95"][1] < 0
+          and abs(m2["comparisons"]["two_stage_k15::B-A"]["mean"] + 0.0038661243287679715) < 1e-12)
+    cq = json.loads((ANALYSIS / "cqadupstack_prepare_manifest_20261216.json").read_text(encoding="utf-8"))
+    check("M2/CQADupStack artifacts present", cq.get("totals", {}).get("docs") == 457199
+          and cq.get("totals", {}).get("queries") == 13145, cq.get("totals"))
     with gzip.open(ANALYSIS / "unjudged_doc_audit_20261215.json.gz", "rt", encoding="utf-8") as f:
         aud = json.load(f)
     check("unjudged audit provisional", "provisional" in json.dumps(aud.get("protocol", {})).lower() or "provisional" in json.dumps(aud.get("summary", {})).lower(), aud.get("summary"))
