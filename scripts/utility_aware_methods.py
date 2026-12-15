@@ -173,7 +173,9 @@ def _targets(per_query, macro, method):
     red5 = ((severe_b5 - severe_m5) / severe_b5) if severe_b5 > 0 else None
     return {
         "baseline_for_targets": baseline,
-        "strongest_same_budget_baseline_in_artifact": max(
+        "diff_vs_bm25_single_swap": float(macro[method] - macro["local_rule_bm25_top"]),
+        "strongest_observed_baseline_including_swap": max(macro[x] for x in (*BASELINES, "local_rule_bm25_top")),
+        "strongest_prespecified_baseline": max(
             (macro[x] for x in BASELINES), default=None
         ),
         "diff_vs_two_stage": bdiff,
@@ -220,6 +222,12 @@ def main():
             d = dict(uvecs[rr][ds])
             d.update(vvecs[rr][ds])
             vectors[rr][ds] = d
+    for ds in DATASETS:
+        ref = set(vectors["bge"][ds]["policy_two_way_rrf_k15"])
+        for rr in RERANKERS:
+            for name, values in vectors[rr][ds].items():
+                if not ref or set(values) != ref or not np.isfinite(list(values.values())).all():
+                    raise ValueError(f"{ds}/{rr}/{name}: invalid or unpaired query scores")
     methods, per_query, per_ds, macro = _align_and_avg(vectors)
     # comparisons for the three proposed variants against targets/baselines
     comp = {}
@@ -227,7 +235,7 @@ def main():
               "v3_with_ce", "v3_no_ce", "v3_greedy_oracle"):
         for b in ("policy_two_stage_k15", "policy_two_way_rrf_k15",
                   "policy_full_mxbai100", "policy_three_way_rrf_k15",
-                  "e11_whole_set_ridge_initial"):
+                  "e11_whole_set_ridge_initial", "local_rule_bm25_top"):
             if m in macro and b in macro:
                 comp[f"{m}_minus_{b}"] = _diff(per_query, m, b)
     targets = {m: _targets(per_query, macro, m)
@@ -238,7 +246,7 @@ def main():
         "status": "skipped",
         "reason": (
             "No V1/V2/V3 variant reaches a positive significant gain over the "
-            "strongest same-budget baseline (two-stage K15) or the min +0.003 "
+            "prespecified same-budget reference (two-stage K15) or the min +0.003 "
             "target; per the protocol V4 is only trained if an earlier signal exists."
         ),
     }
@@ -252,7 +260,8 @@ def main():
             "targets_note": "severe regression is defined per query vs full mxbai top-100 rerank; threshold 0.10 and 0.05 nDCG points.",
         },
         "per_dataset_reranker": {
-            rr: {ds: {m: per_ds[m][ds] for m in methods} for ds in DATASETS}
+            rr: {ds: {m: float(np.mean(list(vectors[rr][ds][m].values()))) for m in methods}
+                 for ds in DATASETS}
             for rr in RERANKERS
         },
         "macro": {m: macro[m] for m in methods},
