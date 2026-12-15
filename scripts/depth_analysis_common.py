@@ -10,6 +10,7 @@ from __future__ import annotations
 import gzip
 import json
 import math
+import os
 import zipfile
 from pathlib import Path
 
@@ -55,6 +56,8 @@ def load_qrels(dataset, path=None):
     ``path`` may be a qrels TSV or ``archive.zip::member``.  An explicit path
     is preferred so cluster runs do not depend on one machine's layout.
     """
+    if path is None:
+        path = os.environ.get("RETECO_QRELS_" + dataset.upper().replace("-", "_"))
     if path:
         text = str(path)
         if "::" in text:
