@@ -8,7 +8,7 @@ scores for every document in both pools.  The local m2_protocol_controls.py
 turns these scores into full-corpus versus within-pool ranks and evaluates the
 four protocols (A/B/C/D) with the same reranker scores.
 
-This script does not read qrels and does not choose methods; it only computes
+This script does not use qrels for scoring or choose methods; it computes
 scores on the candidate sets provided in --requests.
 """
 from __future__ import annotations
@@ -52,6 +52,8 @@ def main():
     device = pick_device(args.device)
     root, corpus_rows, query_rows, qrels = extract(args.zip, args.work)
     corpus = {str(d["_id"]): d for d in corpus_rows}
+    if len(corpus) != len(corpus_rows):
+        raise ValueError("duplicate corpus ID")
     doc_ids = sorted(corpus)
     doc_idx = {d: i for i, d in enumerate(doc_ids)}
     queries = {str(q["_id"]): str(q.get("text", "")) for q in query_rows}
@@ -103,13 +105,16 @@ def main():
     torch.cuda.empty_cache()
 
     t0 = time.perf_counter()
-    bm = BM25(corpus_rows)
-    bm_scores = {q: bm.scores(queries[q]) for q in qids}
-    timings["bm25_index_and_scores_sec"] = time.perf_counter() - t0
+    # Dense vectors are in sorted ID order. BM25 must use the same index.
+    bm = BM25([corpus[d] for d in doc_ids])
+    bm_seconds = time.perf_counter() - t0
 
     out_rows = []
     for i, r in enumerate(rows):
         q = qids[i]
+        t0 = time.perf_counter()
+        bm_scores = bm.scores(queries[q])
+        bm_seconds += time.perf_counter() - t0
         entry = {"qid": q, "mxbai_pool_docs": [str(d) for d in r["mxbai_pool_docs"]],
                  "bm25_pool_docs": [str(d) for d in r["bm25_pool_docs"]]}
         for pool_key, prefix in (("mxbai_pool_docs", "mxbai_pool"),
@@ -121,14 +126,16 @@ def main():
             entry[prefix + "_e5_scores"] = (
                 e5_doc_emb[idxs] @ e5_q_emb[i]).astype(float).tolist()
             entry[prefix + "_bm25_scores"] = [
-                float(bm_scores[q][j]) for j in idxs
+                float(bm_scores[j]) for j in idxs
             ]
         out_rows.append(entry)
 
+    timings["bm25_index_and_scores_sec"] = bm_seconds
     payload = {
         "dataset": args.dataset,
         "protocol": {
-            "scope": "raw corpus scores restricted to supplied pools; no qrels read",
+            "scope": "raw corpus scores restricted to supplied pools; qrels unused",
+            "bm25_alignment": "doc-id-v2",
             "mxbai_docs": "title + text; mean pooling; query instruction prefix",
             "e5_docs": "passage: title + text; mean pooling; query: prefix",
             "bm25": "new_dataset_pipeline.BM25 k1=0.9 b=0.4; lowercase regex tokenizer",
