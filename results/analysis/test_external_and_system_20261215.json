@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 246,
+  "n_checks": 300,
   "n_failures": 0,
   "checks": [
     {
@@ -588,6 +588,206 @@
       "passed": true
     },
     {
+      "name": "Climate probe dataset",
+      "passed": true
+    },
+    {
+      "name": "Climate probe queries",
+      "passed": true
+    },
+    {
+      "name": "Climate probe union",
+      "passed": true
+    },
+    {
+      "name": "Climate probe restriction documented",
+      "passed": true
+    },
+    {
+      "name": "Climate probe pairs",
+      "passed": true
+    },
+    {
+      "name": "Climate probe peak memory",
+      "passed": true
+    },
+    {
+      "name": "Climate probe timing positive: mxbai_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "Climate probe timing positive: e5_pool_encode_and_rank",
+      "passed": true
+    },
+    {
+      "name": "Climate probe timing positive: bge_rerank",
+      "passed": true
+    },
+    {
+      "name": "Climate probe timing positive: qwen_rerank",
+      "passed": true
+    },
+    {
+      "name": "Climate selection dataset",
+      "passed": true
+    },
+    {
+      "name": "Climate selection queries",
+      "passed": true
+    },
+    {
+      "name": "Climate restricted protocol in selection",
+      "passed": true
+    },
+    {
+      "name": "Climate rerankers present",
+      "passed": true
+    },
+    {
+      "name": "Climate per-query rows bge",
+      "passed": true
+    },
+    {
+      "name": "Climate qids unique bge",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean bge two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean bge two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean bge rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean bge k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered bge two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered bge two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered bge two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered bge two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate two-stage vs two-way unresolved bge",
+      "passed": true
+    },
+    {
+      "name": "Climate per-query rows qwen",
+      "passed": true
+    },
+    {
+      "name": "Climate qids unique qwen",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean qwen two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean qwen two_stage_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean qwen rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Climate summary mean qwen k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered qwen two_stage_k15_vs_two_way_rrf_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered qwen two_stage_k15_vs_rrf_k25",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered qwen two_stage_k15_vs_k100_e5",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison mean qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate comparison CI ordered qwen two_way_rrf_k15_vs_sequential_k15",
+      "passed": true
+    },
+    {
+      "name": "Climate two-stage vs two-way unresolved qwen",
+      "passed": true
+    },
+    {
+      "name": "Climate BGE two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "Climate Qwen two-stage mean",
+      "passed": true
+    },
+    {
+      "name": "Climate BGE two-way mean",
+      "passed": true
+    },
+    {
+      "name": "Climate Qwen two-way mean",
+      "passed": true
+    },
+    {
+      "name": "Climate BGE K100+E5 mean",
+      "passed": true
+    },
+    {
+      "name": "Climate Qwen K100+E5 mean",
+      "passed": true
+    },
+    {
       "name": "Benchmark dataset",
       "passed": true
     },
@@ -884,7 +1084,7 @@
       "passed": true
     },
     {
-      "name": "report includes 4.20 External validation on Quora, NQ, and DBPedia-Entity",
+      "name": "report includes 4.20 External validation on Quora, NQ, DBPedia-Entity, and Climate-FEVER",
       "passed": true
     },
     {
@@ -913,6 +1113,14 @@
     },
     {
       "name": "report includes dbpedia_pool_probe_summary_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes climate_restricted_selection_20261215",
+      "passed": true
+    },
+    {
+      "name": "report includes climate_pool_probe_summary_20261215",
       "passed": true
     },
     {
@@ -948,6 +1156,10 @@
       "passed": true
     },
     {
+      "name": "paper includes BEIR Climate-FEVER (restricted probe)",
+      "passed": true
+    },
+    {
       "name": "paper includes External checks and expanded budgeted benchmark",
       "passed": true
     },
@@ -956,7 +1168,11 @@
       "passed": true
     },
     {
-      "name": "paper includes CQADupStack and Climate-FEVER",
+      "name": "paper includes Four 200-query BEIR probes",
+      "passed": true
+    },
+    {
+      "name": "paper includes CQADupStack was not run",
       "passed": true
     },
     {

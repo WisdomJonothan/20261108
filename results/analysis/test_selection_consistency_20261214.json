@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 513,
+  "n_checks": 518,
   "n_failures": 0,
   "checks": [
     {
@@ -2184,7 +2184,7 @@
       "detail": ""
     },
     {
-      "name": "report includes 4.20 External validation on Quora, NQ, and DBPedia-Entity",
+      "name": "report includes 4.20 External validation on Quora, NQ, DBPedia-Entity, and Climate-FEVER",
       "ok": true,
       "detail": ""
     },
@@ -2224,7 +2224,17 @@
       "detail": ""
     },
     {
-      "name": "report includes 246 checks",
+      "name": "report includes climate_restricted_selection_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes climate_pool_probe_summary_20261215",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 300 checks",
       "ok": true,
       "detail": ""
     },
@@ -2359,7 +2369,12 @@
       "detail": ""
     },
     {
-      "name": "paper missing external datasets stated",
+      "name": "paper Climate-FEVER restricted row reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paper missing external dataset stated",
       "ok": true,
       "detail": ""
     },
@@ -2467,6 +2482,16 @@
       "name": "second-phase artifact exists: dbpedia_pool_probe_summary_20261215.json",
       "ok": true,
       "detail": "D:\\RETECO\\github_repo\\results\\analysis\\dbpedia_pool_probe_summary_20261215.json"
+    },
+    {
+      "name": "second-phase artifact exists: climate_restricted_selection_20261215.json.gz",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\climate_restricted_selection_20261215.json.gz"
+    },
+    {
+      "name": "second-phase artifact exists: climate_pool_probe_summary_20261215.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\climate_pool_probe_summary_20261215.json"
     },
     {
       "name": "second-phase artifact exists: budgeted_system_benchmark_scifact_20261215.json",

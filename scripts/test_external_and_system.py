@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the restricted Quora/NQ/DBPedia-Entity probes and the expanded SciFact system benchmark."""
+"""Checks for the restricted Quora/NQ/DBPedia-Entity/Climate-FEVER probes and the expanded SciFact system benchmark."""
 from __future__ import annotations
 
 import gzip
@@ -31,6 +31,9 @@ with gzip.open(ANALYSIS / "nq_restricted_selection_20261215.json.gz", "rt", enco
 dbprobe = json.loads((ANALYSIS / "dbpedia_pool_probe_summary_20261215.json").read_text(encoding="utf-8"))
 with gzip.open(ANALYSIS / "dbpedia_restricted_selection_20261215.json.gz", "rt", encoding="utf-8") as f:
     dbsel = json.load(f)
+clprobe = json.loads((ANALYSIS / "climate_pool_probe_summary_20261215.json").read_text(encoding="utf-8"))
+with gzip.open(ANALYSIS / "climate_restricted_selection_20261215.json.gz", "rt", encoding="utf-8") as f:
+    clsel = json.load(f)
 bench = json.loads((ANALYSIS / "budgeted_system_benchmark_scifact_20261215.json").read_text(encoding="utf-8"))
 
 # ---- Quora restricted probe ----
@@ -147,6 +150,44 @@ check("DBPedia BGE two-way mean", close(dbsel["rerankers"]["bge"]["two_way_rrf_k
 check("DBPedia Qwen two-way mean", close(dbsel["rerankers"]["qwen"]["two_way_rrf_k15"], 0.35512502660596384, 1e-9), dbsel["rerankers"]["qwen"]["two_way_rrf_k15"])
 check("DBPedia BGE K100+E5 mean", close(dbsel["rerankers"]["bge"]["k100_e5"], 0.37560345311799936, 1e-9), dbsel["rerankers"]["bge"]["k100_e5"])
 
+# ---- Climate-FEVER restricted probe ----
+check("Climate probe dataset", clprobe["dataset"] == "climate-fever", clprobe.get("dataset"))
+check("Climate probe queries", clprobe["queries"] == 200, clprobe.get("queries"))
+check("Climate probe union", clprobe["pool_union"] == 11498, clprobe.get("pool_union"))
+check("Climate probe restriction documented", "BM25 top-100" in clprobe["protocol"] and "within pool" in clprobe["protocol"], clprobe.get("protocol"))
+check("Climate probe pairs", clprobe["bge_pairs"] == 20000 and clprobe["qwen_pairs"] == 20000, clprobe)
+check("Climate probe peak memory", clprobe["qwen_peak_mib"] > 6000 and clprobe["peak_mib"] > 6000, clprobe)
+for key in ("mxbai_pool_encode_and_rank", "e5_pool_encode_and_rank", "bge_rerank", "qwen_rerank"):
+    check(f"Climate probe timing positive: {key}", clprobe["timings_sec"].get(key, 0) > 0)
+
+clsum = clsel["summary"]
+check("Climate selection dataset", clsum["dataset"] == "climate-fever", clsum)
+check("Climate selection queries", clsum["queries"] == 200, clsum["queries"])
+check("Climate restricted protocol in selection", "BM25 top-100 pool" in clsum["candidate_pool"] and "within pool" in clsum["candidate_pool"], clsum["candidate_pool"])
+check("Climate rerankers present", sorted(clsel["rerankers"]) == ["bge", "qwen"], sorted(clsel["rerankers"]))
+for rr in ("bge", "qwen"):
+    recs = clsel["per_query"][rr]
+    check(f"Climate per-query rows {rr}", len(recs) == 200, len(recs))
+    check(f"Climate qids unique {rr}", len({r["qid"] for r in recs}) == 200)
+    for method in ("two_way_rrf_k15", "two_stage_k15", "rrf_k25", "k100_e5"):
+        recomputed = sum(r[method] for r in recs) / len(recs)
+        check(f"Climate summary mean {rr} {method}", close(recomputed, clsel["rerankers"][rr][method], 1e-12), (recomputed, clsel["rerankers"][rr][method]))
+    for cname in ("two_stage_k15_vs_two_way_rrf_k15", "two_stage_k15_vs_rrf_k25", "two_stage_k15_vs_k100_e5",
+                  "two_way_rrf_k15_vs_sequential_k15"):
+        comp = clsel["rerankers"][rr]["comparisons"][cname]
+        a, b = cname.replace("_vs_", "|").split("|")
+        recomputed = sum(r[a] - r[b] for r in recs) / len(recs)
+        check(f"Climate comparison mean {rr} {cname}", close(recomputed, comp["mean"], 1e-12), (recomputed, comp["mean"]))
+        check(f"Climate comparison CI ordered {rr} {cname}", comp["ci95"][0] <= comp["mean"] <= comp["ci95"][1], comp)
+    main = clsel["rerankers"][rr]["comparisons"]["two_stage_k15_vs_two_way_rrf_k15"]
+    check(f"Climate two-stage vs two-way unresolved {rr}", main["ci95"][0] < 0 < main["ci95"][1], main)
+check("Climate BGE two-stage mean", close(clsel["rerankers"]["bge"]["two_stage_k15"], 0.29776232641692657, 1e-9), clsel["rerankers"]["bge"]["two_stage_k15"])
+check("Climate Qwen two-stage mean", close(clsel["rerankers"]["qwen"]["two_stage_k15"], 0.29762061783806876, 1e-9), clsel["rerankers"]["qwen"]["two_stage_k15"])
+check("Climate BGE two-way mean", close(clsel["rerankers"]["bge"]["two_way_rrf_k15"], 0.2998620821609667, 1e-9), clsel["rerankers"]["bge"]["two_way_rrf_k15"])
+check("Climate Qwen two-way mean", close(clsel["rerankers"]["qwen"]["two_way_rrf_k15"], 0.30031515173573675, 1e-9), clsel["rerankers"]["qwen"]["two_way_rrf_k15"])
+check("Climate BGE K100+E5 mean", close(clsel["rerankers"]["bge"]["k100_e5"], 0.2977681644821064, 1e-9), clsel["rerankers"]["bge"]["k100_e5"])
+check("Climate Qwen K100+E5 mean", close(clsel["rerankers"]["qwen"]["k100_e5"], 0.30922663198547157, 1e-9), clsel["rerankers"]["qwen"]["k100_e5"])
+
 # ---- SciFact budgeted benchmark ----
 check("Benchmark dataset", bench["dataset"] == "scifact", bench.get("dataset"))
 check("Benchmark query count", bench["queries"] == 20, bench.get("queries"))
@@ -192,21 +233,24 @@ check("Benchmark Qwen two-round latency", bench["rerankers"]["qwen"]["two_round_
 # ---- Report / paper statements and scripts ----
 report = (ROOT / "docs" / "DEPTH_CALIBRATION_EXTERNAL_20261213.md").read_text(encoding="utf-8")
 paper = (ROOT / "docs" / "PAPER_DRAFT_DEPTH_20261213.md").read_text(encoding="utf-8")
-for phrase in ("4.20 External validation on Quora, NQ, and DBPedia-Entity", "4.21 Budgeted system benchmark",
+for phrase in ("4.20 External validation on Quora, NQ, DBPedia-Entity, and Climate-FEVER", "4.21 Budgeted system benchmark",
                "quora_restricted_selection_20261215", "quora_pool_probe_summary_20261215",
                "nq_restricted_selection_20261215", "nq_pool_probe_summary_20261215",
                "dbpedia_restricted_selection_20261215", "dbpedia_pool_probe_summary_20261215",
+               "climate_restricted_selection_20261215", "climate_pool_probe_summary_20261215",
                "budgeted_system_benchmark_scifact_20261215", "not an open-corpus replication",
                "five additional BEIR collections", "CQADupStack", "Climate-FEVER"):
     check(f"report includes {phrase}", phrase in report)
 for phrase in ("BEIR Quora (restricted probe)", "BEIR NQ (restricted probe)",
-               "BEIR DBPedia-Entity (restricted probe)", "External checks and expanded budgeted benchmark",
-               "are not open-corpus dense top-100 protocols", "CQADupStack and Climate-FEVER"):
+               "BEIR DBPedia-Entity (restricted probe)", "BEIR Climate-FEVER (restricted probe)",
+               "External checks and expanded budgeted benchmark",
+               "are not open-corpus dense top-100 protocols", "Four 200-query BEIR probes",
+               "CQADupStack was not run"):
     check(f"paper includes {phrase}", phrase in paper)
 for script in ("new_dataset_selection_analysis.py", "budgeted_system_benchmark.py", "new_dataset_pipeline.py", "bm25_pool_probe.py"):
     check(f"script exists: {script}", (ROOT / "scripts" / script).exists(), script)
 check("report does not claim open-corpus Quora completed", "no open-corpus result is claimed" in report)
-check("paper does not claim five new datasets completed", "were not run" in paper and "were not executed" not in paper)
+check("paper does not claim five new datasets completed", "CQADupStack was not run" in paper and "were not executed" not in paper)
 check("report test coverage named", "test_external_and_system.py" in report)
 
 payload = {
