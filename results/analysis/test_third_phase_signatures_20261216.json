@@ -1,0 +1,1253 @@
+{
+ "status": "passed",
+ "n_checks": 249,
+ "n_failures": 0,
+ "failures": [],
+ "checks": [
+  {
+   "name": "protocol",
+   "ok": true,
+   "detail": "third-phase SHA-256 signatures v1"
+  },
+  {
+   "name": "repo_scripts exists scripts/blind_audit_package.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\blind_audit_package.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/blind_audit_package.py",
+   "ok": true,
+   "detail": "scripts/blind_audit_package.py"
+  },
+  {
+   "name": "repo_scripts size scripts/blind_audit_package.py",
+   "ok": true,
+   "detail": "scripts/blind_audit_package.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/budget_sweep.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\budget_sweep.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/budget_sweep.py",
+   "ok": true,
+   "detail": "scripts/budget_sweep.py"
+  },
+  {
+   "name": "repo_scripts size scripts/budget_sweep.py",
+   "ok": true,
+   "detail": "scripts/budget_sweep.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/cqadupstack_evaluate.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\cqadupstack_evaluate.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/cqadupstack_evaluate.py",
+   "ok": true,
+   "detail": "scripts/cqadupstack_evaluate.py"
+  },
+  {
+   "name": "repo_scripts size scripts/cqadupstack_evaluate.py",
+   "ok": true,
+   "detail": "scripts/cqadupstack_evaluate.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/cqadupstack_pipeline.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\cqadupstack_pipeline.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/cqadupstack_pipeline.py",
+   "ok": true,
+   "detail": "scripts/cqadupstack_pipeline.py"
+  },
+  {
+   "name": "repo_scripts size scripts/cqadupstack_pipeline.py",
+   "ok": true,
+   "detail": "scripts/cqadupstack_pipeline.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/cqadupstack_prepare.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\cqadupstack_prepare.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/cqadupstack_prepare.py",
+   "ok": true,
+   "detail": "scripts/cqadupstack_prepare.py"
+  },
+  {
+   "name": "repo_scripts size scripts/cqadupstack_prepare.py",
+   "ok": true,
+   "detail": "scripts/cqadupstack_prepare.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/m2_protocol_controls.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\m2_protocol_controls.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/m2_protocol_controls.py",
+   "ok": true,
+   "detail": "scripts/m2_protocol_controls.py"
+  },
+  {
+   "name": "repo_scripts size scripts/m2_protocol_controls.py",
+   "ok": true,
+   "detail": "scripts/m2_protocol_controls.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/m2_restricted_scores.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\m2_restricted_scores.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/m2_restricted_scores.py",
+   "ok": true,
+   "detail": "scripts/m2_restricted_scores.py"
+  },
+  {
+   "name": "repo_scripts size scripts/m2_restricted_scores.py",
+   "ok": true,
+   "detail": "scripts/m2_restricted_scores.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/mechanism_experiments.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\mechanism_experiments.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/mechanism_experiments.py",
+   "ok": true,
+   "detail": "scripts/mechanism_experiments.py"
+  },
+  {
+   "name": "repo_scripts size scripts/mechanism_experiments.py",
+   "ok": true,
+   "detail": "scripts/mechanism_experiments.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/oracle_reference.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\oracle_reference.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/oracle_reference.py",
+   "ok": true,
+   "detail": "scripts/oracle_reference.py"
+  },
+  {
+   "name": "repo_scripts size scripts/oracle_reference.py",
+   "ok": true,
+   "detail": "scripts/oracle_reference.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/selection_calibration.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\selection_calibration.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/selection_calibration.py",
+   "ok": true,
+   "detail": "scripts/selection_calibration.py"
+  },
+  {
+   "name": "repo_scripts size scripts/selection_calibration.py",
+   "ok": true,
+   "detail": "scripts/selection_calibration.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/selection_common.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\selection_common.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/selection_common.py",
+   "ok": true,
+   "detail": "scripts/selection_common.py"
+  },
+  {
+   "name": "repo_scripts size scripts/selection_common.py",
+   "ok": true,
+   "detail": "scripts/selection_common.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/stage1_width_controls.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\stage1_width_controls.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/stage1_width_controls.py",
+   "ok": true,
+   "detail": "scripts/stage1_width_controls.py"
+  },
+  {
+   "name": "repo_scripts size scripts/stage1_width_controls.py",
+   "ok": true,
+   "detail": "scripts/stage1_width_controls.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_blind_audit_package.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_blind_audit_package.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_blind_audit_package.py",
+   "ok": true,
+   "detail": "scripts/test_blind_audit_package.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_blind_audit_package.py",
+   "ok": true,
+   "detail": "scripts/test_blind_audit_package.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_budget_sweep.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_budget_sweep.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_budget_sweep.py",
+   "ok": true,
+   "detail": "scripts/test_budget_sweep.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_budget_sweep.py",
+   "ok": true,
+   "detail": "scripts/test_budget_sweep.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_cqadupstack_prepare.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_cqadupstack_prepare.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_cqadupstack_prepare.py",
+   "ok": true,
+   "detail": "scripts/test_cqadupstack_prepare.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_cqadupstack_prepare.py",
+   "ok": true,
+   "detail": "scripts/test_cqadupstack_prepare.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_external_and_system.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_external_and_system.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_external_and_system.py",
+   "ok": true,
+   "detail": "scripts/test_external_and_system.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_external_and_system.py",
+   "ok": true,
+   "detail": "scripts/test_external_and_system.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_m2_protocol_controls.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_m2_protocol_controls.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_m2_protocol_controls.py",
+   "ok": true,
+   "detail": "scripts/test_m2_protocol_controls.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_m2_protocol_controls.py",
+   "ok": true,
+   "detail": "scripts/test_m2_protocol_controls.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_mechanism_experiments.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_mechanism_experiments.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_mechanism_experiments.py",
+   "ok": true,
+   "detail": "scripts/test_mechanism_experiments.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_mechanism_experiments.py",
+   "ok": true,
+   "detail": "scripts/test_mechanism_experiments.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_selection_consistency.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_selection_consistency.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_selection_consistency.py",
+   "ok": true,
+   "detail": "scripts/test_selection_consistency.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_selection_consistency.py",
+   "ok": true,
+   "detail": "scripts/test_selection_consistency.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_stage1_width_controls.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_stage1_width_controls.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_stage1_width_controls.py",
+   "ok": true,
+   "detail": "scripts/test_stage1_width_controls.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_stage1_width_controls.py",
+   "ok": true,
+   "detail": "scripts/test_stage1_width_controls.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_truncation_mechanism.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_truncation_mechanism.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_truncation_mechanism.py",
+   "ok": true,
+   "detail": "scripts/test_truncation_mechanism.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_truncation_mechanism.py",
+   "ok": true,
+   "detail": "scripts/test_truncation_mechanism.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_two_stage_analysis.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_two_stage_analysis.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_two_stage_analysis.py",
+   "ok": true,
+   "detail": "scripts/test_two_stage_analysis.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_two_stage_analysis.py",
+   "ok": true,
+   "detail": "scripts/test_two_stage_analysis.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_two_stage_selection.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_two_stage_selection.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_two_stage_selection.py",
+   "ok": true,
+   "detail": "scripts/test_two_stage_selection.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_two_stage_selection.py",
+   "ok": true,
+   "detail": "scripts/test_two_stage_selection.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/test_utility_analysis.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\test_utility_analysis.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/test_utility_analysis.py",
+   "ok": true,
+   "detail": "scripts/test_utility_analysis.py"
+  },
+  {
+   "name": "repo_scripts size scripts/test_utility_analysis.py",
+   "ok": true,
+   "detail": "scripts/test_utility_analysis.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/third_phase_signatures.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\third_phase_signatures.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/third_phase_signatures.py",
+   "ok": true,
+   "detail": "scripts/third_phase_signatures.py"
+  },
+  {
+   "name": "repo_scripts size scripts/third_phase_signatures.py",
+   "ok": true,
+   "detail": "scripts/third_phase_signatures.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/truncation_mechanism.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\truncation_mechanism.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/truncation_mechanism.py",
+   "ok": true,
+   "detail": "scripts/truncation_mechanism.py"
+  },
+  {
+   "name": "repo_scripts size scripts/truncation_mechanism.py",
+   "ok": true,
+   "detail": "scripts/truncation_mechanism.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/two_round_budget.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\two_round_budget.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/two_round_budget.py",
+   "ok": true,
+   "detail": "scripts/two_round_budget.py"
+  },
+  {
+   "name": "repo_scripts size scripts/two_round_budget.py",
+   "ok": true,
+   "detail": "scripts/two_round_budget.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/unjudged_doc_audit.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\unjudged_doc_audit.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/unjudged_doc_audit.py",
+   "ok": true,
+   "detail": "scripts/unjudged_doc_audit.py"
+  },
+  {
+   "name": "repo_scripts size scripts/unjudged_doc_audit.py",
+   "ok": true,
+   "detail": "scripts/unjudged_doc_audit.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/utility_aware_methods.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\utility_aware_methods.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/utility_aware_methods.py",
+   "ok": true,
+   "detail": "scripts/utility_aware_methods.py"
+  },
+  {
+   "name": "repo_scripts size scripts/utility_aware_methods.py",
+   "ok": true,
+   "detail": "scripts/utility_aware_methods.py"
+  },
+  {
+   "name": "repo_scripts exists scripts/utility_hypotheses.py",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\scripts\\utility_hypotheses.py"
+  },
+  {
+   "name": "repo_scripts sha256 scripts/utility_hypotheses.py",
+   "ok": true,
+   "detail": "scripts/utility_hypotheses.py"
+  },
+  {
+   "name": "repo_scripts size scripts/utility_hypotheses.py",
+   "ok": true,
+   "detail": "scripts/utility_hypotheses.py"
+  },
+  {
+   "name": "repo_results exists results/analysis/arguana_global_selection_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/arguana_global_selection_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/arguana_global_selection_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/arguana_global_selection_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/arguana_global_selection_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/arguana_global_selection_fixed_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_fixed_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/arguana_global_selection_fixed_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/arguana_global_selection_fixed_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/arguana_global_selection_fixed_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/arguana_global_selection_fixed_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/arguana_global_selection_rows_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\arguana_global_selection_rows_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/arguana_global_selection_rows_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/arguana_global_selection_rows_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/arguana_global_selection_rows_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/arguana_global_selection_rows_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/blind_audit_README_20261215.md",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\blind_audit_README_20261215.md"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/blind_audit_README_20261215.md",
+   "ok": true,
+   "detail": "results/analysis/blind_audit_README_20261215.md"
+  },
+  {
+   "name": "repo_results size results/analysis/blind_audit_README_20261215.md",
+   "ok": true,
+   "detail": "results/analysis/blind_audit_README_20261215.md"
+  },
+  {
+   "name": "repo_results exists results/analysis/blind_audit_package_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\blind_audit_package_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/blind_audit_package_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/blind_audit_package_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/blind_audit_package_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/blind_audit_package_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/blind_audit_sheets_20261215.zip",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\blind_audit_sheets_20261215.zip"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/blind_audit_sheets_20261215.zip",
+   "ok": true,
+   "detail": "results/analysis/blind_audit_sheets_20261215.zip"
+  },
+  {
+   "name": "repo_results size results/analysis/blind_audit_sheets_20261215.zip",
+   "ok": true,
+   "detail": "results/analysis/blind_audit_sheets_20261215.zip"
+  },
+  {
+   "name": "repo_results exists results/analysis/budget_sweep_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\budget_sweep_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/budget_sweep_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/budget_sweep_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/budget_sweep_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/budget_sweep_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/budgeted_system_benchmark_scifact_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\budgeted_system_benchmark_scifact_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/budgeted_system_benchmark_scifact_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/budgeted_system_benchmark_scifact_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/budgeted_system_benchmark_scifact_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/budgeted_system_benchmark_scifact_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/climate_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\climate_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/climate_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/climate_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/climate_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/climate_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/climate_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\climate_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/climate_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/climate_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/climate_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/climate_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/cqadupstack_prepare_manifest_20261216.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\cqadupstack_prepare_manifest_20261216.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/cqadupstack_prepare_manifest_20261216.json",
+   "ok": true,
+   "detail": "results/analysis/cqadupstack_prepare_manifest_20261216.json"
+  },
+  {
+   "name": "repo_results size results/analysis/cqadupstack_prepare_manifest_20261216.json",
+   "ok": true,
+   "detail": "results/analysis/cqadupstack_prepare_manifest_20261216.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/dbpedia_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\dbpedia_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/dbpedia_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/dbpedia_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/dbpedia_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/dbpedia_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/dbpedia_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\dbpedia_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/dbpedia_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/dbpedia_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/dbpedia_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/dbpedia_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/direct_triage_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\direct_triage_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/direct_triage_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/direct_triage_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/direct_triage_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/direct_triage_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/e5_raw/e5_fiqa_20261214.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\e5_raw\\e5_fiqa_20261214.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/e5_raw/e5_fiqa_20261214.json.gz",
+   "ok": true,
+   "detail": "results/analysis/e5_raw/e5_fiqa_20261214.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/e5_raw/e5_fiqa_20261214.json.gz",
+   "ok": true,
+   "detail": "results/analysis/e5_raw/e5_fiqa_20261214.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/e5_raw/e5_nfcorpus_20261214.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\e5_raw\\e5_nfcorpus_20261214.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/e5_raw/e5_nfcorpus_20261214.json.gz",
+   "ok": true,
+   "detail": "results/analysis/e5_raw/e5_nfcorpus_20261214.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/e5_raw/e5_nfcorpus_20261214.json.gz",
+   "ok": true,
+   "detail": "results/analysis/e5_raw/e5_nfcorpus_20261214.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/e5_raw/e5_scifact_20261214.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\e5_raw\\e5_scifact_20261214.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/e5_raw/e5_scifact_20261214.json.gz",
+   "ok": true,
+   "detail": "results/analysis/e5_raw/e5_scifact_20261214.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/e5_raw/e5_scifact_20261214.json.gz",
+   "ok": true,
+   "detail": "results/analysis/e5_raw/e5_scifact_20261214.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/global_k25_decomposition_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\global_k25_decomposition_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/global_k25_decomposition_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/global_k25_decomposition_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/global_k25_decomposition_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/global_k25_decomposition_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/learned_set_selector_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\learned_set_selector_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/learned_set_selector_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/learned_set_selector_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/learned_set_selector_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/learned_set_selector_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/local_exchange_selector_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\local_exchange_selector_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/local_exchange_selector_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/local_exchange_selector_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/local_exchange_selector_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/local_exchange_selector_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/m2_protocol_controls_20261216.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\m2_protocol_controls_20261216.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/m2_protocol_controls_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/m2_protocol_controls_20261216.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/m2_protocol_controls_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/m2_protocol_controls_20261216.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/marginal_utility_pilot_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\marginal_utility_pilot_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/marginal_utility_pilot_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/marginal_utility_pilot_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/marginal_utility_pilot_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/marginal_utility_pilot_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/mechanism_experiments_20261216.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\mechanism_experiments_20261216.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/mechanism_experiments_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/mechanism_experiments_20261216.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/mechanism_experiments_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/mechanism_experiments_20261216.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/nq_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\nq_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/nq_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/nq_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/nq_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/nq_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/nq_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\nq_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/nq_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/nq_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/nq_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/nq_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/oracle_reference_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\oracle_reference_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/oracle_reference_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/oracle_reference_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/oracle_reference_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/oracle_reference_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/protected_head_selection_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\protected_head_selection_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/protected_head_selection_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/protected_head_selection_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/protected_head_selection_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/protected_head_selection_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/quora_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\quora_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/quora_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/quora_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/quora_pool_probe_summary_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/quora_pool_probe_summary_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/quora_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\quora_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/quora_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/quora_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/quora_restricted_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/quora_restricted_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/reranker_identity_audit_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\reranker_identity_audit_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/reranker_identity_audit_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/reranker_identity_audit_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/reranker_identity_audit_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/reranker_identity_audit_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/selection_calibration_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_calibration_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/selection_calibration_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_calibration_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/selection_calibration_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_calibration_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/selection_permutation_fiqa_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_fiqa_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/selection_permutation_fiqa_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_permutation_fiqa_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/selection_permutation_fiqa_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_permutation_fiqa_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/selection_permutation_nfcorpus_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_nfcorpus_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/selection_permutation_nfcorpus_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_permutation_nfcorpus_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/selection_permutation_nfcorpus_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_permutation_nfcorpus_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/selection_permutation_scifact_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_permutation_scifact_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/selection_permutation_scifact_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_permutation_scifact_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/selection_permutation_scifact_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_permutation_scifact_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/selection_regret_analysis_20261215.json",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\selection_regret_analysis_20261215.json"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/selection_regret_analysis_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_regret_analysis_20261215.json"
+  },
+  {
+   "name": "repo_results size results/analysis/selection_regret_analysis_20261215.json",
+   "ok": true,
+   "detail": "results/analysis/selection_regret_analysis_20261215.json"
+  },
+  {
+   "name": "repo_results exists results/analysis/shared_ranking_causes_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\shared_ranking_causes_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/shared_ranking_causes_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/shared_ranking_causes_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/shared_ranking_causes_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/shared_ranking_causes_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/stage1_width_controls_20261216.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\stage1_width_controls_20261216.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/stage1_width_controls_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/stage1_width_controls_20261216.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/stage1_width_controls_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/stage1_width_controls_20261216.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/truncation_mechanism_20261216.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\truncation_mechanism_20261216.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/truncation_mechanism_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/truncation_mechanism_20261216.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/truncation_mechanism_20261216.json.gz",
+   "ok": true,
+   "detail": "results/analysis/truncation_mechanism_20261216.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/two_round_budget_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_round_budget_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/two_round_budget_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_round_budget_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/two_round_budget_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_round_budget_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/two_stage_axes_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_stage_axes_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/two_stage_axes_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_stage_axes_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/two_stage_axes_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_stage_axes_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/two_stage_decomposition_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_stage_decomposition_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/two_stage_decomposition_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_stage_decomposition_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/two_stage_decomposition_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_stage_decomposition_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/two_stage_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\two_stage_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/two_stage_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_stage_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/two_stage_selection_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/two_stage_selection_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/unjudged_doc_audit_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\unjudged_doc_audit_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/unjudged_doc_audit_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/unjudged_doc_audit_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/unjudged_doc_audit_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/unjudged_doc_audit_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/utility_aware_methods_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\utility_aware_methods_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/utility_aware_methods_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/utility_aware_methods_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/utility_aware_methods_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/utility_aware_methods_20261215.json.gz"
+  },
+  {
+   "name": "repo_results exists results/analysis/utility_hypotheses_20261215.json.gz",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\results\\analysis\\utility_hypotheses_20261215.json.gz"
+  },
+  {
+   "name": "repo_results sha256 results/analysis/utility_hypotheses_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/utility_hypotheses_20261215.json.gz"
+  },
+  {
+   "name": "repo_results size results/analysis/utility_hypotheses_20261215.json.gz",
+   "ok": true,
+   "detail": "results/analysis/utility_hypotheses_20261215.json.gz"
+  },
+  {
+   "name": "docs exists docs/BLIND_AUDIT_README_20261215.md",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\docs\\BLIND_AUDIT_README_20261215.md"
+  },
+  {
+   "name": "docs sha256 docs/BLIND_AUDIT_README_20261215.md",
+   "ok": true,
+   "detail": "docs/BLIND_AUDIT_README_20261215.md"
+  },
+  {
+   "name": "docs size docs/BLIND_AUDIT_README_20261215.md",
+   "ok": true,
+   "detail": "docs/BLIND_AUDIT_README_20261215.md"
+  },
+  {
+   "name": "docs exists docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\docs\\DEPTH_CALIBRATION_EXTERNAL_20261213.md"
+  },
+  {
+   "name": "docs sha256 docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md",
+   "ok": true,
+   "detail": "docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md"
+  },
+  {
+   "name": "docs size docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md",
+   "ok": true,
+   "detail": "docs/DEPTH_CALIBRATION_EXTERNAL_20261213.md"
+  },
+  {
+   "name": "docs exists docs/PAPER_DRAFT_DEPTH_20261213.md",
+   "ok": true,
+   "detail": "D:\\RETECO\\github_repo\\docs\\PAPER_DRAFT_DEPTH_20261213.md"
+  },
+  {
+   "name": "docs sha256 docs/PAPER_DRAFT_DEPTH_20261213.md",
+   "ok": true,
+   "detail": "docs/PAPER_DRAFT_DEPTH_20261213.md"
+  },
+  {
+   "name": "docs size docs/PAPER_DRAFT_DEPTH_20261213.md",
+   "ok": true,
+   "detail": "docs/PAPER_DRAFT_DEPTH_20261213.md"
+  },
+  {
+   "name": "local cache sha256 m2_scores/m2_scores_fiqa.json.gz",
+   "ok": true,
+   "detail": "m2_scores/m2_scores_fiqa.json.gz"
+  },
+  {
+   "name": "local cache size m2_scores/m2_scores_fiqa.json.gz",
+   "ok": true,
+   "detail": "m2_scores/m2_scores_fiqa.json.gz"
+  },
+  {
+   "name": "local cache sha256 m2_scores/m2_scores_nfcorpus.json.gz",
+   "ok": true,
+   "detail": "m2_scores/m2_scores_nfcorpus.json.gz"
+  },
+  {
+   "name": "local cache size m2_scores/m2_scores_nfcorpus.json.gz",
+   "ok": true,
+   "detail": "m2_scores/m2_scores_nfcorpus.json.gz"
+  },
+  {
+   "name": "local cache sha256 m2_scores/m2_scores_scifact.json.gz",
+   "ok": true,
+   "detail": "m2_scores/m2_scores_scifact.json.gz"
+  },
+  {
+   "name": "local cache size m2_scores/m2_scores_scifact.json.gz",
+   "ok": true,
+   "detail": "m2_scores/m2_scores_scifact.json.gz"
+  },
+  {
+   "name": "local cache sha256 utility_cache_v2/bundle_bge_None.pkl",
+   "ok": true,
+   "detail": "utility_cache_v2/bundle_bge_None.pkl"
+  },
+  {
+   "name": "local cache size utility_cache_v2/bundle_bge_None.pkl",
+   "ok": true,
+   "detail": "utility_cache_v2/bundle_bge_None.pkl"
+  },
+  {
+   "name": "local cache sha256 utility_cache_v2/bundle_qwen_None.pkl",
+   "ok": true,
+   "detail": "utility_cache_v2/bundle_qwen_None.pkl"
+  },
+  {
+   "name": "local cache size utility_cache_v2/bundle_qwen_None.pkl",
+   "ok": true,
+   "detail": "utility_cache_v2/bundle_qwen_None.pkl"
+  },
+  {
+   "name": "12 CQADupStack zips recorded",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "name": "M2 full artifact signed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "truncation artifact signed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CQADupStack manifest signed",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

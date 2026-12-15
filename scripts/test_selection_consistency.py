@@ -635,7 +635,8 @@ def main():
                    "test_truncation_mechanism.py", "test_mechanism_experiments.py",
                    "test_stage1_width_controls.py", "test_m2_protocol_controls.py",
                    "test_cqadupstack_prepare.py", "106 checks", "81 checks", "278 checks",
-                   "457,199"):
+                   "457,199", "third_phase_signatures_20261216", "test_third_phase_signatures.py",
+                   "249 checks"):
         check(f"report includes {phrase}", phrase in report_text)
 
     # 7. No stale FiQA value / old oracle name in the report.
@@ -701,6 +702,8 @@ def main():
         "stage1_width_controls_20261216.json.gz",
         "m2_protocol_controls_20261216.json.gz",
         "cqadupstack_prepare_manifest_20261216.json",
+        "third_phase_signatures_20261216.json",
+        "test_third_phase_signatures_20261216.json",
     ]
     for name in expected_artifacts:
         path = ANALYSIS / name

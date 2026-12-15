@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "n_checks": 549,
+  "n_checks": 554,
   "n_failures": 0,
   "checks": [
     {
@@ -2364,6 +2364,21 @@
       "detail": ""
     },
     {
+      "name": "report includes third_phase_signatures_20261216",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes test_third_phase_signatures.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report includes 249 checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "stale FiQA -0.01568 removed",
       "ok": true,
       "detail": ""
@@ -2612,6 +2627,16 @@
       "name": "second-phase artifact exists: cqadupstack_prepare_manifest_20261216.json",
       "ok": true,
       "detail": "D:\\RETECO\\github_repo\\results\\analysis\\cqadupstack_prepare_manifest_20261216.json"
+    },
+    {
+      "name": "second-phase artifact exists: third_phase_signatures_20261216.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\third_phase_signatures_20261216.json"
+    },
+    {
+      "name": "second-phase artifact exists: test_third_phase_signatures_20261216.json",
+      "ok": true,
+      "detail": "D:\\RETECO\\github_repo\\results\\analysis\\test_third_phase_signatures_20261216.json"
     },
     {
       "name": "two-stage macro baseline",
