@@ -20,7 +20,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from depth_analysis_common import load_qrels, ndcg10  # noqa: E402
-from selection_common import bootstrap, global_selection, pool_ndcg, rank_map, triple_rrf_scores  # noqa: E402
+from selection_common import bootstrap, global_selection, pool_ndcg, rank_map, triple_rrf_scores, two_way_rrf_scores  # noqa: E402
 from two_stage_selector import baseline_indices, pool_ndcg_from_pool, two_stage_indices  # noqa: E402
 
 BUDGETS = (10, 15, 20, 25, 30, 40, 50, 100)
@@ -55,6 +55,18 @@ def fused_ndcg(docs, dense, rerank, rel, e5rank, bmrank, pool, mode):
     elif mode != "none":
         raise ValueError(mode)
     return ndcg10([dp[i] for i in np.argsort(-fused, kind="stable")[:10]], rel)
+
+
+def single_swap(docs, e5rank, bmrank, dual):
+    """Keep 14 documents, replace weakest by best BM25 outsider, ties by dense order."""
+    if len(set(dual)) != 15 or len(docs) != 100 or len(set(docs)) != 100:
+        raise ValueError("single-swap requires a unique top-100 pool and 15 unique indices")
+    scores = two_way_rrf_scores(docs, e5rank)
+    drop = min(dual, key=lambda i: (scores[i], i))
+    outside = [i for i in range(len(docs)) if i not in dual]
+    add = min(outside, key=lambda i: (bmrank.get(docs[i], 1000), i))
+    keep = [i for i in dual if i != drop]
+    return keep + [add], keep + [outside[0]]
 
 
 def evaluate(rows_path, e5_path, qrels_path, dataset, qwen_path=None, protocol="mxbai top-100"):
@@ -95,6 +107,9 @@ def evaluate(rows_path, e5_path, qrels_path, dataset, qwen_path=None, protocol="
             idx_two_stage = two_stage_indices(exact_row)
             rec["two_way_rrf_k15"] = float(pool_ndcg(docs, dense, rerank, idx_two_way, rel, e5rank=e5rank))
             rec["two_stage_k15"] = float(pool_ndcg_from_pool(exact_row, idx_two_stage))
+            swap, dense_swap = single_swap(docs, e5rank, bmrank, idx_two_way)
+            for key, pool in (("bm25_swap_k15", swap), ("dense_swap_k15", dense_swap)):
+                rec[key] = float(pool_ndcg(docs, dense, rerank, pool, rel, e5rank=e5rank))
             idx25 = global_selection(docs, e5rank, bmrank, 25)
             rec.update({"rrf_top25_tail": int(sum(i >= 30 for i in idx25)),
                         "rrf_top25_head": int(sum(i < 30 for i in idx25))})
